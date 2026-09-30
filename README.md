@@ -548,18 +548,23 @@ in the upload step, so a partial PyPI upload can resume without
 exact wheel/sdist pair and hashes. Publisher jobs install only the audited,
 locked `publish` dependency group. Metadata generation runs without credentials
 and records an authoritative content identity. A dedicated credential-free
-workflow validates the committed metadata. The serialized Gitea-to-GitHub
-mirror confirms that the event SHA is still the latest canonical tip and pushes
-that exact commit without executing repository code, generating metadata, or
-committing a GitHub-only metadata update. Canonical fetch and GitHub push
-credentials are confined to separate steps. The one-time historical rewrite is
-permitted only when the observed GitHub `main` tip is exactly
-`d0b46101d3d91d6755b6a419e9095577b66a443d`, and its force-with-lease remains
-fixed to that reviewed SHA. Every other update requires the observed GitHub tip
-to be an ancestor of the canonical commit and uses an exact force-with-lease
-fixed to the tip inspected by that ancestry check. A rejected push aborts
-without refreshing the observed tip or retrying, so concurrent rewinds and
-other concurrent writes are never overwritten.
+workflow validates the committed metadata. Automatic public source promotion is held until package-first verification
+is complete. The Gitea mirror workflow is dispatch-only and its job has an
+unconditional literal-false condition, with no credentials, installation, or
+push operations. Manual dispatch cannot enable it. Actionlint permits only
+its exact constant-false diagnostic in that file; other diagnostics and other
+workflows remain enforced.
+
+Before promoting a selected source commit, the release operator must verify
+its successful canonical Gitea package publication, repository linkage, version,
+source ancestry, exact wheel and source-distribution filenames, sizes, and
+SHA256 values against retained build evidence. Use the approved gated Git
+workflow to promote the selected verified commit, preserving metadata content
+identity. Observe GitHub validation before separate candidate or final release
+publication. Do not indiscriminately mirror tags or replay historical release
+candidates. Existing immutable tag and release-event policies remain binding.
+The standalone mirror helper remains available with its existing ancestry and
+concurrency refusal contracts; the held workflow does not invoke it.
 Regular GitHub validation workflows run when metadata changes, and the
 dedicated read-only workflow calls the same content-identity verifier.
 

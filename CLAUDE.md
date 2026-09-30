@@ -382,6 +382,13 @@ installed-wheel smoke check. Pull-request jobs have read-only repository
 permissions and must never receive credentials, publish, deploy, push, or
 contact a live NetBox service.
 
+Before the complete offline suite, resolve the exact locked publishing-tool pins
+`setuptools==83.0.0` and `wheel==0.46.2` with a disposable `uv run --isolated --no-project`
+environment. Locked environment synchronization alone does not populate the
+registry artifacts needed by an isolated offline wheel build. Keep the real
+packaging test offline and preserve its build isolation; cache priming must
+precede the full suite and must not mutate the locked project environment.
+
 The Gitea workflow supplements rather than replaces GitHub's Python 3.11–3.13
 and live-NetBox matrices. A workflow file alone is not a merge gate: require an
 eligible runner, terminal successful contexts, protected-branch requirements,
@@ -445,3 +452,5 @@ When updating a release or topic branch from `main`, **`main` has priority on me
 - Direct Git tag pushes are authorized only for exact `v*rc*` candidates and publish to TestPyPI. Final and post-release PyPI publication is authorized only by a published GitHub Release whose tag exactly matches the project version; never create a GitHub Release for an RC or directly push a final/post tag as the publishing trigger.
 - A final GitHub Release must bind `--target` to the reviewed canonical-main SHA after `git ls-remote` shows the tag is absent. `--target` is ignored when the tag already exists. `scripts/release_policy.py` requires a `release` event tag commit to equal that freshly fetched main SHA, not merely be an ancestor.
 - `scripts/release_policy.py` is the single PEP 440 authority for registry routing. Final and post-release versions may reach the default PyPI index; prerelease, development, and local versions remain TestPyPI/source-only.
+
+- Automatic GitHub mirroring is unconditionally held. Follow the README package-first procedure to verify canonical package artifacts and exact source before separate gated promotion. Manual dispatch cannot bypass the hold; do not restore automatic promotion without a separately reviewed package-verification guard.

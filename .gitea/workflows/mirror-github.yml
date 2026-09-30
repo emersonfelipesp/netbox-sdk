@@ -1,129 +1,16 @@
-name: Mirror selected branches to GitHub
+name: Public promotion held for package verification
 
 on:
   workflow_dispatch:
-  push:
-    branches:
-      - main
 
 permissions:
   contents: read
 
-concurrency:
-  group: mirror-github-${{ github.repository }}-main
-  cancel-in-progress: false
-
 jobs:
   mirror:
-    name: Push the exact canonical branch to GitHub
+    name: Public promotion is held
+    if: ${{ false }}
     runs-on: mirror-host
-    permissions:
-      contents: read
     steps:
-      - name: Prepare the latest canonical commit
-        id: prepare
-        shell: bash
-        env:
-          GIT_CONFIG_GLOBAL: /dev/null
-          GIT_CONFIG_NOSYSTEM: "1"
-          GITEA_SOURCE_TOKEN: ${{ secrets.SOURCE_MIRROR_TOKEN }}
-          SOURCE_SHA: ${{ github.sha }}
-        run: |
-          set -euo pipefail
-          umask 077
-          test -n "$GITEA_SOURCE_TOKEN"
-          if ! [[ "$SOURCE_SHA" =~ ^[0-9a-f]{40}$ ]]; then
-            echo "::error::Canonical source SHA is not a full lowercase Git SHA."
-            exit 1
-          fi
-
-          mirror_branch="${GITHUB_REF_NAME:?}"
-          source_repository="${GITHUB_REPOSITORY:?}"
-          test "$mirror_branch" = main
-
-          mirror_root="$(mktemp -d "${RUNNER_TEMP:?}/netbox-sdk-mirror.XXXXXX")"
-          printf 'mirror_root=%s\n' "$mirror_root" >> "$GITHUB_OUTPUT"
-          source_url="https://git.nmulti.cloud/${source_repository}.git"
-          git init "$mirror_root"
-          gitea_askpass="${mirror_root}/.git/gitea-askpass.sh"
-          trap 'rm -f "$gitea_askpass"' EXIT
-          cat > "$gitea_askpass" <<'EOF'
-          #!/usr/bin/env bash
-          case "$1" in
-            *Username*) printf '%s\n' x-access-token ;;
-            *Password*) printf '%s\n' "${GITEA_SOURCE_TOKEN}" ;;
-            *) printf '\n' ;;
-          esac
-          EOF
-          chmod 700 "$gitea_askpass"
-
-          git -C "$mirror_root" remote add gitea "$source_url"
-          GIT_ASKPASS="$gitea_askpass" GIT_TERMINAL_PROMPT=0 \
-            git -C "$mirror_root" fetch --no-tags gitea \
-              "+refs/heads/${mirror_branch}:refs/remotes/gitea/${mirror_branch}"
-          latest_sha="$(git -C "$mirror_root" rev-parse "refs/remotes/gitea/${mirror_branch}^{commit}")"
-          if [ "$latest_sha" != "$SOURCE_SHA" ]; then
-            echo "A newer canonical tip exists; its serialized workflow will publish the replacement."
-            printf 'publish=false\n' >> "$GITHUB_OUTPUT"
-            exit 0
-          fi
-
-          git -C "$mirror_root" checkout --detach "$latest_sha"
-          test "$(git -C "$mirror_root" rev-parse HEAD)" = "$SOURCE_SHA"
-          printf 'publish=true\n' >> "$GITHUB_OUTPUT"
-
-      - name: Push the prepared mirror without overwriting GitHub changes
-        if: steps.prepare.outputs.publish == 'true'
-        shell: bash
-        env:
-          GIT_CONFIG_GLOBAL: /dev/null
-          GIT_CONFIG_NOSYSTEM: "1"
-          GH_TOKEN: ${{ secrets.GH_MIRROR_TOKEN }}
-          GITHUB_OWNER: emersonfelipesp
-          MIRROR_ROOT: ${{ steps.prepare.outputs.mirror_root }}
-        run: |
-          set -euo pipefail
-          umask 077
-          test -n "$GH_TOKEN"
-          case "$MIRROR_ROOT" in
-            "${RUNNER_TEMP:?}"/netbox-sdk-mirror.*) ;;
-            *) echo "::error::Unexpected mirror worktree path."; exit 1 ;;
-          esac
-
-          repo_name="${GITHUB_REPOSITORY#*/}"
-          target_repo="${GITHUB_OWNER}/${repo_name}"
-          github_askpass="${MIRROR_ROOT}/.git/github-askpass.sh"
-          trap 'rm -f "$github_askpass"' EXIT
-          cat > "$github_askpass" <<'EOF'
-          #!/usr/bin/env bash
-          case "$1" in
-            *Username*) printf '%s\n' x-access-token ;;
-            *Password*) printf '%s\n' "${GH_TOKEN}" ;;
-            *) printf '\n' ;;
-          esac
-          EOF
-          chmod 700 "$github_askpass"
-          git -C "$MIRROR_ROOT" remote add github "https://github.com/${target_repo}.git"
-
-          GIT_ASKPASS="$github_askpass" GIT_TERMINAL_PROMPT=0 \
-            python3 "$MIRROR_ROOT/scripts/mirror_github.py" \
-              --repository "$MIRROR_ROOT" \
-              --remote github \
-              --branch main
-
-      - name: Remove the temporary mirror worktree
-        if: always()
-        shell: bash
-        env:
-          MIRROR_ROOT: ${{ steps.prepare.outputs.mirror_root }}
-        run: |
-          set -euo pipefail
-          if [ -z "${MIRROR_ROOT:-}" ]; then
-            exit 0
-          fi
-          case "$MIRROR_ROOT" in
-            "${RUNNER_TEMP:?}"/netbox-sdk-mirror.*) ;;
-            *) echo "::error::Refusing to remove an unexpected path."; exit 1 ;;
-          esac
-          test -d "$MIRROR_ROOT"
-          find -P "$MIRROR_ROOT" -depth -delete
+      - name: Follow the verified package-first operator procedure
+        run: echo "Public promotion is held. Follow README.md package-first promotion procedure."

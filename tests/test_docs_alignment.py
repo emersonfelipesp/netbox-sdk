@@ -544,54 +544,37 @@ def test_release_workflow_authorizes_rc_pushes_and_official_release_events() -> 
     assert "github.event_name == 'release'" in str(workflow["jobs"]["publish-pypi"]["if"])
 
 
-def _assert_mirror_credentials_are_step_scoped(writer: dict[str, Any]) -> None:
-    prepare_step, push_step, _cleanup_step = writer["steps"]
-    assert prepare_step["env"]["GITEA_SOURCE_TOKEN"] == ("${{ secrets.SOURCE_MIRROR_TOKEN }}")
-    assert prepare_step["env"]["GIT_CONFIG_GLOBAL"] == "/dev/null"
-    assert prepare_step["env"]["GIT_CONFIG_NOSYSTEM"] == "1"
-    assert "GH_TOKEN" not in prepare_step["env"]
-    assert push_step["env"]["GH_TOKEN"] == "${{ secrets.GH_MIRROR_TOKEN }}"
-    assert push_step["env"]["GIT_CONFIG_GLOBAL"] == "/dev/null"
-    assert push_step["env"]["GIT_CONFIG_NOSYSTEM"] == "1"
-    assert "GITEA_SOURCE_TOKEN" not in push_step["env"]
-
-
-def _assert_mirror_pushes_the_exact_commit(writer: dict[str, Any]) -> None:
-    prepare_step, push_step, _cleanup_step = writer["steps"]
-    assert "latest_sha" in prepare_step["run"]
-    assert "scripts/build_metadata.py" not in prepare_step["run"]
-    assert "git commit" not in prepare_step["run"]
-    assert "for attempt in 1 2 3" not in push_step["run"]
-    assert "ls-remote github" not in push_step["run"]
-    assert 'python3 "$MIRROR_ROOT/scripts/mirror_github.py"' in push_step["run"]
-    assert '--repository "$MIRROR_ROOT"' in push_step["run"]
-    assert "--remote github" in push_step["run"]
-    assert "--branch main" in push_step["run"]
-    assert "--historical-tip" not in push_step["run"]
-    assert 'git -C "$MIRROR_ROOT" push' not in push_step["run"]
-
-
-def test_metadata_mirror_preserves_provenance_with_scoped_credentials() -> None:
+def test_metadata_mirror_is_unconditionally_held_for_package_verification() -> None:
     workflow = _load_workflow(".gitea/workflows/mirror-github.yml")
-    triggers = workflow["on"]
-    assert triggers["push"] == {"branches": ["main"]}
+    assert set(workflow) == {"name", "on", "permissions", "jobs"}
+    assert workflow["on"] == {"workflow_dispatch": ""}
     assert workflow["permissions"] == {"contents": "read"}
-    assert workflow["concurrency"]["cancel-in-progress"] == "false"
     assert set(workflow["jobs"]) == {"mirror"}
+    assert workflow["jobs"]["mirror"] == {
+        "name": "Public promotion is held",
+        "if": "${{ false }}",
+        "runs-on": "mirror-host",
+        "steps": [
+            {
+                "name": "Follow the verified package-first operator procedure",
+                "run": (
+                    'echo "Public promotion is held. '
+                    'Follow README.md package-first promotion procedure."'
+                ),
+            }
+        ],
+    }
 
-    writer = workflow["jobs"]["mirror"]
-    assert "needs" not in writer
-    assert writer["runs-on"] == "mirror-host"
-    assert writer["permissions"] == {"contents": "read"}
-    _assert_mirror_credentials_are_step_scoped(writer)
-    _assert_mirror_pushes_the_exact_commit(writer)
 
-    workflow_text = _read(".gitea/workflows/mirror-github.yml")
-    assert workflow_text.count("${{ secrets.SOURCE_MIRROR_TOKEN }}") == 1
-    assert workflow_text.count("${{ secrets.GH_MIRROR_TOKEN }}") == 1
-    assert "METADATA_WRITE_TOKEN" not in workflow_text
-    assert "generate-metadata" not in workflow_text
-    assert "chore: refresh metadata provenance" not in workflow_text
+def test_actionlint_exception_is_limited_to_the_intentional_mirror_hold() -> None:
+    config = _load_workflow(".github/actionlint.yaml")
+    assert config == {
+        "paths": {
+            ".gitea/workflows/mirror-github.yml": {
+                "ignore": [r'^constant expression "false" in condition\. remove the if: section$']
+            }
+        }
+    }
 
 
 def test_metadata_source_records_version_and_content_identity() -> None:

@@ -112,3 +112,25 @@ def test_ci_contains_certification_package_and_docs_gates() -> None:
     assert "python -m build" in gitea_workflow
     assert "twine check dist/*" in gitea_workflow
     assert "tests/test_security_sdk.py" in gitea_workflow
+
+
+def test_offline_suite_primes_exact_locked_isolated_build_tools() -> None:
+    import yaml
+
+    workflow = yaml.safe_load(_read(".gitea/workflows/ci.yml"))
+    steps = workflow["jobs"]["full-tests"]["steps"]
+    named_steps = {step["name"]: step for step in steps}
+    prime_step = named_steps["Prime isolated offline wheel build dependencies"]
+    prime = prime_step["run"]
+    publish = tomllib.loads(_read("pyproject.toml"))["dependency-groups"]["publish"]
+    for dependency in ("setuptools==83.0.0", "wheel==0.46.2"):
+        assert dependency in publish
+        assert f"--with {dependency}" in prime
+    assert "uv run --isolated --no-project" in prime
+    sync = named_steps["Sync the complete locked test environment"]
+    suite_step = named_steps["Run the complete offline mocked suite"]
+    assert steps.index(sync) < steps.index(prime_step) < steps.index(suite_step)
+    suite = suite_step["run"]
+    assert suite == "uv run --locked pytest -v --tb=short -p no:randomly"
+    packaging_test = _read("tests/test_model_build_catalog.py")
+    assert 'env={**os.environ, "UV_OFFLINE": "1"}' in packaging_test

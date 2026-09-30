@@ -94,6 +94,11 @@ jobs:
           uv lock --check
           uv sync --dev --extra cli --extra tui --extra demo --extra mock --extra mcp --locked
 
+      - name: Prime isolated offline wheel build dependencies
+        run: >-
+          uv run --isolated --no-project --with setuptools==83.0.0 --with wheel==0.46.2
+          python -c 'import setuptools, wheel'
+
       - name: Run the complete offline mocked suite
         run: uv run --locked pytest -v --tb=short -p no:randomly
 

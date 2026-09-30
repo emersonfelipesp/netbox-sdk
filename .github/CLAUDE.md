@@ -89,11 +89,10 @@ require the head to be current with its base before merge.
   - checks out the exact read-only source, installs its `netbox-sdk[cli]` tool, builds portable graphs for the latest three NetBox releases overall, and uploads them as a 14-day workflow artifact without committing or pushing repository changes
   - does not refresh the tracked archive automatically; a maintainer downloads a selected artifact with `gh run download`, runs `scripts/refresh_django_model_builds.py --artifact-dir <local-directory>`, reviews the normalized archive and regenerated bundled catalog, and opens a Gitea pull request
 - `.gitea/workflows/mirror-github.yml`
-  - serializes every canonical `main` push and confirms the event SHA is still the latest canonical tip before publishing
-  - gives `SOURCE_MIRROR_TOKEN` only to the canonical fetch step and `GH_MIRROR_TOKEN` only to the GitHub push step
-  - pushes the exact canonical commit without generating metadata or creating a GitHub-only commit; its push step runs the bounded `scripts/mirror_github.py` helper from the exact detached canonical commit, and the separate credential-free metadata workflow performs content-identity verification
-  - permits the one-time historical rewrite only when the observed GitHub `main` tip equals `d0b46101d3d91d6755b6a419e9095577b66a443d`, with `--force-with-lease` fixed to that reviewed SHA
-  - requires every other observed GitHub tip to be an ancestor of the canonical commit and uses an exact `--force-with-lease` fixed to the tip inspected by that ancestry check; pre-existing divergence and every rejected push abort without refreshing the tip or retrying, so concurrent rewinds and other concurrent writes are never overwritten
+  - is dispatch-only and unconditionally held by a literal-false job condition
+  - contains no credentials, installation, or push operations; manual dispatch cannot bypass the hold
+  - permits only its exact constant-false actionlint diagnostic through a file-scoped configuration
+  - requires the README package-first procedure before separate gated promotion of a verified source commit
 - `workflows/publish-metadata.yml`
   - runs only when `metadata.json` changes on GitHub `main`
   - validates the exact metadata schema, project-derived `python` and `netbox` fields, canonical `source.repo`, strict RFC 3339 UTC `generated_at`, `source.version`, the authoritative `source.content_id`, and any available informational `source.commit` through `scripts/build_metadata.py --verify`
