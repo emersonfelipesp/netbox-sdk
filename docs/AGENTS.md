@@ -1,13 +1,3 @@
-# docs — MkDocs Documentation Site — AGENTS.md Mirror
-
-This file mirrors the sibling `CLAUDE.md` guidance for agents that read `AGENTS.md`. Treat `CLAUDE.md` as the source material; the content below preserves the current guide.
-
-## Source
-
-@CLAUDE.md
-
----
-
 # docs — MkDocs Documentation Site
 
 ## Workspace Context
@@ -133,11 +123,14 @@ docs/
 │           ├── logs-viewer.md
 │           ├── developer-workbench.md
 │           ├── proxbox-tui.md
+│           ├── graphql-tui.md
 │           ├── cli-builder.md
 │           └── django-models-browser.md
 └── generated/                      # ← AUTO-GENERATED, do not edit by hand
-    └── raw/                        # JSON output from each captured command
-        └── *.json
+    ├── raw/                        # JSON output from each captured command
+    │   └── *.json
+    └── tui-simulation/             # SVGs + manifest from nbx docs generate-tui-simulation
+        └── main-browser-<state>-<theme>.svg
 ```
 
 ---
@@ -187,7 +180,7 @@ Mock API        → CRUD, bulk operations, pagination/filtering, pytest integrat
 CLI Captures    → index, Core Commands, Schema Discovery, GraphQL and HTTP,
                   Dynamic Commands, Developer Tools, Demo Profile
 TUI Captures    → index, Main Browser, Logs Viewer, Developer Workbench,
-                  CLI Builder, Django Models Browser
+                  GraphQL TUI, CLI Builder, Django Models Browser
 Developer Guide → Architecture, Design Principles, Textual Composition Pattern, Documentation Generation,
                   IDE Support, Integration, Package Integration, SDK Internals
 ```

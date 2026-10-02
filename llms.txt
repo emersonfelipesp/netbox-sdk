@@ -43,9 +43,9 @@ silently repoint the server.
 - **MCP Server**: `nbx-mcp` exposes validated schema-driven tools over stdio or Streamable HTTP. Every Streamable HTTP host, including loopback, requires `NETBOX_MCP_AUTH_TOKEN` or `--auth-token`. Writes and non-read raw calls are denied unless `NETBOX_MCP_ALLOW_MUTATIONS=1` or `--allow-mutations` is set; `dry_run` is local preview only. Semantic plugin dry-run may perform bounded read-only discovery but never dispatches the advertised mutation.
 
 ## AI Agent Entry Points
-- **AGENTS.md**: Central index for AI agents. Provides a quick start guide, directory-specific `CLAUDE.md` map, and documentation index.
-- **CLAUDE.md**: The project-wide guide located in the root. Contains the architecture diagram, data flow, contributor workflow, prompting contract, and TUI design rules.
-  - Sub-directories (e.g., `netbox_cli/`, `tests/`, `docs/`) have their own `CLAUDE.md` files with localized module maps and rules.
+- **AGENTS.md**: The project-wide guide located in the root, and the single source of agent guidance. Contains the quick start guide, architecture diagram, data flow, contributor workflow, prompting contract, TUI design rules, directory-specific `AGENTS.md` map, and documentation index.
+  - Sub-directories (e.g., `netbox_cli/`, `tests/`, `docs/`) have their own `AGENTS.md` files with localized module maps and rules.
+- **CLAUDE.md**: One-line pointer (`@AGENTS.md`) in the root and in each sub-directory so Claude Code loads the sibling `AGENTS.md`.
 - **Operational Skill**: `.claude/skills/netbox-sdk-operations/SKILL.md` and its `.codex/skills/` mirror require introspection, write preview, deliberate execution, verification, and explicit failure handling.
 - **Deterministic Hooks**: `.claude/settings.json` and `.codex/hooks.json` invoke `scripts/check_nbx_write.py` before Bash, blocking unconfirmed `nbx` writes unless `NETBOX_SDK_CONFIRM_WRITE=1` precedes the command.
 

@@ -165,24 +165,24 @@ def test_generated_module_inventories_list_every_registered_line() -> None:
             )
 
 
-def test_claude_guidance_mentions_versioned_typed_sdk() -> None:
-    root_claude = _read("CLAUDE.md")
-    sdk_claude = _read("netbox_sdk/CLAUDE.md")
-    reference_claude = _read("netbox_sdk/reference/CLAUDE.md")
+def test_agent_guidance_mentions_versioned_typed_sdk() -> None:
+    root_guide = _read("AGENTS.md")
+    sdk_guide = _read("netbox_sdk/AGENTS.md")
+    reference_guide = _read("netbox_sdk/reference/AGENTS.md")
 
-    assert "typed_api()" in root_claude
+    assert "typed_api()" in root_guide
     for line in SUPPORTED_NETBOX_VERSIONS:
-        assert line in root_claude, f"CLAUDE.md does not mention release line {line}"
-    assert "typed_api()" in sdk_claude
+        assert line in root_guide, f"AGENTS.md does not mention release line {line}"
+    assert "typed_api()" in sdk_guide
     for line in SUPPORTED_NETBOX_VERSIONS:
-        assert f"netbox-openapi-{line}.json" in reference_claude, (
-            f"netbox_sdk/reference/CLAUDE.md omits netbox-openapi-{line}.json"
+        assert f"netbox-openapi-{line}.json" in reference_guide, (
+            f"netbox_sdk/reference/AGENTS.md omits netbox-openapi-{line}.json"
         )
 
 
-def test_agent_guidance_keeps_generic_bridge_contract_mirrored() -> None:
-    sdk_guides = (_read("netbox_sdk/CLAUDE.md"), _read("netbox_sdk/AGENTS.md"))
-    test_guides = (_read("tests/CLAUDE.md"), _read("tests/AGENTS.md"))
+def test_agent_guidance_keeps_generic_bridge_contract_documented() -> None:
+    sdk_guides = (_read("netbox_sdk/AGENTS.md"),)
+    test_guides = (_read("tests/AGENTS.md"),)
 
     for guide in sdk_guides:
         assert "Descriptor version 1 is generic" in guide

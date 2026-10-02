@@ -1623,7 +1623,7 @@ def _assert_workflow_policy(text: str) -> None:
             "-m scripts.gitea_release"
         ), step.get("name")
 
-    for guide in ("CLAUDE.md", "AGENTS.md"):
+    for guide in ("AGENTS.md",):
         guide_text = Path(guide).read_text(encoding="utf-8")
         assert "separate disposable, credential-free job" in guide_text
         assert "A third disposable job" in guide_text
@@ -2236,9 +2236,7 @@ def _assert_release_documentation(readme: str, version: str) -> None:
         },
     }
     for guide in (
-        "CLAUDE.md",
         "AGENTS.md",
-        ".github/CLAUDE.md",
         ".github/AGENTS.md",
     ):
         text = " ".join(Path(guide).read_text(encoding="utf-8").split())
