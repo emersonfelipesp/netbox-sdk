@@ -100,6 +100,15 @@ Add optional `ssl_verify` to a profile (boolean or omit / `null`):
 Older `netbox-cli` config files are still read automatically if the new
 `netbox-sdk` path is not present yet.
 
+### Task-scoped HTTP cache
+
+Set `NETBOX_SDK_HTTP_CACHE_DIR` to an absolute directory to relocate only the HTTP cache.
+This process-local option does not change the connection profile, credentials, `HOME`, or configuration location.
+An unset variable preserves the `http-cache` directory beside `config.json`.
+Empty, relative, root, parent-traversal, and control-character paths are rejected. Shell expansion is not applied.
+Use a dedicated writable directory. The existing cache store retains private directory and file permissions and credential-fingerprinted keys.
+Cached responses can contain sensitive data; protect this directory as you protect other application state.
+
 The file uses a `profiles` structure:
 
 ```json

@@ -1,5 +1,14 @@
 # Configuração
 
+## Cache HTTP por tarefa
+
+Defina `NETBOX_SDK_HTTP_CACHE_DIR` com um diretório absoluto para mover somente o cache HTTP.
+Essa opção não altera o perfil, as credenciais, `HOME` nem o local da configuração.
+Sem a variável, o cache permanece no diretório `http-cache` ao lado de `config.json`.
+Caminhos vazios, relativos, raiz, com componentes `..` ou caracteres de controle são rejeitados. Não há expansão de shell.
+Use um diretório dedicado e gravável. As permissões privadas e as chaves derivadas das credenciais permanecem inalteradas.
+As respostas armazenadas podem conter dados sensíveis; proteja esse diretório como outros dados da aplicação.
+
 O `netbox-sdk` armazena configurações de conexão em um arquivo JSON e suporta dois
 perfis nomeados: `default` e `demo`.
 

@@ -41,6 +41,7 @@ DEFAULT_CONFIG_DIRNAME = "netbox-sdk"
 LEGACY_CONFIG_DIRNAME = "netbox-cli"
 DEFAULT_CONFIG_FILENAME = "config.json"
 DEFAULT_HTTP_CACHE_DIRNAME = "http-cache"
+HTTP_CACHE_DIR_ENV_VAR = "NETBOX_SDK_HTTP_CACHE_DIR"
 TOKEN_KEY_ENV_VAR = "NETBOX_TOKEN_KEY"
 TOKEN_SECRET_ENV_VAR = "NETBOX_TOKEN_SECRET"
 BASE_URL_ENV_VAR = "NETBOX_URL"
@@ -242,6 +243,15 @@ def legacy_config_path() -> Path:
 
 
 def cache_dir() -> Path:
+    """Return the HTTP cache directory without changing connection profiles."""
+    raw = os.environ.get(HTTP_CACHE_DIR_ENV_VAR)
+    if raw is not None:
+        if not raw or any(ord(character) < 32 or ord(character) == 127 for character in raw):
+            raise ValueError("NETBOX_SDK_HTTP_CACHE_DIR must be a nonempty absolute directory path")
+        path = Path(raw)
+        if not path.is_absolute() or path == Path(path.anchor) or ".." in path.parts:
+            raise ValueError("NETBOX_SDK_HTTP_CACHE_DIR must be an absolute non-root directory path")
+        return path
     return config_path().parent / DEFAULT_HTTP_CACHE_DIRNAME
 
 
