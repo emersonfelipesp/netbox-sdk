@@ -31,7 +31,12 @@ logger = logging.getLogger(__name__)
 _METER_NAME = "netbox_sdk.client"
 _REQUEST_COUNTER_NAME = "netbox.client.request.count"
 _REQUEST_DURATION_NAME = "netbox.client.request.duration"
-_PROXY_PROVIDER_CLASS_NAMES = {"NoOpMeterProvider", "_DefaultMeterProvider", "ProxyMeterProvider"}
+_PROXY_PROVIDER_CLASS_NAMES = {
+    "NoOpMeterProvider",
+    "_DefaultMeterProvider",
+    "ProxyMeterProvider",
+    "_ProxyMeterProvider",
+}
 
 _METRICS_ENDPOINT_ENV_VARS = (
     "OTEL_EXPORTER_OTLP_METRICS_ENDPOINT",

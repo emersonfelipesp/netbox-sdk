@@ -55,8 +55,21 @@ jobs:
           tar --no-same-owner -xzf /tmp/actionlint.tar.gz \
             -C /tmp/actionlint actionlint
           /tmp/actionlint/actionlint -color .github/workflows/*.yml
-          /tmp/actionlint/actionlint -color \
-            -ignore 'label ".*" is unknown' .gitea/workflows/*.yml
+          # Keep public promotion disabled; exempt only its exact hold diagnostic.
+          printf '%s  %s\n' \
+            '7116bf36fc0692e1b88e1aabdb6b187409faccccdade31678593dff06b0a1f5d' \
+            .gitea/workflows/mirror-github.yml | sha256sum --check --strict -
+          for workflow in .gitea/workflows/*.yml; do
+            if [[ "$workflow" == .gitea/workflows/mirror-github.yml ]]; then
+              /tmp/actionlint/actionlint -color \
+                -ignore 'label ".*" is unknown' \
+                -ignore '^constant expression "false" in condition\. remove the if: section$' \
+                "$workflow"
+            else
+              /tmp/actionlint/actionlint -color \
+                -ignore 'label ".*" is unknown' "$workflow"
+            fi
+          done
 
       - name: Run ty type checks
         run: >-

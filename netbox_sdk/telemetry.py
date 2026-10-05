@@ -143,6 +143,8 @@ class ClientRequestSpan:
                 f"HTTP {self._method}",
                 kind=modules.span_kind.CLIENT,
                 attributes=attributes,
+                record_exception=False,
+                set_status_on_exception=False,
             )
             self._span_cm = span_cm
             self._span = span_cm.__enter__()
@@ -193,7 +195,7 @@ class ClientRequestSpan:
         if self._span is None:
             return
         try:
-            self._span.record_exception(exc)
+            self._span.add_event("exception", {"exception.type": type(exc).__name__})
             self._set_error_status()
         except Exception:
             logger.debug("failed to record OpenTelemetry exception", exc_info=True)

@@ -7,6 +7,7 @@ from typing import Any
 from uuid import uuid4
 
 from fastapi import FastAPI
+from fastapi.telemetry import TelemetryConfig
 
 from netbox_sdk import __version__ as _sdk_version
 from netbox_sdk.mock.loader import load_mock_data
@@ -27,6 +28,7 @@ from netbox_sdk.versioning import (
 def create_mock_app(
     *,
     version: SupportedNetBoxVersion | None = None,
+    telemetry: TelemetryConfig | None = None,
 ) -> FastAPI:
     """Build the standalone NetBox mock API FastAPI application.
 
@@ -35,6 +37,7 @@ def create_mock_app(
     in-memory CRUD routes.
 
     Args:
+        telemetry: Native FastAPI configuration and optional caller-owned providers.
         version: NetBox release line override. Defaults to ``NETBOX_MOCK_VERSION``
             env var or :data:`netbox_sdk.versioning.DEFAULT_NETBOX_VERSION`.
 
@@ -49,7 +52,10 @@ def create_mock_app(
     openapi_doc = load_openapi_schema(version=resolved_version)
     netbox_api_version = openapi_doc.get("info", {}).get("version", resolved_version)
 
+    from netbox_sdk.server_telemetry import native_server_configuration
+
     app = FastAPI(
+        telemetry=native_server_configuration(telemetry),
         title="NetBox Mock API",
         description=(
             "Schema-driven in-memory FastAPI mock for the NetBox REST API. "

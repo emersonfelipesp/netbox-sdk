@@ -35,7 +35,9 @@ def _in_memory_span_exporter_class() -> Any:
 
 
 @pytest.fixture
-def span_exporter():
+def span_exporter(monkeypatch: pytest.MonkeyPatch):
+    # These tests explicitly select an isolated in-memory provider.
+    monkeypatch.delenv("OTEL_SDK_DISABLED", raising=False)
     pytest.importorskip("opentelemetry.sdk.trace")
 
     from opentelemetry import trace

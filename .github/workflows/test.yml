@@ -690,10 +690,12 @@ jobs:
 
       - name: Set NetBox connection env vars
         run: |
-          echo "NETBOX_TOKEN=nbt_ci1234567890.0123456789abcdef0123456789abcdef01234567" >> $GITHUB_ENV
-          echo "NETBOX_TOKEN_KEY=ci1234567890" >> $GITHUB_ENV
-          echo "NETBOX_TOKEN_SECRET=0123456789abcdef0123456789abcdef01234567" >> $GITHUB_ENV
-          echo "NETBOX_URL=http://localhost:8080" >> $GITHUB_ENV
+          {
+            echo "NETBOX_TOKEN=nbt_ci1234567890.0123456789abcdef0123456789abcdef01234567"
+            echo "NETBOX_TOKEN_KEY=ci1234567890"
+            echo "NETBOX_TOKEN_SECRET=0123456789abcdef0123456789abcdef01234567"
+            echo "NETBOX_URL=http://localhost:8080"
+          } >> "$GITHUB_ENV"
 
       # tests/test_branching_live.py auto-skips when ``netbox-branching`` is
       # not installed, so the live suite stays green on the stock image. The

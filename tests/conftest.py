@@ -1,4 +1,5 @@
 import json
+import os
 import re
 from pathlib import Path
 from typing import Any
@@ -7,6 +8,9 @@ import pytest
 
 from netbox_sdk.client import _scoped_headers
 from netbox_sdk.schema_resolution import clear_schema_caches
+
+# Ordinary offline regressions must not export to an operator-configured collector.
+os.environ["OTEL_SDK_DISABLED"] = "true"
 
 OPENAPI_PATH = (
     Path(__file__).resolve().parent.parent

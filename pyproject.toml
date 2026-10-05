@@ -52,7 +52,7 @@ cli = ["typer>=0.24.1", "click>=8.1.0"]
 mcp = ["mcp>=1.23.0,<2"]
 demo = ["playwright>=1.58.0"]
 mock = [
-  "fastapi>=0.115.0",
+  "fastapi[standard]>=0.142.2",
   "uvicorn[standard]>=0.30.0",
   "starlette>=1.0.1",
 ]
@@ -70,7 +70,7 @@ all = [
   "typer>=0.24.1",
   "click>=8.1.0",
   "playwright>=1.58.0",
-  "fastapi>=0.115.0",
+  "fastapi[standard]>=0.142.2",
   "uvicorn[standard]>=0.30.0",
   "starlette>=1.0.1",
   "opentelemetry-api",
@@ -91,7 +91,7 @@ dev = [
   "typer>=0.24.1",
   "click>=8.1.0",
   "playwright>=1.58.0",
-  "fastapi>=0.115.0",
+  "fastapi[standard]>=0.142.2",
   "uvicorn[standard]>=0.30.0",
   "starlette>=1.0.1",
   "httpx>=0.27.0",
@@ -119,7 +119,7 @@ dev = [
   "typer>=0.24.1",
   "click>=8.1.0",
   "playwright>=1.58.0",
-  "fastapi>=0.115.0",
+  "fastapi[standard]>=0.142.2",
   "uvicorn[standard]>=0.30.0",
   "starlette>=1.0.1",
   "httpx>=0.27.0",

@@ -250,7 +250,9 @@ def cache_dir() -> Path:
             raise ValueError("NETBOX_SDK_HTTP_CACHE_DIR must be a nonempty absolute directory path")
         path = Path(raw)
         if not path.is_absolute() or path == Path(path.anchor) or ".." in path.parts:
-            raise ValueError("NETBOX_SDK_HTTP_CACHE_DIR must be an absolute non-root directory path")
+            raise ValueError(
+                "NETBOX_SDK_HTTP_CACHE_DIR must be an absolute non-root directory path"
+            )
         return path
     return config_path().parent / DEFAULT_HTTP_CACHE_DIRNAME
 

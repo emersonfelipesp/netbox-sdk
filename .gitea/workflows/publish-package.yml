@@ -305,7 +305,7 @@ jobs:
             --immutable-tag-ref refs/release-policy/gitea-v0.0.10 \
             --immutable-tag-object e104bdd554ac2becf7abd38b238d8fb5509651f4 \
             --immutable-tag-commit 3bcc86481f60f0f2d6fb1913c42d1561f5d5b77e
-          test "$SOURCE_SHA" = "$(git rev-parse refs/release-policy/candidate^{commit})"
+          test "$SOURCE_SHA" = "$(git rev-parse 'refs/release-policy/candidate^{commit}')"
           test "$SOURCE_EPOCH" = "$(git show -s --format=%ct "$SOURCE_SHA")"
           git checkout --detach refs/release-policy/candidate
 

@@ -1,3 +1,13 @@
+# netbox-sdk — Project Guide — AGENTS.md Mirror
+
+This file mirrors the sibling `CLAUDE.md` guidance for agents that read `AGENTS.md`. Treat `CLAUDE.md` as the source material; the content below preserves the current guide.
+
+## Source
+
+@CLAUDE.md
+
+---
+
 # netbox-sdk — Project Guide
 
 ## Workspace Context
@@ -382,13 +392,6 @@ installed-wheel smoke check. Pull-request jobs have read-only repository
 permissions and must never receive credentials, publish, deploy, push, or
 contact a live NetBox service.
 
-Before the complete offline suite, resolve the exact locked publishing-tool pins
-`setuptools==83.0.0` and `wheel==0.46.2` with a disposable `uv run --isolated --no-project`
-environment. Locked environment synchronization alone does not populate the
-registry artifacts needed by an isolated offline wheel build. Keep the real
-packaging test offline and preserve its build isolation; cache priming must
-precede the full suite and must not mutate the locked project environment.
-
 The Gitea workflow supplements rather than replaces GitHub's Python 3.11–3.13
 and live-NetBox matrices. A workflow file alone is not a merge gate: require an
 eligible runner, terminal successful contexts, protected-branch requirements,
@@ -452,5 +455,45 @@ When updating a release or topic branch from `main`, **`main` has priority on me
 - Direct Git tag pushes are authorized only for exact `v*rc*` candidates and publish to TestPyPI. Final and post-release PyPI publication is authorized only by a published GitHub Release whose tag exactly matches the project version; never create a GitHub Release for an RC or directly push a final/post tag as the publishing trigger.
 - A final GitHub Release must bind `--target` to the reviewed canonical-main SHA after `git ls-remote` shows the tag is absent. `--target` is ignored when the tag already exists. `scripts/release_policy.py` requires a `release` event tag commit to equal that freshly fetched main SHA, not merely be an ancestor.
 - `scripts/release_policy.py` is the single PEP 440 authority for registry routing. Final and post-release versions may reach the default PyPI index; prerelease, development, and local versions remain TestPyPI/source-only.
-
 - Automatic GitHub mirroring is unconditionally held. Follow the README package-first procedure to verify canonical package artifacts and exact source before separate gated promotion. Manual dispatch cannot bypass the hold; do not restore automatic promotion without a separately reviewed package-verification guard.
+
+## Native mock server telemetry
+
+The optional mock server uses FastAPI[standard]>=0.142.2 native HTTP traces,
+request-duration metrics, validation/error logs, and WebSocket traces/logs. Server
+export is opt-in through `OTEL_EXPORTER_OTLP_ENDPOINT` or signal-specific endpoints;
+there is no application collector default. Explicit empty values, SDK disable,
+sampling, exporter disable, signal endpoints, headers, resources, and protocol
+settings remain authoritative. Automatic native export supports HTTP/protobuf.
+`NETBOX_OTEL_ENABLED` controls outbound client tracing only; client request metrics
+retain their endpoint-based activation.
+
+Library-owned native server tracer/meter providers are separate from SDK-owned
+global client providers, preventing duplicate exporters in either startup order
+while preserving cross-provider trace context. Existing caller global providers
+and explicit providers passed to `create_mock_app(telemetry=...)` remain
+caller-owned. Native lifespan flushes its exporter components without shutting
+down client or caller providers. For already-configured caller exporters, select
+`auto_configure=False` and retain caller responsibility for flushing/shutdown.
+
+Native privacy processors apply only to the `fastapi` scope: concrete paths/query
+values are redacted and exception message/stacktrace omitted, preserving route
+templates, exception types, and static log bodies. Install caller log exporters
+after `native_server_configuration()` so filtering precedes exporter snapshots.
+Existing caller exporters are preserved and require caller-owned sanitization.
+Never capture credentials, auth headers, cookies, or request/response bodies.
+Standalone SDK imports and mock schema/state helpers remain usable without FastAPI
+or OpenTelemetry; server imports belong only to the optional mock surface.
+
+Outbound client failures retain a type-only exception event and an ERROR status
+without an exception message, stacktrace, or status description. The original
+exception still propagates to the caller.
+
+Implicit native server providers are allocated only when their native signal is
+enabled, automatic configuration is enabled, and the standard environment selects
+an exporter and endpoint. Empty signal endpoints fall back to the generic endpoint
+as FastAPI specifies. An ineligible implicit SDK client provider uses a no-op server
+provider to preserve client/server export isolation. Explicit caller providers retain
+manual telemetry with `auto_configure=False`; selected real caller providers receive
+scoped privacy processors even without an environment endpoint. Privacy callbacks
+are inert while `OTEL_SDK_DISABLED` is true, including after provider construction.

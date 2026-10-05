@@ -118,3 +118,44 @@ netbox_sdk/
   query strings, or request/response bodies to spans or logs.
 - Use a host application's global tracer provider when one exists; only
   `netbox_sdk.telemetry` may install the SDK fallback provider.
+
+## Native mock server telemetry
+
+The optional mock server uses FastAPI[standard]>=0.142.2 native HTTP traces,
+request-duration metrics, validation/error logs, and WebSocket traces/logs. Server
+export is opt-in through `OTEL_EXPORTER_OTLP_ENDPOINT` or signal-specific endpoints;
+there is no application collector default. Explicit empty values, SDK disable,
+sampling, exporter disable, signal endpoints, headers, resources, and protocol
+settings remain authoritative. Automatic native export supports HTTP/protobuf.
+`NETBOX_OTEL_ENABLED` controls outbound client tracing only; client request metrics
+retain their endpoint-based activation.
+
+Library-owned native server tracer/meter providers are separate from SDK-owned
+global client providers, preventing duplicate exporters in either startup order
+while preserving cross-provider trace context. Existing caller global providers
+and explicit providers passed to `create_mock_app(telemetry=...)` remain
+caller-owned. Native lifespan flushes its exporter components without shutting
+down client or caller providers. For already-configured caller exporters, select
+`auto_configure=False` and retain caller responsibility for flushing/shutdown.
+
+Native privacy processors apply only to the `fastapi` scope: concrete paths/query
+values are redacted and exception message/stacktrace omitted, preserving route
+templates, exception types, and static log bodies. Install caller log exporters
+after `native_server_configuration()` so filtering precedes exporter snapshots.
+Existing caller exporters are preserved and require caller-owned sanitization.
+Never capture credentials, auth headers, cookies, or request/response bodies.
+Standalone SDK imports and mock schema/state helpers remain usable without FastAPI
+or OpenTelemetry; server imports belong only to the optional mock surface.
+
+Outbound client failures retain a type-only exception event and an ERROR status
+without an exception message, stacktrace, or status description. The original
+exception still propagates to the caller.
+
+Implicit native server providers are allocated only when their native signal is
+enabled, automatic configuration is enabled, and the standard environment selects
+an exporter and endpoint. Empty signal endpoints fall back to the generic endpoint
+as FastAPI specifies. An ineligible implicit SDK client provider uses a no-op server
+provider to preserve client/server export isolation. Explicit caller providers retain
+manual telemetry with `auto_configure=False`; selected real caller providers receive
+scoped privacy processors even without an environment endpoint. Privacy callbacks
+are inert while `OTEL_SDK_DISABLED` is true, including after provider construction.
