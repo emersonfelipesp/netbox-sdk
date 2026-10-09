@@ -58,6 +58,7 @@ os.environ["OTEL_EXPORTER_OTLP_ENDPOINT"] = endpoint
 if mode == "absent":
     os.environ.pop("OTEL_EXPORTER_OTLP_ENDPOINT")
 os.environ["OTEL_EXPORTER_OTLP_HEADERS"] = "x-probe-token=collector-header-canary"
+os.environ["FASTAPI_OTEL_AUTO_CONFIGURE"] = "true"
 os.environ["OTEL_SERVICE_NAME"] = "netbox-probe"
 os.environ["OTEL_METRIC_EXPORT_INTERVAL"] = "3600000"
 if mode == "disabled":

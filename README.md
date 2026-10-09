@@ -635,3 +635,20 @@ provider to preserve client/server export isolation. Explicit caller providers r
 manual telemetry with `auto_configure=False`; selected real caller providers receive
 scoped privacy processors even without an environment endpoint. Privacy callbacks
 are inert while `OTEL_SDK_DISABLED` is true, including after provider construction.
+
+## Latest FastAPI development verification
+
+The public mock dependency floor remains `fastapi[standard]>=0.142.2` in all four declarations. The locked development verification targets FastAPI 0.143.0. The complete generated UV lock resolves FastAPI 0.143.0. Never edit the lock by hand or describe an unrun suite as passing.
+
+The normal full suite includes the real mock factory's normal and exceptional excluded nested-request context restoration checks. Native export remains opt-in, with no collector endpoint or service identity injected by the Apache-2.0 SDK. Existing operator settings, client/server provider separation, privacy and lifespan ownership remain authoritative. CPython 3.11, 3.12 and the declared 3.13 shipping matrix remain separate qualification obligations.
+
+
+The public mock application does not set a collector endpoint, service name, or
+`FASTAPI_OTEL_AUTO_CONFIGURE`. Native automatic configuration is opt-in through
+`FASTAPI_OTEL_AUTO_CONFIGURE=true` (case insensitive) or an explicit
+`telemetry={"auto_configure": True}` dictionary. Explicit dictionary values take
+precedence over the environment. `OTEL_SDK_DISABLED=true` sets automatic
+configuration, tracing, metrics, and logs to false in a copy of the caller
+configuration. The caller retains provider ownership. The maintained lock
+qualifies FastAPI 0.143.0; the public minimum remains 0.142.2, so unconstrained
+consumer installations are not pinned to this development version.

@@ -62,7 +62,10 @@ class RequestPrivacyProcessor(SpanProcessor):
 
 def _automatic_signal(configuration: TelemetryConfig, signal: str) -> bool:
     """Allocate implicit providers only when native environment setup is eligible."""
-    if not configuration.get("auto_configure", True) or not configuration.get(signal, True):
+    auto_configure = configuration.get(
+        "auto_configure", os.getenv("FASTAPI_OTEL_AUTO_CONFIGURE", "").lower() == "true"
+    )
+    if not auto_configure or not configuration.get(signal, True):
         return False
     environment_signal = "TRACES" if signal == "tracing" else signal.upper()
     exporter = (os.getenv(f"OTEL_{environment_signal}_EXPORTER") or "otlp").strip().lower()
@@ -79,7 +82,6 @@ def _native_tracer_provider() -> TracerProvider:
         if _native_provider is None:
             resource = Resource.create(
                 {
-                    "service.name": telemetry._service_name(),
                     "service.version": __version__,
                 }
             )
@@ -113,9 +115,7 @@ def _native_meter_provider() -> MeterProvider:
     global _native_meter
     with _provider_lock:
         if _native_meter is None:
-            resource = Resource.create(
-                {"service.name": telemetry._service_name(), "service.version": __version__}
-            )
+            resource = Resource.create({"service.version": __version__})
             _native_meter = MeterProvider(resource=resource)
         return _native_meter
 
@@ -163,6 +163,9 @@ def native_server_configuration(configuration: TelemetryConfig | None = None) ->
     if client_metrics._coerce_disabled():
         selected.update(tracing=False, metrics=False, logs=False, auto_configure=False)
         return selected
+    selected.setdefault(
+        "auto_configure", os.getenv("FASTAPI_OTEL_AUTO_CONFIGURE", "").lower() == "true"
+    )
     selected["meter_provider"] = _select_meter(selected)
     provider = _select_tracer(selected)
     selected["tracer_provider"] = provider

@@ -17,6 +17,7 @@ from netbox_sdk import server_telemetry as native
 from netbox_sdk.mock.app import create_mock_app
 
 mode = sys.argv[1]
+os.environ["FASTAPI_OTEL_AUTO_CONFIGURE"] = "true"
 os.environ["OTEL_EXPORTER_OTLP_ENDPOINT"] = "http://127.0.0.1:1"
 # No native transport may run in this identity/memory probe.
 for signal in ("TRACES", "METRICS", "LOGS"):

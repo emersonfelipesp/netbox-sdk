@@ -461,7 +461,9 @@ When updating a release or topic branch from `main`, **`main` has priority on me
 
 The optional mock server uses FastAPI[standard]>=0.142.2 native HTTP traces,
 request-duration metrics, validation/error logs, and WebSocket traces/logs. Server
-export is opt-in through `OTEL_EXPORTER_OTLP_ENDPOINT` or signal-specific endpoints;
+export is opt-in through `FASTAPI_OTEL_AUTO_CONFIGURE=true` or explicit
+`telemetry={"auto_configure": True}`, together with `OTEL_EXPORTER_OTLP_ENDPOINT`
+or signal-specific endpoints;
 there is no application collector default. Explicit empty values, SDK disable,
 sampling, exporter disable, signal endpoints, headers, resources, and protocol
 settings remain authoritative. Automatic native export supports HTTP/protobuf.
@@ -497,3 +499,18 @@ provider to preserve client/server export isolation. Explicit caller providers r
 manual telemetry with `auto_configure=False`; selected real caller providers receive
 scoped privacy processors even without an environment endpoint. Privacy callbacks
 are inert while `OTEL_SDK_DISABLED` is true, including after provider construction.
+
+## Latest FastAPI development verification
+
+The public mock dependency floor remains `fastapi[standard]>=0.142.2` in all four declarations. The locked development verification targets FastAPI 0.143.0 through a genuinely generated complete UV lock. Public consumer installations retain the minimum version constraint; an unconstrained downstream installation is not pinned to the development lock. Never edit the lock by hand or describe an unrun suite as passing.
+
+The normal full suite includes the real mock factory's normal and exceptional excluded nested-request context restoration checks. Native export remains opt-in, with no collector endpoint or service identity injected by the Apache-2.0 SDK. Existing operator settings, client/server provider separation, privacy and lifespan ownership remain authoritative. CPython 3.11, 3.12 and the declared 3.13 shipping matrix remain separate qualification obligations.
+
+
+Native server resources retain the package version and use OpenTelemetry's
+operator service-name resolution. They do not inject an application service
+identity; absent operator configuration retains the SDK's `unknown_service`
+resource default. Standalone outbound client resource identity is a separate
+existing SDK contract. An explicit telemetry dictionary takes precedence over
+the automatic environment flag, and SDK disable sets all four signal and
+automatic flags to false in a caller-independent copy.
