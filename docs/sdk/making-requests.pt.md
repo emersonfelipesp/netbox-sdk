@@ -489,3 +489,26 @@ Provisionamento de token também está disponível:
 token_response = await client.create_token("admin", "password")
 print(token_response.json()["key"])
 ```
+
+## Transporte de diagnóstico sem cache
+
+`NetBoxApiClient(config, http_cache=False)` seleciona o caminho sem cache antes
+de chamar `cache_dir()` ou `HttpCacheStore`. Clientes normais mantêm a criação
+atual do cache em disco. Clientes com cache desativado ignoram políticas de cache
+e invalidação de escritas sem criar diretórios.
+
+Para uma leitura limitada sem repetição, `request_one_shot()` aceita as opções
+`single_attempt=True` e `identity_encoding=True`. A primeira impede uma tentativa
+interna adicional do transporte antes do envio, por um middleware da requisição.
+A segunda desativa descompressão e recusa codificações diferentes de identity
+antes de ler o corpo. Ela também recusa campos Content-Type, Content-Encoding e
+Content-Length repetidos nos cabeçalhos originais, antes da conversão para um
+dicionário, inclusive com nomes idênticos. Outros cabeçalhos repetíveis continuam
+permitidos. Envie `Accept-Encoding: identity` com essa opção. Os padrões
+mantêm o comportamento normal. O leitor compartilhado preserva os limites do
+tamanho declarado e dos bytes recebidos.
+
+Para o contrato completo de perfil/status sem persistência, use a interface
+oficial `python -I -B -m netbox_sdk.readonly_status`, descrita no guia de comandos.
+Ela também controla a leitura estrita do perfil existente, a seleção de credenciais,
+o TLS verificado, método/caminho fixos, prazos, metadados fechados e erros sem segredos.

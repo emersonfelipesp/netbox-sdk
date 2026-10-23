@@ -498,3 +498,48 @@ and states rendered are defined in `netbox_cli/tui_simulation.py`. Unlike
 NetBox instance or demo credentials.
 
 See [Documentation Generation](../developer/docgen.md) for the full pipeline.
+
+## Read-only status module
+
+The SDK ships a dedicated noninteractive CLI surface that avoids the ordinary
+`nbx` logging, configuration repair, and discovery initialization:
+
+```bash
+python -I -B -m netbox_sdk.readonly_status
+python -I -B -m netbox_sdk.readonly_status --profile monitoring
+```
+
+Keep both interpreter flags: `-I` isolates Python startup and `-B` prevents
+bytecode cache writes. The operation reads only the selected existing profile
+from `$XDG_CONFIG_HOME/netbox-sdk/config.json`, or the normal user configuration
+location when XDG_CONFIG_HOME is absent. It never falls back to the legacy
+configuration directory, another profile, environment credentials, or interactive
+login. It does not create or change profiles, caches, logging directories, model
+builds, or schemas. Ordinary `nbx` commands retain their existing behavior.
+
+This strict path requires Linux no-follow and no-atime file support. The profile
+must belong to the current user, be a private single-link regular file with mode
+0400 or 0600, and have a private owner-readable/searchable parent directory
+(mode 0500 or 0700). Symbolic links, unsafe ancestors, mixed flat/nested profile
+documents, malformed objects, duplicate keys, and nonfinite JSON refuse. A legacy
+flat document selects only `default`; nested documents select the exact named
+profile. Provision profiles separately through the normal configuration workflow.
+The read-only operation never repairs permissions or missing configuration.
+
+The selected profile must already have complete token credentials, an explicit
+HTTPS origin, and `ssl_verify: true`. URL, token, and TLS environment overrides
+are ignored. The operation makes only GET `/api/status/`, using the SDK transport
+with a ten-second deadline, a 64-KiB body limit, identity encoding, verified TLS,
+and no redirects, transport reconnect replay, token fallback, or authentication
+refresh. Optional telemetry does not run on this path.
+Ambiguous repeated Content-Type, Content-Encoding, or Content-Length response
+fields refuse before the raw headers are converted to a dictionary.
+
+Successful output is one compact JSON object with `schema`, `ok`, `http_status`,
+`tls_verified`, `profile_sha256`, `netbox_version`, `python_version`, and `plugins`.
+Missing optional Python/plugin metadata is null. Only bounded version strings
+and plugin identifiers are returned; other upstream fields are omitted. These
+observations do not certify runtime compatibility or authorize a deployment.
+Failures return only `schema`, `ok: false`, and a closed `error` code with exit
+status 1. Raw profile, credential, path, origin, upstream body, and exception
+contents are never included. `--help` is local and performs no request.

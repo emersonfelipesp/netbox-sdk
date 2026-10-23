@@ -501,3 +501,49 @@ renderizados são definidos em `netbox_cli/tui_simulation.py`. Diferente do
 NetBox ativa nem credenciais demo.
 
 Veja [Geração de documentação](../developer/docgen.md) para o pipeline completo.
+
+## Módulo de status somente leitura
+
+O SDK fornece uma interface de linha de comando não interativa que evita a
+inicialização normal de logs, reparo de configuração e descoberta do `nbx`:
+
+```bash
+python -I -B -m netbox_sdk.readonly_status
+python -I -B -m netbox_sdk.readonly_status --profile monitoring
+```
+
+Mantenha as duas opções: `-I` isola a inicialização do Python e `-B` impede a
+escrita de cache de bytecode. A operação lê somente o perfil existente selecionado
+em `$XDG_CONFIG_HOME/netbox-sdk/config.json`, ou no diretório normal de configuração
+do usuário quando XDG_CONFIG_HOME está ausente. Não usa o diretório legado, outro
+perfil, credenciais do ambiente ou login interativo como alternativa. Não cria
+nem altera perfis, caches, diretórios de logs, modelos ou esquemas. Os comandos
+normais do `nbx` mantêm seu comportamento atual.
+
+Este caminho exige suporte Linux a abertura sem seguir links e sem atualizar
+atime. O perfil deve pertencer ao usuário atual, ser um arquivo regular privado
+com um único link e modo 0400 ou 0600, e ter diretório pai privado com leitura e
+busca pelo proprietário (modo 0500 ou 0700). Links simbólicos, ancestrais inseguros,
+documentos mistos planos/aninhados, objetos malformados, chaves duplicadas e JSON
+não finito são recusados. Um documento legado plano seleciona somente `default`;
+um documento aninhado seleciona exatamente o perfil nomeado. Prepare os perfis
+separadamente pelo fluxo normal de configuração. A operação nunca repara
+permissões ou configurações ausentes.
+
+O perfil deve conter credenciais completas, origem HTTPS explícita e
+`ssl_verify: true`. Substituições de URL, token e TLS pelo ambiente são ignoradas.
+A operação faz somente GET `/api/status/`, pelo transporte do SDK, com prazo de
+dez segundos, limite de 64 KiB, codificação identity e TLS verificado. Não segue
+redirecionamentos, repete conexões, troca o formato do token ou renova autenticação.
+A telemetria opcional não é executada nesse caminho.
+Campos Content-Type, Content-Encoding ou Content-Length repetidos na resposta
+são recusados antes da conversão dos cabeçalhos originais para um dicionário.
+
+O sucesso retorna um objeto JSON compacto com `schema`, `ok`, `http_status`,
+`tls_verified`, `profile_sha256`, `netbox_version`, `python_version` e `plugins`.
+Metadados opcionais ausentes de Python ou plugins são null. Retorna somente
+versões e identificadores limitados; outros campos são omitidos. Essas observações
+não certificam compatibilidade nem autorizam implantação. Falhas retornam somente
+`schema`, `ok: false` e um código fechado em `error`, com saída 1. Credenciais,
+conteúdo do perfil, caminhos, origens, corpos e exceções não são expostos.
+`--help` é local e não faz requisição.

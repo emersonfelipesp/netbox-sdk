@@ -31,6 +31,7 @@ jobs:
         with:
           version: "0.11.28"
           enable-cache: true
+          cache-local-path: ${{ runner.temp }}/netbox-sdk-uv-${{ github.run_id }}-${{ github.run_attempt }}-${{ github.job }}
           python-version: "3.12.13"
 
       - name: Sync the complete locked development environment
@@ -99,6 +100,7 @@ jobs:
         with:
           version: "0.11.28"
           enable-cache: true
+          cache-local-path: ${{ runner.temp }}/netbox-sdk-uv-${{ github.run_id }}-${{ github.run_attempt }}-${{ github.job }}
           python-version: "3.12.13"
 
       - name: Sync the complete locked test environment
@@ -128,6 +130,7 @@ jobs:
         with:
           version: "0.11.28"
           enable-cache: true
+          cache-local-path: ${{ runner.temp }}/netbox-sdk-uv-${{ github.run_id }}-${{ github.run_attempt }}-${{ github.job }}
           python-version: "3.12.13"
 
       - name: Sync the complete locked security environment
@@ -156,6 +159,7 @@ jobs:
         with:
           version: "0.11.28"
           enable-cache: true
+          cache-local-path: ${{ runner.temp }}/netbox-sdk-uv-${{ github.run_id }}-${{ github.run_attempt }}-${{ github.job }}
           python-version: "3.12.13"
 
       - name: Sync locked docs and package dependencies

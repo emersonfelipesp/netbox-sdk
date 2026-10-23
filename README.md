@@ -652,3 +652,13 @@ configuration, tracing, metrics, and logs to false in a copy of the caller
 configuration. The caller retains provider ownership. The maintained lock
 qualifies FastAPI 0.143.0; the public minimum remains 0.142.2, so unconstrained
 consumer installations are not pinned to this development version.
+
+## Read-only status diagnostics
+
+The supported `python -I -B -m netbox_sdk.readonly_status [--profile NAME]` CLI
+reads an existing restricted profile and makes only a bounded, TLS-verified GET
+to `/api/status/`. It does not initialize ordinary CLI logging or filesystem
+caches, repair profiles, refresh authentication, discover schemas, follow
+redirects, or replay a failed connection. Its closed JSON contains only selected
+version/plugin metadata and a profile digest. See the command guide for Linux
+file-safety requirements, explicit qualification limits, and error behavior.

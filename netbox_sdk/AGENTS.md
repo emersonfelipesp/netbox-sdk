@@ -159,3 +159,15 @@ provider to preserve client/server export isolation. Explicit caller providers r
 manual telemetry with `auto_configure=False`; selected real caller providers receive
 scoped privacy processors even without an environment endpoint. Privacy callbacks
 are inert while `OTEL_SDK_DISABLED` is true, including after provider construction.
+
+## Read-only diagnostic boundary
+
+`readonly_profile.py` reads one selected existing private profile without
+configuration helpers that create paths, repair permissions, merge environment
+credentials, or select another profile. `readonly_status.py` is a supported
+module CLI, invoked with `python -I -B -m netbox_sdk.readonly_status`. It uses the
+SDK transport with `http_cache=False`, one-shot single-attempt identity encoding,
+explicit selected authorization, disabled telemetry, and a closed response
+projection. Preserve ordinary client defaults. The module must never import the
+ordinary CLI or initialize file logging, and its fresh installed import closure
+is part of the tested no-write contract.

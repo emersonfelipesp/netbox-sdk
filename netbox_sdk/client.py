@@ -21,7 +21,7 @@ import posixpath
 import re
 import stat
 import time
-from collections.abc import AsyncIterator, Callable, Iterator
+from collections.abc import AsyncIterator, Awaitable, Callable, Iterator
 from contextlib import contextmanager
 from pathlib import Path
 from typing import IO, TYPE_CHECKING, Any, TypeAlias
@@ -268,6 +268,20 @@ class ConnectionProbe(BaseModel):
     error: str | None = None
 
 
+def _single_attempt_guard() -> Callable[[Any, Callable[[Any], Awaitable[Any]]], Awaitable[Any]]:
+    """Refuse a transport's second internal attempt before its handler dispatches."""
+    dispatched = False
+
+    async def guard(request: Any, handler: Callable[[Any], Awaitable[Any]]) -> Any:
+        nonlocal dispatched
+        if dispatched:
+            raise RuntimeError("The single transport attempt has already been used")
+        dispatched = True
+        return await handler(request)
+
+    return guard
+
+
 class NetBoxApiClient:
     """Async NetBox REST client with connection pooling and lifecycle management.
 
@@ -298,6 +312,8 @@ class NetBoxApiClient:
     Note:
         Sessions are created lazily on first request and reused across subsequent requests.
         Use the `session_active` property to check if a session exists.
+        Pass `http_cache=False` to avoid both cache-path resolution and filesystem
+        HTTP-cache construction. This does not disable unrelated application logging.
     """
 
     def __init__(
@@ -305,9 +321,10 @@ class NetBoxApiClient:
         config: Config,
         *,
         on_token_refresh: Callable[[Config], tuple[str | None, Config] | str | None] | None = None,
+        http_cache: bool = True,
     ) -> None:
         self.config = config
-        self._cache = HttpCacheStore(cache_dir())
+        self._cache_store = HttpCacheStore(cache_dir()) if http_cache else None
         self._on_token_refresh = on_token_refresh or self._default_token_refresh_callback()
         self._openapi_cache: dict[str, JSONValue] | None = None
         self._session: aiohttp.ClientSession | None = None
@@ -323,6 +340,13 @@ class NetBoxApiClient:
         bu = self.config.base_url or ""
         if bu and urlsplit(bu).scheme.lower() == "https" and self.config.ssl_verify is False:
             logger.warning("HTTPS TLS certificate verification is disabled for %s", bu)
+
+    @property
+    def _cache(self) -> HttpCacheStore:
+        """Return the selected cache without initializing a disabled store."""
+        if self._cache_store is None:
+            raise RuntimeError("Filesystem HTTP caching is disabled for this client")
+        return self._cache_store
 
     def _default_token_refresh_callback(
         self,
@@ -548,8 +572,16 @@ class NetBoxApiClient:
         headers: dict[str, str] | None = None,
         expect_json: bool = True,
         max_response_bytes: int | None = None,
+        single_attempt: bool = False,
+        identity_encoding: bool = False,
     ) -> ApiResponse:
-        """Send one bounded request without caching, redirects, or auth replay."""
+        """Send one bounded request without caching, redirects, or auth replay.
+
+        `single_attempt=True` also refuses the transport's internal retry before
+        another HTTP dispatch. `identity_encoding=True` disables decompression
+        and refuses nonidentity responses; send `Accept-Encoding: identity` with it.
+        Both options are per-call and preserve ordinary transport defaults otherwise.
+        """
         response_limit = (
             self.config.max_response_bytes if max_response_bytes is None else max_response_bytes
         )
@@ -570,6 +602,8 @@ class NetBoxApiClient:
                 expect_json=expect_json,
                 allow_redirects=False,
                 max_response_bytes=response_limit,
+                single_attempt=single_attempt,
+                identity_encoding=identity_encoding,
             )
         finally:
             if is_write:
@@ -1096,6 +1130,8 @@ class NetBoxApiClient:
         expect_json: bool,
         allow_redirects: bool = True,
         max_response_bytes: int | None = None,
+        single_attempt: bool = False,
+        identity_encoding: bool = False,
     ) -> ApiResponse:
         files_payload = None
         json_payload = payload
@@ -1106,9 +1142,7 @@ class NetBoxApiClient:
         if isinstance(payload, dict):
             json_payload, files_payload = self._extract_files(payload)
 
-        request_options: dict[str, Any] = {}
-        if not allow_redirects:
-            request_options["allow_redirects"] = False
+        request_options = self._request_options(allow_redirects, single_attempt, identity_encoding)
         async with session.request(
             method=method.upper(),
             url=self.build_url(path),
@@ -1118,31 +1152,10 @@ class NetBoxApiClient:
             headers=req_headers,
             **request_options,
         ) as response:
-            body_size_bytes: int | None = None
-            if max_response_bytes is None:
-                # Ordinary bodies are read into memory; the configured bound is
-                # the default so no call path is ever unbounded.
-                max_response_bytes = self.config.max_response_bytes
-            if max_response_bytes <= 0:
-                raise ValueError("max_response_bytes must be positive")
-            declared_length = response.headers.get("Content-Length")
-            if method.upper() != "HEAD" and declared_length is not None:
-                try:
-                    parsed_length = int(declared_length)
-                except (TypeError, ValueError):
-                    parsed_length = -1
-                if parsed_length > max_response_bytes:
-                    raise ResponseSizeLimitError(max_response_bytes)
-
-            body = bytearray()
-            chunk_size = min(64 * 1024, max_response_bytes + 1)
-            async for chunk in response.content.iter_chunked(chunk_size):
-                if len(body) + len(chunk) > max_response_bytes:
-                    raise ResponseSizeLimitError(max_response_bytes)
-                body.extend(chunk)
+            limit = self._response_limit(response, method, max_response_bytes, identity_encoding)
+            body = await self._read_bounded_body(response, limit)
             body_size_bytes = len(body)
-            encoding = response.charset or "utf-8"
-            text = bytes(body).decode(encoding)
+            text = body.decode(response.charset or "utf-8")
             logger.debug(
                 "received raw api response",
                 extra={
@@ -1157,6 +1170,52 @@ class NetBoxApiClient:
                 headers=dict(response.headers),
                 body_size_bytes=body_size_bytes,
             )
+
+    @staticmethod
+    def _request_options(
+        allow_redirects: bool, single_attempt: bool, identity_encoding: bool
+    ) -> dict[str, Any]:
+        options: dict[str, Any] = {}
+        if single_attempt:
+            options["middlewares"] = (_single_attempt_guard(),)
+        if identity_encoding:
+            options["auto_decompress"] = False
+        if not allow_redirects:
+            options["allow_redirects"] = False
+        return options
+
+    def _response_limit(
+        self, response: Any, method: str, maximum: int | None, identity_encoding: bool
+    ) -> int:
+        if identity_encoding:
+            self._strict_identity_headers(response.headers)
+        encoding = response.headers.get("Content-Encoding", "identity")
+        if identity_encoding and encoding.strip().lower() != "identity":
+            raise ValueError("Only identity response encoding is permitted")
+        limit = self.config.max_response_bytes if maximum is None else maximum
+        if limit <= 0:
+            raise ValueError("max_response_bytes must be positive")
+        declared = response.headers.get("Content-Length")
+        if method.upper() != "HEAD" and declared is not None:
+            try:
+                parsed = int(declared)
+            except (TypeError, ValueError):
+                parsed = -1
+            if parsed > limit:
+                raise ResponseSizeLimitError(limit)
+        return limit
+
+    @staticmethod
+    def _strict_identity_headers(headers: Any) -> None:
+        """Refuse ambiguous framing before a raw multidict becomes an ordinary dict."""
+        seen: set[str] = set()
+        for name, _ in headers.items():
+            key = name.lower()
+            if key not in {"content-type", "content-encoding", "content-length"}:
+                continue
+            if key in seen:
+                raise ValueError("Ambiguous response framing headers are not permitted")
+            seen.add(key)
 
     def _extract_files(self, payload: dict[str, Any]) -> tuple[dict[str, Any], Any | None]:
         try:
@@ -1273,6 +1332,8 @@ class NetBoxApiClient:
         query: QueryParams | None,
         payload: dict[str, Any] | list[Any] | None,
     ) -> CachePolicy | None:
+        if self._cache_store is None:
+            return None
         if method.upper() != "GET" or payload is not None:
             return None
         if not path.startswith("/api/"):
@@ -1414,6 +1475,8 @@ class NetBoxApiClient:
         already isolates per-path failures; this outer guard is a last-resort
         safety net for anything that still escapes it.
         """
+        if self._cache_store is None:
+            return
         try:
             await self._invalidate_related_cache(path, payload)
         except OSError:

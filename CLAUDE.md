@@ -14,3 +14,18 @@ resource default. Standalone outbound client resource identity is a separate
 existing SDK contract. An explicit telemetry dictionary takes precedence over
 the automatic environment flag, and SDK disable sets all four signal and
 automatic flags to false in a caller-independent copy.
+
+## Supported read-only status module
+
+The official SDK-only status CLI is
+`python -I -B -m netbox_sdk.readonly_status [--profile NAME]`. Preserve its strict
+existing-profile, single-request, and zero-write boundary. The detailed source
+and artifact qualification requirements are recorded in the corresponding
+section of `AGENTS.md` and in `docs/cli/commands.md`.
+
+## CI cache ownership
+
+Each setup-uv job must use a distinct supported `cache-local-path` that includes
+the run ID, run attempt and job identity. Concurrent jobs must not prune another
+job's mutable cache after its offline build tools are primed. Keep normal action
+cache pruning, automatic test workers and the exact offline wheel test unchanged.

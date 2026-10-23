@@ -392,6 +392,11 @@ installed-wheel smoke check. Pull-request jobs have read-only repository
 permissions and must never receive credentials, publish, deploy, push, or
 contact a live NetBox service.
 
+Each setup-uv job must use a distinct supported `cache-local-path` that includes
+the run ID, run attempt and job identity. Concurrent jobs must not prune another
+job's mutable cache after its offline build tools are primed. Keep normal action
+cache pruning, automatic test workers and the exact offline wheel test unchanged.
+
 The Gitea workflow supplements rather than replaces GitHub's Python 3.11–3.13
 and live-NetBox matrices. A workflow file alone is not a merge gate: require an
 eligible runner, terminal successful contexts, protected-branch requirements,
@@ -514,3 +519,20 @@ resource default. Standalone outbound client resource identity is a separate
 existing SDK contract. An explicit telemetry dictionary takes precedence over
 the automatic environment flag, and SDK disable sets all four signal and
 automatic flags to false in a caller-independent copy.
+
+## Supported read-only status module
+
+`python -I -B -m netbox_sdk.readonly_status [--profile NAME]` is the official
+SDK-only status CLI. It deliberately bypasses ordinary CLI initialization,
+which can configure file logging and repair configuration directories. Keep
+this fixed operation separate from ordinary CLI defaults. It must read only
+one existing safe profile and make one bounded, TLS-verified status request,
+without refresh, environment credential fallback, redirects, retries, cache
+initialization, telemetry, or filesystem mutation. The profile reader is
+Linux-specific and refuses platforms without its no-follow/no-atime primitives.
+
+The installed-artifact qualification test must run explicitly with
+`NETBOX_SDK_ARTIFACT_PYTHON` pointing to a fresh wheel-only environment. It uses a
+synthetic loopback TLS server and a startup audit hook to measure the complete
+fresh import closure before the module's main function. A skipped artifact
+qualification is not evidence that the no-write contract passed.

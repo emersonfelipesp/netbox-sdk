@@ -316,3 +316,14 @@ Tests that write to `~/.config/netbox-sdk/` or read the legacy `~/.config/netbox
 The public mock dependency floor remains `fastapi[standard]>=0.142.2` in all four declarations. The locked development verification targets FastAPI 0.143.0. The complete generated UV lock resolves FastAPI 0.143.0. Never edit the lock by hand or describe an unrun suite as passing.
 
 The normal full suite includes the real mock factory's normal and exceptional excluded nested-request context restoration checks. Native export remains opt-in, with no collector endpoint or service identity injected by the Apache-2.0 SDK. Existing operator settings, client/server provider separation, privacy and lifespan ownership remain authoritative. CPython 3.11, 3.12 and the declared 3.13 shipping matrix remain separate qualification obligations.
+
+## Read-only status qualification
+
+`test_readonly_status.py` owns synthetic profile, credential isolation,
+transport, framing, and closed-output behavior. `test_readonly_status_artifact.py`
+owns the fresh installed-wheel qualification using the exact
+`python -I -B -m netbox_sdk.readonly_status` invocation. Set
+`NETBOX_SDK_ARTIFACT_PYTHON` to a disposable wheel-only environment to run it.
+Its startup audit hook measures all SDK imports, denies filesystem mutations
+and unexpected network access, and checks profile/cache metadata around actual
+loopback TLS requests. It must not use managed credentials or a live instance.

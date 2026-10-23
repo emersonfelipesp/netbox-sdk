@@ -489,3 +489,26 @@ Token provisioning is also available:
 token_response = await client.create_token("admin", "password")
 print(token_response.json()["key"])
 ```
+
+## Cache-free diagnostic transport
+
+`NetBoxApiClient(config, http_cache=False)` selects the disabled-cache path before
+calling either `cache_dir()` or `HttpCacheStore`. Ordinary clients keep their
+existing eager filesystem cache. Disabled clients bypass cache policies and
+write invalidation without creating a cache directory.
+
+For a bounded nonreplaying read, `request_one_shot()` accepts opt-in
+`single_attempt=True` and `identity_encoding=True`. The first uses a per-request
+middleware guard to stop an internal HTTP transport retry before dispatch. The
+second disables decompression and refuses non-identity response encoding before
+reading the body. It also rejects repeated Content-Type, Content-Encoding, and
+Content-Length fields on the raw response headers before dictionary conversion,
+including exact-name repetitions. Other repeatable headers remain supported.
+Send `Accept-Encoding: identity` with that option. Defaults
+preserve ordinary request behavior. The shared bounded response reader retains
+both declared-length and streamed-byte limits.
+
+For the complete no-persistence profile/status contract, use the supported
+`python -I -B -m netbox_sdk.readonly_status` CLI described in the command guide.
+That surface also owns strict existing-profile reads, credential selection,
+verified TLS, fixed method/path, deadlines, closed metadata and secret-free errors.
