@@ -505,6 +505,42 @@ def test_release_sensitive_jobs_checkout_full_history(path: str, job_name: str) 
     _assert_job_checks_out_full_history(path, job_name)
 
 
+_HISTORY_READING_GIT_COMMANDS = (
+    "git describe",
+    "git merge-base",
+    "git log",
+    "git rev-list",
+    "git cat-file",
+    "git fetch",
+    "git tag",
+    "git diff",
+    "GITHUB_BASE_REF",
+    "github.base_ref",
+)
+
+
+def test_static_ci_job_uses_shallow_checkout() -> None:
+    """The static job reads only the working tree, so it must not clone history."""
+    workflow = _load_workflow(".gitea/workflows/ci.yml")
+    steps = workflow["jobs"]["static"]["steps"]
+    checkout_steps = [
+        step
+        for step in steps
+        if isinstance(step, dict) and str(step.get("uses", "")).startswith("actions/checkout@")
+    ]
+    assert len(checkout_steps) == 1, "ci.yml:static must have one checkout step"
+    assert checkout_steps[0].get("with", {}).get("fetch-depth", "1") == "1", (
+        "ci.yml:static must keep the shallow single-commit checkout"
+    )
+    for step in steps:
+        run = str(step.get("run", "")) if isinstance(step, dict) else ""
+        for command in _HISTORY_READING_GIT_COMMANDS:
+            assert command not in run, (
+                f"ci.yml:static step {step.get('name')!r} reads git history ({command}); "
+                "restore fetch-depth: 0 for this job or move the step"
+            )
+
+
 def test_registry_upload_is_gated_by_source_preflight() -> None:
     workflow = _load_workflow(".github/workflows/publish-testpypi.yml")
     jobs = workflow["jobs"]

@@ -397,6 +397,13 @@ the run ID, run attempt and job identity. Concurrent jobs must not prune another
 job's mutable cache after its offline build tools are primed. Keep normal action
 cache pruning, automatic test workers and the exact offline wheel test unchanged.
 
+Checkout depth follows what each job reads. The `static` job reads only the
+working tree, so it keeps the checkout action's single-commit default; a step
+that needs history (`git describe`, a merge-base diff, a tag lookup) must
+restore `fetch-depth: 0` for that job. `full-tests` keeps `fetch-depth: 0`
+because the provenance tests resolve the published tag and the recorded source
+commit. `tests/test_docs_alignment.py` pins both rules.
+
 The Gitea workflow supplements rather than replaces GitHub's Python 3.11–3.13
 and live-NetBox matrices. A workflow file alone is not a merge gate: require an
 eligible runner, terminal successful contexts, protected-branch requirements,

@@ -21,10 +21,16 @@ jobs:
     runs-on: ci-untrusted-python312
     timeout-minutes: 25
     steps:
+      # Shallow on purpose. Every step in this job reads only the working
+      # tree: actionlint, ty, Pyright and the pre-commit hooks (ruff check,
+      # ruff format, ty, Pyright) never run `git describe`, a merge-base diff
+      # or a tag lookup, and `--show-diff-on-failure` diffs the working tree.
+      # The shared runner pays for every full-history clone, so this job uses
+      # the checkout action's single-commit default.
+      # tests/test_docs_alignment.py::test_static_ci_job_uses_shallow_checkout
+      # pins this. Jobs that read release history keep fetch-depth: 0.
       - name: Checkout exact event source
         uses: actions/checkout@de0fac2e4500dabe0009e67214ff5f5447ce83dd # v6.0.2
-        with:
-          fetch-depth: 0
 
       - name: Set up locked Python tooling
         uses: astral-sh/setup-uv@37802adc94f370d6bfd71619e3f0bf239e1f3b78 # v7.6.0
@@ -90,6 +96,12 @@ jobs:
     runs-on: ci-untrusted-python312
     timeout-minutes: 45
     steps:
+      # Full history is REQUIRED here and is covered by its own test:
+      # tests/test_docs_alignment.py::test_release_sensitive_jobs_checkout_full_history
+      # pins this job, and the provenance tests resolve the published tag and
+      # the recorded source commit with `git cat-file`. A shallow checkout
+      # makes those objects unreachable and the suite fails closed — verified,
+      # not assumed.
       - name: Checkout exact event source
         uses: actions/checkout@de0fac2e4500dabe0009e67214ff5f5447ce83dd # v6.0.2
         with:
