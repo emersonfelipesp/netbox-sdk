@@ -778,9 +778,24 @@ def test_public_pypi_upload_immediately_revalidates_release_authorization() -> N
     final_check = steps[upload_index + 1]
     assert final_check["name"] == "Verify exact published PyPI artifact set"
     final_commands = str(final_check["run"])
-    assert "for attempt in 1 2 3 4 5 6" in final_commands
+    assert "for attempt" not in final_commands
     assert "--registry pypi" in final_commands
     assert "--require-published" in final_commands
+    assert "--propagation-timeout 900" in final_commands
+    assert final_check["timeout-minutes"] == "20"
+    assert recheck["timeout-minutes"] == "10"
+    assert "--propagation-timeout 300" in commands
+
+
+def test_testpypi_validation_waits_for_index_propagation() -> None:
+    workflow = _load_workflow(".github/workflows/publish-testpypi.yml")
+    steps = workflow["jobs"]["validate-testpypi"]["steps"]
+    registry = next(step for step in steps if step.get("id") == "registry")
+    commands = str(registry["run"])
+    assert "scripts/prepare_testpypi_upload.py" in commands
+    assert "--require-published" in commands
+    assert "--propagation-timeout 600" in commands
+    assert registry["timeout-minutes"] == "15"
 
 
 def test_testpypi_upload_revalidates_manifest_in_the_twine_step() -> None:

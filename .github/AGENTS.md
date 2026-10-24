@@ -108,6 +108,7 @@ require the head to be current with its base before merge.
   - pins every action to a reviewed full commit SHA and builds, verifies, and publishes with only the `publish` dependency group locked in `uv.lock`
   - requires the release commit to already be in explicitly fetched canonical Gitea `main` and verifies Gitea retains the exact immutable `v0.0.10` annotated tag object
   - re-fetches canonical Gitea, rechecks the exact TestPyPI artifact set, then validates PyPI and stages only verified-missing files so partial production uploads resume without `--skip-existing`; the Twine step revalidates the approved digest manifest and a bounded final check requires the exact PyPI set
+  - waits for index propagation on every post-upload read with `--propagation-timeout` (TestPyPI validation 600 s, TestPyPI recheck 300 s, final PyPI check 900 s); the window is a monotonic deadline covering requests and pauses, each step has a `timeout-minutes` backstop, and only not-yet-visible artifacts and transient transport failures (connection errors, timeouts, truncated responses, HTTP 429/5xx) are retried; digest mismatches, unexpected artifacts, malformed metadata and other HTTP statuses stay immediate, and an exhausted window fails the job. Recover a propagation-only failure by re-running the failed jobs, never by minting a new version
   - uses one PEP 440 policy for final and post-release publication; prerelease, development, and local versions remain TestPyPI-only
 
 The repository also owns `.gitea/workflows/publish-package.yml` for an

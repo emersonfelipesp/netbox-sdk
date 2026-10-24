@@ -545,7 +545,14 @@ only verified-missing production files into a fresh directory. Twine receives
 only that approved directory after its filename/digest manifest is revalidated
 in the upload step, so a partial PyPI upload can resume without
 `--skip-existing`. A bounded post-upload check then requires PyPI to expose the
-exact wheel/sdist pair and hashes. Publisher jobs install only the audited,
+exact wheel/sdist pair and hashes. Every post-upload read waits for index
+propagation through `--propagation-timeout`, re-reading only while required
+artifacts are not visible yet or the request fails transiently (connection
+error, timeout, truncated response, HTTP 429 or 5xx) until a monotonic
+deadline that also covers request time; digest mismatches and other failures stay
+immediate, and a state still unobservable after the window fails the job. If a
+job fails only because an artifact is not yet visible, re-run the failed jobs
+of the same run instead of minting a new version. Publisher jobs install only the audited,
 locked `publish` dependency group. Metadata generation runs without credentials
 and records an authoritative content identity. A dedicated credential-free
 workflow validates the committed metadata. Automatic public source promotion is held until package-first verification

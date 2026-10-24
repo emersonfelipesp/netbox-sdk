@@ -35,6 +35,22 @@ manifest, and a bounded final check requires PyPI to expose exactly the local
 wheel/sdist filenames and hashes. Registry jobs install only the audited,
 locked `publish` dependency group.
 
+A registry's JSON API can lag an accepted upload by minutes. Every
+post-upload read (TestPyPI validation, the TestPyPI recheck before production
+upload, and the final PyPI check) therefore passes `--propagation-timeout` to
+`scripts/prepare_testpypi_upload.py`. The window is a monotonic deadline that
+covers requests as well as pauses: no read starts after it, and a read already
+in flight is judged on its content. Each step also has a `timeout-minutes`
+backstop. It re-reads with a doubling backoff capped at 60 seconds, and only
+while required artifacts are not visible yet or the
+request fails transiently (connection error, timeout, truncated response,
+HTTP 429 or 5xx). A digest
+mismatch, an unexpected artifact, malformed metadata, or any other HTTP status
+fails on the first read. A state that is still unobservable when the window
+closes fails the job. If a release job still fails only because an artifact is not visible,
+re-run the failed jobs of the same run after the index catches up: the
+workflow is idempotent. Never consume a new version number for that failure.
+
 ## Django model-build catalog refreshes
 
 The repository archive under `django_models_builds/` is the source for the

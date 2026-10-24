@@ -36,6 +36,24 @@ final limitada exige que o PyPI exponha exatamente os nomes e hashes locais do
 wheel e do sdist. Os jobs de registro instalam somente o grupo de dependências
 `publish` auditado e bloqueado pelo lockfile.
 
+A API JSON de um registro pode atrasar minutos em relação a um upload aceito.
+Por isso, toda leitura posterior ao upload (validação no TestPyPI, a nova
+verificação do TestPyPI antes do upload de produção e a verificação final no
+PyPI) passa `--propagation-timeout` para `scripts/prepare_testpypi_upload.py`.
+A janela é um prazo monotônico que inclui as requisições e as esperas: nenhuma
+leitura começa depois dele, e uma leitura já em andamento é julgada pelo seu
+conteúdo. Cada etapa também tem um limite `timeout-minutes`. O script repete a leitura com
+espera exponencial limitada a 60 segundos, e
+somente enquanto os artefatos exigidos ainda não estão visíveis ou a requisição
+falha de forma transitória (erro de conexão, timeout, resposta truncada,
+HTTP 429 ou 5xx).
+Divergência de digest, artefato inesperado, metadados malformados ou qualquer
+outro status HTTP falham na primeira leitura. Um estado ainda não observável ao
+fim da janela faz o job falhar. Se um job de release ainda falhar apenas porque um artefato não está
+visível, execute novamente os jobs com falha da mesma execução depois que o
+índice se atualizar: o workflow é idempotente. Nunca consuma um novo número de
+versão por essa falha.
+
 ## Atualizações do catálogo de builds dos modelos Django
 
 O arquivo do repositório em `django_models_builds/` é a fonte do catálogo de

@@ -272,6 +272,7 @@ jobs:
 
       - name: Verify TestPyPI hashes and resolve the uploaded wheel
         id: registry
+        timeout-minutes: 15
         env:
           PACKAGE_NAME: ${{ needs.prepare-release.outputs.package_name }}
           PACKAGE_VERSION: ${{ needs.prepare-release.outputs.version }}
@@ -282,6 +283,7 @@ jobs:
           --dist-dir dist
           --upload-dir "${RUNNER_TEMP}/unexpected-missing-${{ matrix.python-version }}"
           --require-published
+          --propagation-timeout 600
 
       - name: Install and smoke the exact TestPyPI wheel
         env:
@@ -360,6 +362,7 @@ jobs:
           path: dist
 
       - name: Revalidate canonical Gitea and the exact TestPyPI artifact set
+        timeout-minutes: 10
         env:
           GITHUB_REF_NAME: ${{ github.event.release.tag_name || github.ref_name }}
           GITHUB_EVENT_NAME: ${{ github.event_name }}
@@ -390,7 +393,8 @@ jobs:
             --version "$PACKAGE_VERSION" \
             --dist-dir dist \
             --upload-dir "${RUNNER_TEMP}/unexpected-testpypi-missing" \
-            --require-published
+            --require-published \
+            --propagation-timeout 300
 
       - name: Select exact missing PyPI artifacts
         id: pypi-registry
@@ -428,23 +432,16 @@ jobs:
             "${RUNNER_TEMP}"/pypi-upload/*
 
       - name: Verify exact published PyPI artifact set
+        timeout-minutes: 20
         env:
           PACKAGE_NAME: ${{ needs.prepare-release.outputs.package_name }}
           PACKAGE_VERSION: ${{ needs.prepare-release.outputs.version }}
-        run: |
-          set -euo pipefail
-          for attempt in 1 2 3 4 5 6; do
-            if .venv/bin/python scripts/prepare_testpypi_upload.py \
-              --package "$PACKAGE_NAME" \
-              --version "$PACKAGE_VERSION" \
-              --dist-dir dist \
-              --upload-dir "${RUNNER_TEMP}/verified-pypi-${attempt}" \
-              --registry pypi \
-              --require-published; then
-              exit 0
-            fi
-            if test "$attempt" -eq 6; then
-              exit 1
-            fi
-            sleep 10
-          done
+        run: >-
+          .venv/bin/python scripts/prepare_testpypi_upload.py
+          --package "$PACKAGE_NAME"
+          --version "$PACKAGE_VERSION"
+          --dist-dir dist
+          --upload-dir "${RUNNER_TEMP}/verified-pypi"
+          --registry pypi
+          --require-published
+          --propagation-timeout 900
