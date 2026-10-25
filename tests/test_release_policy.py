@@ -120,7 +120,9 @@ def test_release_events_require_exact_project_version() -> None:
         validate_event_tag(event_name="push", ref_name="v1.0rc1", version="1.0")
 
 
-@pytest.mark.parametrize("version", ["1.0", "1.0.post1", "1.0a1", "1.0b1", "1.0.dev1"])
+@pytest.mark.parametrize(
+    "version", ["1.0", "1.0.post1", "1.0a1", "1.0b1", "1.0.dev1", "1.0rc1.post1", "1.0rc1.dev1"]
+)
 def test_direct_tag_push_is_limited_to_rc_versions(version: str) -> None:
     with pytest.raises(RuntimeError, match="only for public RC versions"):
         validate_event_tag(event_name="push", ref_name=f"v{version}", version=version)

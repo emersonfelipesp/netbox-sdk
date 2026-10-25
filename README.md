@@ -504,7 +504,11 @@ When cutting a source candidate, bump **`pyproject.toml`** and
 normal-index install examples aligned separately with
 **`docs/snippets/published-package-version.txt`** and update that value only
 after a PEP 440 final or post-release package is verifiably available on PyPI.
-Prerelease, development, and local versions remain source/TestPyPI-only.
+Release candidates (`X.Y.ZrcN`) remain source/TestPyPI-only. Alpha, beta,
+development, and local versions, and release-candidate post versions such as
+`0.0.13rc1.post1`, are not released at all; a broken candidate advances to the
+next unused `rcN`. Versions must use canonical PEP 440 spelling (`rc1`, not
+`c1`, `RC1` or `rc01`).
 **`uv lock`** must reflect the source candidate.
 **`scripts/release_policy.py`** and **`tests/test_docs_alignment.py`** guard both
 version contracts and registry routing.

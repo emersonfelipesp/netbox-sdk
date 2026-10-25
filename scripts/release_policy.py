@@ -25,13 +25,103 @@ class ReleaseContext:
     publish_pypi: bool
 
 
-def is_public_pypi_version(value: str) -> bool:
-    """Return whether a PEP 440 version may be published to the default index."""
+RELEASE_KIND_FINAL = "final"
+RELEASE_KIND_POST = "post"
+RELEASE_KIND_CANDIDATE = "candidate"
+PUBLIC_RELEASE_KINDS = frozenset({RELEASE_KIND_FINAL, RELEASE_KIND_POST})
+
+
+class InvalidReleaseVersionError(ValueError):
+    """The value is not a valid PEP 440 version."""
+
+
+class UnpublishableVersionError(ValueError):
+    """The value is valid PEP 440 but is not a release form this repository publishes."""
+
+
+@dataclass(frozen=True)
+class ReleaseVersion:
+    """A version that the release rule accepts, with the procedure it follows."""
+
+    version: Version
+    kind: str
+
+    @property
+    def is_candidate(self) -> bool:
+        return self.kind == RELEASE_KIND_CANDIDATE
+
+    @property
+    def is_public(self) -> bool:
+        return self.kind in PUBLIC_RELEASE_KINDS
+
+    @property
+    def documented_version(self) -> str:
+        """Return the final version that the release documentation describes."""
+        return self.version.base_version if self.is_candidate else str(self.version)
+
+
+def classify_release_version(value: str) -> ReleaseVersion:
+    """Apply the single rule that decides which versions this repository releases.
+
+    Every release path derives its verdict from this function: the GitHub
+    tag-push and release-event authorization, the private-registry candidate
+    tag check, PyPI routing, and the release documentation contract.
+
+    - ``final``: no pre-release, post, development, or local segment
+      (an epoch is allowed). Published to PyPI by a GitHub Release.
+    - ``post``: a post segment with no pre-release, development, or local
+      segment. Published to PyPI by a GitHub Release.
+    - ``candidate``: an ``rcN`` pre-release with no post, development, or local
+      segment. Published by a direct tag push to TestPyPI and the private
+      registry only.
+
+    Everything else is unpublishable: alpha and beta pre-releases, development
+    and local versions, and release-candidate post versions such as
+    ``0.0.13rc1.post1``. A broken candidate is never patched with a post
+    segment; it advances to the next unused ``rcN``.
+
+    The value must also be spelled in canonical PEP 440 form. Spellings that
+    normalize to an accepted version, such as ``0.0.13c1``, ``0.0.13RC1``,
+    ``0.0.13rc01`` or ``0.0.13-rc1``, are unpublishable: the release workflows
+    trigger on the literal ``v*rc*`` tag text and compare tags to
+    ``v{version}`` byte for byte, so a non-canonical spelling would be
+    authorized yet start no publication run.
+    """
     try:
         version = Version(value)
     except InvalidVersion as exc:
-        raise ValueError(f"Invalid PEP 440 project version: {value!r}") from exc
-    return not version.is_prerelease and not version.is_devrelease and version.local is None
+        raise InvalidReleaseVersionError(f"Invalid PEP 440 project version: {value!r}") from exc
+    if str(version) != value:
+        raise UnpublishableVersionError(
+            f"Release versions must use canonical PEP 440 spelling {str(version)!r}: {value!r}"
+        )
+    if version.dev is not None or version.local is not None:
+        raise UnpublishableVersionError(
+            f"Development and local versions are not released: {value!r}"
+        )
+    if version.pre is None:
+        kind = RELEASE_KIND_FINAL if version.post is None else RELEASE_KIND_POST
+        return ReleaseVersion(version=version, kind=kind)
+    if version.pre[0] != "rc" or version.post is not None:
+        raise UnpublishableVersionError(
+            f"Only rcN pre-releases without a post segment are released: {value!r}"
+        )
+    return ReleaseVersion(version=version, kind=RELEASE_KIND_CANDIDATE)
+
+
+def is_public_pypi_version(value: str) -> bool:
+    """Return whether a PEP 440 version may be published to the default index."""
+    try:
+        return classify_release_version(value).is_public
+    except UnpublishableVersionError:
+        return False
+
+
+def _release_kind_or_none(value: str) -> str | None:
+    try:
+        return classify_release_version(value).kind
+    except ValueError:
+        return None
 
 
 def release_context(*, expected_package: str, pyproject: Path = PYPROJECT) -> ReleaseContext:
@@ -114,17 +204,12 @@ def validate_event_tag(*, event_name: str, ref_name: str, version: str) -> None:
         raise RuntimeError(f"Unsupported release workflow event: {event_name!r}")
     if ref_name != f"v{version}":
         raise RuntimeError(f"Tag/version mismatch: tag={ref_name!r}, version={version!r}")
-    parsed = Version(version)
+    kind = _release_kind_or_none(version)
     if event_name == "push":
-        if (
-            parsed.pre is None
-            or parsed.pre[0] != "rc"
-            or parsed.is_devrelease
-            or parsed.local is not None
-        ):
+        if kind != RELEASE_KIND_CANDIDATE:
             raise RuntimeError("Direct tag pushes are authorized only for public RC versions")
         return
-    if not is_public_pypi_version(version):
+    if kind not in PUBLIC_RELEASE_KINDS:
         raise RuntimeError(
             "GitHub Release publication is authorized only for final or post-release versions"
         )
@@ -136,13 +221,7 @@ def validate_gitea_candidate_tag(*, event_name: str, ref_name: str, version: str
         raise RuntimeError(f"Unsupported Gitea release workflow event: {event_name!r}")
     if ref_name != f"v{version}":
         raise RuntimeError(f"Tag/version mismatch: tag={ref_name!r}, version={version!r}")
-    parsed = Version(version)
-    if (
-        parsed.pre is None
-        or parsed.pre[0] != "rc"
-        or parsed.is_devrelease
-        or parsed.local is not None
-    ):
+    if _release_kind_or_none(version) != RELEASE_KIND_CANDIDATE:
         raise RuntimeError("The private registry tag workflow accepts only public RC versions")
 
 

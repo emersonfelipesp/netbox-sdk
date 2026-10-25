@@ -22,7 +22,7 @@ from types import SimpleNamespace
 
 import pytest
 import yaml
-from packaging.version import InvalidVersion, Version
+from packaging.version import Version
 
 from scripts.gitea_release import (
     MANIFEST_NAME,
@@ -53,7 +53,11 @@ from scripts.gitea_release import (
     validate_trusted_source_checkout,
 )
 from scripts.release_policy import (
+    InvalidReleaseVersionError,
+    UnpublishableVersionError,
+    classify_release_version,
     is_public_pypi_version,
+    validate_event_tag,
     validate_exact_canonical_source,
     validate_gitea_candidate_tag,
     validated_commit_epoch,
@@ -1993,38 +1997,27 @@ def _approved_rc_tag(command: tuple[str, ...], release_line: str) -> str | None:
     if not tag.startswith("v"):
         return None
     try:
-        candidate = Version(tag[1:])
-    except InvalidVersion:
+        candidate = classify_release_version(tag[1:])
+    except ValueError:
         return None
     if (
-        tag != f"v{candidate}"
-        or candidate.base_version != release_line
-        or candidate.pre is None
-        or candidate.pre[0] != "rc"
-        or candidate.post is not None
-        or candidate.dev is not None
-        or candidate.local is not None
+        not candidate.is_candidate
+        or tag != f"v{candidate.version}"
+        or candidate.documented_version != release_line
     ):
         return None
     return tag
 
 
 def _release_documentation_mode(version: str) -> tuple[str, bool]:
+    """Derive the documented release procedure from the shared release rule."""
     try:
-        candidate = Version(version)
-    except InvalidVersion as exc:
-        raise ValueError(
-            "release documentation only supports valid final, post, and RC versions"
-        ) from exc
-    if candidate.dev is not None or candidate.local is not None:
+        release = classify_release_version(version)
+    except ValueError as exc:
         raise ValueError(
             "release documentation only supports publishable final, post, and RC versions"
-        )
-    if candidate.pre is not None:
-        if candidate.pre[0] != "rc" or candidate.post is not None:
-            raise ValueError("release documentation only supports final, post, and RC versions")
-        return candidate.base_version, True
-    return str(candidate), False
+        ) from exc
+    return release.documented_version, release.is_candidate
 
 
 def _assert_contiguous_release_chain(
@@ -2283,6 +2276,135 @@ def test_release_documentation_mode_classifies_publishable_versions(
 def test_release_documentation_mode_rejects_unpublishable_versions(version: str) -> None:
     with pytest.raises(ValueError, match="release documentation only supports"):
         _release_documentation_mode(version)
+
+
+# Fixed verdict table, transcribed once by hand from the release rule; it is
+# deliberately not derived from classify_release_version(). Columns: the
+# shared classification ("invalid" and "unpublishable" name the exception),
+# the GitHub tag-push verdict, the GitHub Release verdict, the private-registry
+# candidate verdict, PyPI routing, and the documented release procedure.
+RELEASE_VERDICTS = [
+    ("0.0.13", "final", False, True, False, True, ("0.0.13", False)),
+    ("1.0", "final", False, True, False, True, ("1.0", False)),
+    ("1!0.0.13", "final", False, True, False, True, ("1!0.0.13", False)),
+    ("0.0.13.post1", "post", False, True, False, True, ("0.0.13.post1", False)),
+    ("2!1.0.post2", "post", False, True, False, True, ("2!1.0.post2", False)),
+    ("0.0.13rc1", "candidate", True, False, True, False, ("0.0.13", True)),
+    ("1!0.0.13rc2", "candidate", True, False, True, False, ("1!0.0.13", True)),
+    ("0.0.13rc1.post1", "unpublishable", False, False, False, False, None),
+    ("0.0.13rc1.dev1", "unpublishable", False, False, False, False, None),
+    ("0.0.13rc1+local", "unpublishable", False, False, False, False, None),
+    ("0.0.13a1", "unpublishable", False, False, False, False, None),
+    ("0.0.13b1", "unpublishable", False, False, False, False, None),
+    ("0.0.13.dev1", "unpublishable", False, False, False, False, None),
+    ("0.0.13.post1.dev1", "unpublishable", False, False, False, False, None),
+    ("0.0.13+local", "unpublishable", False, False, False, False, None),
+    ("0.0.13c1", "unpublishable", False, False, False, False, None),
+    ("0.0.13RC1", "unpublishable", False, False, False, False, None),
+    ("0.0.13rc01", "unpublishable", False, False, False, False, None),
+    ("0.0.13-rc1", "unpublishable", False, False, False, False, None),
+    ("0.0.13rc", "unpublishable", False, False, False, False, None),
+    ("0.0.13-post1", "unpublishable", False, False, False, False, None),
+    ("v0.0.13", "unpublishable", False, False, False, False, None),
+    ("not-a-version", "invalid", False, False, False, None, None),
+]
+
+
+def _accepts(validator: Callable[..., None], *, event_name: str, version: str) -> bool:
+    try:
+        validator(event_name=event_name, ref_name=f"v{version}", version=version)
+    except RuntimeError:
+        return False
+    return True
+
+
+@pytest.mark.parametrize(
+    ("version", "kind", "tag_push", "github_release", "gitea_candidate", "pypi", "docs"),
+    [pytest.param(*row, id=row[0]) for row in RELEASE_VERDICTS],
+)
+def test_release_paths_share_one_version_rule(
+    version: str,
+    kind: str,
+    tag_push: bool,
+    github_release: bool,
+    gitea_candidate: bool,
+    pypi: bool | None,
+    docs: tuple[str, bool] | None,
+) -> None:
+    if kind == "invalid":
+        with pytest.raises(InvalidReleaseVersionError):
+            classify_release_version(version)
+    elif kind == "unpublishable":
+        with pytest.raises(UnpublishableVersionError):
+            classify_release_version(version)
+    else:
+        assert classify_release_version(version).kind == kind
+
+    assert _accepts(validate_event_tag, event_name="push", version=version) is tag_push
+    assert _accepts(validate_event_tag, event_name="release", version=version) is github_release
+    assert _accepts(validate_gitea_candidate_tag, event_name="push", version=version) is (
+        gitea_candidate
+    )
+    if pypi is None:
+        with pytest.raises(ValueError, match="Invalid PEP 440"):
+            is_public_pypi_version(version)
+    else:
+        assert is_public_pypi_version(version) is pypi
+    if docs is None:
+        with pytest.raises(ValueError, match="release documentation only supports"):
+            _release_documentation_mode(version)
+    else:
+        assert _release_documentation_mode(version) == docs
+    # Every path that authorizes a direct tag push agrees with the documentation
+    # on whether this version follows the release-candidate procedure.
+    documented_candidate = docs is not None and docs[1]
+    assert tag_push is gitea_candidate is documented_candidate
+
+
+def test_every_release_path_delegates_to_the_shared_rule(
+    monkeypatch: pytest.MonkeyPatch,
+) -> None:
+    """Sampled agreement is not enough: each path must consult the one rule."""
+    import scripts.release_policy as release_policy
+
+    calls: list[str] = []
+    real = release_policy.classify_release_version
+
+    def spy(value: str):
+        calls.append(value)
+        return real(value)
+
+    monkeypatch.setattr(release_policy, "classify_release_version", spy)
+    monkeypatch.setitem(globals(), "classify_release_version", spy)
+
+    checks = [
+        (
+            "1.0rc1",
+            lambda: validate_event_tag(event_name="push", ref_name="v1.0rc1", version="1.0rc1"),
+        ),
+        ("1.0", lambda: validate_event_tag(event_name="release", ref_name="v1.0", version="1.0")),
+        (
+            "1.0rc2",
+            lambda: validate_gitea_candidate_tag(
+                event_name="push", ref_name="v1.0rc2", version="1.0rc2"
+            ),
+        ),
+        ("1.0.post3", lambda: is_public_pypi_version("1.0.post3")),
+        ("1.0rc4", lambda: _release_documentation_mode("1.0rc4")),
+        ("1.0rc5", lambda: _approved_rc_tag(("git", "tag", "-a", "v1.0rc5"), "1.0")),
+    ]
+    for expected, check in checks:
+        calls.clear()
+        check()
+        assert calls == [expected], f"{expected} did not consult classify_release_version"
+
+
+def test_approved_rc_tag_uses_the_shared_release_rule() -> None:
+    assert _approved_rc_tag(("git", "tag", "-a", "v0.0.13rc1"), "0.0.13") == "v0.0.13rc1"
+    for tag in ("v0.0.13rc1.post1", "v0.0.13rc1.dev1", "v0.0.13a1", "v0.0.13", "vnot"):
+        assert _approved_rc_tag(("git", "tag", "-a", tag), "0.0.13") is None
+    assert _approved_rc_tag(("git", "tag", "-a", "v0.0.14rc1"), "0.0.13") is None
+    assert _approved_rc_tag(("git", "tag", "-a", "v0.0.13RC1"), "0.0.13") is None
 
 
 @pytest.mark.parametrize(
