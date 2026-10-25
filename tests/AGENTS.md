@@ -114,7 +114,7 @@ The default `pytest` invocation still means “test everything”. Marker runs a
 | `test_ssl_verify_cli.py` | TLS verification prompts and `nbx test` probe retry (`_prompt_ssl_verify_if_unset`, `_retry_probe_after_ssl_prompt`) |
 | `test_theme_registry.py` | Theme JSON loading, `#RRGGBB` format enforcement, required variable keys, alias conflicts |
 | `test_typed_sdk.py` | Versioned typed SDK bundles, request/response validation, and version selection |
-| `test_typed_generation.py` | OpenAPI typed-binding generation, query-model identity, multipart selection, and hermetic model regeneration via the locked `datamodel-codegen` extra |
+| `test_typed_generation.py` | OpenAPI typed-binding generation, query-model identity, multipart selection, and hermetic model regeneration via the locked `datamodel-codegen` extra, and the provenance guard's own input mutations: a missing, empty, truncated, trailer-less, body- or trailer-corrupted, or foreign object pack must make the guard fail, never skip or pass |
 | `test_live_netbox.py` | Read-only core API/runtime OpenAPI checks plus a `NETBOX_LIVE_TEST=1`-gated disposable NetBox 4.6.6 any-tag fixture roundtrip against ephemeral CI instances |
 | `test_tui_interaction.py` | Main TUI Pilot integration tests: navigation, `ContextBreadcrumb`, filtering, detail panel, cable trace, `SupportModal`, theme tokens for `Input`/`OptionList`/`DataTable`/`Footer`/toast internals |
 | `test_tui_screenshots.py` | Screenshot harness registration and deterministic GraphQL screenshot setup for docs generation |

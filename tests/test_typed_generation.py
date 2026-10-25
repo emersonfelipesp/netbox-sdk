@@ -5,7 +5,9 @@ import importlib.metadata
 import json
 import shutil
 import subprocess
+import sys
 import tomllib
+from collections.abc import Callable
 from pathlib import Path
 
 import pytest
@@ -131,10 +133,13 @@ def test_v46_artifact_provenance_is_current() -> None:
 
 
 def _materialize_upstream_object_fixture(tmp_path: Path) -> Path:
+    # Read the module constant at call time so the guard's own input can be
+    # replaced by the mutation test below.
+    pack = UPSTREAM_OBJECT_PACK
     repository = tmp_path / "netbox-upstream.git"
     subprocess.run(["git", "init", "--bare", "-q", str(repository)], check=True)
     pack_path = repository / "objects" / "pack" / f"pack-{UPSTREAM_OBJECT_PACK_CHECKSUM}.pack"
-    shutil.copyfile(UPSTREAM_OBJECT_PACK, pack_path)
+    shutil.copyfile(pack, pack_path)
     indexed = subprocess.run(
         ["git", "index-pack", str(pack_path)],
         check=True,
@@ -153,7 +158,11 @@ def _materialize_upstream_object_fixture(tmp_path: Path) -> Path:
 def test_every_recorded_source_digest_matches_its_upstream_blob(
     tmp_path: Path,
 ) -> None:
-    repository = _materialize_upstream_object_fixture(tmp_path)
+    _verify_recorded_source_digests(_materialize_upstream_object_fixture(tmp_path))
+
+
+def _verify_recorded_source_digests(repository: Path) -> None:
+    """Bind every recorded source digest and sidecar to its upstream release blob."""
     assert {
         release["netbox_release"]: release["release_commit"]
         for release in RELEASE_PROVENANCE.values()
@@ -187,6 +196,94 @@ def test_every_recorded_source_digest_matches_its_upstream_blob(
         assert sidecar["source_path"] == release["source_path"]
         assert sidecar["source_blob_sha"] == blob_id
         assert sidecar["source_sha256"] == blob_digest
+
+
+def _missing_pack(source: bytes, path: Path) -> None:
+    return None
+
+
+def _empty_pack(source: bytes, path: Path) -> None:
+    path.write_bytes(b"")
+
+
+def _truncated_pack(source: bytes, path: Path) -> None:
+    path.write_bytes(source[: len(source) // 2])
+
+
+def _pack_without_trailer(source: bytes, path: Path) -> None:
+    path.write_bytes(source[:-20])
+
+
+def _corrupt_body_pack(source: bytes, path: Path) -> None:
+    corrupted = bytearray(source)
+    corrupted[len(corrupted) // 2] ^= 0xFF
+    path.write_bytes(bytes(corrupted))
+
+
+def _corrupt_trailer_pack(source: bytes, path: Path) -> None:
+    corrupted = bytearray(source)
+    corrupted[-1] ^= 0xFF
+    path.write_bytes(bytes(corrupted))
+
+
+def _foreign_valid_pack(source: bytes, path: Path) -> None:
+    """A well-formed pack that does not hold the recorded upstream objects."""
+    repository = path.parent / "foreign"
+    subprocess.run(["git", "init", "-q", str(repository)], check=True)
+    blob = subprocess.run(
+        ["git", "-C", str(repository), "hash-object", "-w", "--stdin"],
+        input=b"not the upstream release source\n",
+        check=True,
+        capture_output=True,
+    ).stdout
+    path.write_bytes(
+        subprocess.run(
+            ["git", "-C", str(repository), "pack-objects", "--stdout", "-q"],
+            input=blob,
+            check=True,
+            capture_output=True,
+        ).stdout
+    )
+
+
+@pytest.mark.parametrize(
+    "mutate",
+    [
+        _missing_pack,
+        _empty_pack,
+        _truncated_pack,
+        _pack_without_trailer,
+        _corrupt_body_pack,
+        _corrupt_trailer_pack,
+        _foreign_valid_pack,
+    ],
+    ids=lambda mutate: mutate.__name__.strip("_"),
+)
+def test_provenance_guard_fails_when_the_object_pack_is_unusable(
+    tmp_path: Path,
+    monkeypatch: pytest.MonkeyPatch,
+    mutate: Callable[[bytes, Path], None],
+) -> None:
+    """The guard must go red, never skip or pass, when it cannot read its pack.
+
+    The mutated pack is built before the expected-failure handler, and the
+    real pytest guard entry point is invoked with it, so a skip or an early
+    return added anywhere in the guard turns this test red.
+    """
+    mutated = tmp_path / "mutated" / UPSTREAM_OBJECT_PACK.name
+    mutated.parent.mkdir()
+    mutate(UPSTREAM_OBJECT_PACK.read_bytes(), mutated)
+    upstream = tmp_path / "upstream"
+    upstream.mkdir()
+    monkeypatch.setattr(sys.modules[__name__], "UPSTREAM_OBJECT_PACK", mutated)
+
+    try:
+        test_every_recorded_source_digest_matches_its_upstream_blob(upstream)
+    except pytest.skip.Exception:
+        pytest.fail("the provenance guard skipped instead of failing on an unusable pack")
+    except (AssertionError, OSError, subprocess.CalledProcessError, RuntimeError):
+        return
+    pytest.fail("the provenance guard passed against an unusable object pack")
 
 
 def test_v46_typed_regeneration_matches_committed_artifact(tmp_path) -> None:
