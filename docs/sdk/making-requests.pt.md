@@ -483,6 +483,17 @@ version = await client.get_version()
 spec = await client.openapi()
 ```
 
+`get_version()` devolve a linha de versão da API (por exemplo, `4.7` para o
+NetBox `4.7.0`). Ele lê o cabeçalho `API-Version` da raiz sem depender de
+maiúsculas ou minúsculas. A verificação da raiz é limitada, não segue
+redirecionamentos e não usa um cabeçalho de versão de uma resposta de
+redirecionamento. Se o valor estiver ausente ou inválido, ele lê o endpoint
+fixo `/api/status/` com outra requisição limitada e sem redirecionamento
+e valida o campo `netbox-version`. Ele gera um erro se nenhuma das respostas
+estabelecer uma versão. `probe_connection()` continua a fazer apenas uma
+requisição à raiz; por isso, seu campo `version` pode estar vazio mesmo quando
+`get_version()` consegue determinar a linha de versão.
+
 Provisionamento de token também está disponível:
 
 ```python

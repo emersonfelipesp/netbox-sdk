@@ -133,6 +133,11 @@ Campos de `ConnectionProbe`:
 | `version` | `str` | Valor do cabeçalho de resposta `API-Version` |
 | `error` | `str \| None` | Erro legível, ou `None` se `ok` é `True` |
 
+A resposta da raiz pode omitir `API-Version`, deixando `probe.version` vazio
+mesmo quando `probe.ok` é verdadeiro. Use `get_version()` quando a linha de
+versão da API for necessária; ele valida a resposta limitada de
+`/api/status/` e gera um erro se não houver uma versão válida.
+
 Nota: 403 conta como `ok=True` porque significa URL válida — apenas o token está errado.
 
 ---

@@ -138,6 +138,11 @@ print(f"NetBox API version: {probe.version}")
 | `version` | `str` | Value of the `API-Version` response header |
 | `error` | `str \| None` | Human-readable error, or `None` if `ok` is `True` |
 
+The root response can omit `API-Version`, leaving `probe.version` empty while
+`probe.ok` is true. Use `get_version()` when the API release line is required;
+it validates a bounded `/api/status/` fallback and raises if no valid version
+is available.
+
 Note: 403 counts as `ok=True` because it means the URL is valid — only the token is wrong.
 
 ---

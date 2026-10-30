@@ -55,10 +55,21 @@ if TYPE_CHECKING:
 logger = logging.getLogger(__name__)
 
 _ENCODED_PATH_SEPARATOR_RE = re.compile(r"%(?:2f|5c)", re.IGNORECASE)
+_API_VERSION_RE = re.compile(r"^([0-9]+)\.([0-9]+)(?:\.[0-9]+(?:[-+][A-Za-z0-9.-]+)?)?$")
 
 JSONScalar: TypeAlias = str | int | float | bool | None
 JSONValue: TypeAlias = JSONScalar | list["JSONValue"] | dict[str, "JSONValue"]
 FileLike: TypeAlias = IO[bytes] | IO[str]
+
+
+def _api_release_line(raw: object) -> str | None:
+    """Return a documented major.minor API version from a bounded server value."""
+    if not isinstance(raw, str) or len(raw) > 64:
+        return None
+    match = _API_VERSION_RE.fullmatch(raw.strip())
+    if match is None:
+        return None
+    return f"{match.group(1)}.{match.group(2)}"
 
 
 class _BoundedBinaryReader(io.BufferedReader):
@@ -1536,12 +1547,17 @@ class NetBoxApiClient:
     async def probe_connection(self) -> ConnectionProbe:
         headers = {"Content-Type": "application/json"}
         try:
-            response = await self.request("GET", "/", headers=headers)
+            response = await self.request_bounded(
+                "GET", "/", headers=headers, max_response_bytes=1_048_576
+            )
         except Exception as exc:  # noqa: BLE001
             logger.warning("connection probe failed: %s", exc)
             return ConnectionProbe(status=0, version="", ok=False, error=str(exc))
 
-        version = response.headers.get("API-Version", "")
+        version = next(
+            (value for name, value in response.headers.items() if name.lower() == "api-version"),
+            "",
+        )
         if response.status < 400 or response.status == 403:
             return ConnectionProbe(status=response.status, version=version, ok=True)
 
@@ -1553,11 +1569,26 @@ class NetBoxApiClient:
         )
 
     async def get_version(self) -> str:
-        """Gets the API version of NetBox via GET base URL and API-Version response header."""
+        """Get the API release line from the root header or a valid status document."""
         probe = await self.probe_connection()
-        if probe.ok:
-            return probe.version
-        raise RequestError(ApiResponse(status=probe.status, text=probe.error or "", headers={}))
+        if not probe.ok:
+            raise RequestError(ApiResponse(status=probe.status, text=probe.error or "", headers={}))
+        version = _api_release_line(probe.version)
+        if version is not None and (200 <= probe.status < 300 or probe.status == 403):
+            return version
+
+        response = await self.request_bounded("GET", "/api/status/", max_response_bytes=1_048_576)
+        if not 200 <= response.status < 300:
+            raise RequestError(response)
+        try:
+            payload = response.json()
+        except (TypeError, ValueError) as exc:
+            raise ValueError("NetBox status is not a valid version document") from exc
+        reported = payload.get("netbox-version") if isinstance(payload, dict) else None
+        version = _api_release_line(reported)
+        if version is None:
+            raise ValueError("NetBox status does not report a valid API version")
+        return version
 
     async def status(self) -> dict[str, JSONValue]:
         response = await self.request("GET", "/api/status/")

@@ -321,7 +321,8 @@ async def test_client_post_bypasses_cache(monkeypatch, tmp_path) -> None:
 
 
 @pytest.mark.asyncio
-async def test_client_probe_connection_ok(monkeypatch, tmp_path) -> None:
+@pytest.mark.parametrize("header_name", ["API-Version", "Api-Version", "api-version"])
+async def test_client_probe_connection_ok(monkeypatch, tmp_path, header_name: str) -> None:
     monkeypatch.setenv("XDG_CONFIG_HOME", str(tmp_path))
     _install_fake_aiohttp(monkeypatch)
     client = _fake_client()
@@ -330,7 +331,7 @@ async def test_client_probe_connection_ok(monkeypatch, tmp_path) -> None:
         return ApiResponse(
             status=200,
             text="{}",
-            headers={"API-Version": "4.2"},
+            headers={header_name: "4.2"},
         )
 
     monkeypatch.setattr(NetBoxApiClient, "_request_once", _fake_request_once)
@@ -342,6 +343,7 @@ async def test_client_probe_connection_ok(monkeypatch, tmp_path) -> None:
     assert probe.status == 200
     assert probe.version == "4.2"
     assert probe.error is None
+    assert await client.get_version() == "4.2"
 
 
 @pytest.mark.asyncio
@@ -381,18 +383,112 @@ async def test_client_probe_connection_network_error(monkeypatch, tmp_path) -> N
 
 
 @pytest.mark.asyncio
-async def test_client_get_version_ok(monkeypatch, tmp_path) -> None:
+@pytest.mark.parametrize(
+    ("reported", "expected"),
+    [("3.7", "3.7"), ("4.7.0", "4.7")],
+)
+async def test_client_get_version_ok(monkeypatch, tmp_path, reported: str, expected: str) -> None:
     monkeypatch.setenv("XDG_CONFIG_HOME", str(tmp_path))
     _install_fake_aiohttp(monkeypatch)
     client = _fake_client()
 
     async def _fake_request_once(self, session, **kwargs):
-        return ApiResponse(status=200, text="{}", headers={"API-Version": "3.7"})
+        return ApiResponse(status=200, text="{}", headers={"API-Version": reported})
 
     monkeypatch.setattr(NetBoxApiClient, "_request_once", _fake_request_once)
 
     version = await client.get_version()
-    assert version == "3.7"
+    assert version == expected
+
+
+@pytest.mark.asyncio
+@pytest.mark.parametrize("root_headers", [{}, {"Api-Version": "not a version"}])
+async def test_client_get_version_uses_bounded_status_when_root_version_is_unusable(
+    monkeypatch, tmp_path, root_headers: dict[str, str]
+) -> None:
+    monkeypatch.setenv("XDG_CONFIG_HOME", str(tmp_path))
+    _install_fake_aiohttp(monkeypatch)
+    client = _fake_client()
+    calls: list[tuple[str, bool, int | None]] = []
+
+    async def _fake_request_once(self, session, **kwargs):
+        path = kwargs["path"]
+        calls.append((path, kwargs.get("allow_redirects", True), kwargs.get("max_response_bytes")))
+        if path == "/":
+            return ApiResponse(status=200, text="{}", headers=root_headers)
+        assert path == "/api/status/"
+        return ApiResponse(
+            status=200,
+            text='{"netbox-version":"4.7.0"}',
+            headers={},
+        )
+
+    monkeypatch.setattr(NetBoxApiClient, "_request_once", _fake_request_once)
+
+    assert await client.get_version() == "4.7"
+    assert len(calls) == 2
+    assert calls[0] == ("/", False, 1_048_576)
+    assert calls[1] == ("/api/status/", False, 1_048_576)
+
+
+@pytest.mark.asyncio
+async def test_client_get_version_does_not_follow_root_redirect(monkeypatch, tmp_path) -> None:
+    monkeypatch.setenv("XDG_CONFIG_HOME", str(tmp_path))
+    _install_fake_aiohttp(monkeypatch)
+    client = _fake_client()
+    calls: list[str] = []
+
+    async def _fake_request_once(self, session, **kwargs):
+        calls.append(kwargs["path"])
+        assert kwargs["allow_redirects"] is False
+        if kwargs["path"] == "/":
+            return ApiResponse(
+                status=302,
+                text="",
+                headers={
+                    "Location": "https://unexpected.example/api/",
+                    "API-Version": "9.9",
+                },
+            )
+        assert kwargs["path"] == "/api/status/"
+        return ApiResponse(status=200, text='{"netbox-version":"4.7.0"}', headers={})
+
+    monkeypatch.setattr(NetBoxApiClient, "_request_once", _fake_request_once)
+
+    assert await client.get_version() == "4.7"
+    assert calls == ["/", "/api/status/"]
+
+
+@pytest.mark.asyncio
+@pytest.mark.parametrize(
+    ("status_code", "status_body", "error_type"),
+    [
+        (302, '{"netbox-version":"4.7.0"}', RequestError),
+        (404, '{"detail":"Not found"}', RequestError),
+        (200, "<html>login</html>", ValueError),
+        (200, '{"netbox-version":"4.x"}', ValueError),
+        (200, '{"netbox-version":"4.7<script>"}', ValueError),
+        (200, '{"detail":"not NetBox"}', ValueError),
+    ],
+)
+async def test_client_get_version_rejects_invalid_status_fallback(
+    monkeypatch, tmp_path, status_code: int, status_body: str, error_type: type[Exception]
+) -> None:
+    monkeypatch.setenv("XDG_CONFIG_HOME", str(tmp_path))
+    _install_fake_aiohttp(monkeypatch)
+    client = _fake_client()
+
+    async def _fake_request_once(self, session, **kwargs):
+        if kwargs["path"] == "/":
+            return ApiResponse(status=200, text="{}", headers={})
+        assert kwargs["path"] == "/api/status/"
+        assert kwargs["allow_redirects"] is False
+        return ApiResponse(status=status_code, text=status_body, headers={})
+
+    monkeypatch.setattr(NetBoxApiClient, "_request_once", _fake_request_once)
+
+    with pytest.raises(error_type):
+        await client.get_version()
 
 
 @pytest.mark.asyncio

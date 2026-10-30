@@ -4,7 +4,7 @@ from __future__ import annotations
 
 import pytest
 
-from netbox_sdk import ApiResponse, api, build_schema_index
+from netbox_sdk import ApiResponse, Config, NetBoxApiClient, api, build_schema_index
 from tests.conftest import OPENAPI_PATH
 
 pytestmark = pytest.mark.suite_sdk
@@ -147,6 +147,48 @@ async def test_auto_mode_resolves_to_offset_for_old_netbox() -> None:
     assert pks == [9]
     # Offset mode does not seed start; only the explicit limit.
     assert client.calls[0]["query"] == {"limit": "10"}
+
+
+@pytest.mark.asyncio
+async def test_auto_mode_uses_cursor_when_47_root_header_is_missing(
+    monkeypatch: pytest.MonkeyPatch, tmp_path
+) -> None:
+    monkeypatch.setenv("XDG_CONFIG_HOME", str(tmp_path))
+    client = NetBoxApiClient(
+        Config(base_url="https://netbox.example.com", token_version="v1", token_secret="testtoken")
+    )
+    calls: list[tuple[str, str, object]] = []
+
+    async def request(method: str, path: str, **kwargs) -> ApiResponse:
+        calls.append((method, path, kwargs.get("query")))
+        assert path == "/api/dcim/devices/"
+        return _devices_response([_device(1)])
+
+    async def request_bounded(
+        method: str, path: str, *, max_response_bytes: int, **kwargs
+    ) -> ApiResponse:
+        calls.append((method, path, max_response_bytes))
+        if path == "/":
+            return ApiResponse(status=200, text="{}", headers={})
+        assert path == "/api/status/"
+        return ApiResponse(status=200, text='{"netbox-version":"4.7.0"}', headers={})
+
+    monkeypatch.setattr(client, "request", request)
+    monkeypatch.setattr(client, "request_bounded", request_bounded)
+    nb = api(
+        "https://netbox.example.com",
+        client=client,
+        schema=build_schema_index(OPENAPI_PATH),
+    )
+
+    pks = [device.id async for device in nb.dcim.devices.all(limit=2)]
+
+    assert pks == [1]
+    assert calls == [
+        ("GET", "/", 1_048_576),
+        ("GET", "/api/status/", 1_048_576),
+        ("GET", "/api/dcim/devices/", {"start": "0", "limit": "2"}),
+    ]
 
 
 @pytest.mark.asyncio

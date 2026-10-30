@@ -483,6 +483,16 @@ version = await client.get_version()
 spec = await client.openapi()
 ```
 
+`get_version()` returns the API release line (for example, `4.7` for NetBox
+`4.7.0`). It reads the root `API-Version` header without depending on header
+case. The root probe is bounded, does not follow redirects, and does not use a
+version header on a redirect response. If that value is
+missing or invalid, it reads the fixed `/api/status/` endpoint with another
+bounded, non-redirecting request and validates its
+`netbox-version`. It raises an error if neither response establishes a version.
+`probe_connection()` remains a single root request, so its `version` may be empty
+even when `get_version()` can resolve the release line.
+
 Token provisioning is also available:
 
 ```python
