@@ -4,6 +4,7 @@ from __future__ import annotations
 
 import argparse
 import os
+import re
 import subprocess
 import sys
 import tomllib
@@ -29,6 +30,12 @@ RELEASE_KIND_FINAL = "final"
 RELEASE_KIND_POST = "post"
 RELEASE_KIND_CANDIDATE = "candidate"
 PUBLIC_RELEASE_KINDS = frozenset({RELEASE_KIND_FINAL, RELEASE_KIND_POST})
+GITEA_RELEASE_VERSION_RE = re.compile(
+    r"(?:0|[1-9][0-9]*)\."
+    r"(?:0|[1-9][0-9]*)\."
+    r"(?:0|[1-9][0-9]*)"
+    r"(?:rc(?:0|[1-9][0-9]*)|\.post(?:0|[1-9][0-9]*))?"
+)
 
 
 class InvalidReleaseVersionError(ValueError):
@@ -215,14 +222,23 @@ def validate_event_tag(*, event_name: str, ref_name: str, version: str) -> None:
         )
 
 
-def validate_gitea_candidate_tag(*, event_name: str, ref_name: str, version: str) -> None:
-    """Authorize an exact release-candidate tag for the private package registry."""
+def validate_gitea_release_tag(*, event_name: str, ref_name: str, version: str) -> ReleaseVersion:
+    """Authorize an exact candidate, final, or post tag for the private registry."""
     if event_name != "push":
         raise RuntimeError(f"Unsupported Gitea release workflow event: {event_name!r}")
     if ref_name != f"v{version}":
         raise RuntimeError(f"Tag/version mismatch: tag={ref_name!r}, version={version!r}")
-    if _release_kind_or_none(version) != RELEASE_KIND_CANDIDATE:
-        raise RuntimeError("The private registry tag workflow accepts only public RC versions")
+    try:
+        release = classify_release_version(version)
+    except ValueError as exc:
+        raise RuntimeError(
+            "The private registry accepts only canonical X.Y.ZrcN, X.Y.Z, or X.Y.Z.postN versions"
+        ) from exc
+    if GITEA_RELEASE_VERSION_RE.fullmatch(version) is None:
+        raise RuntimeError(
+            "The private registry accepts only canonical X.Y.ZrcN, X.Y.Z, or X.Y.Z.postN versions"
+        )
+    return release
 
 
 def validate_exact_canonical_source(

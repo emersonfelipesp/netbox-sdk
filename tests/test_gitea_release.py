@@ -47,6 +47,7 @@ from scripts.gitea_release import (
     reconcile_publication,
     seal_transfer,
     validate_archive_source_binding,
+    validate_release_policy,
     validate_release_tag_protection,
     validate_seal,
     validate_transfer,
@@ -59,7 +60,7 @@ from scripts.release_policy import (
     is_public_pypi_version,
     validate_event_tag,
     validate_exact_canonical_source,
-    validate_gitea_candidate_tag,
+    validate_gitea_release_tag,
     validated_commit_epoch,
 )
 
@@ -71,6 +72,11 @@ SOURCE_SHA = "a" * 40
 SOURCE_EPOCH = 1700000000
 WHEEL = "netbox_sdk-0.0.11-py3-none-any.whl"
 SDIST = "netbox_sdk-0.0.11.tar.gz"
+PRIVATE_RELEASE_TAG_PATTERNS = [
+    "v[0-9]+.[0-9]+.[0-9]+rc[0-9]+",
+    "v[0-9]+.[0-9]+.[0-9]+",
+    "v[0-9]+.[0-9]+.[0-9]+.post[0-9]+",
+]
 
 
 def _git(repo: Path, *args: str) -> str:
@@ -955,7 +961,7 @@ def test_token_command_uses_only_small_seal_validation_and_registry_operations(
         assert callable(callback)
         callback()
         validations.append(True)
-        return "already exact"
+        return "published exact"
 
     monkeypatch.setattr("scripts.gitea_release.BoundedHttpClient", FakeClient)
     monkeypatch.setattr("scripts.gitea_release.GiteaRegistry", FakeRegistry)
@@ -1060,18 +1066,25 @@ def _state(*, exists: bool = True, repository: str | None = None) -> RemoteState
     return RemoteState(exists, repository, _manifest().artifacts if exists else ())
 
 
-def test_existing_exact_associated_state_is_idempotent() -> None:
-    registry = _Registry(
-        [_state(repository=registry_name) for registry_name in ["emersonfelipesp/netbox-sdk"]] * 2
+@pytest.mark.parametrize("version", ["0.0.11rc1", "0.0.11", "0.0.11.post1"])
+def test_existing_version_fails_closed_without_upload(version: str) -> None:
+    manifest = _manifest()
+    manifest = TransferManifest(
+        manifest.package,
+        version,
+        manifest.source_sha,
+        manifest.artifacts,
+        manifest.source_epoch,
     )
+    registry = _Registry([_state(repository="emersonfelipesp/netbox-sdk")])
     uploads: list[bool] = []
-    result = reconcile_publication(
-        manifest=_manifest(),
-        registry=registry,
-        upload=lambda: uploads.append(True),
-        revalidate_seal=lambda: None,
-    )
-    assert result == "already exact"
+    with pytest.raises(ReleaseError, match="already exists"):
+        reconcile_publication(
+            manifest=manifest,
+            registry=registry,
+            upload=lambda: uploads.append(True),
+            revalidate_seal=lambda: None,
+        )
     assert uploads == []
     assert registry.link_calls == 0
 
@@ -1179,6 +1192,7 @@ def test_absent_upload_recovers_only_to_exact_state_and_revalidates(
 def test_ambiguous_association_post_recovers_with_get_first_exact_state() -> None:
     registry = _Registry(
         [
+            _state(exists=False),
             _state(),
             _state(repository="emersonfelipesp/netbox-sdk"),
             _state(repository="emersonfelipesp/netbox-sdk"),
@@ -1189,10 +1203,10 @@ def test_ambiguous_association_post_recovers_with_get_first_exact_state() -> Non
         reconcile_publication(
             manifest=_manifest(),
             registry=registry,
-            upload=lambda: pytest.fail("must not upload"),
+            upload=lambda: None,
             revalidate_seal=lambda: None,
         )
-        == "already exact"
+        == "published exact"
     )
 
 
@@ -1298,39 +1312,148 @@ def test_http_client_refuses_redirects_and_oversized_bodies(response: _Response)
 def test_gitea_tag_policy_and_validated_action_output(
     tmp_path: Path, monkeypatch: pytest.MonkeyPatch
 ) -> None:
-    # The private-registry candidate path is RC-only by contract, so this
-    # exercises an explicit release candidate rather than the project version --
-    # which is a final release whenever the repository sits between candidates.
-    candidate = "0.0.11rc4"
-    validate_gitea_candidate_tag(event_name="push", ref_name=f"v{candidate}", version=candidate)
-    for invalid in (
-        "v0.0.11rc1",  # a different candidate than the version being published
-        candidate,  # missing the mandatory "v" prefix
-        f"v{VERSION}",  # a final release is never a valid candidate tag
-    ):
+    version = "0.0.11rc4"
+    release = validate_gitea_release_tag(event_name="push", ref_name=f"v{version}", version=version)
+    assert release.kind == "candidate"
+    for invalid in ("v0.0.11rc1", version, f"v{VERSION}"):
         with pytest.raises(RuntimeError):
-            validate_gitea_candidate_tag(event_name="push", ref_name=invalid, version=candidate)
+            validate_gitea_release_tag(event_name="push", ref_name=invalid, version=version)
     with pytest.raises(RuntimeError, match="Unsupported"):
-        validate_gitea_candidate_tag(
-            event_name="workflow_dispatch", ref_name=f"v{candidate}", version=candidate
+        validate_gitea_release_tag(
+            event_name="workflow_dispatch", ref_name=f"v{version}", version=version
         )
     output = tmp_path / "output"
     monkeypatch.setenv("GITHUB_OUTPUT", str(output))
-    # `_main_validate_tag` reads the real project version, so the correct
-    # expectation depends on which kind of version the repository currently
-    # carries. Asserting only the candidate case would make this test fail every
-    # time a final release is cut, for a reason that is not a defect.
     project_version = tomllib.loads(Path("pyproject.toml").read_text(encoding="utf-8"))["project"][
         "version"
     ]
-    if is_public_pypi_version(project_version):
-        with pytest.raises(RuntimeError, match="only public RC versions"):
-            _main_validate_tag(SimpleNamespace(event_name="push", tag=f"v{project_version}"))
-    else:
-        assert (
-            _main_validate_tag(SimpleNamespace(event_name="push", tag=f"v{project_version}")) == 0
+    expected_kind = classify_release_version(project_version).kind
+    assert _main_validate_tag(SimpleNamespace(event_name="push", tag=f"v{project_version}")) == 0
+    assert output.read_text() == f"release_kind={expected_kind}\ntag=v{project_version}\n"
+
+
+@pytest.mark.parametrize(
+    ("version", "kind"),
+    [
+        ("0.0.0rc0", "candidate"),
+        ("1.2.3rc12", "candidate"),
+        ("0.0.0", "final"),
+        ("1.2.3", "final"),
+        ("0.0.0.post0", "post"),
+        ("1.2.3.post12", "post"),
+    ],
+)
+def test_gitea_release_tag_classifies_exact_supported_shapes(version: str, kind: str) -> None:
+    release = validate_gitea_release_tag(
+        event_name="push",
+        ref_name=f"v{version}",
+        version=version,
+    )
+    assert release.kind == kind
+
+
+@pytest.mark.parametrize(
+    "version",
+    [
+        "01.2.3",
+        "1.02.3",
+        "1.2.03",
+        "1.2.3rc01",
+        "1.2.3.post01",
+        "1.2",
+        "1.2.3.4",
+        "1!1.2.3",
+        "1.2.3a1",
+        "1.2.3b1",
+        "1.2.3.dev1",
+        "1.2.3+local",
+        "1.2.3rc1.post1",
+    ],
+)
+def test_gitea_release_tag_rejects_versions_outside_three_exact_shapes(version: str) -> None:
+    with pytest.raises(RuntimeError, match="canonical X.Y.Z"):
+        validate_gitea_release_tag(
+            event_name="push",
+            ref_name=f"v{version}",
+            version=version,
         )
-        assert output.read_text() == f"tag=v{project_version}\n"
+
+
+def _private_policy_repository(tmp_path: Path, version: str) -> tuple[Path, str, str, str]:
+    repo = tmp_path / "policy-repo"
+    repo.mkdir()
+    _git(repo, "init", "-b", "main")
+    _git(repo, "config", "user.name", "Release Test")
+    _git(repo, "config", "user.email", "release@example.invalid")
+    (repo / "pyproject.toml").write_text(
+        f'[project]\nname = "netbox-sdk"\nversion = "{version}"\n',
+        encoding="utf-8",
+    )
+    release_commit = _commit(repo)
+    release_tag = f"v{version}"
+    _git(repo, "tag", "-a", release_tag, "-m", f"Release {release_tag}")
+    _git(repo, "tag", "-a", "v0.0.10", "-m", "Immutable release")
+    immutable_object = _git(repo, "rev-parse", "v0.0.10")
+    immutable_commit = _git(repo, "rev-parse", "v0.0.10^{commit}")
+    return repo, release_commit, immutable_object, immutable_commit
+
+
+@pytest.mark.parametrize("version", ["1.2.3", "1.2.3.post1"])
+def test_final_and_post_policy_requires_annotated_tag_at_exact_main(
+    tmp_path: Path,
+    version: str,
+) -> None:
+    repo, release_commit, immutable_object, immutable_commit = _private_policy_repository(
+        tmp_path, version
+    )
+    arguments = {
+        "event_name": "push",
+        "tag": f"v{version}",
+        "tag_ref": f"v{version}",
+        "canonical_main_ref": "main",
+        "immutable_tag_ref": "v0.0.10",
+        "immutable_tag_object": immutable_object,
+        "immutable_tag_commit": immutable_commit,
+        "repo": repo,
+    }
+    package, actual_version, source_sha, _source_epoch = validate_release_policy(**arguments)
+    assert (package, actual_version, source_sha) == ("netbox-sdk", version, release_commit)
+
+    # A tag on an older main commit that still declares the same version must not
+    # publish a stale tree once canonical main has advanced.
+    (repo / "after-release").write_text("reviewed main advance\n", encoding="utf-8")
+    _commit(repo)
+    with pytest.raises(RuntimeError, match="must equal the explicitly fetched canonical main"):
+        validate_release_policy(**arguments)
+
+
+def test_final_policy_rejects_lightweight_tag_and_commit_off_main(tmp_path: Path) -> None:
+    repo, base, immutable_object, immutable_commit = _private_policy_repository(tmp_path, "1.2.3")
+    _git(repo, "tag", "-d", "v1.2.3")
+    _git(repo, "tag", "v1.2.3")
+    arguments = {
+        "event_name": "push",
+        "tag": "v1.2.3",
+        "tag_ref": "v1.2.3",
+        "canonical_main_ref": "main",
+        "immutable_tag_ref": "v0.0.10",
+        "immutable_tag_object": immutable_object,
+        "immutable_tag_commit": immutable_commit,
+        "repo": repo,
+    }
+    with pytest.raises(ReleaseError, match="annotated tag"):
+        validate_release_policy(**arguments)
+
+    _git(repo, "tag", "-d", "v1.2.3")
+    (repo / "main-only").write_text("main\n", encoding="utf-8")
+    _commit(repo)
+    _git(repo, "checkout", "-b", "off-main", base)
+    (repo / "off-main").write_text("topic\n", encoding="utf-8")
+    _commit(repo)
+    _git(repo, "tag", "-a", "v1.2.3", "-m", "Off-main release")
+    _git(repo, "checkout", "main")
+    with pytest.raises(RuntimeError, match="Git validation failed"):
+        validate_release_policy(**arguments)
 
 
 def _tag_protection_evidence() -> list[dict[str, object]]:
@@ -1466,7 +1589,9 @@ def _publish_server_urls(run: str) -> list[str]:
 def _assert_workflow_required_text(text: str) -> None:
     """Validate required text without weakening the contract."""
     required = (
-        '      - "v*rc*"',
+        '      - "v[0-9]+.[0-9]+.[0-9]+rc[0-9]+"',
+        '      - "v[0-9]+.[0-9]+.[0-9]+"',
+        '      - "v[0-9]+.[0-9]+.[0-9]+.post[0-9]+"',
         "group: private-package-${{ github.repository }}-netbox-sdk-${{ github.ref }}",
         "runs-on: ci-untrusted-python312",
         "contents: read",
@@ -1586,9 +1711,11 @@ def _assert_workflow_artifact_action_pins(text: str) -> None:
 def _assert_workflow_job_graph(text: str) -> None:
     """Validate job graph without weakening the contract."""
     parsed = yaml.load(text, Loader=yaml.BaseLoader)
-    assert parsed["on"] == {"push": {"tags": ["v*rc*"]}}
+    assert parsed["on"] == {"push": {"tags": PRIVATE_RELEASE_TAG_PATTERNS}}
     jobs = parsed["jobs"]
     assert set(jobs) == {"build-candidate", "verify-and-seal", "publish-candidate"}
+    assert all("if" not in job for job in jobs.values())
+    assert all("if" not in step for job in jobs.values() for step in job["steps"])
     assert jobs["build-candidate"]["permissions"] == {"contents": "read"}
     assert jobs["verify-and-seal"]["needs"] == "build-candidate"
     assert jobs["verify-and-seal"]["permissions"] == {"contents": "read"}
@@ -1725,6 +1852,10 @@ def test_private_registry_workflow_security_contract_and_mutations() -> None:
     _assert_workflow_policy(workflow)
     mutations = (
         ("  push:\n", "  workflow_dispatch:\n"),
+        (
+            '      - "v[0-9]+.[0-9]+.[0-9]+"',
+            '      - "v*"',
+        ),
         ("packages: read", "packages: write"),
         ("runs-on: ci-untrusted-python312", "runs-on: mirror-host"),
         (
@@ -2363,15 +2494,15 @@ def test_release_documentation_mode_rejects_unpublishable_versions(version: str)
 # deliberately not derived from classify_release_version(). Columns: the
 # shared classification ("invalid" and "unpublishable" name the exception),
 # the GitHub tag-push verdict, the GitHub Release verdict, the private-registry
-# candidate verdict, PyPI routing, and the documented release procedure.
+# tag verdict, PyPI routing, and the documented release procedure.
 RELEASE_VERDICTS = [
-    ("0.0.13", "final", False, True, False, True, ("0.0.13", False)),
+    ("0.0.13", "final", False, True, True, True, ("0.0.13", False)),
     ("1.0", "final", False, True, False, True, ("1.0", False)),
     ("1!0.0.13", "final", False, True, False, True, ("1!0.0.13", False)),
-    ("0.0.13.post1", "post", False, True, False, True, ("0.0.13.post1", False)),
+    ("0.0.13.post1", "post", False, True, True, True, ("0.0.13.post1", False)),
     ("2!1.0.post2", "post", False, True, False, True, ("2!1.0.post2", False)),
     ("0.0.13rc1", "candidate", True, False, True, False, ("0.0.13", True)),
-    ("1!0.0.13rc2", "candidate", True, False, True, False, ("1!0.0.13", True)),
+    ("1!0.0.13rc2", "candidate", True, False, False, False, ("1!0.0.13", True)),
     ("0.0.13rc1.post1", "unpublishable", False, False, False, False, None),
     ("0.0.13rc1.dev1", "unpublishable", False, False, False, False, None),
     ("0.0.13rc1+local", "unpublishable", False, False, False, False, None),
@@ -2400,7 +2531,7 @@ def _accepts(validator: Callable[..., None], *, event_name: str, version: str) -
 
 
 @pytest.mark.parametrize(
-    ("version", "kind", "tag_push", "github_release", "gitea_candidate", "pypi", "docs"),
+    ("version", "kind", "tag_push", "github_release", "gitea_release", "pypi", "docs"),
     [pytest.param(*row, id=row[0]) for row in RELEASE_VERDICTS],
 )
 def test_release_paths_share_one_version_rule(
@@ -2408,7 +2539,7 @@ def test_release_paths_share_one_version_rule(
     kind: str,
     tag_push: bool,
     github_release: bool,
-    gitea_candidate: bool,
+    gitea_release: bool,
     pypi: bool | None,
     docs: tuple[str, bool] | None,
 ) -> None:
@@ -2423,9 +2554,7 @@ def test_release_paths_share_one_version_rule(
 
     assert _accepts(validate_event_tag, event_name="push", version=version) is tag_push
     assert _accepts(validate_event_tag, event_name="release", version=version) is github_release
-    assert _accepts(validate_gitea_candidate_tag, event_name="push", version=version) is (
-        gitea_candidate
-    )
+    assert _accepts(validate_gitea_release_tag, event_name="push", version=version) is gitea_release
     if pypi is None:
         with pytest.raises(ValueError, match="Invalid PEP 440"):
             is_public_pypi_version(version)
@@ -2436,10 +2565,9 @@ def test_release_paths_share_one_version_rule(
             _release_documentation_mode(version)
     else:
         assert _release_documentation_mode(version) == docs
-    # Every path that authorizes a direct tag push agrees with the documentation
-    # on whether this version follows the release-candidate procedure.
+    # The public direct-tag path agrees with the documented candidate procedure.
     documented_candidate = docs is not None and docs[1]
-    assert tag_push is gitea_candidate is documented_candidate
+    assert tag_push is documented_candidate
 
 
 def test_every_release_path_delegates_to_the_shared_rule(
@@ -2465,9 +2593,9 @@ def test_every_release_path_delegates_to_the_shared_rule(
         ),
         ("1.0", lambda: validate_event_tag(event_name="release", ref_name="v1.0", version="1.0")),
         (
-            "1.0rc2",
-            lambda: validate_gitea_candidate_tag(
-                event_name="push", ref_name="v1.0rc2", version="1.0rc2"
+            "1.0.0rc2",
+            lambda: validate_gitea_release_tag(
+                event_name="push", ref_name="v1.0.0rc2", version="1.0.0rc2"
             ),
         ),
         ("1.0.post3", lambda: is_public_pypi_version("1.0.post3")),

@@ -5,8 +5,8 @@ one source distribution, and a manifest binding their names, sizes, SHA-256
 digests, project version, and canonical source commit.  The publisher validates
 that set without importing or executing package code, compares it with the
 registry, and publishes only from an entirely absent state.  An already exact
-state is success; partial, extra, mismatched, or wrongly associated states fail
-closed.
+state is an immutable-version collision; partial, extra, mismatched, or wrongly
+associated states also fail closed.
 """
 
 from __future__ import annotations
@@ -46,7 +46,7 @@ from scripts.release_policy import (
     ROOT,
     release_context,
     validate_exact_canonical_source,
-    validate_gitea_candidate_tag,
+    validate_gitea_release_tag,
     validate_immutable_tag,
     validated_commit_epoch,
 )
@@ -1763,29 +1763,28 @@ def reconcile_publication(
     upload: Callable[[], None],
     revalidate_seal: Callable[[], None],
 ) -> str:
-    """Publish from absent state or accept an independently verified exact state."""
+    """Publish only from an absent state, then verify the exact remote state."""
     revalidate_seal()
     state = registry.inspect(manifest)
     _require_allowed_association(state, registry.expected_repository)
     classification = classify_remote_state(state, manifest)
-    if classification == "absent":
-        try:
-            upload()
-        except Exception:
-            revalidate_seal()
-            recovered = registry.inspect(manifest)
-            _require_allowed_association(recovered, registry.expected_repository)
-            if classify_remote_state(recovered, manifest) != "exact":
-                raise ReleaseError(
-                    "Registry upload did not reach an exact recoverable state"
-                ) from None
-            state = recovered
-        else:
-            revalidate_seal()
-            state = registry.inspect(manifest)
-            _require_allowed_association(state, registry.expected_repository)
-            if classify_remote_state(state, manifest) != "exact":
-                raise ReleaseError("Registry upload did not produce the exact artifact set")
+    if classification != "absent":
+        raise ReleaseError("Registry version already exists and cannot be overwritten")
+    try:
+        upload()
+    except Exception:
+        revalidate_seal()
+        recovered = registry.inspect(manifest)
+        _require_allowed_association(recovered, registry.expected_repository)
+        if classify_remote_state(recovered, manifest) != "exact":
+            raise ReleaseError("Registry upload did not reach an exact recoverable state") from None
+        state = recovered
+    else:
+        revalidate_seal()
+        state = registry.inspect(manifest)
+        _require_allowed_association(state, registry.expected_repository)
+        if classify_remote_state(state, manifest) != "exact":
+            raise ReleaseError("Registry upload did not produce the exact artifact set")
 
     if state.repository is None:
         try:
@@ -1803,7 +1802,7 @@ def reconcile_publication(
         raise ReleaseError("Package repository association is missing")
     if classify_remote_state(final_state, manifest) != "exact":
         raise ReleaseError("Final registry state is not exact")
-    return "already exact" if classification == "exact" else "published exact"
+    return "published exact"
 
 
 def _run_twine_upload(
@@ -1876,7 +1875,15 @@ def validate_release_policy(
 ) -> tuple[str, str, str, int]:
     """Validate exact tag/version/source and the immutable release lineage."""
     context = release_context(expected_package="netbox-sdk", pyproject=repo / "pyproject.toml")
-    validate_gitea_candidate_tag(event_name=event_name, ref_name=tag, version=context.version)
+    release = validate_gitea_release_tag(
+        event_name=event_name,
+        ref_name=tag,
+        version=context.version,
+    )
+    if not release.is_candidate:
+        object_type = _git_bytes(repo, tag_ref, "cat-file", "-t", tag_ref).decode().strip()
+        if object_type != "tag":
+            raise ReleaseError("Final and post releases require an annotated tag")
     source_sha = validate_exact_canonical_source(
         candidate_ref=tag_ref,
         canonical_main_ref=canonical_main_ref,
@@ -1915,6 +1922,11 @@ def _main_policy(args: argparse.Namespace) -> int:
     _write_actions_outputs(
         {
             "package_name": package,
+            "release_kind": validate_gitea_release_tag(
+                event_name=args.event_name,
+                ref_name=args.tag,
+                version=version,
+            ).kind,
             "version": version,
             "source_sha": source_sha,
             "source_epoch": str(source_epoch),
@@ -1929,12 +1941,12 @@ def _main_policy(args: argparse.Namespace) -> int:
 
 def _main_validate_tag(args: argparse.Namespace) -> int:
     context = release_context(expected_package="netbox-sdk")
-    validate_gitea_candidate_tag(
+    release = validate_gitea_release_tag(
         event_name=args.event_name,
         ref_name=args.tag,
         version=context.version,
     )
-    _write_actions_outputs({"tag": args.tag})
+    _write_actions_outputs({"release_kind": release.kind, "tag": args.tag})
     print("release tag input passed")
     return 0
 

@@ -36,6 +36,20 @@ final limitada exige que o PyPI exponha exatamente os nomes e hashes locais do
 wheel e do sdist. Os jobs de registro instalam somente o grupo de dependências
 `publish` auditado e bloqueado pelo lockfile.
 
+O workflow privado separado do Gitea aceita exatamente as formas de tag
+canônicas `vX.Y.ZrcN`, `vX.Y.Z` e `vX.Y.Z.postN`. Candidatos, versões finais e
+pós-lançamentos percorrem o mesmo build não confiável, selo confiável sem
+credenciais, reconstrução dupla e independente, comparação com os bytes
+selados, verificação do digest do selo e etapa final única com credencial. Toda
+tag deve apontar para o commit exato da `main` canônica, e tags finais e
+pós-lançamento também devem ser anotadas. O
+workflow começa somente quando a versão está ausente no registro e nunca
+sobrescreve nem exclui uma versão existente. A leitura pós-upload exige que a
+versão, os nomes exatos do wheel e do sdist, os tamanhos e os digests SHA-256
+correspondam aos artefatos selados. Não há caminho de importação histórica ou
+backfill: a versão final privada `0.0.13` não publicada foi substituída pela
+`0.0.14`.
+
 A API JSON de um registro pode atrasar minutos em relação a um upload aceito.
 Por isso, toda leitura posterior ao upload (validação no TestPyPI, a nova
 verificação do TestPyPI antes do upload de produção e a verificação final no

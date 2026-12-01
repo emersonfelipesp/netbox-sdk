@@ -29,11 +29,17 @@ como aprovação.
 
 ## Fronteira do publicador privado
 
-O candidato usa `ci-untrusted-python312`, mas a selagem confiável exige
+Builds de candidatos, versões finais e pós-lançamentos usam
+`ci-untrusted-python312`, mas a selagem confiável exige
 `release-builder` e a publicação com credencial exige `release-publisher`.
 Essas duas filas não executam código de pull requests. O publicador busca a tag
 canônica exata anonimamente, reconstrói wheel e sdist duas vezes com ferramentas
 travadas e compara os bytes com os arquivos selados antes de expor a credencial
 na etapa final. O SHA-256 do manifesto do selo é transmitido entre jobs e
-recalculado antes da publicação. A política de tags RC e os artefatos imutáveis
-permanecem inalterados; suporte a pacotes finais exige uma mudança separada.
+recalculado antes da publicação. O gatilho aceita somente tags canônicas
+`vX.Y.ZrcN`, `vX.Y.Z` e `vX.Y.Z.postN`. Toda tag deve apontar para o commit
+exato da `main` canônica, e tags finais e pós-lançamento também devem ser
+anotadas. Uma versão já existente no registro privado
+sempre causa falha fechada, e a leitura final deve corresponder à versão, aos
+arquivos, aos tamanhos e aos digests selados. Não há importação histórica; a
+versão final `0.0.13` não publicada foi substituída pela `0.0.14`.

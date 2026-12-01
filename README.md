@@ -413,8 +413,9 @@ uv run pyright netbox_sdk netbox_cli netbox_tui netbox_mcp
 ## Release Process
 
 Release candidates use an annotated RC tag on the canonical source repository,
-while final and post releases are authorized only through a GitHub Release.
-The repository-owned workflow publishes an immutable candidate to an
+while final and post releases are authorized for public PyPI only through a
+GitHub Release. The repository-owned private workflow publishes immutable
+candidate, final, and post versions to an
 access-controlled package registry; GitHub Actions remains the only authority
 that publishes to TestPyPI or the default PyPI index:
 
@@ -425,7 +426,7 @@ Actions runtime does not implement the artifact service required by v4+, so
 upgrading those actions requires an explicit runner-compatibility proof.
 `.gitea/workflows/artifact-v3-compatibility.yml` exercises the exact pinned
 upload/download pair across separate isolated untrusted jobs on every pull
-request; that check must pass before any candidate tag is created. PR code must
+request; that check must pass before any release tag is created. PR code must
 never target the credential-bearing `mirror-host` label.
 Trusted jobs fetch public canonical source anonymously at exact refs. Every
 private publisher downloads the pinned uv 0.11.28 archive directly, verifies
@@ -436,7 +437,7 @@ and passes the managed-Python, install, and cache choices explicitly. The
 package-write credential comes from the repository `PACKAGE_WRITE_TOKEN` secret
 and is introduced only in the final sealed publish step; the upstream Gitea
 Actions job token is not a supported package-registry credential.
-Candidate builds use disposable `ci-untrusted-python312` jobs. Trusted sealing
+All private release builds use disposable `ci-untrusted-python312` jobs. Trusted sealing
 requires `release-builder`, and credentialed publication requires
 `release-publisher`; neither trusted lane may execute pull-request workloads. The built-in job token stays package-read-only throughout; package write
 authority exists only in the repository secret mapped into the final publish
@@ -471,6 +472,13 @@ git push gitea v0.0.13rc1
 Do not create a GitHub Release for an RC because that event authorizes
 publication to the default PyPI index.
 
+The private workflow accepts only canonical `vX.Y.ZrcN`, `vX.Y.Z`, and
+`vX.Y.Z.postN` tag pushes. Every tag must point at the exact canonical-`main`
+commit, and final and post tags must also be annotated, so an older commit that
+still declares the version cannot publish a stale tree; alpha, beta,
+development, local, noncanonical,
+and leading-zero versions fail before any build.
+
 ### Final-release procedure for the current tree
 
 The current source candidate is the final **`0.0.13`** tree. Do not authorize
@@ -498,6 +506,10 @@ gh release create v0.0.13 \
   --title "netbox-sdk v0.0.13" \
   --target <canonical-main-sha>
 ```
+
+The missing historical private-registry publication for final `0.0.13` is not
+backfilled. It is superseded by `0.0.14`; the private workflow has no import,
+replay, or historical-upload path.
 
 When cutting a source candidate, bump **`pyproject.toml`** and
 **`netbox_sdk.__version__`**, then keep the candidate surfaces in sync:
@@ -531,7 +543,8 @@ All credentialed publishing workflows pin every action to a reviewed full
 commit SHA. Every private-publisher stage also requires the complete pinned uv
 identity, including the Linux x86-64 target triple; a shortened, suffixed,
 wrong-version, or wrong-platform rendering fails before candidate processing.
-The private-registry workflow builds twice in independent,
+The private-registry workflow sends candidates, finals, and post releases through
+the same path. It builds twice in independent,
 credential-free source worktrees, derives canonical archive metadata from the
 validated source-commit timestamp, and requires both wheel/sdist pairs to be
 byte-identical. A separate credential-free job binds the archives and complete
@@ -542,8 +555,11 @@ SHA, rejects any upstream source-SHA mismatch, and independently rebuilds both
 distributions twice using locked tools. It compares the deterministic byte pairs
 with the sealed artifacts and recomputes the carried seal-manifest digest before
 exposing the credential only in the final step. That step parses only the small seal,
-re-hashes the two regular files, and accepts only an absent or already-exact
-remote set associated with this repository. The public package workflow uses the `publish` dependency group from
+re-hashes the two regular files, and accepts only an absent remote version. Any
+pre-existing version, including an already exact artifact set, fails closed;
+the workflow never overwrites or deletes registry data. After upload, it reads
+the registry again and requires the package version, filenames, sizes, and
+SHA-256 digests to match the sealed artifacts. The public package workflow uses the `publish` dependency group from
 `uv.lock` for build and Twine execution, validates exactly one correctly named
 wheel plus one sdist, and captures that closed set before any network-installed
 smoke dependency can run. Smoke testing consumes a downstream artifact copy.
@@ -584,11 +600,12 @@ concurrency refusal contracts; the held workflow does not invoke it.
 Regular GitHub validation workflows run when metadata changes, and the
 dedicated read-only workflow calls the same content-identity verifier.
 
-Private-registry versions are immutable. A partial remote version is a terminal
-collision for that version: never delete files, overwrite them, or retry the
-same version. Diagnose and fix the release source or workflow, advance every
-candidate-version surface to the next unused `rcN`, repeat the external
-release-tag protection preflight, and publish only the new candidate tag.
+Private-registry versions are immutable. Any pre-existing remote version is a
+terminal collision for that version, whether partial, mismatched, or already
+exact: never delete files, overwrite them, or retry the same version. Diagnose
+and fix the release source or workflow, choose a new valid version (`rcN`, final,
+or post as appropriate), repeat the external release-tag protection preflight,
+and publish only the new tag.
 
 Release metadata uses `source.content_id` as its authoritative provenance. The
 value is the SHA-256 digest of the UTF-8 bytes of sorted

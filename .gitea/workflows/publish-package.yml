@@ -3,7 +3,9 @@ name: Publish package to private registry
 on:
   push:
     tags:
-      - "v*rc*"
+      - "v[0-9]+.[0-9]+.[0-9]+rc[0-9]+"
+      - "v[0-9]+.[0-9]+.[0-9]+"
+      - "v[0-9]+.[0-9]+.[0-9]+.post[0-9]+"
 
 permissions:
   contents: read
@@ -14,12 +16,13 @@ concurrency:
 
 jobs:
   build-candidate:
-    name: Build credential-free candidate twice
+    name: Build credential-free release twice
     runs-on: ci-untrusted-python312
     permissions:
       contents: read
     outputs:
       package_name: ${{ steps.policy.outputs.package_name }}
+      release_kind: ${{ steps.policy.outputs.release_kind }}
       source_epoch: ${{ steps.policy.outputs.source_epoch }}
       source_sha: ${{ steps.policy.outputs.source_sha }}
       tag: ${{ steps.tag.outputs.tag }}
@@ -171,7 +174,7 @@ jobs:
             --source-sha "$SOURCE_SHA" \
             --source-epoch "$SOURCE_EPOCH"
 
-      - name: Transfer only the bounded candidate set
+      - name: Transfer only the bounded release set
         uses: actions/upload-artifact@c6a3b2bd78b3985e4b2f15397fec357f0fd808de # v3.2.2-node20
         with:
           name: netbox-sdk-private-release-${{ github.run_id }}-${{ github.run_attempt }}
@@ -188,6 +191,7 @@ jobs:
     outputs:
       seal_sha256: ${{ steps.seal.outputs.seal_sha256 }}
       package_name: ${{ steps.policy.outputs.package_name }}
+      release_kind: ${{ steps.policy.outputs.release_kind }}
       source_epoch: ${{ steps.policy.outputs.source_epoch }}
       source_sha: ${{ steps.policy.outputs.source_sha }}
       tag: ${{ needs.build-candidate.outputs.tag }}
@@ -272,7 +276,7 @@ jobs:
             *) exit 1 ;;
           esac
 
-      - name: Download bounded candidate transfer
+      - name: Download bounded release transfer
         uses: actions/download-artifact@ad191675b41f6a5b46da9a048cb6893812da158b # v3.1.0-node20
         with:
           name: netbox-sdk-private-release-${{ github.run_id }}-${{ github.run_attempt }}
@@ -342,7 +346,7 @@ jobs:
           retention-days: 1
 
   publish-candidate:
-    name: Publish only the verified sealed candidate
+    name: Publish only the verified sealed release
     needs: verify-and-seal
     runs-on: release-publisher
     timeout-minutes: 20

@@ -35,6 +35,18 @@ manifest, and a bounded final check requires PyPI to expose exactly the local
 wheel/sdist filenames and hashes. Registry jobs install only the audited,
 locked `publish` dependency group.
 
+The separate private Gitea workflow accepts exactly the canonical tag forms
+`vX.Y.ZrcN`, `vX.Y.Z`, and `vX.Y.Z.postN`. Candidates, finals, and post releases
+all traverse the same untrusted build, credential-free trusted seal, independent
+trusted double rebuild, sealed-byte comparison, seal-digest check, and final
+single credentialed step. Every tag must point at the exact canonical `main`
+commit, and final and post tags must also be annotated. The workflow
+starts only when the version is absent from the registry and never overwrites or
+deletes an existing version. Its post-upload read requires the version, exact
+wheel/sdist filenames, sizes, and SHA-256 digests to match the sealed artifacts.
+There is no historical import or backfill path: the unpublished private
+`0.0.13` final is superseded by `0.0.14`.
+
 A registry's JSON API can lag an accepted upload by minutes. Every
 post-upload read (TestPyPI validation, the TestPyPI recheck before production
 upload, and the final PyPI check) therefore passes `--propagation-timeout` to

@@ -428,8 +428,12 @@ a synthetic merge commit; a queued job with `runner_id: 0` is missing evidence,
 not a pass.
 
 `.gitea/workflows/publish-package.yml` is the private package-registry release
-path. It accepts only an exact annotated RC tag at explicitly fetched canonical
-`main`; manual dispatch is forbidden. Candidate code builds twice without
+path. It accepts only canonical `vX.Y.ZrcN`, `vX.Y.Z`, and `vX.Y.Z.postN` tag
+pushes; manual dispatch is forbidden. Every tag must point at the exact
+explicitly fetched canonical `main` commit, and final and post tags must also
+be annotated; ancestry alone would let an older commit that still declares the
+version publish a stale tree. Every accepted
+release builds twice without
 credentials on a disposable `ci-untrusted-python312` job, canonicalizes archive
 metadata from the validated commit epoch, and must produce byte-identical
 wheel/sdist pairs. A separate disposable, credential-free job on `release-builder`
@@ -448,7 +452,11 @@ package-read-only; only its final step receives the repository-scoped
 `PACKAGE_WRITE_TOKEN` secret. The publish helper is given the public HTTPS origin
 `https://git.nmulti.cloud`; the Gitea runner's `github.server_url` is an internal
 HTTP address and is not a credential-free HTTPS origin. GitHub Actions remains the sole TestPyPI and PyPI
-publisher.
+publisher. Private-registry versions are immutable: any version observed before
+upload is a terminal collision, including an already exact version. The
+post-upload read must match the sealed package version, filenames, sizes, and
+SHA-256 digests. There is no historical-import or backfill path; the unpublished
+`0.0.13` final is superseded by `0.0.14`.
 
 ## Verification Before Done
 

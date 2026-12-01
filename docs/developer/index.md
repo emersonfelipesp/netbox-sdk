@@ -27,11 +27,14 @@ with `runner_id: 0` is missing evidence and must never be treated as a pass.
 
 ## Private publisher boundary
 
-Candidate builds use `ci-untrusted-python312`, but trusted sealing requires
+Candidate, final, and post-release builds use `ci-untrusted-python312`, but trusted sealing requires
 `release-builder` and credentialed publishing requires `release-publisher`.
 Neither trusted lane executes pull-request code. The publisher fetches the exact
 canonical tag anonymously, rebuilds wheel and sdist twice with locked tools, and
 compares their bytes with the sealed artifacts before exposing the credential
 only in the final step. The seal-manifest SHA-256 is carried through job outputs
-and recomputed before publication. RC tag policy and immutable artifacts remain
-unchanged; final-package support requires a separate capability change.
+and recomputed before publication. The trigger accepts only canonical
+`vX.Y.ZrcN`, `vX.Y.Z`, and `vX.Y.Z.postN` tags. Every tag must point at the
+exact canonical `main` commit, and final and post tags must also be annotated. An existing private-registry version always fails closed, and the final
+read must match the sealed version, files, sizes, and digests. No historical
+import exists; the unpublished `0.0.13` final is superseded by `0.0.14`.

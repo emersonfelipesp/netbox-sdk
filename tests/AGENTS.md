@@ -69,7 +69,7 @@ The default `pytest` invocation still means “test everything”. Marker runs a
 | `test_docgen_paths.py` | `docgen_capture.py` output path resolution and stub config injection |
 | `test_docgen_specs.py` | Documentation capture spec inventory and rendering contracts |
 | `test_docs_alignment.py` | Package/docs version alignment and localized docs completeness |
-| `test_gitea_release.py` | Private-registry three-job/token mutation policy, exact-tool-root import layout, deterministic A/B and trusted re-canonicalization, complete metadata-header/archive-to-Git binding, external tag-protection evidence, private seals, bounded HTTP, exact-state resumability, association recovery, and secret-silent failure behavior |
+| `test_gitea_release.py` | Private-registry candidate/final/post tag classification, final/post annotated tags at exact canonical main, three-job/token mutation policy, exact-tool-root import layout, deterministic A/B and trusted re-canonicalization, complete metadata-header/archive-to-Git binding, external tag-protection evidence, private seals, bounded HTTP, immutable-version collisions, association recovery, and secret-silent failure behavior |
 | `test_release_policy.py` | Canonical Gitea ancestry, immutable tag-object, PEP 440 routing, RC-push, and official-release event authorization (the cross-path version-rule parity table lives in `test_gitea_release.py`) |
 | `test_release_line_coverage.py` | **Executable** per-line coverage: every registered line loads and indexes its bundled schema, builds its typed client, and imports its generated modules; plus the CI-coverage contract (the bundled release-line matrix must match the registry, and every line is either live-tested or carries a documented, self-retiring `LINES_WITHOUT_LIVE_CI` exception) |
 | `test_registry_propagation.py` | Post-upload propagation wait driven by a loopback fake PyPI JSON index: delayed and partial visibility complete, a fake monotonic clock proves the deadline covers request time, transient 429/5xx, truncated bodies and an unreachable index are retried, an always-missing artifact or persistent server error fails after the bounded window, digest mismatch, unexpected artifacts, permanent HTTP statuses and malformed metadata fail on the first read, and invalid `--propagation-timeout` arguments are rejected |
@@ -335,5 +335,8 @@ Private release contracts must reject untrusted sealing or publishing lanes,
 checkout actions or non-canonical source fetches in the publisher, credentials
 outside the final step, removed independent deterministic rebuilds, and removed
 seal-output/digest checks. Preserve the existing immutable tag, archive, metadata,
-bootstrap, and artifact-handoff assertions when updating the workflow. Refactor
-contract responsibilities rather than growing a high-complexity checker.
+bootstrap, and artifact-handoff assertions when updating the workflow. The
+contract must also pin the exact three candidate/final/post trigger patterns,
+reject final/post tags off canonical `main`, and prove no accepted release kind
+can skip the shared rebuild or seal checks. Refactor contract responsibilities
+rather than growing a high-complexity checker.
