@@ -119,6 +119,7 @@ __all__ = [
     "find_rpc_resource",
     "rpc_resources",
     "OpenBaoActionSpec",
+    "OpenBaoCapabilityError",
     "OpenBaoClient",
     "OpenBaoResourceSpec",
     "build_openbao_schema_index",
@@ -126,6 +127,8 @@ __all__ = [
     "find_openbao_resource",
     "openbao_actions",
     "openbao_resources",
+    "is_openbao_material_response_path",
+    "is_openbao_secret_write_path",
     # plugin_bridge
     "BRIDGE_SCHEMA_VERSION",
     "PluginBridgeAdvertisement",
@@ -205,6 +208,7 @@ from netbox_sdk.introspection import (
 )
 from netbox_sdk.openbao import (
     OpenBaoActionSpec,
+    OpenBaoCapabilityError,
     OpenBaoClient,
     OpenBaoResourceSpec,
     build_openbao_schema_index,
@@ -212,6 +216,10 @@ from netbox_sdk.openbao import (
     find_openbao_resource,
     openbao_actions,
     openbao_resources,
+)
+from netbox_sdk.openbao_paths import (
+    is_openbao_material_response_path,
+    is_openbao_secret_write_path,
 )
 from netbox_sdk.plugin_bridge import (
     BRIDGE_SCHEMA_VERSION,

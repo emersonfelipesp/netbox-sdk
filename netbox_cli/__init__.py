@@ -96,6 +96,7 @@ from netbox_sdk.logging_runtime import (
 from netbox_sdk.logging_runtime import (
     active_log_file_path as log_file_path,
 )
+from netbox_sdk.openbao_paths import refuse_generic_openbao_material_path
 from netbox_sdk.services import (
     load_json_payload,
     parse_header_pairs,
@@ -526,8 +527,13 @@ def call_command(
         headers = parse_header_pairs(header or [])
     except ValueError as exc:
         raise typer.BadParameter(str(exc)) from exc
-    payload = load_json_payload(body_json, body_file)
     normalized_method = method.strip().upper()
+    try:
+        refuse_generic_openbao_material_path(path, normalized_method)
+        normalized_path = normalize_request_path(path)
+    except ValueError as exc:
+        raise typer.BadParameter(str(exc)) from exc
+    payload = load_json_payload(body_json, body_file)
     if dry_run:
         if confirm:
             raise typer.BadParameter("Use either --dry-run or --confirm, not both.")
@@ -535,10 +541,6 @@ def call_command(
             raise typer.BadParameter(
                 "--dry-run is only supported for POST, PUT, PATCH, and DELETE requests."
             )
-        try:
-            normalized_path = normalize_request_path(path)
-        except ValueError as exc:
-            raise typer.BadParameter(str(exc)) from exc
         print_dry_run(
             method=normalized_method,
             path=normalized_path,
@@ -549,10 +551,6 @@ def call_command(
         return
     if normalized_method in WRITE_HTTP_METHODS:
         require_write_confirmation(confirmed=confirm)
-    try:
-        normalized_path = normalize_request_path(path)
-    except ValueError as exc:
-        raise typer.BadParameter(str(exc)) from exc
     client = _get_client()
     request_kwargs: dict[str, Any] = {"query": query_dict, "payload": payload}
     if headers:

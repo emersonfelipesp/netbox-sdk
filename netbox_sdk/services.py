@@ -13,6 +13,7 @@ from pydantic import BaseModel
 from netbox_sdk.client import ApiResponse, NetBoxApiClient
 from netbox_sdk.exceptions import JsonPayloadError, PaginationError
 from netbox_sdk.http_cache import QueryParams
+from netbox_sdk.openbao_paths import refuse_generic_openbao_material_path
 from netbox_sdk.schema import SchemaIndex
 
 logger = logging.getLogger(__name__)
@@ -168,6 +169,7 @@ def resolve_dynamic_request(
     object_id: int | None,
     query: QueryParams,
     payload: dict[str, Any] | list[Any] | None,
+    allow_openbao_material: bool = False,
 ) -> ResolvedRequest:
     """Map OpenAPI index + user action to method, path, query, and body.
 
@@ -200,6 +202,8 @@ def resolve_dynamic_request(
         else:
             raise ValueError(f"Resource does not expose list path: {group}/{resource}")
 
+    if not allow_openbao_material:
+        refuse_generic_openbao_material_path(path, method)
     logger.debug(
         "resolved dynamic request",
         extra={
@@ -238,6 +242,7 @@ async def run_dynamic_command(
         object_id=object_id,
         query=query,
         payload=payload,
+        allow_openbao_material=bool(getattr(client, "allow_openbao_material", False)),
     )
     request_kwargs: dict[str, Any] = {
         "query": resolved.query,

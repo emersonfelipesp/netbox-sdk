@@ -14,6 +14,7 @@ from typing import Any, Literal
 from pydantic import BaseModel, ConfigDict
 
 from netbox_sdk.client import ApiResponse, NetBoxApiClient
+from netbox_sdk.exceptions import RequestError
 from netbox_sdk.http_cache import QueryParams
 from netbox_sdk.schema import SchemaIndex, parse_group_resource
 from netbox_sdk.services import resolve_dynamic_request
@@ -114,6 +115,8 @@ OPENBAO_RESOURCES: tuple[OpenBaoResourceSpec, ...] = (
     _resource("administration-logs", read_only=True),
     _resource("procedure-runs", read_only=True),
     _resource("settings"),
+    _resource("auth-material"),
+    _resource("ssh-public-keys"),
 )
 
 
@@ -138,8 +141,8 @@ def _action(
     )
 
 
-# Fixed from netbox-openbao origin/main at 8a7f9a2 (2026-09-22), plus the
-# atomic quick-add route implemented by the coordinated plugin change.
+# Fixed from netbox-openbao develop at 43a9a423567fc4e149061369ee1fe3792fcd1a0f
+# (2026-12-01).
 OPENBAO_ACTIONS: tuple[OpenBaoActionSpec, ...] = (
     _action("engine.health", "GET", "engines/{id}/health/"),
     _action("engine.run-procedure", "POST", "engines/{id}/run-procedure/"),
@@ -153,6 +156,15 @@ OPENBAO_ACTIONS: tuple[OpenBaoActionSpec, ...] = (
     _action("credential.discard", "POST", "credentials/{id}/discard/", material=True),
     _action("credential.versions", "GET", "credentials/{id}/versions/"),
     _action("credential.quick-add-ssh", "POST", "credentials/quick-add-ssh/", material=True),
+    _action(
+        "assignment.reveal-credential",
+        "POST",
+        "assignments/{id}/reveal-credential/",
+        material=True,
+    ),
+    _action("settings.singleton", ("GET", "PATCH"), "settings/singleton/"),
+    _action("resolve", "GET", "resolve/"),
+    _action("assignable-object-types", "GET", "assignable-object-types/"),
     _action("cluster.health", "GET", "clusters/{id}/health/"),
     _action("cluster.capabilities", "GET", "clusters/{id}/capabilities/"),
     _action("cluster.state", "GET", "clusters/{id}/state/"),
@@ -305,6 +317,23 @@ OPENBAO_ACTIONS: tuple[OpenBaoActionSpec, ...] = (
 )
 
 
+class OpenBaoCapabilityError(RuntimeError):
+    """The connected netbox-openbao version lacks a maintained capability."""
+
+
+def _require_supported_response(response: ApiResponse, action: str) -> ApiResponse:
+    if response.status in {404, 405}:
+        raise OpenBaoCapabilityError(f"this netbox-openbao version does not support {action}")
+    return response
+
+
+def _raise_capability_from_request_error(exc: RequestError, action: str) -> None:
+    if exc.response.status in {404, 405}:
+        raise OpenBaoCapabilityError(
+            f"this netbox-openbao version does not support {action}"
+        ) from exc
+
+
 def openbao_resources() -> tuple[OpenBaoResourceSpec, ...]:
     return OPENBAO_RESOURCES
 
@@ -428,14 +457,16 @@ class OpenBaoClient:
             object_id=object_id,
             query=query or {},
             payload=payload,
+            allow_openbao_material=True,
         )
-        return await self.client.request_one_shot(
+        response = await self.client.request_one_shot(
             resolved.method,
             resolved.path,
             query=resolved.query,
             payload=resolved.payload,
             headers=headers,
         )
+        return _require_supported_response(response, f"{spec.command} {action}")
 
     async def request_action(
         self,
@@ -454,13 +485,14 @@ class OpenBaoClient:
         if spec.binary != "none":
             raise ValueError("Use download_snapshot() or upload_snapshot() for binary actions")
         path = _render_action_path(spec, path_parameters or {})
-        return await self.client.request_one_shot(
+        response = await self.client.request_one_shot(
             selected,
             path,
             query=query,
             payload=payload,
             headers=headers,
         )
+        return _require_supported_response(response, spec.key)
 
     async def download_snapshot(
         self,
@@ -477,12 +509,16 @@ class OpenBaoClient:
         if selected == "GET" and payload is not None:
             raise ValueError("GET snapshot downloads do not accept a request body")
         path = _render_action_path(spec, {"id": cluster_id})
-        return await self.client.request_binary(
-            selected,
-            path,
-            payload=payload,
-            max_response_bytes=max_bytes,
-        )
+        try:
+            return await self.client.request_binary(
+                selected,
+                path,
+                payload=payload,
+                max_response_bytes=max_bytes,
+            )
+        except RequestError as exc:
+            _raise_capability_from_request_error(exc, spec.key)
+            raise
 
     async def upload_snapshot(
         self,
@@ -507,13 +543,17 @@ class OpenBaoClient:
             configuration_index=configuration_index,
             headers=headers,
         )
-        return await self.client.request_binary_upload(
-            "POST",
-            path,
-            source=source,
-            headers=metadata_headers,
-            max_request_bytes=max_bytes,
-        )
+        try:
+            return await self.client.request_binary_upload(
+                "POST",
+                path,
+                source=source,
+                headers=metadata_headers,
+                max_request_bytes=max_bytes,
+            )
+        except RequestError as exc:
+            _raise_capability_from_request_error(exc, key)
+            raise
 
 
 __all__ = [
@@ -522,6 +562,7 @@ __all__ = [
     "OPENBAO_BASE",
     "OPENBAO_RESOURCES",
     "OpenBaoActionSpec",
+    "OpenBaoCapabilityError",
     "OpenBaoClient",
     "OpenBaoResourceSpec",
     "build_openbao_schema_index",

@@ -35,6 +35,7 @@ from netbox_mcp.models import CallInput, GetInput
 from netbox_mcp.service import MutationDeniedError, NetBoxMCPService
 from netbox_sdk.client import ApiResponse, NetBoxApiClient
 from netbox_sdk.config import Config
+from netbox_sdk.openbao import build_openbao_schema_index
 from netbox_sdk.schema import SchemaIndex
 from netbox_sdk.schema_resolution import (
     _clear_bundled_index_cache,
@@ -460,6 +461,40 @@ async def test_mcp_raw_call_rejects_encoded_separator_before_transport(
 
     with pytest.raises(ValueError, match="percent-encoded path separators"):
         await service.call(method="GET", path="/api/dcim/devices%2F1/")
+
+
+async def test_mcp_refuses_openbao_material_routes_before_transport() -> None:
+    client = _MockClient()
+    service = _service(client)
+
+    with pytest.raises(ValueError, match="use `nbx openbao` instead"):
+        await service.call(
+            method="POST",
+            path="/api/plugins%2Fopenbao/credentials/12/reveal/",
+            payload={"reason": "maintenance"},
+        )
+    assert client.calls == []
+
+
+async def test_mcp_allows_openbao_record_reads_and_refuses_secret_writes() -> None:
+    client = _MockClient([ApiResponse(status=200, text='{"count":0,"results":[]}', headers={})])
+    service = NetBoxMCPService(
+        index=build_openbao_schema_index(),
+        client_factory=lambda _config: client,  # type: ignore[arg-type, return-value]
+        config_loader=lambda: Config(base_url="https://netbox.example.com"),
+        allow_mutations=True,
+    )
+    listed = await service.list(group="plugins", resource="openbao/credentials")
+    assert listed["status"] == 200
+    assert client.calls[0]["method"] == "GET"
+    with pytest.raises(ValueError, match="use `nbx openbao` instead"):
+        await service.patch(
+            group="plugins",
+            resource="openbao/credentials",
+            id=12,
+            payload={"secret_data": {"password": "hidden"}},
+        )
+    assert len(client.calls) == 1
 
 
 async def test_mcp_introspection_matches_cli_json_contract(monkeypatch: pytest.MonkeyPatch) -> None:

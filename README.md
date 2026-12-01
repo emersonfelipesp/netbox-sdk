@@ -181,11 +181,12 @@ nbx rpc executions cancel --id 100 --confirm
 
 # Official netbox-openbao catalog, credential lifecycle, and administration
 nbx openbao resources
-nbx openbao credentials create --body-json '{"name":"router","generate_ssh_key":true,"ssh_key_type":"ed25519"}' --confirm
-nbx openbao actions credential-reveal --id 12 --method POST --body-json '{"reason":"maintenance"}' --confirm --json
+chmod 600 credential-secrets.json
+nbx openbao credential create --name router --credential-type ssh-keypair --policy 4 --secrets-file credential-secrets.json --confirm
+nbx openbao credential reveal 12 --reason "maintenance" --output-file credential-12.json --confirm
 nbx openbao actions cluster-auth-method --id 3 --path-param mount_path=userpass
-nbx openbao snapshot download --id 3 --output cluster.snap --confirm
-nbx openbao snapshot upload --id 3 --input cluster.snap --reason "disaster recovery" --confirmation "RESTORE SNAPSHOT primary" --openbao-cluster-id raft-cluster-a --raft-index 17 --confirm
+nbx openbao snapshot download --id 3 --output-file cluster.snap --confirm
+nbx openbao snapshot upload --id 3 --input cluster.snap --reason "disaster recovery" --confirmation "RESTORE SNAPSHOT primary" --openbao-cluster-id raft-cluster-a --raft-index 17 --confirm-identity 3
 
 # TUI and developer tools
 nbx tui

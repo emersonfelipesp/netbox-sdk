@@ -47,6 +47,10 @@ from netbox_sdk.http_cache import (
 )
 from netbox_sdk.http_ssl import connector_for_config
 from netbox_sdk.metrics import record_client_request
+from netbox_sdk.openbao_paths import (
+    is_openbao_material_response_path,
+    refuse_generic_openbao_material_path,
+)
 from netbox_sdk.telemetry import client_request_span, server_address_from_url
 
 if TYPE_CHECKING:
@@ -529,6 +533,7 @@ class NetBoxApiClient:
         decompressed chunks are counted while streaming, so a compressed or
         chunked response cannot bypass the bound.
         """
+        refuse_generic_openbao_material_path(path, method)
         if max_response_bytes <= 0:
             raise ValueError("max_response_bytes must be positive")
         with client_request_span(
@@ -698,8 +703,9 @@ class NetBoxApiClient:
         try:
             metadata = os.fstat(raw.fileno())
             size = metadata.st_size
-            if not stat.S_ISREG(metadata.st_mode):
-                raise ValueError("Binary upload source must be a regular file")
+            permissions = stat.S_IMODE(metadata.st_mode)
+            if not stat.S_ISREG(metadata.st_mode) or permissions & ~0o600:
+                raise ValueError("Binary upload source must be a regular owner-private file")
             if size <= 0 or size > max_request_bytes:
                 raise ValueError(
                     f"Binary upload size must be between 1 and {max_request_bytes} bytes"
@@ -1350,6 +1356,8 @@ class NetBoxApiClient:
         if not path.startswith("/api/"):
             return None
         if path == "/api/status/":
+            return None
+        if is_openbao_material_response_path(path):
             return None
         # netbox-branching state mutates via background jobs; caching would
         # mask sync/merge/revert progress. Skip plugin sub-paths and the

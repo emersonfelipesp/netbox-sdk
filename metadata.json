@@ -8,11 +8,11 @@
     "4.6",
     "4.7"
   ],
-  "generated_at": "2026-11-17T22:39:57Z",
+  "generated_at": "2026-12-01T14:48:47Z",
   "source": {
     "repo": "emersonfelipesp/netbox-sdk",
     "version": "0.0.13",
-    "commit": "706be2d774f43d2d3796378c6346d225fc8da9ec",
-    "content_id": "2e6a9d8cc5f1d16fe332c35c62dc0812cb7501d394229275ad74876c71f304b9"
+    "commit": "579c822ea5a391a3a930d06cc413b1530a995c70",
+    "content_id": "ed81b68643e2c7bdf7573a976d0777a68fadac19f775af3063bbe03876438e63"
   }
 }

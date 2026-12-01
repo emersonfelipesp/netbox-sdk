@@ -253,11 +253,27 @@ Sub-namespaced endpoints (e.g. `endpoints/proxmox/`, `endpoints/pbs/`) are disco
 ## Official Plugin and RPC Contract
 
 `netbox_sdk.plugins` is the immutable registry of first-class integrations. It
-contains exactly `netbox-rpc` and `netbox-proxbox`. Do not add a plugin merely
+contains exactly `netbox-openbao`, `netbox-rpc`, and `netbox-proxbox`. Do not add a plugin merely
 because generic discovery can enumerate its standard REST resources: official
 support means the repository maintains workflow semantics, dedicated SDK/CLI
 surfaces, documentation, and fixed contract tests. Unknown plugins continue to
 use runtime discovery when their standard REST API is sufficient.
+
+## OpenBao Contract
+
+`netbox_sdk.openbao` and `netbox_cli.openbao` are the maintained
+`netbox-openbao` boundary pinned to plugin develop commit `43a9a42`. The fixed
+inventory contains twelve router collections and every custom action. Keep the
+independent route oracle exact and duplicate-free. Material request bodies may
+come only from standard input, an owner-private bounded file, or a hidden
+prompt; material responses default to an exclusive mode-`0600` file. Generic
+raw CLI, dynamic CLI, and MCP paths must refuse material-response routes for all
+methods and secret-bearing POST/PUT/PATCH routes, while ordinary GET records
+remain available and cacheable. Typed secret writes require private file or
+standard-input bodies and redact previews. Destructive OpenBao
+operations require an exact typed identity; ordinary write confirmation is not
+sufficient. HTTP `404` and `405` capability failures must identify the missing
+action and must never fall back to another route or method.
 
 `netbox_sdk.rpc` is the maintained `netbox-rpc` boundary. Its nine collection
 specifications are the source of truth for list/detail methods and generated

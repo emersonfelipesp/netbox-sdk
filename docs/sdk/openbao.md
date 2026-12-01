@@ -1,8 +1,10 @@
 # OpenBao SDK
 
 `netbox_sdk.openbao` is the maintained SDK contract for `netbox-openbao`. It
-contains a fixed inventory of the plugin's ten REST collections and every
-custom action exposed by the canonical plugin API. Runtime discovery remains
+contains a fixed inventory of the plugin's twelve REST collections and every
+custom action exposed by netbox-openbao develop commit `43a9a42`. The catalog
+includes `auth-material`, `ssh-public-keys`, assignment reveal, singleton
+settings, object-type discovery, and object resolution. Runtime discovery remains
 available for unknown plugins, but it is not the authority for this
 security-sensitive surface.
 
@@ -33,6 +35,19 @@ responses must be consumed once and must not be logged, persisted, or included
 in exception messages. The SDK does not retry these operations automatically:
 after a transport failure, inspect server state before deciding whether to
 repeat a mutation.
+
+`is_openbao_material_response_path()` and `is_openbao_secret_write_path()` are
+the shared generic-dispatch boundary. They percent-decode paths, collapse
+duplicate slashes, resolve dot segments, and match case-insensitively. Generic
+surfaces refuse secret-returning actions for every method and secret-bearing
+POST/PUT/PATCH requests. Ordinary collection/detail GET responses contain no
+write-only serializer fields and remain available and cacheable. Only material
+response paths are excluded from the HTTP cache.
+
+An action response with HTTP `404` or `405` raises `OpenBaoCapabilityError`
+with the action name. The client never falls back to another route or method.
+Credential reveal defaults to POST in the SDK and is POST-only in the CLI so a
+reason never needs to appear in a query string.
 
 Raft snapshots use `download_snapshot()` and `upload_snapshot()`. Both enforce
 explicit byte bounds. Upload opens a regular file without following symlinks and

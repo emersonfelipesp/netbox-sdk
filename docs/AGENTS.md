@@ -185,6 +185,12 @@ Developer Guide → Architecture, Design Principles, Textual Composition Pattern
                   IDE Support, Integration, Package Integration, SDK Internals
 ```
 
+The English and Portuguese OpenBao guides must stay aligned with the fixed
+plugin commit, typed credential and assignment workflows, no-secret-on-argv
+rule, mode-`0600` material output, destructive identity confirmation, separate
+material-response/secret-write refusal with ordinary GET access, and capability failure behavior. The CLI guide includes the
+short agent-operation rules.
+
 To add a new page: create the English `.md` file, add a matching `*.pt.md` Portuguese mirror, add an entry to the `nav:` section in `mkdocs.yml`, and add the English nav label to `nav_translations` under the `pt` language block in the `i18n` plugin config. `tests/test_docs_alignment.py` asserts every `nav` Markdown path has a `*.pt.md` sibling.
 
 Keep repo metadata aligned with the docs:

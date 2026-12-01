@@ -33,6 +33,7 @@ from netbox_sdk.introspection import (
     serialize_resource_description,
     serialize_resources,
 )
+from netbox_sdk.openbao_paths import refuse_generic_openbao_material_path
 from netbox_sdk.plugin_bridge import (
     BRIDGE_SCHEMA_VERSION,
     MAX_INSTANCE_BYTES,
@@ -281,6 +282,16 @@ class NetBoxMCPService:
         )
         index = await self._selected_index(live=values.live, token=values.token)
         self._ensure_resource(index, values.group, values.resource)
+        resolved = resolve_dynamic_request(
+            index,
+            values.group,
+            values.resource,
+            "list",
+            object_id=None,
+            query=parse_key_value_pairs(values.query),
+            payload=None,
+        )
+        refuse_generic_openbao_material_path(resolved.path)
         client = self._make_client(values.token)
         headers = self._headers(values.header, values.token)
         header_pairs = [f"{name}: {value}" for name, value in headers.items()]
@@ -296,15 +307,6 @@ class NetBoxMCPService:
                     max_records=values.max_records,
                 )
             else:
-                resolved = resolve_dynamic_request(
-                    index,
-                    values.group,
-                    values.resource,
-                    "list",
-                    object_id=None,
-                    query=parse_key_value_pairs(values.query),
-                    payload=None,
-                )
                 response = await client.request(
                     resolved.method,
                     resolved.path,
@@ -346,6 +348,7 @@ class NetBoxMCPService:
             query={},
             payload=None,
         )
+        refuse_generic_openbao_material_path(resolved.path)
         client = self._make_client(values.token)
         try:
             response = await client.request(
@@ -385,17 +388,17 @@ class NetBoxMCPService:
             # A preview must not acquire a connection. It is rendered from the
             # declared/bundled contract deliberately, and is documented as a
             # local request preview rather than server-side validation.
-            return self._dry_run(
-                resolve_dynamic_request(
-                    self.index,
-                    group,
-                    resource,
-                    action,
-                    object_id=object_id,
-                    query={},
-                    payload=payload,
-                )
+            resolved = resolve_dynamic_request(
+                self.index,
+                group,
+                resource,
+                action,
+                object_id=object_id,
+                query={},
+                payload=payload,
             )
+            refuse_generic_openbao_material_path(resolved.path)
+            return self._dry_run(resolved)
         # Resolve before the gate, not after: a write dispatched against a
         # mis-detected contract is the worst outcome available here, so the
         # contract must be settled before the request is even built.
@@ -409,6 +412,7 @@ class NetBoxMCPService:
             query={},
             payload=payload,
         )
+        refuse_generic_openbao_material_path(resolved.path)
         self._ensure_mutations_allowed()
         client = self._make_client(token)
         try:
@@ -822,6 +826,7 @@ class NetBoxMCPService:
                 "token": token,
             }
         )
+        refuse_generic_openbao_material_path(values.path, values.method)
         if values.method not in _READ_METHODS:
             self._ensure_mutations_allowed()
         client = self._make_client(values.token)
