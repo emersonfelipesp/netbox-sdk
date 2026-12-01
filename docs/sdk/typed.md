@@ -34,7 +34,7 @@ Patch versions normalize to their release line, so `4.4.10` selects the `4.4`
 typed client.
 
 Continuous integration exercises the live-NetBox suite against
-`v4.7.0`, `v4.6.6`, `v4.6.3`, `v4.6.2`, and `v4.5.10`.
+`v4.7.6`, `v4.7.0`, `v4.6.6`, `v4.6.3`, `v4.6.2`, and `v4.5.10`.
 
 ## Example
 
@@ -107,7 +107,7 @@ body shape, because a queued batch returns a job for either a single object or a
 list. Without the flag, nothing changes.
 
 > **This is an overlay, pending upstream schema support.** The pinned 4.7
-> artifact (`v4.7.0`) does not describe the parameter, so the generator
+> artifact (`v4.7.6`) does not describe the parameter, so the generator
 > declares it on bulk JSON-array writes while keeping the committed bundle
 > byte-faithful to upstream. Singular collection paths such as the extras
 > dashboard are not overlaid. A guard test fails once a refreshed 4.7 schema
@@ -160,7 +160,7 @@ On read, a single-protocol service reports `port_mappings` **and** the legacy
 `protocol`/`ports`; a multi-protocol service reports `null` for both, because it
 cannot be expressed in the old format.
 
-> **Generation note.** The official `v4.7.0` GA schema emits `protocol`, `ports`,
+> **Generation note.** The official `v4.7.6` schema emits `protocol`, `ports`,
 > and `port_mappings` directly on every writable service and service-template
 > model. The generator therefore consumes the upstream properties without a
 > service compatibility overlay.

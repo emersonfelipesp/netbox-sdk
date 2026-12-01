@@ -30,7 +30,7 @@ class ReleaseLine(BaseModel):
 
 
 _RELEASE_LINE_REGISTRY: dict[SupportedNetBoxVersion, ReleaseLine] = {
-    # NetBox v4.7.0 is the official GA record for the 4.7 release line.
+    # NetBox v4.7.6 is the official release record for the 4.7 release line.
     "4.7": ReleaseLine(
         line="4.7",
         status="stable",

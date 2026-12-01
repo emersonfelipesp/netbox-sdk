@@ -16,6 +16,7 @@ from scripts.generate_typed_sdk import (
     DATAMODEL_CODE_GENERATOR_VERSION,
     RELEASE_PROVENANCE,
     RUFF_VERSION,
+    _append_models_compatibility_aliases,
     _prepend_models_module_doc,
     _release_source_blob,
     apply_background_bulk_overlay,
@@ -35,12 +36,12 @@ UPSTREAM_OBJECT_PACK = (
     ROOT
     / "tests"
     / "fixtures"
-    / "netbox-release-source-objects-fb63775283eb495a0c8219b5ce6ff57416b423df.pack"
+    / "netbox-release-source-objects-a9dcc5c5294065e3af8249fb532becb1ee7ff234.pack"
 )
-UPSTREAM_OBJECT_PACK_CHECKSUM = "fb63775283eb495a0c8219b5ce6ff57416b423df"
+UPSTREAM_OBJECT_PACK_CHECKSUM = "a9dcc5c5294065e3af8249fb532becb1ee7ff234"
 UPSTREAM_RELEASE_REFS = {
     "v4.6.6": "fb8c455ba61b57119a70670612dfdd05e8438b10",
-    "v4.7.0": "5f06007e4c9bacc93ce17c1e645fc1143d60df3d",
+    "v4.7.6": "4cfaa8f7b45fc2e8bf95309909880c70e80bef64",
 }
 
 
@@ -309,12 +310,12 @@ def test_v47_artifact_provenance_is_current() -> None:
         )
     )
 
-    assert provenance["netbox_release"] == "v4.7.0"
-    assert provenance["release_commit"] == "5f06007e4c9bacc93ce17c1e645fc1143d60df3d"
-    assert provenance["source_blob_sha"] == "ea7f7e9c38c37d2139c6600db584b249571524a6"
+    assert provenance["netbox_release"] == "v4.7.6"
+    assert provenance["release_commit"] == "4cfaa8f7b45fc2e8bf95309909880c70e80bef64"
+    assert provenance["source_blob_sha"] == "a0e98ce23adb100931aa92473a1bd8037834a510"
     assert (
         provenance["source_sha256"]
-        == "be7f971179b1d6ba03b590c08ebe65966a32220ea8fdfd272f60dc5d66ea9008"
+        == "49fc697478e784a87a45aa51a100c53c4ca35522b6d3b77a6ab3abe7ef569352"
     )
     assert provenance["generator"] == {
         "name": "datamodel-code-generator",
@@ -322,9 +323,9 @@ def test_v47_artifact_provenance_is_current() -> None:
         "timestamp_disabled": True,
     }
     assert provenance["formatter"] == {"name": "ruff", "version": RUFF_VERSION}
-    assert schema["info"]["version"] == "4.7.0"
+    assert schema["info"]["version"] == "4.7.6"
     assert len(schema["paths"]) == 322
-    assert len(schema["components"]["schemas"]) == 1109
+    assert len(schema["components"]["schemas"]) == 1111
     # 4.7 introduces cooling infrastructure and module bay types alongside the
     # 4.6 surface; assert one of each so a silently truncated bundle is caught.
     assert "/api/dcim/cooling-sources/" in schema["paths"]
@@ -347,6 +348,15 @@ def test_v47_artifact_provenance_is_current() -> None:
     assert provenance["artifacts"]["netbox-openapi-4.7.json"] == provenance["source_sha256"]
 
     validate_release_artifact_hashes("4.7", artifact_paths["netbox-openapi-4.7.json"])
+
+
+def test_v47_prefix_length_request_remains_a_compatible_import() -> None:
+    from netbox_sdk.models.v4_7 import CreateAvailablePrefixRequest, PrefixLengthRequest
+
+    assert PrefixLengthRequest is CreateAvailablePrefixRequest
+    assert PrefixLengthRequest(prefix_length=24).model_dump(exclude_none=True) == {
+        "prefix_length": 24
+    }
 
 
 def test_release_verification_rejects_coupled_artifact_and_sidecar_drift(
@@ -443,6 +453,7 @@ def test_v47_model_regeneration_matches_committed_artifact(tmp_path, monkeypatch
     output_path = tmp_path / "v4_7.py"
     generate_models("4.7", schema_path, output_path)
     _prepend_models_module_doc(output_path, "4.7")
+    _append_models_compatibility_aliases(output_path, "4.7")
     format_generated_artifacts([output_path])
     committed = ROOT / "netbox_sdk" / "models" / "v4_7.py"
     assert output_path.read_bytes() == committed.read_bytes()

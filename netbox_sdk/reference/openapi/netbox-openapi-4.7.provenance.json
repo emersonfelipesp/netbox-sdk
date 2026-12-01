@@ -1,10 +1,10 @@
 {
-  "netbox_release": "v4.7.0",
-  "release_commit": "5f06007e4c9bacc93ce17c1e645fc1143d60df3d",
+  "netbox_release": "v4.7.6",
+  "release_commit": "4cfaa8f7b45fc2e8bf95309909880c70e80bef64",
   "source_path": "contrib/openapi.json",
-  "source_blob_sha": "ea7f7e9c38c37d2139c6600db584b249571524a6",
-  "source_sha256": "be7f971179b1d6ba03b590c08ebe65966a32220ea8fdfd272f60dc5d66ea9008",
-  "source_url": "https://github.com/netbox-community/netbox/blob/v4.7.0/contrib/openapi.json",
+  "source_blob_sha": "a0e98ce23adb100931aa92473a1bd8037834a510",
+  "source_sha256": "49fc697478e784a87a45aa51a100c53c4ca35522b6d3b77a6ab3abe7ef569352",
+  "source_url": "https://github.com/netbox-community/netbox/blob/v4.7.6/contrib/openapi.json",
   "generator": {
     "name": "datamodel-code-generator",
     "version": "0.77.0",
@@ -15,8 +15,8 @@
     "version": "0.15.9"
   },
   "artifacts": {
-    "netbox-openapi-4.7.json": "be7f971179b1d6ba03b590c08ebe65966a32220ea8fdfd272f60dc5d66ea9008",
-    "models/v4_7.py": "8ddcc1d3c0867e5c08ab80f4f0879b00cfb15b3fb4964770f8b469643ed14c37",
-    "typed_versions/v4_7.py": "8b9a273ebb6e88388cc6d267818290ef6bf9e84b6363b3a10d6621fc39209bd6"
+    "netbox-openapi-4.7.json": "49fc697478e784a87a45aa51a100c53c4ca35522b6d3b77a6ab3abe7ef569352",
+    "models/v4_7.py": "fd3b23ec40c991997fe64a3c9148d45b3864616acdc1f51a0bdd793c89e3c0ea",
+    "typed_versions/v4_7.py": "1026242f2a03903023aa1ed00cba89dbf97bba84332384f18fb5fdc5a7ebbab8"
   }
 }

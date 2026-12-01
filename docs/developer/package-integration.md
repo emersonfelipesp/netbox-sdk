@@ -78,7 +78,7 @@ review. The same command can build from an existing local NetBox checkout:
 
 ```bash
 uv run --locked python scripts/refresh_django_model_builds.py \
-  --netbox-checkout /path/to/netbox --tag v4.7.0
+  --netbox-checkout /path/to/netbox --tag v4.7.6
 ```
 
 Local-tag generation requires `HEAD` to resolve to the requested tag commit and

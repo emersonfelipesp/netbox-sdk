@@ -83,7 +83,7 @@ partir de um checkout local existente do NetBox:
 
 ```bash
 uv run --locked python scripts/refresh_django_model_builds.py \
-  --netbox-checkout /path/to/netbox --tag v4.7.0
+  --netbox-checkout /path/to/netbox --tag v4.7.6
 ```
 
 A geração por tag local exige que `HEAD` resolva para o commit da tag solicitada

@@ -33,7 +33,7 @@ Linhas de release suportadas:
 Versões de patch normalizam para sua linha de release, então `4.4.10` seleciona o
 cliente tipado `4.4`.
 
-A integração contínua exercita a suíte live-NetBox contra `v4.7.0`, `v4.6.6`, `v4.6.3`, `v4.6.2` e `v4.5.10`.
+A integração contínua exercita a suíte live-NetBox contra `v4.7.6`, `v4.7.0`, `v4.6.6`, `v4.6.3`, `v4.6.2` e `v4.5.10`.
 
 ## Exemplo
 
@@ -108,7 +108,7 @@ formato do corpo, porque um lote enfileirado retorna um job tanto para um objeto
 único quanto para uma lista. Sem a flag, nada muda.
 
 > **Isto é um overlay, enquanto o schema upstream não descreve o recurso.** O
-> artefato 4.7 fixado (`v4.7.0`) não descreve o parâmetro, então o gerador
+> artefato 4.7 fixado (`v4.7.6`) não descreve o parâmetro, então o gerador
 > o declara em escritas bulk com corpo JSON em array, mantendo o bundle
 > versionado fiel byte a byte ao upstream. Caminhos de coleção singulares, como
 > o dashboard de extras, não recebem o overlay. Um teste de guarda falha assim
@@ -161,7 +161,7 @@ Na leitura, um serviço de protocolo único reporta `port_mappings` **e** os cam
 legados `protocol`/`ports`; um serviço multiprotocolo reporta `null` para ambos,
 pois não pode ser expresso no formato antigo.
 
-> **Nota de geração.** O schema oficial GA `v4.7.0` emite `protocol`, `ports` e
+> **Nota de geração.** O schema oficial `v4.7.6` emite `protocol`, `ports` e
 > `port_mappings` diretamente em todos os modelos graváveis de serviço e de
 > template de serviço. Portanto, o gerador consome as propriedades upstream sem
 > um overlay de compatibilidade de serviço.

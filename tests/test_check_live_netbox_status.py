@@ -28,20 +28,21 @@ def test_stable_pins_require_an_exact_status_match() -> None:
     assert not live_status_matches("v4.6.6", "4.6.3")
 
 
-def test_v47_ga_pin_requires_an_exact_status_match() -> None:
-    assert allowed_live_status_versions("v4.7.0") == frozenset({"4.7.0"})
-    assert live_status_matches("v4.7.0", "4.7.0")
-    assert not live_status_matches("v4.7.0", "4.7.1")
+@pytest.mark.parametrize("version", ["4.7.0", "4.7.6"])
+def test_v47_pins_require_an_exact_status_match(version: str) -> None:
+    assert allowed_live_status_versions(f"v{version}") == frozenset({version})
+    assert live_status_matches(f"v{version}", version)
+    assert not live_status_matches(f"v{version}", "4.7.1")
 
 
 def test_cli_accepts_only_the_exact_status(tmp_path) -> None:
     status = tmp_path / "status.json"
-    status.write_text(json.dumps({"netbox-version": "4.7.0"}), encoding="utf-8")
+    status.write_text(json.dumps({"netbox-version": "4.7.6"}), encoding="utf-8")
     assert (
         main(
             [
                 "--expected",
-                "v4.7.0",
+                "v4.7.6",
                 "--status-file",
                 str(status),
             ]
@@ -49,7 +50,7 @@ def test_cli_accepts_only_the_exact_status(tmp_path) -> None:
         == 0
     )
     status.write_text(json.dumps({"netbox-version": "4.7.1"}), encoding="utf-8")
-    assert main(["--expected", "v4.7.0", "--status-file", str(status)]) == 1
+    assert main(["--expected", "v4.7.6", "--status-file", str(status)]) == 1
 
 
 def test_live_source_commit_guard_fails_closed_on_mutation() -> None:

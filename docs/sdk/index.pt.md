@@ -120,7 +120,7 @@ nb = typed_api(
 
 Linhas de release suportadas:
 
-- `4.7` (estável, padrão; schema oficial GA `v4.7.0`)
+- `4.7` (estável, padrão; schema oficial `v4.7.6`)
 - `4.6`
 - `4.5`
 - `4.4`

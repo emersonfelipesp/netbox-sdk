@@ -36,7 +36,7 @@ class CircuitsCircuitGroupAssignmentsRootGetQuery(BaseModel):
     circuit: list[str] | None = None
     circuit_id: list[int] | None = None
     created: list[str] | None = None
-    created_empty: list[str] | None = Field(None, alias="created__empty")
+    created_empty: bool | None = Field(None, alias="created__empty")
     created_gt: list[str] | None = Field(None, alias="created__gt")
     created_gte: list[str] | None = Field(None, alias="created__gte")
     created_lt: list[str] | None = Field(None, alias="created__lt")
@@ -56,7 +56,7 @@ class CircuitsCircuitGroupAssignmentsRootGetQuery(BaseModel):
     id_lte: list[int] | None = Field(None, alias="id__lte")
     id_n: list[int] | None = Field(None, alias="id__n")
     last_updated: list[str] | None = None
-    last_updated_empty: list[str] | None = Field(None, alias="last_updated__empty")
+    last_updated_empty: bool | None = Field(None, alias="last_updated__empty")
     last_updated_gt: list[str] | None = Field(None, alias="last_updated__gt")
     last_updated_gte: list[str] | None = Field(None, alias="last_updated__gte")
     last_updated_lt: list[str] | None = Field(None, alias="last_updated__lt")
@@ -133,7 +133,7 @@ class CircuitsCircuitGroupsRootDeleteQuery(BaseModel):
 class CircuitsCircuitGroupsRootGetQuery(BaseModel):
     brief: bool | None = None
     created: list[str] | None = None
-    created_empty: list[str] | None = Field(None, alias="created__empty")
+    created_empty: bool | None = Field(None, alias="created__empty")
     created_gt: list[str] | None = Field(None, alias="created__gt")
     created_gte: list[str] | None = Field(None, alias="created__gte")
     created_lt: list[str] | None = Field(None, alias="created__lt")
@@ -162,7 +162,7 @@ class CircuitsCircuitGroupsRootGetQuery(BaseModel):
     id_lte: list[int] | None = Field(None, alias="id__lte")
     id_n: list[int] | None = Field(None, alias="id__n")
     last_updated: list[str] | None = None
-    last_updated_empty: list[str] | None = Field(None, alias="last_updated__empty")
+    last_updated_empty: bool | None = Field(None, alias="last_updated__empty")
     last_updated_gt: list[str] | None = Field(None, alias="last_updated__gt")
     last_updated_gte: list[str] | None = Field(None, alias="last_updated__gte")
     last_updated_lt: list[str] | None = Field(None, alias="last_updated__lt")
@@ -219,8 +219,8 @@ class CircuitsCircuitGroupsRootGetQuery(BaseModel):
     tenant_n: list[str] | None = Field(None, alias="tenant__n")
     tenant_group: list[str] | None = None
     tenant_group_n: list[str] | None = Field(None, alias="tenant_group__n")
-    tenant_group_id: list[str] | None = None
-    tenant_group_id_n: list[str] | None = Field(None, alias="tenant_group_id__n")
+    tenant_group_id: list[int] | None = None
+    tenant_group_id_n: list[int] | None = Field(None, alias="tenant_group_id__n")
     tenant_id: list[int] | None = None
     tenant_id_n: list[int] | None = Field(None, alias="tenant_id__n")
     updated_by_request: str | None = None
@@ -282,7 +282,7 @@ class CircuitsCircuitTerminationsRootGetQuery(BaseModel):
     circuit_id: list[int] | None = None
     circuit_id_n: list[int] | None = Field(None, alias="circuit_id__n")
     created: list[str] | None = None
-    created_empty: list[str] | None = Field(None, alias="created__empty")
+    created_empty: bool | None = Field(None, alias="created__empty")
     created_gt: list[str] | None = Field(None, alias="created__gt")
     created_gte: list[str] | None = Field(None, alias="created__gte")
     created_lt: list[str] | None = Field(None, alias="created__lt")
@@ -311,7 +311,7 @@ class CircuitsCircuitTerminationsRootGetQuery(BaseModel):
     id_lte: list[int] | None = Field(None, alias="id__lte")
     id_n: list[int] | None = Field(None, alias="id__n")
     last_updated: list[str] | None = None
-    last_updated_empty: list[str] | None = Field(None, alias="last_updated__empty")
+    last_updated_empty: bool | None = Field(None, alias="last_updated__empty")
     last_updated_gt: list[str] | None = Field(None, alias="last_updated__gt")
     last_updated_gte: list[str] | None = Field(None, alias="last_updated__gte")
     last_updated_lt: list[str] | None = Field(None, alias="last_updated__lt")
@@ -320,8 +320,8 @@ class CircuitsCircuitTerminationsRootGetQuery(BaseModel):
     limit: int | None = None
     location: list[str] | None = None
     location_n: list[str] | None = Field(None, alias="location__n")
-    location_id: list[str] | None = None
-    location_id_n: list[str] | None = Field(None, alias="location_id__n")
+    location_id: list[int] | None = None
+    location_id_n: list[int] | None = Field(None, alias="location_id__n")
     mark_connected: bool | None = None
     modified_by_request: str | None = None
     occupied: bool | None = None
@@ -352,19 +352,21 @@ class CircuitsCircuitTerminationsRootGetQuery(BaseModel):
     provider_n: list[str] | None = Field(None, alias="provider__n")
     provider_id: list[int] | None = None
     provider_id_n: list[int] | None = Field(None, alias="provider_id__n")
+    provider_network: list[str] | None = None
+    provider_network_n: list[str] | None = Field(None, alias="provider_network__n")
     provider_network_id: list[int] | None = None
     provider_network_id_n: list[int] | None = Field(None, alias="provider_network_id__n")
     q: str | None = None
     region: list[str] | None = None
     region_n: list[str] | None = Field(None, alias="region__n")
-    region_id: list[str] | None = None
-    region_id_n: list[str] | None = Field(None, alias="region_id__n")
+    region_id: list[int] | None = None
+    region_id_n: list[int] | None = Field(None, alias="region_id__n")
     site: list[str] | None = None
     site_n: list[str] | None = Field(None, alias="site__n")
     site_group: list[str] | None = None
     site_group_n: list[str] | None = Field(None, alias="site_group__n")
-    site_group_id: list[str] | None = None
-    site_group_id_n: list[str] | None = Field(None, alias="site_group_id__n")
+    site_group_id: list[int] | None = None
+    site_group_id_n: list[int] | None = Field(None, alias="site_group_id__n")
     site_id: list[int] | None = None
     site_id_n: list[int] | None = Field(None, alias="site_id__n")
     start: int | None = None
@@ -457,7 +459,7 @@ class CircuitsCircuitTypesRootGetQuery(BaseModel):
     color_nisw: list[str] | None = Field(None, alias="color__nisw")
     color_regex: list[str] | None = Field(None, alias="color__regex")
     created: list[str] | None = None
-    created_empty: list[str] | None = Field(None, alias="created__empty")
+    created_empty: bool | None = Field(None, alias="created__empty")
     created_gt: list[str] | None = Field(None, alias="created__gt")
     created_gte: list[str] | None = Field(None, alias="created__gte")
     created_lt: list[str] | None = Field(None, alias="created__lt")
@@ -486,7 +488,7 @@ class CircuitsCircuitTypesRootGetQuery(BaseModel):
     id_lte: list[int] | None = Field(None, alias="id__lte")
     id_n: list[int] | None = Field(None, alias="id__n")
     last_updated: list[str] | None = None
-    last_updated_empty: list[str] | None = Field(None, alias="last_updated__empty")
+    last_updated_empty: bool | None = Field(None, alias="last_updated__empty")
     last_updated_gt: list[str] | None = Field(None, alias="last_updated__gt")
     last_updated_gte: list[str] | None = Field(None, alias="last_updated__gte")
     last_updated_lt: list[str] | None = Field(None, alias="last_updated__lt")
@@ -588,12 +590,12 @@ class CircuitsCircuitsRootGetQuery(BaseModel):
     commit_rate_n: list[int] | None = Field(None, alias="commit_rate__n")
     contact: list[int] | None = None
     contact_n: list[int] | None = Field(None, alias="contact__n")
-    contact_group: list[str] | None = None
-    contact_group_n: list[str] | None = Field(None, alias="contact_group__n")
+    contact_group: list[int] | None = None
+    contact_group_n: list[int] | None = Field(None, alias="contact_group__n")
     contact_role: list[int] | None = None
     contact_role_n: list[int] | None = Field(None, alias="contact_role__n")
     created: list[str] | None = None
-    created_empty: list[str] | None = Field(None, alias="created__empty")
+    created_empty: bool | None = Field(None, alias="created__empty")
     created_gt: list[str] | None = Field(None, alias="created__gt")
     created_gte: list[str] | None = Field(None, alias="created__gte")
     created_lt: list[str] | None = Field(None, alias="created__lt")
@@ -651,7 +653,7 @@ class CircuitsCircuitsRootGetQuery(BaseModel):
     install_date_lte: list[str] | None = Field(None, alias="install_date__lte")
     install_date_n: list[str] | None = Field(None, alias="install_date__n")
     last_updated: list[str] | None = None
-    last_updated_empty: list[str] | None = Field(None, alias="last_updated__empty")
+    last_updated_empty: bool | None = Field(None, alias="last_updated__empty")
     last_updated_gt: list[str] | None = Field(None, alias="last_updated__gt")
     last_updated_gte: list[str] | None = Field(None, alias="last_updated__gte")
     last_updated_lt: list[str] | None = Field(None, alias="last_updated__lt")
@@ -680,19 +682,21 @@ class CircuitsCircuitsRootGetQuery(BaseModel):
     provider_account_id_n: list[int] | None = Field(None, alias="provider_account_id__n")
     provider_id: list[int] | None = None
     provider_id_n: list[int] | None = Field(None, alias="provider_id__n")
+    provider_network: list[str] | None = None
+    provider_network_n: list[str] | None = Field(None, alias="provider_network__n")
     provider_network_id: list[int] | None = None
     provider_network_id_n: list[int] | None = Field(None, alias="provider_network_id__n")
     q: str | None = None
     region: list[str] | None = None
     region_n: list[str] | None = Field(None, alias="region__n")
-    region_id: list[str] | None = None
-    region_id_n: list[str] | None = Field(None, alias="region_id__n")
+    region_id: list[int] | None = None
+    region_id_n: list[int] | None = Field(None, alias="region_id__n")
     site: list[str] | None = None
     site_n: list[str] | None = Field(None, alias="site__n")
     site_group: list[str] | None = None
     site_group_n: list[str] | None = Field(None, alias="site_group__n")
-    site_group_id: list[str] | None = None
-    site_group_id_n: list[str] | None = Field(None, alias="site_group_id__n")
+    site_group_id: list[int] | None = None
+    site_group_id_n: list[int] | None = Field(None, alias="site_group_id__n")
     site_id: list[int] | None = None
     site_id_n: list[int] | None = Field(None, alias="site_id__n")
     start: int | None = None
@@ -719,8 +723,8 @@ class CircuitsCircuitsRootGetQuery(BaseModel):
     tenant_n: list[str] | None = Field(None, alias="tenant__n")
     tenant_group: list[str] | None = None
     tenant_group_n: list[str] | None = Field(None, alias="tenant_group__n")
-    tenant_group_id: list[str] | None = None
-    tenant_group_id_n: list[str] | None = Field(None, alias="tenant_group_id__n")
+    tenant_group_id: list[int] | None = None
+    tenant_group_id_n: list[int] | None = Field(None, alias="tenant_group_id__n")
     tenant_id: list[int] | None = None
     tenant_id_n: list[int] | None = Field(None, alias="tenant_id__n")
     termination_a_id: list[int] | None = None
@@ -780,12 +784,12 @@ class CircuitsProviderAccountsRootGetQuery(BaseModel):
     brief: bool | None = None
     contact: list[int] | None = None
     contact_n: list[int] | None = Field(None, alias="contact__n")
-    contact_group: list[str] | None = None
-    contact_group_n: list[str] | None = Field(None, alias="contact_group__n")
+    contact_group: list[int] | None = None
+    contact_group_n: list[int] | None = Field(None, alias="contact_group__n")
     contact_role: list[int] | None = None
     contact_role_n: list[int] | None = Field(None, alias="contact_role__n")
     created: list[str] | None = None
-    created_empty: list[str] | None = Field(None, alias="created__empty")
+    created_empty: bool | None = Field(None, alias="created__empty")
     created_gt: list[str] | None = Field(None, alias="created__gt")
     created_gte: list[str] | None = Field(None, alias="created__gte")
     created_lt: list[str] | None = Field(None, alias="created__lt")
@@ -814,7 +818,7 @@ class CircuitsProviderAccountsRootGetQuery(BaseModel):
     id_lte: list[int] | None = Field(None, alias="id__lte")
     id_n: list[int] | None = Field(None, alias="id__n")
     last_updated: list[str] | None = None
-    last_updated_empty: list[str] | None = Field(None, alias="last_updated__empty")
+    last_updated_empty: bool | None = Field(None, alias="last_updated__empty")
     last_updated_gt: list[str] | None = Field(None, alias="last_updated__gt")
     last_updated_gte: list[str] | None = Field(None, alias="last_updated__gte")
     last_updated_lt: list[str] | None = Field(None, alias="last_updated__lt")
@@ -886,7 +890,7 @@ class CircuitsProviderNetworksRootDeleteQuery(BaseModel):
 class CircuitsProviderNetworksRootGetQuery(BaseModel):
     brief: bool | None = None
     created: list[str] | None = None
-    created_empty: list[str] | None = Field(None, alias="created__empty")
+    created_empty: bool | None = Field(None, alias="created__empty")
     created_gt: list[str] | None = Field(None, alias="created__gt")
     created_gte: list[str] | None = Field(None, alias="created__gte")
     created_lt: list[str] | None = Field(None, alias="created__lt")
@@ -915,7 +919,7 @@ class CircuitsProviderNetworksRootGetQuery(BaseModel):
     id_lte: list[int] | None = Field(None, alias="id__lte")
     id_n: list[int] | None = Field(None, alias="id__n")
     last_updated: list[str] | None = None
-    last_updated_empty: list[str] | None = Field(None, alias="last_updated__empty")
+    last_updated_empty: bool | None = Field(None, alias="last_updated__empty")
     last_updated_gt: list[str] | None = Field(None, alias="last_updated__gt")
     last_updated_gte: list[str] | None = Field(None, alias="last_updated__gte")
     last_updated_lt: list[str] | None = Field(None, alias="last_updated__lt")
@@ -1005,12 +1009,12 @@ class CircuitsProvidersRootGetQuery(BaseModel):
     brief: bool | None = None
     contact: list[int] | None = None
     contact_n: list[int] | None = Field(None, alias="contact__n")
-    contact_group: list[str] | None = None
-    contact_group_n: list[str] | None = Field(None, alias="contact_group__n")
+    contact_group: list[int] | None = None
+    contact_group_n: list[int] | None = Field(None, alias="contact_group__n")
     contact_role: list[int] | None = None
     contact_role_n: list[int] | None = Field(None, alias="contact_role__n")
     created: list[str] | None = None
-    created_empty: list[str] | None = Field(None, alias="created__empty")
+    created_empty: bool | None = Field(None, alias="created__empty")
     created_gt: list[str] | None = Field(None, alias="created__gt")
     created_gte: list[str] | None = Field(None, alias="created__gte")
     created_lt: list[str] | None = Field(None, alias="created__lt")
@@ -1039,7 +1043,7 @@ class CircuitsProvidersRootGetQuery(BaseModel):
     id_lte: list[int] | None = Field(None, alias="id__lte")
     id_n: list[int] | None = Field(None, alias="id__n")
     last_updated: list[str] | None = None
-    last_updated_empty: list[str] | None = Field(None, alias="last_updated__empty")
+    last_updated_empty: bool | None = Field(None, alias="last_updated__empty")
     last_updated_gt: list[str] | None = Field(None, alias="last_updated__gt")
     last_updated_gte: list[str] | None = Field(None, alias="last_updated__gte")
     last_updated_lt: list[str] | None = Field(None, alias="last_updated__lt")
@@ -1074,14 +1078,14 @@ class CircuitsProvidersRootGetQuery(BaseModel):
     q: str | None = None
     region: list[str] | None = None
     region_n: list[str] | None = Field(None, alias="region__n")
-    region_id: list[str] | None = None
-    region_id_n: list[str] | None = Field(None, alias="region_id__n")
+    region_id: list[int] | None = None
+    region_id_n: list[int] | None = Field(None, alias="region_id__n")
     site: list[str] | None = None
     site_n: list[str] | None = Field(None, alias="site__n")
     site_group: list[str] | None = None
     site_group_n: list[str] | None = Field(None, alias="site_group__n")
-    site_group_id: list[str] | None = None
-    site_group_id_n: list[str] | None = Field(None, alias="site_group_id__n")
+    site_group_id: list[int] | None = None
+    site_group_id_n: list[int] | None = Field(None, alias="site_group_id__n")
     site_id: list[int] | None = None
     site_id_n: list[int] | None = Field(None, alias="site_id__n")
     slug: list[str] | None = None
@@ -1138,7 +1142,7 @@ class CircuitsVirtualCircuitTerminationsRootDeleteQuery(BaseModel):
 class CircuitsVirtualCircuitTerminationsRootGetQuery(BaseModel):
     brief: bool | None = None
     created: list[str] | None = None
-    created_empty: list[str] | None = Field(None, alias="created__empty")
+    created_empty: bool | None = Field(None, alias="created__empty")
     created_gt: list[str] | None = Field(None, alias="created__gt")
     created_gte: list[str] | None = Field(None, alias="created__gte")
     created_lt: list[str] | None = Field(None, alias="created__lt")
@@ -1169,7 +1173,7 @@ class CircuitsVirtualCircuitTerminationsRootGetQuery(BaseModel):
     interface_id: list[int] | None = None
     interface_id_n: list[int] | None = Field(None, alias="interface_id__n")
     last_updated: list[str] | None = None
-    last_updated_empty: list[str] | None = Field(None, alias="last_updated__empty")
+    last_updated_empty: bool | None = Field(None, alias="last_updated__empty")
     last_updated_gt: list[str] | None = Field(None, alias="last_updated__gt")
     last_updated_gte: list[str] | None = Field(None, alias="last_updated__gte")
     last_updated_lt: list[str] | None = Field(None, alias="last_updated__lt")
@@ -1188,6 +1192,8 @@ class CircuitsVirtualCircuitTerminationsRootGetQuery(BaseModel):
     provider_account_id_n: list[int] | None = Field(None, alias="provider_account_id__n")
     provider_id: list[int] | None = None
     provider_id_n: list[int] | None = Field(None, alias="provider_id__n")
+    provider_network: list[str] | None = None
+    provider_network_n: list[str] | None = Field(None, alias="provider_network__n")
     provider_network_id: list[int] | None = None
     provider_network_id_n: list[int] | None = Field(None, alias="provider_network_id__n")
     q: str | None = None
@@ -1254,7 +1260,7 @@ class CircuitsVirtualCircuitTypesRootGetQuery(BaseModel):
     color_nisw: list[str] | None = Field(None, alias="color__nisw")
     color_regex: list[str] | None = Field(None, alias="color__regex")
     created: list[str] | None = None
-    created_empty: list[str] | None = Field(None, alias="created__empty")
+    created_empty: bool | None = Field(None, alias="created__empty")
     created_gt: list[str] | None = Field(None, alias="created__gt")
     created_gte: list[str] | None = Field(None, alias="created__gte")
     created_lt: list[str] | None = Field(None, alias="created__lt")
@@ -1283,7 +1289,7 @@ class CircuitsVirtualCircuitTypesRootGetQuery(BaseModel):
     id_lte: list[int] | None = Field(None, alias="id__lte")
     id_n: list[int] | None = Field(None, alias="id__n")
     last_updated: list[str] | None = None
-    last_updated_empty: list[str] | None = Field(None, alias="last_updated__empty")
+    last_updated_empty: bool | None = Field(None, alias="last_updated__empty")
     last_updated_gt: list[str] | None = Field(None, alias="last_updated__gt")
     last_updated_gte: list[str] | None = Field(None, alias="last_updated__gte")
     last_updated_lt: list[str] | None = Field(None, alias="last_updated__lt")
@@ -1377,7 +1383,7 @@ class CircuitsVirtualCircuitsRootGetQuery(BaseModel):
     cid_nisw: list[str] | None = Field(None, alias="cid__nisw")
     cid_regex: list[str] | None = Field(None, alias="cid__regex")
     created: list[str] | None = None
-    created_empty: list[str] | None = Field(None, alias="created__empty")
+    created_empty: bool | None = Field(None, alias="created__empty")
     created_gt: list[str] | None = Field(None, alias="created__gt")
     created_gte: list[str] | None = Field(None, alias="created__gte")
     created_lt: list[str] | None = Field(None, alias="created__lt")
@@ -1406,7 +1412,7 @@ class CircuitsVirtualCircuitsRootGetQuery(BaseModel):
     id_lte: list[int] | None = Field(None, alias="id__lte")
     id_n: list[int] | None = Field(None, alias="id__n")
     last_updated: list[str] | None = None
-    last_updated_empty: list[str] | None = Field(None, alias="last_updated__empty")
+    last_updated_empty: bool | None = Field(None, alias="last_updated__empty")
     last_updated_gt: list[str] | None = Field(None, alias="last_updated__gt")
     last_updated_gte: list[str] | None = Field(None, alias="last_updated__gte")
     last_updated_lt: list[str] | None = Field(None, alias="last_updated__lt")
@@ -1433,6 +1439,8 @@ class CircuitsVirtualCircuitsRootGetQuery(BaseModel):
     provider_account_id_n: list[int] | None = Field(None, alias="provider_account_id__n")
     provider_id: list[int] | None = None
     provider_id_n: list[int] | None = Field(None, alias="provider_id__n")
+    provider_network: list[str] | None = None
+    provider_network_n: list[str] | None = Field(None, alias="provider_network__n")
     provider_network_id: list[int] | None = None
     provider_network_id_n: list[int] | None = Field(None, alias="provider_network_id__n")
     q: str | None = None
@@ -1460,8 +1468,8 @@ class CircuitsVirtualCircuitsRootGetQuery(BaseModel):
     tenant_n: list[str] | None = Field(None, alias="tenant__n")
     tenant_group: list[str] | None = None
     tenant_group_n: list[str] | None = Field(None, alias="tenant_group__n")
-    tenant_group_id: list[str] | None = None
-    tenant_group_id_n: list[str] | None = Field(None, alias="tenant_group_id__n")
+    tenant_group_id: list[int] | None = None
+    tenant_group_id_n: list[int] | None = Field(None, alias="tenant_group_id__n")
     tenant_id: list[int] | None = None
     tenant_id_n: list[int] | None = Field(None, alias="tenant_id__n")
     type: list[str] | None = None
@@ -1528,7 +1536,7 @@ class CoreDataFilesDetailGetQuery(BaseModel):
 class CoreDataFilesRootGetQuery(BaseModel):
     brief: bool | None = None
     created: list[str] | None = None
-    created_empty: list[str] | None = Field(None, alias="created__empty")
+    created_empty: bool | None = Field(None, alias="created__empty")
     created_gt: list[str] | None = Field(None, alias="created__gt")
     created_gte: list[str] | None = Field(None, alias="created__gte")
     created_lt: list[str] | None = Field(None, alias="created__lt")
@@ -1557,7 +1565,7 @@ class CoreDataFilesRootGetQuery(BaseModel):
     id_lte: list[int] | None = Field(None, alias="id__lte")
     id_n: list[int] | None = Field(None, alias="id__n")
     last_updated: list[str] | None = None
-    last_updated_empty: list[str] | None = Field(None, alias="last_updated__empty")
+    last_updated_empty: bool | None = Field(None, alias="last_updated__empty")
     last_updated_gt: list[str] | None = Field(None, alias="last_updated__gt")
     last_updated_gte: list[str] | None = Field(None, alias="last_updated__gte")
     last_updated_lt: list[str] | None = Field(None, alias="last_updated__lt")
@@ -1610,7 +1618,7 @@ class CoreDataSourcesRootDeleteQuery(BaseModel):
 class CoreDataSourcesRootGetQuery(BaseModel):
     brief: bool | None = None
     created: list[str] | None = None
-    created_empty: list[str] | None = Field(None, alias="created__empty")
+    created_empty: bool | None = Field(None, alias="created__empty")
     created_gt: list[str] | None = Field(None, alias="created__gt")
     created_gte: list[str] | None = Field(None, alias="created__gte")
     created_lt: list[str] | None = Field(None, alias="created__lt")
@@ -1647,7 +1655,7 @@ class CoreDataSourcesRootGetQuery(BaseModel):
     last_synced_lte: list[str] | None = Field(None, alias="last_synced__lte")
     last_synced_n: list[str] | None = Field(None, alias="last_synced__n")
     last_updated: list[str] | None = None
-    last_updated_empty: list[str] | None = Field(None, alias="last_updated__empty")
+    last_updated_empty: bool | None = Field(None, alias="last_updated__empty")
     last_updated_gt: list[str] | None = Field(None, alias="last_updated__gt")
     last_updated_gte: list[str] | None = Field(None, alias="last_updated__gte")
     last_updated_lt: list[str] | None = Field(None, alias="last_updated__lt")
@@ -2022,7 +2030,7 @@ class DcimCableBundlesRootDeleteQuery(BaseModel):
 class DcimCableBundlesRootGetQuery(BaseModel):
     brief: bool | None = None
     created: list[str] | None = None
-    created_empty: list[str] | None = Field(None, alias="created__empty")
+    created_empty: bool | None = Field(None, alias="created__empty")
     created_gt: list[str] | None = Field(None, alias="created__gt")
     created_gte: list[str] | None = Field(None, alias="created__gte")
     created_lt: list[str] | None = Field(None, alias="created__lt")
@@ -2051,7 +2059,7 @@ class DcimCableBundlesRootGetQuery(BaseModel):
     id_lte: list[int] | None = Field(None, alias="id__lte")
     id_n: list[int] | None = Field(None, alias="id__n")
     last_updated: list[str] | None = None
-    last_updated_empty: list[str] | None = Field(None, alias="last_updated__empty")
+    last_updated_empty: bool | None = Field(None, alias="last_updated__empty")
     last_updated_gt: list[str] | None = Field(None, alias="last_updated__gt")
     last_updated_gte: list[str] | None = Field(None, alias="last_updated__gte")
     last_updated_lt: list[str] | None = Field(None, alias="last_updated__lt")
@@ -2135,7 +2143,7 @@ class DcimCableTerminationsRootGetQuery(BaseModel):
     consoleport_id: list[int] | None = None
     consoleserverport_id: list[int] | None = None
     created: list[str] | None = None
-    created_empty: list[str] | None = Field(None, alias="created__empty")
+    created_empty: bool | None = Field(None, alias="created__empty")
     created_gt: list[str] | None = Field(None, alias="created__gt")
     created_gte: list[str] | None = Field(None, alias="created__gte")
     created_lt: list[str] | None = Field(None, alias="created__lt")
@@ -2153,7 +2161,7 @@ class DcimCableTerminationsRootGetQuery(BaseModel):
     id_n: list[int] | None = Field(None, alias="id__n")
     interface_id: list[int] | None = None
     last_updated: list[str] | None = None
-    last_updated_empty: list[str] | None = Field(None, alias="last_updated__empty")
+    last_updated_empty: bool | None = Field(None, alias="last_updated__empty")
     last_updated_gt: list[str] | None = Field(None, alias="last_updated__gt")
     last_updated_gte: list[str] | None = Field(None, alias="last_updated__gte")
     last_updated_lt: list[str] | None = Field(None, alias="last_updated__lt")
@@ -2214,7 +2222,7 @@ class DcimCablesRootGetQuery(BaseModel):
     consoleport_id: list[int] | None = None
     consoleserverport_id: list[int] | None = None
     created: list[str] | None = None
-    created_empty: list[str] | None = Field(None, alias="created__empty")
+    created_empty: bool | None = Field(None, alias="created__empty")
     created_gt: list[str] | None = Field(None, alias="created__gt")
     created_gte: list[str] | None = Field(None, alias="created__gte")
     created_lt: list[str] | None = Field(None, alias="created__lt")
@@ -2260,7 +2268,7 @@ class DcimCablesRootGetQuery(BaseModel):
     label_nisw: list[str] | None = Field(None, alias="label__nisw")
     label_regex: list[str] | None = Field(None, alias="label__regex")
     last_updated: list[str] | None = None
-    last_updated_empty: list[str] | None = Field(None, alias="last_updated__empty")
+    last_updated_empty: bool | None = Field(None, alias="last_updated__empty")
     last_updated_gt: list[str] | None = Field(None, alias="last_updated__gt")
     last_updated_gte: list[str] | None = Field(None, alias="last_updated__gte")
     last_updated_lt: list[str] | None = Field(None, alias="last_updated__lt")
@@ -2349,8 +2357,8 @@ class DcimCablesRootGetQuery(BaseModel):
     tenant_n: list[str] | None = Field(None, alias="tenant__n")
     tenant_group: list[str] | None = None
     tenant_group_n: list[str] | None = Field(None, alias="tenant_group__n")
-    tenant_group_id: list[str] | None = None
-    tenant_group_id_n: list[str] | None = Field(None, alias="tenant_group_id__n")
+    tenant_group_id: list[int] | None = None
+    tenant_group_id_n: list[int] | None = Field(None, alias="tenant_group_id__n")
     tenant_id: list[int] | None = None
     tenant_id_n: list[int] | None = Field(None, alias="tenant_id__n")
     termination_a_id: list[int] | None = None
@@ -2409,7 +2417,7 @@ class DcimConsolePortTemplatesRootDeleteQuery(BaseModel):
 class DcimConsolePortTemplatesRootGetQuery(BaseModel):
     brief: bool | None = None
     created: list[str] | None = None
-    created_empty: list[str] | None = Field(None, alias="created__empty")
+    created_empty: bool | None = Field(None, alias="created__empty")
     created_gt: list[str] | None = Field(None, alias="created__gt")
     created_gte: list[str] | None = Field(None, alias="created__gte")
     created_lt: list[str] | None = Field(None, alias="created__lt")
@@ -2453,7 +2461,7 @@ class DcimConsolePortTemplatesRootGetQuery(BaseModel):
     label_nisw: list[str] | None = Field(None, alias="label__nisw")
     label_regex: list[str] | None = Field(None, alias="label__regex")
     last_updated: list[str] | None = None
-    last_updated_empty: list[str] | None = Field(None, alias="last_updated__empty")
+    last_updated_empty: bool | None = Field(None, alias="last_updated__empty")
     last_updated_gt: list[str] | None = Field(None, alias="last_updated__gt")
     last_updated_gte: list[str] | None = Field(None, alias="last_updated__gte")
     last_updated_lt: list[str] | None = Field(None, alias="last_updated__lt")
@@ -2546,7 +2554,7 @@ class DcimConsolePortsRootGetQuery(BaseModel):
     cabled: bool | None = None
     connected: bool | None = None
     created: list[str] | None = None
-    created_empty: list[str] | None = Field(None, alias="created__empty")
+    created_empty: bool | None = Field(None, alias="created__empty")
     created_gt: list[str] | None = Field(None, alias="created__gt")
     created_gte: list[str] | None = Field(None, alias="created__gte")
     created_lt: list[str] | None = Field(None, alias="created__lt")
@@ -2613,7 +2621,7 @@ class DcimConsolePortsRootGetQuery(BaseModel):
     label_nisw: list[str] | None = Field(None, alias="label__nisw")
     label_regex: list[str] | None = Field(None, alias="label__regex")
     last_updated: list[str] | None = None
-    last_updated_empty: list[str] | None = Field(None, alias="last_updated__empty")
+    last_updated_empty: bool | None = Field(None, alias="last_updated__empty")
     last_updated_gt: list[str] | None = Field(None, alias="last_updated__gt")
     last_updated_gte: list[str] | None = Field(None, alias="last_updated__gte")
     last_updated_lt: list[str] | None = Field(None, alias="last_updated__lt")
@@ -2660,14 +2668,14 @@ class DcimConsolePortsRootGetQuery(BaseModel):
     rack_id_n: list[int] | None = Field(None, alias="rack_id__n")
     region: list[str] | None = None
     region_n: list[str] | None = Field(None, alias="region__n")
-    region_id: list[str] | None = None
-    region_id_n: list[str] | None = Field(None, alias="region_id__n")
+    region_id: list[int] | None = None
+    region_id_n: list[int] | None = Field(None, alias="region_id__n")
     site: list[str] | None = None
     site_n: list[str] | None = Field(None, alias="site__n")
     site_group: list[str] | None = None
     site_group_n: list[str] | None = Field(None, alias="site_group__n")
-    site_group_id: list[str] | None = None
-    site_group_id_n: list[str] | None = Field(None, alias="site_group_id__n")
+    site_group_id: list[int] | None = None
+    site_group_id_n: list[int] | None = Field(None, alias="site_group_id__n")
     site_id: list[int] | None = None
     site_id_n: list[int] | None = Field(None, alias="site_id__n")
     speed: Literal[115200, 1200, 19200, 2400, 38400, 4800, 57600, 9600, "null"] | None = None
@@ -2746,7 +2754,7 @@ class DcimConsoleServerPortTemplatesRootDeleteQuery(BaseModel):
 class DcimConsoleServerPortTemplatesRootGetQuery(BaseModel):
     brief: bool | None = None
     created: list[str] | None = None
-    created_empty: list[str] | None = Field(None, alias="created__empty")
+    created_empty: bool | None = Field(None, alias="created__empty")
     created_gt: list[str] | None = Field(None, alias="created__gt")
     created_gte: list[str] | None = Field(None, alias="created__gte")
     created_lt: list[str] | None = Field(None, alias="created__lt")
@@ -2790,7 +2798,7 @@ class DcimConsoleServerPortTemplatesRootGetQuery(BaseModel):
     label_nisw: list[str] | None = Field(None, alias="label__nisw")
     label_regex: list[str] | None = Field(None, alias="label__regex")
     last_updated: list[str] | None = None
-    last_updated_empty: list[str] | None = Field(None, alias="last_updated__empty")
+    last_updated_empty: bool | None = Field(None, alias="last_updated__empty")
     last_updated_gt: list[str] | None = Field(None, alias="last_updated__gt")
     last_updated_gte: list[str] | None = Field(None, alias="last_updated__gte")
     last_updated_lt: list[str] | None = Field(None, alias="last_updated__lt")
@@ -2883,7 +2891,7 @@ class DcimConsoleServerPortsRootGetQuery(BaseModel):
     cabled: bool | None = None
     connected: bool | None = None
     created: list[str] | None = None
-    created_empty: list[str] | None = Field(None, alias="created__empty")
+    created_empty: bool | None = Field(None, alias="created__empty")
     created_gt: list[str] | None = Field(None, alias="created__gt")
     created_gte: list[str] | None = Field(None, alias="created__gte")
     created_lt: list[str] | None = Field(None, alias="created__lt")
@@ -2950,7 +2958,7 @@ class DcimConsoleServerPortsRootGetQuery(BaseModel):
     label_nisw: list[str] | None = Field(None, alias="label__nisw")
     label_regex: list[str] | None = Field(None, alias="label__regex")
     last_updated: list[str] | None = None
-    last_updated_empty: list[str] | None = Field(None, alias="last_updated__empty")
+    last_updated_empty: bool | None = Field(None, alias="last_updated__empty")
     last_updated_gt: list[str] | None = Field(None, alias="last_updated__gt")
     last_updated_gte: list[str] | None = Field(None, alias="last_updated__gte")
     last_updated_lt: list[str] | None = Field(None, alias="last_updated__lt")
@@ -2997,14 +3005,14 @@ class DcimConsoleServerPortsRootGetQuery(BaseModel):
     rack_id_n: list[int] | None = Field(None, alias="rack_id__n")
     region: list[str] | None = None
     region_n: list[str] | None = Field(None, alias="region__n")
-    region_id: list[str] | None = None
-    region_id_n: list[str] | None = Field(None, alias="region_id__n")
+    region_id: list[int] | None = None
+    region_id_n: list[int] | None = Field(None, alias="region_id__n")
     site: list[str] | None = None
     site_n: list[str] | None = Field(None, alias="site__n")
     site_group: list[str] | None = None
     site_group_n: list[str] | None = Field(None, alias="site_group__n")
-    site_group_id: list[str] | None = None
-    site_group_id_n: list[str] | None = Field(None, alias="site_group_id__n")
+    site_group_id: list[int] | None = None
+    site_group_id_n: list[int] | None = Field(None, alias="site_group_id__n")
     site_id: list[int] | None = None
     site_id_n: list[int] | None = Field(None, alias="site_id__n")
     speed: Literal[115200, 1200, 19200, 2400, 38400, 4800, 57600, 9600, "null"] | None = None
@@ -3092,7 +3100,7 @@ class DcimCoolingFeedsRootGetQuery(BaseModel):
     cooling_source_id: list[int] | None = None
     cooling_source_id_n: list[int] | None = Field(None, alias="cooling_source_id__n")
     created: list[str] | None = None
-    created_empty: list[str] | None = Field(None, alias="created__empty")
+    created_empty: bool | None = Field(None, alias="created__empty")
     created_gt: list[str] | None = Field(None, alias="created__gt")
     created_gte: list[str] | None = Field(None, alias="created__gte")
     created_lt: list[str] | None = Field(None, alias="created__lt")
@@ -3121,7 +3129,7 @@ class DcimCoolingFeedsRootGetQuery(BaseModel):
     id_lte: list[int] | None = Field(None, alias="id__lte")
     id_n: list[int] | None = Field(None, alias="id__n")
     last_updated: list[str] | None = None
-    last_updated_empty: list[str] | None = Field(None, alias="last_updated__empty")
+    last_updated_empty: bool | None = Field(None, alias="last_updated__empty")
     last_updated_gt: list[str] | None = Field(None, alias="last_updated__gt")
     last_updated_gte: list[str] | None = Field(None, alias="last_updated__gte")
     last_updated_lt: list[str] | None = Field(None, alias="last_updated__lt")
@@ -3178,14 +3186,14 @@ class DcimCoolingFeedsRootGetQuery(BaseModel):
     rack_id_n: list[int] | None = Field(None, alias="rack_id__n")
     region: list[str] | None = None
     region_n: list[str] | None = Field(None, alias="region__n")
-    region_id: list[str] | None = None
-    region_id_n: list[str] | None = Field(None, alias="region_id__n")
+    region_id: list[int] | None = None
+    region_id_n: list[int] | None = Field(None, alias="region_id__n")
     site: list[str] | None = None
     site_n: list[str] | None = Field(None, alias="site__n")
     site_group: list[str] | None = None
     site_group_n: list[str] | None = Field(None, alias="site_group__n")
-    site_group_id: list[str] | None = None
-    site_group_id_n: list[str] | None = Field(None, alias="site_group_id__n")
+    site_group_id: list[int] | None = None
+    site_group_id_n: list[int] | None = Field(None, alias="site_group_id__n")
     site_id: list[int] | None = None
     site_id_n: list[int] | None = Field(None, alias="site_id__n")
     start: int | None = None
@@ -3212,8 +3220,8 @@ class DcimCoolingFeedsRootGetQuery(BaseModel):
     tenant_n: list[str] | None = Field(None, alias="tenant__n")
     tenant_group: list[str] | None = None
     tenant_group_n: list[str] | None = Field(None, alias="tenant_group__n")
-    tenant_group_id: list[str] | None = None
-    tenant_group_id_n: list[str] | None = Field(None, alias="tenant_group_id__n")
+    tenant_group_id: list[int] | None = None
+    tenant_group_id_n: list[int] | None = Field(None, alias="tenant_group_id__n")
     tenant_id: list[int] | None = None
     tenant_id_n: list[int] | None = Field(None, alias="tenant_id__n")
     updated_by_request: str | None = None
@@ -3244,7 +3252,7 @@ class DcimCoolingIntakeTemplatesRootDeleteQuery(BaseModel):
 class DcimCoolingIntakeTemplatesRootGetQuery(BaseModel):
     brief: bool | None = None
     created: list[str] | None = None
-    created_empty: list[str] | None = Field(None, alias="created__empty")
+    created_empty: bool | None = Field(None, alias="created__empty")
     created_gt: list[str] | None = Field(None, alias="created__gt")
     created_gte: list[str] | None = Field(None, alias="created__gte")
     created_lt: list[str] | None = Field(None, alias="created__lt")
@@ -3308,7 +3316,7 @@ class DcimCoolingIntakeTemplatesRootGetQuery(BaseModel):
     label_nisw: list[str] | None = Field(None, alias="label__nisw")
     label_regex: list[str] | None = Field(None, alias="label__regex")
     last_updated: list[str] | None = None
-    last_updated_empty: list[str] | None = Field(None, alias="last_updated__empty")
+    last_updated_empty: bool | None = Field(None, alias="last_updated__empty")
     last_updated_gt: list[str] | None = Field(None, alias="last_updated__gt")
     last_updated_gte: list[str] | None = Field(None, alias="last_updated__gte")
     last_updated_lt: list[str] | None = Field(None, alias="last_updated__lt")
@@ -3399,7 +3407,7 @@ class DcimCoolingIntakesRootGetQuery(BaseModel):
     cooling_outflow_id: list[int] | None = None
     cooling_outflow_id_n: list[int] | None = Field(None, alias="cooling_outflow_id__n")
     created: list[str] | None = None
-    created_empty: list[str] | None = Field(None, alias="created__empty")
+    created_empty: bool | None = Field(None, alias="created__empty")
     created_gt: list[str] | None = Field(None, alias="created__gt")
     created_gte: list[str] | None = Field(None, alias="created__gte")
     created_lt: list[str] | None = Field(None, alias="created__lt")
@@ -3486,7 +3494,7 @@ class DcimCoolingIntakesRootGetQuery(BaseModel):
     label_nisw: list[str] | None = Field(None, alias="label__nisw")
     label_regex: list[str] | None = Field(None, alias="label__regex")
     last_updated: list[str] | None = None
-    last_updated_empty: list[str] | None = Field(None, alias="last_updated__empty")
+    last_updated_empty: bool | None = Field(None, alias="last_updated__empty")
     last_updated_gt: list[str] | None = Field(None, alias="last_updated__gt")
     last_updated_gte: list[str] | None = Field(None, alias="last_updated__gte")
     last_updated_lt: list[str] | None = Field(None, alias="last_updated__lt")
@@ -3551,14 +3559,14 @@ class DcimCoolingIntakesRootGetQuery(BaseModel):
     rack_id_n: list[int] | None = Field(None, alias="rack_id__n")
     region: list[str] | None = None
     region_n: list[str] | None = Field(None, alias="region__n")
-    region_id: list[str] | None = None
-    region_id_n: list[str] | None = Field(None, alias="region_id__n")
+    region_id: list[int] | None = None
+    region_id_n: list[int] | None = Field(None, alias="region_id__n")
     site: list[str] | None = None
     site_n: list[str] | None = Field(None, alias="site__n")
     site_group: list[str] | None = None
     site_group_n: list[str] | None = Field(None, alias="site_group__n")
-    site_group_id: list[str] | None = None
-    site_group_id_n: list[str] | None = Field(None, alias="site_group_id__n")
+    site_group_id: list[int] | None = None
+    site_group_id_n: list[int] | None = Field(None, alias="site_group_id__n")
     site_id: list[int] | None = None
     site_id_n: list[int] | None = Field(None, alias="site_id__n")
     start: int | None = None
@@ -3619,7 +3627,7 @@ class DcimCoolingOutflowTemplatesRootGetQuery(BaseModel):
     cooling_intake_id: list[int] | None = None
     cooling_intake_id_n: list[int] | None = Field(None, alias="cooling_intake_id__n")
     created: list[str] | None = None
-    created_empty: list[str] | None = Field(None, alias="created__empty")
+    created_empty: bool | None = Field(None, alias="created__empty")
     created_gt: list[str] | None = Field(None, alias="created__gt")
     created_gte: list[str] | None = Field(None, alias="created__gte")
     created_lt: list[str] | None = Field(None, alias="created__lt")
@@ -3683,7 +3691,7 @@ class DcimCoolingOutflowTemplatesRootGetQuery(BaseModel):
     label_nisw: list[str] | None = Field(None, alias="label__nisw")
     label_regex: list[str] | None = Field(None, alias="label__regex")
     last_updated: list[str] | None = None
-    last_updated_empty: list[str] | None = Field(None, alias="last_updated__empty")
+    last_updated_empty: bool | None = Field(None, alias="last_updated__empty")
     last_updated_gt: list[str] | None = Field(None, alias="last_updated__gt")
     last_updated_gte: list[str] | None = Field(None, alias="last_updated__gte")
     last_updated_lt: list[str] | None = Field(None, alias="last_updated__lt")
@@ -3754,7 +3762,7 @@ class DcimCoolingOutflowsRootGetQuery(BaseModel):
     cooling_intake_id: list[int] | None = None
     cooling_intake_id_n: list[int] | None = Field(None, alias="cooling_intake_id__n")
     created: list[str] | None = None
-    created_empty: list[str] | None = Field(None, alias="created__empty")
+    created_empty: bool | None = Field(None, alias="created__empty")
     created_gt: list[str] | None = Field(None, alias="created__gt")
     created_gte: list[str] | None = Field(None, alias="created__gte")
     created_lt: list[str] | None = Field(None, alias="created__lt")
@@ -3841,7 +3849,7 @@ class DcimCoolingOutflowsRootGetQuery(BaseModel):
     label_nisw: list[str] | None = Field(None, alias="label__nisw")
     label_regex: list[str] | None = Field(None, alias="label__regex")
     last_updated: list[str] | None = None
-    last_updated_empty: list[str] | None = Field(None, alias="last_updated__empty")
+    last_updated_empty: bool | None = Field(None, alias="last_updated__empty")
     last_updated_gt: list[str] | None = Field(None, alias="last_updated__gt")
     last_updated_gte: list[str] | None = Field(None, alias="last_updated__gte")
     last_updated_lt: list[str] | None = Field(None, alias="last_updated__lt")
@@ -3886,14 +3894,14 @@ class DcimCoolingOutflowsRootGetQuery(BaseModel):
     rack_id_n: list[int] | None = Field(None, alias="rack_id__n")
     region: list[str] | None = None
     region_n: list[str] | None = Field(None, alias="region__n")
-    region_id: list[str] | None = None
-    region_id_n: list[str] | None = Field(None, alias="region_id__n")
+    region_id: list[int] | None = None
+    region_id_n: list[int] | None = Field(None, alias="region_id__n")
     site: list[str] | None = None
     site_n: list[str] | None = Field(None, alias="site__n")
     site_group: list[str] | None = None
     site_group_n: list[str] | None = Field(None, alias="site_group__n")
-    site_group_id: list[str] | None = None
-    site_group_id_n: list[str] | None = Field(None, alias="site_group_id__n")
+    site_group_id: list[int] | None = None
+    site_group_id_n: list[int] | None = Field(None, alias="site_group_id__n")
     site_id: list[int] | None = None
     site_id_n: list[int] | None = Field(None, alias="site_id__n")
     start: int | None = None
@@ -3953,8 +3961,8 @@ class DcimCoolingSourcesRootGetQuery(BaseModel):
     brief: bool | None = None
     contact: list[int] | None = None
     contact_n: list[int] | None = Field(None, alias="contact__n")
-    contact_group: list[str] | None = None
-    contact_group_n: list[str] | None = Field(None, alias="contact_group__n")
+    contact_group: list[int] | None = None
+    contact_group_n: list[int] | None = Field(None, alias="contact_group__n")
     contact_role: list[int] | None = None
     contact_role_n: list[int] | None = Field(None, alias="contact_role__n")
     cooling_capacity: list[float] | None = None
@@ -3965,7 +3973,7 @@ class DcimCoolingSourcesRootGetQuery(BaseModel):
     cooling_capacity_lte: list[float] | None = Field(None, alias="cooling_capacity__lte")
     cooling_capacity_n: list[float] | None = Field(None, alias="cooling_capacity__n")
     created: list[str] | None = None
-    created_empty: list[str] | None = Field(None, alias="created__empty")
+    created_empty: bool | None = Field(None, alias="created__empty")
     created_gt: list[str] | None = Field(None, alias="created__gt")
     created_gte: list[str] | None = Field(None, alias="created__gte")
     created_lt: list[str] | None = Field(None, alias="created__lt")
@@ -4007,7 +4015,7 @@ class DcimCoolingSourcesRootGetQuery(BaseModel):
     id_lte: list[int] | None = Field(None, alias="id__lte")
     id_n: list[int] | None = Field(None, alias="id__n")
     last_updated: list[str] | None = None
-    last_updated_empty: list[str] | None = Field(None, alias="last_updated__empty")
+    last_updated_empty: bool | None = Field(None, alias="last_updated__empty")
     last_updated_gt: list[str] | None = Field(None, alias="last_updated__gt")
     last_updated_gte: list[str] | None = Field(None, alias="last_updated__gte")
     last_updated_lt: list[str] | None = Field(None, alias="last_updated__lt")
@@ -4016,8 +4024,8 @@ class DcimCoolingSourcesRootGetQuery(BaseModel):
     limit: int | None = None
     location: list[str] | None = None
     location_n: list[str] | None = Field(None, alias="location__n")
-    location_id: list[str] | None = None
-    location_id_n: list[str] | None = Field(None, alias="location_id__n")
+    location_id: list[int] | None = None
+    location_id_n: list[int] | None = Field(None, alias="location_id__n")
     modified_by_request: str | None = None
     name: list[str] | None = None
     name_empty: bool | None = Field(None, alias="name__empty")
@@ -4046,14 +4054,14 @@ class DcimCoolingSourcesRootGetQuery(BaseModel):
     q: str | None = None
     region: list[str] | None = None
     region_n: list[str] | None = Field(None, alias="region__n")
-    region_id: list[str] | None = None
-    region_id_n: list[str] | None = Field(None, alias="region_id__n")
+    region_id: list[int] | None = None
+    region_id_n: list[int] | None = Field(None, alias="region_id__n")
     site: list[str] | None = None
     site_n: list[str] | None = Field(None, alias="site__n")
     site_group: list[str] | None = None
     site_group_n: list[str] | None = Field(None, alias="site_group__n")
-    site_group_id: list[str] | None = None
-    site_group_id_n: list[str] | None = Field(None, alias="site_group_id__n")
+    site_group_id: list[int] | None = None
+    site_group_id_n: list[int] | None = Field(None, alias="site_group_id__n")
     site_id: list[int] | None = None
     site_id_n: list[int] | None = Field(None, alias="site_id__n")
     start: int | None = None
@@ -4117,7 +4125,7 @@ class DcimDeviceBayTemplatesRootDeleteQuery(BaseModel):
 class DcimDeviceBayTemplatesRootGetQuery(BaseModel):
     brief: bool | None = None
     created: list[str] | None = None
-    created_empty: list[str] | None = Field(None, alias="created__empty")
+    created_empty: bool | None = Field(None, alias="created__empty")
     created_gt: list[str] | None = Field(None, alias="created__gt")
     created_gte: list[str] | None = Field(None, alias="created__gte")
     created_lt: list[str] | None = Field(None, alias="created__lt")
@@ -4162,7 +4170,7 @@ class DcimDeviceBayTemplatesRootGetQuery(BaseModel):
     label_nisw: list[str] | None = Field(None, alias="label__nisw")
     label_regex: list[str] | None = Field(None, alias="label__regex")
     last_updated: list[str] | None = None
-    last_updated_empty: list[str] | None = Field(None, alias="last_updated__empty")
+    last_updated_empty: bool | None = Field(None, alias="last_updated__empty")
     last_updated_gt: list[str] | None = Field(None, alias="last_updated__gt")
     last_updated_gte: list[str] | None = Field(None, alias="last_updated__gte")
     last_updated_lt: list[str] | None = Field(None, alias="last_updated__lt")
@@ -4216,7 +4224,7 @@ class DcimDeviceBaysRootDeleteQuery(BaseModel):
 class DcimDeviceBaysRootGetQuery(BaseModel):
     brief: bool | None = None
     created: list[str] | None = None
-    created_empty: list[str] | None = Field(None, alias="created__empty")
+    created_empty: bool | None = Field(None, alias="created__empty")
     created_gt: list[str] | None = Field(None, alias="created__gt")
     created_gte: list[str] | None = Field(None, alias="created__gte")
     created_lt: list[str] | None = Field(None, alias="created__lt")
@@ -4288,7 +4296,7 @@ class DcimDeviceBaysRootGetQuery(BaseModel):
     label_nisw: list[str] | None = Field(None, alias="label__nisw")
     label_regex: list[str] | None = Field(None, alias="label__regex")
     last_updated: list[str] | None = None
-    last_updated_empty: list[str] | None = Field(None, alias="last_updated__empty")
+    last_updated_empty: bool | None = Field(None, alias="last_updated__empty")
     last_updated_gt: list[str] | None = Field(None, alias="last_updated__gt")
     last_updated_gte: list[str] | None = Field(None, alias="last_updated__gte")
     last_updated_lt: list[str] | None = Field(None, alias="last_updated__lt")
@@ -4331,14 +4339,14 @@ class DcimDeviceBaysRootGetQuery(BaseModel):
     rack_id_n: list[int] | None = Field(None, alias="rack_id__n")
     region: list[str] | None = None
     region_n: list[str] | None = Field(None, alias="region__n")
-    region_id: list[str] | None = None
-    region_id_n: list[str] | None = Field(None, alias="region_id__n")
+    region_id: list[int] | None = None
+    region_id_n: list[int] | None = Field(None, alias="region_id__n")
     site: list[str] | None = None
     site_n: list[str] | None = Field(None, alias="site__n")
     site_group: list[str] | None = None
     site_group_n: list[str] | None = Field(None, alias="site_group__n")
-    site_group_id: list[str] | None = None
-    site_group_id_n: list[str] | None = Field(None, alias="site_group_id__n")
+    site_group_id: list[int] | None = None
+    site_group_id_n: list[int] | None = Field(None, alias="site_group_id__n")
     site_id: list[int] | None = None
     site_id_n: list[int] | None = Field(None, alias="site_id__n")
     start: int | None = None
@@ -4384,8 +4392,8 @@ class DcimDeviceRolesRootDeleteQuery(BaseModel):
 class DcimDeviceRolesRootGetQuery(BaseModel):
     ancestor: list[str] | None = None
     ancestor_n: list[str] | None = Field(None, alias="ancestor__n")
-    ancestor_id: list[str] | None = None
-    ancestor_id_n: list[str] | None = Field(None, alias="ancestor_id__n")
+    ancestor_id: list[int] | None = None
+    ancestor_id_n: list[int] | None = Field(None, alias="ancestor_id__n")
     brief: bool | None = None
     color: list[str] | None = None
     color_empty: bool | None = Field(None, alias="color__empty")
@@ -4403,7 +4411,7 @@ class DcimDeviceRolesRootGetQuery(BaseModel):
     config_template_id: list[int] | None = None
     config_template_id_n: list[int] | None = Field(None, alias="config_template_id__n")
     created: list[str] | None = None
-    created_empty: list[str] | None = Field(None, alias="created__empty")
+    created_empty: bool | None = Field(None, alias="created__empty")
     created_gt: list[str] | None = Field(None, alias="created__gt")
     created_gte: list[str] | None = Field(None, alias="created__gte")
     created_lt: list[str] | None = Field(None, alias="created__lt")
@@ -4432,7 +4440,7 @@ class DcimDeviceRolesRootGetQuery(BaseModel):
     id_lte: list[int] | None = Field(None, alias="id__lte")
     id_n: list[int] | None = Field(None, alias="id__n")
     last_updated: list[str] | None = None
-    last_updated_empty: list[str] | None = Field(None, alias="last_updated__empty")
+    last_updated_empty: bool | None = Field(None, alias="last_updated__empty")
     last_updated_gt: list[str] | None = Field(None, alias="last_updated__gt")
     last_updated_gte: list[str] | None = Field(None, alias="last_updated__gte")
     last_updated_lt: list[str] | None = Field(None, alias="last_updated__lt")
@@ -4654,7 +4662,7 @@ class DcimDeviceTypesRootGetQuery(BaseModel):
         None, alias="cooling_outflow_template_count__n"
     )
     created: list[str] | None = None
-    created_empty: list[str] | None = Field(None, alias="created__empty")
+    created_empty: bool | None = Field(None, alias="created__empty")
     created_gt: list[str] | None = Field(None, alias="created__gt")
     created_gte: list[str] | None = Field(None, alias="created__gte")
     created_lt: list[str] | None = Field(None, alias="created__lt")
@@ -4663,8 +4671,8 @@ class DcimDeviceTypesRootGetQuery(BaseModel):
     created_by_request: str | None = None
     default_platform: list[str] | None = None
     default_platform_n: list[str] | None = Field(None, alias="default_platform__n")
-    default_platform_id: list[str] | None = None
-    default_platform_id_n: list[str] | None = Field(None, alias="default_platform_id__n")
+    default_platform_id: list[int] | None = None
+    default_platform_id_n: list[int] | None = Field(None, alias="default_platform_id__n")
     description: list[str] | None = None
     description_empty: bool | None = Field(None, alias="description__empty")
     description_ic: list[str] | None = Field(None, alias="description__ic")
@@ -4782,7 +4790,7 @@ class DcimDeviceTypesRootGetQuery(BaseModel):
     inventory_items: bool | None = None
     is_full_depth: bool | None = None
     last_updated: list[str] | None = None
-    last_updated_empty: list[str] | None = Field(None, alias="last_updated__empty")
+    last_updated_empty: bool | None = Field(None, alias="last_updated__empty")
     last_updated_gt: list[str] | None = Field(None, alias="last_updated__gt")
     last_updated_gte: list[str] | None = Field(None, alias="last_updated__gte")
     last_updated_lt: list[str] | None = Field(None, alias="last_updated__lt")
@@ -5099,8 +5107,8 @@ class DcimDevicesRootGetQuery(BaseModel):
     console_server_ports: bool | None = None
     contact: list[int] | None = None
     contact_n: list[int] | None = Field(None, alias="contact__n")
-    contact_group: list[str] | None = None
-    contact_group_n: list[str] | None = Field(None, alias="contact_group__n")
+    contact_group: list[int] | None = None
+    contact_group_n: list[int] | None = Field(None, alias="contact_group__n")
     contact_role: list[int] | None = None
     contact_role_n: list[int] | None = Field(None, alias="contact_role__n")
     cooling_intake_count: list[int] | None = None
@@ -5133,7 +5141,7 @@ class DcimDevicesRootGetQuery(BaseModel):
     cooling_outflow_count_lte: list[int] | None = Field(None, alias="cooling_outflow_count__lte")
     cooling_outflow_count_n: list[int] | None = Field(None, alias="cooling_outflow_count__n")
     created: list[str] | None = None
-    created_empty: list[str] | None = Field(None, alias="created__empty")
+    created_empty: bool | None = Field(None, alias="created__empty")
     created_gt: list[str] | None = Field(None, alias="created__gt")
     created_gte: list[str] | None = Field(None, alias="created__gte")
     created_lt: list[str] | None = Field(None, alias="created__lt")
@@ -5213,7 +5221,7 @@ class DcimDevicesRootGetQuery(BaseModel):
     inventory_item_count_n: list[int] | None = Field(None, alias="inventory_item_count__n")
     is_full_depth: bool | None = None
     last_updated: list[str] | None = None
-    last_updated_empty: list[str] | None = Field(None, alias="last_updated__empty")
+    last_updated_empty: bool | None = Field(None, alias="last_updated__empty")
     last_updated_gt: list[str] | None = Field(None, alias="last_updated__gt")
     last_updated_gte: list[str] | None = Field(None, alias="last_updated__gte")
     last_updated_lt: list[str] | None = Field(None, alias="last_updated__lt")
@@ -5230,8 +5238,8 @@ class DcimDevicesRootGetQuery(BaseModel):
     local_context_data: bool | None = None
     location: list[str] | None = None
     location_n: list[str] | None = Field(None, alias="location__n")
-    location_id: list[str] | None = None
-    location_id_n: list[str] | None = Field(None, alias="location_id__n")
+    location_id: list[int] | None = None
+    location_id_n: list[int] | None = Field(None, alias="location_id__n")
     longitude: list[float] | None = None
     longitude_empty: bool | None = Field(None, alias="longitude__empty")
     longitude_gt: list[float] | None = Field(None, alias="longitude__gt")
@@ -5299,8 +5307,8 @@ class DcimDevicesRootGetQuery(BaseModel):
     pass_through_ports: bool | None = None
     platform: list[str] | None = None
     platform_n: list[str] | None = Field(None, alias="platform__n")
-    platform_id: list[str] | None = None
-    platform_id_n: list[str] | None = Field(None, alias="platform_id__n")
+    platform_id: list[int] | None = None
+    platform_id_n: list[int] | None = Field(None, alias="platform_id__n")
     position: list[float] | None = None
     position_empty: bool | None = Field(None, alias="position__empty")
     position_gt: list[float] | None = Field(None, alias="position__gt")
@@ -5344,12 +5352,12 @@ class DcimDevicesRootGetQuery(BaseModel):
     rear_port_count_n: list[int] | None = Field(None, alias="rear_port_count__n")
     region: list[str] | None = None
     region_n: list[str] | None = Field(None, alias="region__n")
-    region_id: list[str] | None = None
-    region_id_n: list[str] | None = Field(None, alias="region_id__n")
+    region_id: list[int] | None = None
+    region_id_n: list[int] | None = Field(None, alias="region_id__n")
     role: list[str] | None = None
     role_n: list[str] | None = Field(None, alias="role__n")
-    role_id: list[str] | None = None
-    role_id_n: list[str] | None = Field(None, alias="role_id__n")
+    role_id: list[int] | None = None
+    role_id_n: list[int] | None = Field(None, alias="role_id__n")
     serial: list[str] | None = None
     serial_empty: bool | None = Field(None, alias="serial__empty")
     serial_ic: list[str] | None = Field(None, alias="serial__ic")
@@ -5367,8 +5375,8 @@ class DcimDevicesRootGetQuery(BaseModel):
     site_n: list[str] | None = Field(None, alias="site__n")
     site_group: list[str] | None = None
     site_group_n: list[str] | None = Field(None, alias="site_group__n")
-    site_group_id: list[str] | None = None
-    site_group_id_n: list[str] | None = Field(None, alias="site_group_id__n")
+    site_group_id: list[int] | None = None
+    site_group_id_n: list[int] | None = Field(None, alias="site_group_id__n")
     site_id: list[int] | None = None
     site_id_n: list[int] | None = Field(None, alias="site_id__n")
     start: int | None = None
@@ -5395,8 +5403,8 @@ class DcimDevicesRootGetQuery(BaseModel):
     tenant_n: list[str] | None = Field(None, alias="tenant__n")
     tenant_group: list[str] | None = None
     tenant_group_n: list[str] | None = Field(None, alias="tenant_group__n")
-    tenant_group_id: list[str] | None = None
-    tenant_group_id_n: list[str] | None = Field(None, alias="tenant_group_id__n")
+    tenant_group_id: list[int] | None = None
+    tenant_group_id_n: list[int] | None = Field(None, alias="tenant_group_id__n")
     tenant_id: list[int] | None = None
     tenant_id_n: list[int] | None = Field(None, alias="tenant_id__n")
     updated_by_request: str | None = None
@@ -5457,7 +5465,7 @@ class DcimFrontPortTemplatesRootGetQuery(BaseModel):
     color_nisw: list[str] | None = Field(None, alias="color__nisw")
     color_regex: list[str] | None = Field(None, alias="color__regex")
     created: list[str] | None = None
-    created_empty: list[str] | None = Field(None, alias="created__empty")
+    created_empty: bool | None = Field(None, alias="created__empty")
     created_gt: list[str] | None = Field(None, alias="created__gt")
     created_gte: list[str] | None = Field(None, alias="created__gte")
     created_lt: list[str] | None = Field(None, alias="created__lt")
@@ -5501,7 +5509,7 @@ class DcimFrontPortTemplatesRootGetQuery(BaseModel):
     label_nisw: list[str] | None = Field(None, alias="label__nisw")
     label_regex: list[str] | None = Field(None, alias="label__regex")
     last_updated: list[str] | None = None
-    last_updated_empty: list[str] | None = Field(None, alias="last_updated__empty")
+    last_updated_empty: bool | None = Field(None, alias="last_updated__empty")
     last_updated_gt: list[str] | None = Field(None, alias="last_updated__gt")
     last_updated_gte: list[str] | None = Field(None, alias="last_updated__gte")
     last_updated_lt: list[str] | None = Field(None, alias="last_updated__lt")
@@ -5621,7 +5629,7 @@ class DcimFrontPortsRootGetQuery(BaseModel):
     color_nisw: list[str] | None = Field(None, alias="color__nisw")
     color_regex: list[str] | None = Field(None, alias="color__regex")
     created: list[str] | None = None
-    created_empty: list[str] | None = Field(None, alias="created__empty")
+    created_empty: bool | None = Field(None, alias="created__empty")
     created_gt: list[str] | None = Field(None, alias="created__gt")
     created_gte: list[str] | None = Field(None, alias="created__gte")
     created_lt: list[str] | None = Field(None, alias="created__lt")
@@ -5688,7 +5696,7 @@ class DcimFrontPortsRootGetQuery(BaseModel):
     label_nisw: list[str] | None = Field(None, alias="label__nisw")
     label_regex: list[str] | None = Field(None, alias="label__regex")
     last_updated: list[str] | None = None
-    last_updated_empty: list[str] | None = Field(None, alias="last_updated__empty")
+    last_updated_empty: bool | None = Field(None, alias="last_updated__empty")
     last_updated_gt: list[str] | None = Field(None, alias="last_updated__gt")
     last_updated_gte: list[str] | None = Field(None, alias="last_updated__gte")
     last_updated_lt: list[str] | None = Field(None, alias="last_updated__lt")
@@ -5744,14 +5752,14 @@ class DcimFrontPortsRootGetQuery(BaseModel):
     rear_port_id_n: list[int] | None = Field(None, alias="rear_port_id__n")
     region: list[str] | None = None
     region_n: list[str] | None = Field(None, alias="region__n")
-    region_id: list[str] | None = None
-    region_id_n: list[str] | None = Field(None, alias="region_id__n")
+    region_id: list[int] | None = None
+    region_id_n: list[int] | None = Field(None, alias="region_id__n")
     site: list[str] | None = None
     site_n: list[str] | None = Field(None, alias="site__n")
     site_group: list[str] | None = None
     site_group_n: list[str] | None = Field(None, alias="site_group__n")
-    site_group_id: list[str] | None = None
-    site_group_id_n: list[str] | None = Field(None, alias="site_group_id__n")
+    site_group_id: list[int] | None = None
+    site_group_id_n: list[int] | None = Field(None, alias="site_group_id__n")
     site_id: list[int] | None = None
     site_id_n: list[int] | None = Field(None, alias="site_id__n")
     start: int | None = None
@@ -5826,7 +5834,7 @@ class DcimInterfaceTemplatesRootGetQuery(BaseModel):
     channels_lte: list[int] | None = Field(None, alias="channels__lte")
     channels_n: list[int] | None = Field(None, alias="channels__n")
     created: list[str] | None = None
-    created_empty: list[str] | None = Field(None, alias="created__empty")
+    created_empty: bool | None = Field(None, alias="created__empty")
     created_gt: list[str] | None = Field(None, alias="created__gt")
     created_gte: list[str] | None = Field(None, alias="created__gte")
     created_lt: list[str] | None = Field(None, alias="created__lt")
@@ -5871,7 +5879,7 @@ class DcimInterfaceTemplatesRootGetQuery(BaseModel):
     label_nisw: list[str] | None = Field(None, alias="label__nisw")
     label_regex: list[str] | None = Field(None, alias="label__regex")
     last_updated: list[str] | None = None
-    last_updated_empty: list[str] | None = Field(None, alias="last_updated__empty")
+    last_updated_empty: bool | None = Field(None, alias="last_updated__empty")
     last_updated_gt: list[str] | None = Field(None, alias="last_updated__gt")
     last_updated_gte: list[str] | None = Field(None, alias="last_updated__gte")
     last_updated_lt: list[str] | None = Field(None, alias="last_updated__lt")
@@ -6022,7 +6030,7 @@ class DcimInterfacesRootGetQuery(BaseModel):
     channels_n: list[int] | None = Field(None, alias="channels__n")
     connected: bool | None = None
     created: list[str] | None = None
-    created_empty: list[str] | None = Field(None, alias="created__empty")
+    created_empty: bool | None = Field(None, alias="created__empty")
     created_gt: list[str] | None = Field(None, alias="created__gt")
     created_gte: list[str] | None = Field(None, alias="created__gte")
     created_lt: list[str] | None = Field(None, alias="created__lt")
@@ -6110,7 +6118,7 @@ class DcimInterfacesRootGetQuery(BaseModel):
     lag_id: list[int] | None = None
     lag_id_n: list[int] | None = Field(None, alias="lag_id__n")
     last_updated: list[str] | None = None
-    last_updated_empty: list[str] | None = Field(None, alias="last_updated__empty")
+    last_updated_empty: bool | None = Field(None, alias="last_updated__empty")
     last_updated_gt: list[str] | None = Field(None, alias="last_updated__gt")
     last_updated_gte: list[str] | None = Field(None, alias="last_updated__gte")
     last_updated_lt: list[str] | None = Field(None, alias="last_updated__lt")
@@ -6222,8 +6230,8 @@ class DcimInterfacesRootGetQuery(BaseModel):
     rack_id_n: list[int] | None = Field(None, alias="rack_id__n")
     region: list[str] | None = None
     region_n: list[str] | None = Field(None, alias="region__n")
-    region_id: list[str] | None = None
-    region_id_n: list[str] | None = Field(None, alias="region_id__n")
+    region_id: list[int] | None = None
+    region_id_n: list[int] | None = Field(None, alias="region_id__n")
     rf_channel: list[str] | None = None
     rf_channel_empty: bool | None = Field(None, alias="rf_channel__empty")
     rf_channel_ic: list[str] | None = Field(None, alias="rf_channel__ic")
@@ -6268,12 +6276,12 @@ class DcimInterfacesRootGetQuery(BaseModel):
     site_n: list[str] | None = Field(None, alias="site__n")
     site_group: list[str] | None = None
     site_group_n: list[str] | None = Field(None, alias="site_group__n")
-    site_group_id: list[str] | None = None
-    site_group_id_n: list[str] | None = Field(None, alias="site_group_id__n")
+    site_group_id: list[int] | None = None
+    site_group_id_n: list[int] | None = Field(None, alias="site_group_id__n")
     site_id: list[int] | None = None
     site_id_n: list[int] | None = Field(None, alias="site_id__n")
     speed: list[int] | None = None
-    speed_empty: list[int] | None = Field(None, alias="speed__empty")
+    speed_empty: bool | None = Field(None, alias="speed__empty")
     speed_gt: list[int] | None = Field(None, alias="speed__gt")
     speed_gte: list[int] | None = Field(None, alias="speed__gte")
     speed_lt: list[int] | None = Field(None, alias="speed__lt")
@@ -6331,8 +6339,8 @@ class DcimInterfacesRootGetQuery(BaseModel):
     virtual_circuit_termination_id_n: list[int] | None = Field(
         None, alias="virtual_circuit_termination_id__n"
     )
-    vlan: str | None = None
-    vlan_id: str | None = None
+    vlan: float | None = None
+    vlan_id: int | None = None
     vlan_translation_policy: list[str] | None = None
     vlan_translation_policy_n: list[str] | None = Field(None, alias="vlan_translation_policy__n")
     vlan_translation_policy_id: list[int] | None = None
@@ -6405,7 +6413,7 @@ class DcimInventoryItemRolesRootGetQuery(BaseModel):
     color_nisw: list[str] | None = Field(None, alias="color__nisw")
     color_regex: list[str] | None = Field(None, alias="color__regex")
     created: list[str] | None = None
-    created_empty: list[str] | None = Field(None, alias="created__empty")
+    created_empty: bool | None = Field(None, alias="created__empty")
     created_gt: list[str] | None = Field(None, alias="created__gt")
     created_gte: list[str] | None = Field(None, alias="created__gte")
     created_lt: list[str] | None = Field(None, alias="created__lt")
@@ -6434,7 +6442,7 @@ class DcimInventoryItemRolesRootGetQuery(BaseModel):
     id_lte: list[int] | None = Field(None, alias="id__lte")
     id_n: list[int] | None = Field(None, alias="id__n")
     last_updated: list[str] | None = None
-    last_updated_empty: list[str] | None = Field(None, alias="last_updated__empty")
+    last_updated_empty: bool | None = Field(None, alias="last_updated__empty")
     last_updated_gt: list[str] | None = Field(None, alias="last_updated__gt")
     last_updated_gte: list[str] | None = Field(None, alias="last_updated__gte")
     last_updated_lt: list[str] | None = Field(None, alias="last_updated__lt")
@@ -6515,7 +6523,7 @@ class DcimInventoryItemTemplatesRootDeleteQuery(BaseModel):
 class DcimInventoryItemTemplatesRootGetQuery(BaseModel):
     brief: bool | None = None
     component_id: list[int] | None = None
-    component_id_empty: list[int] | None = Field(None, alias="component_id__empty")
+    component_id_empty: bool | None = Field(None, alias="component_id__empty")
     component_id_gt: list[int] | None = Field(None, alias="component_id__gt")
     component_id_gte: list[int] | None = Field(None, alias="component_id__gte")
     component_id_lt: list[int] | None = Field(None, alias="component_id__lt")
@@ -6524,7 +6532,7 @@ class DcimInventoryItemTemplatesRootGetQuery(BaseModel):
     component_type: list[str] | None = None
     component_type_n: list[str] | None = Field(None, alias="component_type__n")
     created: list[str] | None = None
-    created_empty: list[str] | None = Field(None, alias="created__empty")
+    created_empty: bool | None = Field(None, alias="created__empty")
     created_gt: list[str] | None = Field(None, alias="created__gt")
     created_gte: list[str] | None = Field(None, alias="created__gte")
     created_lt: list[str] | None = Field(None, alias="created__lt")
@@ -6568,7 +6576,7 @@ class DcimInventoryItemTemplatesRootGetQuery(BaseModel):
     label_nisw: list[str] | None = Field(None, alias="label__nisw")
     label_regex: list[str] | None = Field(None, alias="label__regex")
     last_updated: list[str] | None = None
-    last_updated_empty: list[str] | None = Field(None, alias="last_updated__empty")
+    last_updated_empty: bool | None = Field(None, alias="last_updated__empty")
     last_updated_gt: list[str] | None = Field(None, alias="last_updated__gt")
     last_updated_gte: list[str] | None = Field(None, alias="last_updated__gte")
     last_updated_lt: list[str] | None = Field(None, alias="last_updated__lt")
@@ -6658,7 +6666,7 @@ class DcimInventoryItemsRootGetQuery(BaseModel):
     asset_tag_regex: list[str] | None = Field(None, alias="asset_tag__regex")
     brief: bool | None = None
     component_id: list[int] | None = None
-    component_id_empty: list[int] | None = Field(None, alias="component_id__empty")
+    component_id_empty: bool | None = Field(None, alias="component_id__empty")
     component_id_gt: list[int] | None = Field(None, alias="component_id__gt")
     component_id_gte: list[int] | None = Field(None, alias="component_id__gte")
     component_id_lt: list[int] | None = Field(None, alias="component_id__lt")
@@ -6667,7 +6675,7 @@ class DcimInventoryItemsRootGetQuery(BaseModel):
     component_type: list[str] | None = None
     component_type_n: list[str] | None = Field(None, alias="component_type__n")
     created: list[str] | None = None
-    created_empty: list[str] | None = Field(None, alias="created__empty")
+    created_empty: bool | None = Field(None, alias="created__empty")
     created_gt: list[str] | None = Field(None, alias="created__gt")
     created_gte: list[str] | None = Field(None, alias="created__gte")
     created_lt: list[str] | None = Field(None, alias="created__lt")
@@ -6735,7 +6743,7 @@ class DcimInventoryItemsRootGetQuery(BaseModel):
     label_nisw: list[str] | None = Field(None, alias="label__nisw")
     label_regex: list[str] | None = Field(None, alias="label__regex")
     last_updated: list[str] | None = None
-    last_updated_empty: list[str] | None = Field(None, alias="last_updated__empty")
+    last_updated_empty: bool | None = Field(None, alias="last_updated__empty")
     last_updated_gt: list[str] | None = Field(None, alias="last_updated__gt")
     last_updated_gte: list[str] | None = Field(None, alias="last_updated__gte")
     last_updated_lt: list[str] | None = Field(None, alias="last_updated__lt")
@@ -6797,8 +6805,8 @@ class DcimInventoryItemsRootGetQuery(BaseModel):
     rack_id_n: list[int] | None = Field(None, alias="rack_id__n")
     region: list[str] | None = None
     region_n: list[str] | None = Field(None, alias="region__n")
-    region_id: list[str] | None = None
-    region_id_n: list[str] | None = Field(None, alias="region_id__n")
+    region_id: list[int] | None = None
+    region_id_n: list[int] | None = Field(None, alias="region_id__n")
     role: list[str] | None = None
     role_n: list[str] | None = Field(None, alias="role__n")
     role_id: list[int] | None = None
@@ -6820,8 +6828,8 @@ class DcimInventoryItemsRootGetQuery(BaseModel):
     site_n: list[str] | None = Field(None, alias="site__n")
     site_group: list[str] | None = None
     site_group_n: list[str] | None = Field(None, alias="site_group__n")
-    site_group_id: list[str] | None = None
-    site_group_id_n: list[str] | None = Field(None, alias="site_group_id__n")
+    site_group_id: list[int] | None = None
+    site_group_id_n: list[int] | None = Field(None, alias="site_group_id__n")
     site_id: list[int] | None = None
     site_id_n: list[int] | None = Field(None, alias="site_id__n")
     start: int | None = None
@@ -6880,17 +6888,17 @@ class DcimLocationsRootDeleteQuery(BaseModel):
 class DcimLocationsRootGetQuery(BaseModel):
     ancestor: list[str] | None = None
     ancestor_n: list[str] | None = Field(None, alias="ancestor__n")
-    ancestor_id: list[str] | None = None
-    ancestor_id_n: list[str] | None = Field(None, alias="ancestor_id__n")
+    ancestor_id: list[int] | None = None
+    ancestor_id_n: list[int] | None = Field(None, alias="ancestor_id__n")
     brief: bool | None = None
     contact: list[int] | None = None
     contact_n: list[int] | None = Field(None, alias="contact__n")
-    contact_group: list[str] | None = None
-    contact_group_n: list[str] | None = Field(None, alias="contact_group__n")
+    contact_group: list[int] | None = None
+    contact_group_n: list[int] | None = Field(None, alias="contact_group__n")
     contact_role: list[int] | None = None
     contact_role_n: list[int] | None = Field(None, alias="contact_role__n")
     created: list[str] | None = None
-    created_empty: list[str] | None = Field(None, alias="created__empty")
+    created_empty: bool | None = Field(None, alias="created__empty")
     created_gt: list[str] | None = Field(None, alias="created__gt")
     created_gte: list[str] | None = Field(None, alias="created__gte")
     created_lt: list[str] | None = Field(None, alias="created__lt")
@@ -6932,7 +6940,7 @@ class DcimLocationsRootGetQuery(BaseModel):
     id_lte: list[int] | None = Field(None, alias="id__lte")
     id_n: list[int] | None = Field(None, alias="id__n")
     last_updated: list[str] | None = None
-    last_updated_empty: list[str] | None = Field(None, alias="last_updated__empty")
+    last_updated_empty: bool | None = Field(None, alias="last_updated__empty")
     last_updated_gt: list[str] | None = Field(None, alias="last_updated__gt")
     last_updated_gte: list[str] | None = Field(None, alias="last_updated__gte")
     last_updated_lt: list[str] | None = Field(None, alias="last_updated__lt")
@@ -6971,14 +6979,14 @@ class DcimLocationsRootGetQuery(BaseModel):
     q: str | None = None
     region: list[str] | None = None
     region_n: list[str] | None = Field(None, alias="region__n")
-    region_id: list[str] | None = None
-    region_id_n: list[str] | None = Field(None, alias="region_id__n")
+    region_id: list[int] | None = None
+    region_id_n: list[int] | None = Field(None, alias="region_id__n")
     site: list[str] | None = None
     site_n: list[str] | None = Field(None, alias="site__n")
     site_group: list[str] | None = None
     site_group_n: list[str] | None = Field(None, alias="site_group__n")
-    site_group_id: list[str] | None = None
-    site_group_id_n: list[str] | None = Field(None, alias="site_group_id__n")
+    site_group_id: list[int] | None = None
+    site_group_id_n: list[int] | None = Field(None, alias="site_group_id__n")
     site_id: list[int] | None = None
     site_id_n: list[int] | None = Field(None, alias="site_id__n")
     slug: list[str] | None = None
@@ -7018,8 +7026,8 @@ class DcimLocationsRootGetQuery(BaseModel):
     tenant_n: list[str] | None = Field(None, alias="tenant__n")
     tenant_group: list[str] | None = None
     tenant_group_n: list[str] | None = Field(None, alias="tenant_group__n")
-    tenant_group_id: list[str] | None = None
-    tenant_group_id_n: list[str] | None = Field(None, alias="tenant_group_id__n")
+    tenant_group_id: list[int] | None = None
+    tenant_group_id_n: list[int] | None = Field(None, alias="tenant_group_id__n")
     tenant_id: list[int] | None = None
     tenant_id_n: list[int] | None = Field(None, alias="tenant_id__n")
     updated_by_request: str | None = None
@@ -7060,7 +7068,7 @@ class DcimMacAddressesRootGetQuery(BaseModel):
     assigned_object_type_n: list[str] | None = Field(None, alias="assigned_object_type__n")
     brief: bool | None = None
     created: list[str] | None = None
-    created_empty: list[str] | None = Field(None, alias="created__empty")
+    created_empty: bool | None = Field(None, alias="created__empty")
     created_gt: list[str] | None = Field(None, alias="created__gt")
     created_gte: list[str] | None = Field(None, alias="created__gte")
     created_lt: list[str] | None = Field(None, alias="created__lt")
@@ -7095,7 +7103,7 @@ class DcimMacAddressesRootGetQuery(BaseModel):
     interface_id: list[int] | None = None
     interface_id_n: list[int] | None = Field(None, alias="interface_id__n")
     last_updated: list[str] | None = None
-    last_updated_empty: list[str] | None = Field(None, alias="last_updated__empty")
+    last_updated_empty: bool | None = Field(None, alias="last_updated__empty")
     last_updated_gt: list[str] | None = Field(None, alias="last_updated__gt")
     last_updated_gte: list[str] | None = Field(None, alias="last_updated__gte")
     last_updated_lt: list[str] | None = Field(None, alias="last_updated__lt")
@@ -7170,12 +7178,12 @@ class DcimManufacturersRootGetQuery(BaseModel):
     brief: bool | None = None
     contact: list[int] | None = None
     contact_n: list[int] | None = Field(None, alias="contact__n")
-    contact_group: list[str] | None = None
-    contact_group_n: list[str] | None = Field(None, alias="contact_group__n")
+    contact_group: list[int] | None = None
+    contact_group_n: list[int] | None = Field(None, alias="contact_group__n")
     contact_role: list[int] | None = None
     contact_role_n: list[int] | None = Field(None, alias="contact_role__n")
     created: list[str] | None = None
-    created_empty: list[str] | None = Field(None, alias="created__empty")
+    created_empty: bool | None = Field(None, alias="created__empty")
     created_gt: list[str] | None = Field(None, alias="created__gt")
     created_gte: list[str] | None = Field(None, alias="created__gte")
     created_lt: list[str] | None = Field(None, alias="created__lt")
@@ -7204,7 +7212,7 @@ class DcimManufacturersRootGetQuery(BaseModel):
     id_lte: list[int] | None = Field(None, alias="id__lte")
     id_n: list[int] | None = Field(None, alias="id__n")
     last_updated: list[str] | None = None
-    last_updated_empty: list[str] | None = Field(None, alias="last_updated__empty")
+    last_updated_empty: bool | None = Field(None, alias="last_updated__empty")
     last_updated_gt: list[str] | None = Field(None, alias="last_updated__gt")
     last_updated_gte: list[str] | None = Field(None, alias="last_updated__gte")
     last_updated_lt: list[str] | None = Field(None, alias="last_updated__lt")
@@ -7285,7 +7293,7 @@ class DcimModuleBayTemplatesRootDeleteQuery(BaseModel):
 class DcimModuleBayTemplatesRootGetQuery(BaseModel):
     brief: bool | None = None
     created: list[str] | None = None
-    created_empty: list[str] | None = Field(None, alias="created__empty")
+    created_empty: bool | None = Field(None, alias="created__empty")
     created_gt: list[str] | None = Field(None, alias="created__gt")
     created_gte: list[str] | None = Field(None, alias="created__gte")
     created_lt: list[str] | None = Field(None, alias="created__lt")
@@ -7330,7 +7338,7 @@ class DcimModuleBayTemplatesRootGetQuery(BaseModel):
     label_nisw: list[str] | None = Field(None, alias="label__nisw")
     label_regex: list[str] | None = Field(None, alias="label__regex")
     last_updated: list[str] | None = None
-    last_updated_empty: list[str] | None = Field(None, alias="last_updated__empty")
+    last_updated_empty: bool | None = Field(None, alias="last_updated__empty")
     last_updated_gt: list[str] | None = Field(None, alias="last_updated__gt")
     last_updated_gte: list[str] | None = Field(None, alias="last_updated__gte")
     last_updated_lt: list[str] | None = Field(None, alias="last_updated__lt")
@@ -7416,7 +7424,7 @@ class DcimModuleBayTypesRootGetQuery(BaseModel):
     color_nisw: list[str] | None = Field(None, alias="color__nisw")
     color_regex: list[str] | None = Field(None, alias="color__regex")
     created: list[str] | None = None
-    created_empty: list[str] | None = Field(None, alias="created__empty")
+    created_empty: bool | None = Field(None, alias="created__empty")
     created_gt: list[str] | None = Field(None, alias="created__gt")
     created_gte: list[str] | None = Field(None, alias="created__gte")
     created_lt: list[str] | None = Field(None, alias="created__lt")
@@ -7445,7 +7453,7 @@ class DcimModuleBayTypesRootGetQuery(BaseModel):
     id_lte: list[int] | None = Field(None, alias="id__lte")
     id_n: list[int] | None = Field(None, alias="id__n")
     last_updated: list[str] | None = None
-    last_updated_empty: list[str] | None = Field(None, alias="last_updated__empty")
+    last_updated_empty: bool | None = Field(None, alias="last_updated__empty")
     last_updated_gt: list[str] | None = Field(None, alias="last_updated__gt")
     last_updated_gte: list[str] | None = Field(None, alias="last_updated__gte")
     last_updated_lt: list[str] | None = Field(None, alias="last_updated__lt")
@@ -7536,7 +7544,7 @@ class DcimModuleBaysRootDeleteQuery(BaseModel):
 class DcimModuleBaysRootGetQuery(BaseModel):
     brief: bool | None = None
     created: list[str] | None = None
-    created_empty: list[str] | None = Field(None, alias="created__empty")
+    created_empty: bool | None = Field(None, alias="created__empty")
     created_gt: list[str] | None = Field(None, alias="created__gt")
     created_gte: list[str] | None = Field(None, alias="created__gte")
     created_lt: list[str] | None = Field(None, alias="created__lt")
@@ -7606,7 +7614,7 @@ class DcimModuleBaysRootGetQuery(BaseModel):
     label_nisw: list[str] | None = Field(None, alias="label__nisw")
     label_regex: list[str] | None = Field(None, alias="label__regex")
     last_updated: list[str] | None = None
-    last_updated_empty: list[str] | None = Field(None, alias="last_updated__empty")
+    last_updated_empty: bool | None = Field(None, alias="last_updated__empty")
     last_updated_gt: list[str] | None = Field(None, alias="last_updated__gt")
     last_updated_gte: list[str] | None = Field(None, alias="last_updated__gte")
     last_updated_lt: list[str] | None = Field(None, alias="last_updated__lt")
@@ -7670,14 +7678,14 @@ class DcimModuleBaysRootGetQuery(BaseModel):
     rack_id_n: list[int] | None = Field(None, alias="rack_id__n")
     region: list[str] | None = None
     region_n: list[str] | None = Field(None, alias="region__n")
-    region_id: list[str] | None = None
-    region_id_n: list[str] | None = Field(None, alias="region_id__n")
+    region_id: list[int] | None = None
+    region_id_n: list[int] | None = Field(None, alias="region_id__n")
     site: list[str] | None = None
     site_n: list[str] | None = Field(None, alias="site__n")
     site_group: list[str] | None = None
     site_group_n: list[str] | None = Field(None, alias="site_group__n")
-    site_group_id: list[str] | None = None
-    site_group_id_n: list[str] | None = Field(None, alias="site_group_id__n")
+    site_group_id: list[int] | None = None
+    site_group_id_n: list[int] | None = Field(None, alias="site_group_id__n")
     site_id: list[int] | None = None
     site_id_n: list[int] | None = Field(None, alias="site_id__n")
     start: int | None = None
@@ -7723,7 +7731,7 @@ class DcimModuleTypeProfilesRootDeleteQuery(BaseModel):
 class DcimModuleTypeProfilesRootGetQuery(BaseModel):
     brief: bool | None = None
     created: list[str] | None = None
-    created_empty: list[str] | None = Field(None, alias="created__empty")
+    created_empty: bool | None = Field(None, alias="created__empty")
     created_gt: list[str] | None = Field(None, alias="created__gt")
     created_gte: list[str] | None = Field(None, alias="created__gte")
     created_lt: list[str] | None = Field(None, alias="created__lt")
@@ -7752,7 +7760,7 @@ class DcimModuleTypeProfilesRootGetQuery(BaseModel):
     id_lte: list[int] | None = Field(None, alias="id__lte")
     id_n: list[int] | None = Field(None, alias="id__n")
     last_updated: list[str] | None = None
-    last_updated_empty: list[str] | None = Field(None, alias="last_updated__empty")
+    last_updated_empty: bool | None = Field(None, alias="last_updated__empty")
     last_updated_gt: list[str] | None = Field(None, alias="last_updated__gt")
     last_updated_gte: list[str] | None = Field(None, alias="last_updated__gte")
     last_updated_lt: list[str] | None = Field(None, alias="last_updated__lt")
@@ -7948,7 +7956,7 @@ class DcimModuleTypesRootGetQuery(BaseModel):
         None, alias="cooling_outflow_template_count__n"
     )
     created: list[str] | None = None
-    created_empty: list[str] | None = Field(None, alias="created__empty")
+    created_empty: bool | None = Field(None, alias="created__empty")
     created_gt: list[str] | None = Field(None, alias="created__gt")
     created_gte: list[str] | None = Field(None, alias="created__gte")
     created_lt: list[str] | None = Field(None, alias="created__lt")
@@ -8021,7 +8029,7 @@ class DcimModuleTypesRootGetQuery(BaseModel):
     interface_template_count_n: list[int] | None = Field(None, alias="interface_template_count__n")
     interfaces: bool | None = None
     last_updated: list[str] | None = None
-    last_updated_empty: list[str] | None = Field(None, alias="last_updated__empty")
+    last_updated_empty: bool | None = Field(None, alias="last_updated__empty")
     last_updated_gt: list[str] | None = Field(None, alias="last_updated__gt")
     last_updated_gte: list[str] | None = Field(None, alias="last_updated__gte")
     last_updated_lt: list[str] | None = Field(None, alias="last_updated__lt")
@@ -8234,7 +8242,7 @@ class DcimModulesRootGetQuery(BaseModel):
     asset_tag_regex: list[str] | None = Field(None, alias="asset_tag__regex")
     brief: bool | None = None
     created: list[str] | None = None
-    created_empty: list[str] | None = Field(None, alias="created__empty")
+    created_empty: bool | None = Field(None, alias="created__empty")
     created_gt: list[str] | None = Field(None, alias="created__gt")
     created_gte: list[str] | None = Field(None, alias="created__gte")
     created_lt: list[str] | None = Field(None, alias="created__lt")
@@ -8267,7 +8275,7 @@ class DcimModulesRootGetQuery(BaseModel):
     id_lte: list[int] | None = Field(None, alias="id__lte")
     id_n: list[int] | None = Field(None, alias="id__n")
     last_updated: list[str] | None = None
-    last_updated_empty: list[str] | None = Field(None, alias="last_updated__empty")
+    last_updated_empty: bool | None = Field(None, alias="last_updated__empty")
     last_updated_gt: list[str] | None = Field(None, alias="last_updated__gt")
     last_updated_gte: list[str] | None = Field(None, alias="last_updated__gte")
     last_updated_lt: list[str] | None = Field(None, alias="last_updated__lt")
@@ -8283,8 +8291,8 @@ class DcimModulesRootGetQuery(BaseModel):
     manufacturer_id: list[int] | None = None
     manufacturer_id_n: list[int] | None = Field(None, alias="manufacturer_id__n")
     modified_by_request: str | None = None
-    module_bay_id: list[str] | None = None
-    module_bay_id_n: list[str] | None = Field(None, alias="module_bay_id__n")
+    module_bay_id: list[int] | None = None
+    module_bay_id_n: list[int] | None = Field(None, alias="module_bay_id__n")
     module_type: list[str] | None = None
     module_type_n: list[str] | None = Field(None, alias="module_type__n")
     module_type_id: list[int] | None = None
@@ -8311,8 +8319,8 @@ class DcimModulesRootGetQuery(BaseModel):
     rack_id_n: list[int] | None = Field(None, alias="rack_id__n")
     region: list[str] | None = None
     region_n: list[str] | None = Field(None, alias="region__n")
-    region_id: list[str] | None = None
-    region_id_n: list[str] | None = Field(None, alias="region_id__n")
+    region_id: list[int] | None = None
+    region_id_n: list[int] | None = Field(None, alias="region_id__n")
     serial: list[str] | None = None
     serial_empty: bool | None = Field(None, alias="serial__empty")
     serial_ic: list[str] | None = Field(None, alias="serial__ic")
@@ -8330,8 +8338,8 @@ class DcimModulesRootGetQuery(BaseModel):
     site_n: list[str] | None = Field(None, alias="site__n")
     site_group: list[str] | None = None
     site_group_n: list[str] | None = Field(None, alias="site_group__n")
-    site_group_id: list[str] | None = None
-    site_group_id_n: list[str] | None = Field(None, alias="site_group_id__n")
+    site_group_id: list[int] | None = None
+    site_group_id_n: list[int] | None = Field(None, alias="site_group_id__n")
     site_id: list[int] | None = None
     site_id_n: list[int] | None = Field(None, alias="site_id__n")
     start: int | None = None
@@ -8382,14 +8390,14 @@ class DcimPlatformsRootDeleteQuery(BaseModel):
 class DcimPlatformsRootGetQuery(BaseModel):
     ancestor: list[str] | None = None
     ancestor_n: list[str] | None = Field(None, alias="ancestor__n")
-    ancestor_id: list[str] | None = None
-    ancestor_id_n: list[str] | None = Field(None, alias="ancestor_id__n")
-    available_for_device_type: str | None = None
+    ancestor_id: list[int] | None = None
+    ancestor_id_n: list[int] | None = Field(None, alias="ancestor_id__n")
+    available_for_device_type: int | None = None
     brief: bool | None = None
     config_template_id: list[int] | None = None
     config_template_id_n: list[int] | None = Field(None, alias="config_template_id__n")
     created: list[str] | None = None
-    created_empty: list[str] | None = Field(None, alias="created__empty")
+    created_empty: bool | None = Field(None, alias="created__empty")
     created_gt: list[str] | None = Field(None, alias="created__gt")
     created_gte: list[str] | None = Field(None, alias="created__gte")
     created_lt: list[str] | None = Field(None, alias="created__lt")
@@ -8418,7 +8426,7 @@ class DcimPlatformsRootGetQuery(BaseModel):
     id_lte: list[int] | None = Field(None, alias="id__lte")
     id_n: list[int] | None = Field(None, alias="id__n")
     last_updated: list[str] | None = None
-    last_updated_empty: list[str] | None = Field(None, alias="last_updated__empty")
+    last_updated_empty: bool | None = Field(None, alias="last_updated__empty")
     last_updated_gt: list[str] | None = Field(None, alias="last_updated__gt")
     last_updated_gte: list[str] | None = Field(None, alias="last_updated__gte")
     last_updated_lt: list[str] | None = Field(None, alias="last_updated__lt")
@@ -8545,7 +8553,7 @@ class DcimPowerFeedsRootGetQuery(BaseModel):
     cabled: bool | None = None
     connected: bool | None = None
     created: list[str] | None = None
-    created_empty: list[str] | None = Field(None, alias="created__empty")
+    created_empty: bool | None = Field(None, alias="created__empty")
     created_gt: list[str] | None = Field(None, alias="created__gt")
     created_gte: list[str] | None = Field(None, alias="created__gte")
     created_lt: list[str] | None = Field(None, alias="created__lt")
@@ -8574,13 +8582,17 @@ class DcimPowerFeedsRootGetQuery(BaseModel):
     id_lte: list[int] | None = Field(None, alias="id__lte")
     id_n: list[int] | None = Field(None, alias="id__n")
     last_updated: list[str] | None = None
-    last_updated_empty: list[str] | None = Field(None, alias="last_updated__empty")
+    last_updated_empty: bool | None = Field(None, alias="last_updated__empty")
     last_updated_gt: list[str] | None = Field(None, alias="last_updated__gt")
     last_updated_gte: list[str] | None = Field(None, alias="last_updated__gte")
     last_updated_lt: list[str] | None = Field(None, alias="last_updated__lt")
     last_updated_lte: list[str] | None = Field(None, alias="last_updated__lte")
     last_updated_n: list[str] | None = Field(None, alias="last_updated__n")
     limit: int | None = None
+    location: list[str] | None = None
+    location_n: list[str] | None = Field(None, alias="location__n")
+    location_id: list[int] | None = None
+    location_id_n: list[int] | None = Field(None, alias="location_id__n")
     mark_connected: bool | None = None
     max_utilization: list[int] | None = None
     max_utilization_empty: bool | None = Field(None, alias="max_utilization__empty")
@@ -8635,14 +8647,14 @@ class DcimPowerFeedsRootGetQuery(BaseModel):
     rack_id_n: list[int] | None = Field(None, alias="rack_id__n")
     region: list[str] | None = None
     region_n: list[str] | None = Field(None, alias="region__n")
-    region_id: list[str] | None = None
-    region_id_n: list[str] | None = Field(None, alias="region_id__n")
+    region_id: list[int] | None = None
+    region_id_n: list[int] | None = Field(None, alias="region_id__n")
     site: list[str] | None = None
     site_n: list[str] | None = Field(None, alias="site__n")
     site_group: list[str] | None = None
     site_group_n: list[str] | None = Field(None, alias="site_group__n")
-    site_group_id: list[str] | None = None
-    site_group_id_n: list[str] | None = Field(None, alias="site_group_id__n")
+    site_group_id: list[int] | None = None
+    site_group_id_n: list[int] | None = Field(None, alias="site_group_id__n")
     site_id: list[int] | None = None
     site_id_n: list[int] | None = Field(None, alias="site_id__n")
     start: int | None = None
@@ -8682,8 +8694,8 @@ class DcimPowerFeedsRootGetQuery(BaseModel):
     tenant_n: list[str] | None = Field(None, alias="tenant__n")
     tenant_group: list[str] | None = None
     tenant_group_n: list[str] | None = Field(None, alias="tenant_group__n")
-    tenant_group_id: list[str] | None = None
-    tenant_group_id_n: list[str] | None = Field(None, alias="tenant_group_id__n")
+    tenant_group_id: list[int] | None = None
+    tenant_group_id_n: list[int] | None = Field(None, alias="tenant_group_id__n")
     tenant_id: list[int] | None = None
     tenant_id_n: list[int] | None = Field(None, alias="tenant_id__n")
     type: Literal["null", "primary", "redundant"] | None = None
@@ -8753,7 +8765,7 @@ class DcimPowerOutletTemplatesRootGetQuery(BaseModel):
     color_nisw: list[str] | None = Field(None, alias="color__nisw")
     color_regex: list[str] | None = Field(None, alias="color__regex")
     created: list[str] | None = None
-    created_empty: list[str] | None = Field(None, alias="created__empty")
+    created_empty: bool | None = Field(None, alias="created__empty")
     created_gt: list[str] | None = Field(None, alias="created__gt")
     created_gte: list[str] | None = Field(None, alias="created__gte")
     created_lt: list[str] | None = Field(None, alias="created__lt")
@@ -8810,7 +8822,7 @@ class DcimPowerOutletTemplatesRootGetQuery(BaseModel):
     label_nisw: list[str] | None = Field(None, alias="label__nisw")
     label_regex: list[str] | None = Field(None, alias="label__regex")
     last_updated: list[str] | None = None
-    last_updated_empty: list[str] | None = Field(None, alias="last_updated__empty")
+    last_updated_empty: bool | None = Field(None, alias="last_updated__empty")
     last_updated_gt: list[str] | None = Field(None, alias="last_updated__gt")
     last_updated_gte: list[str] | None = Field(None, alias="last_updated__gte")
     last_updated_lt: list[str] | None = Field(None, alias="last_updated__lt")
@@ -8952,7 +8964,7 @@ class DcimPowerOutletsRootGetQuery(BaseModel):
     color_regex: list[str] | None = Field(None, alias="color__regex")
     connected: bool | None = None
     created: list[str] | None = None
-    created_empty: list[str] | None = Field(None, alias="created__empty")
+    created_empty: bool | None = Field(None, alias="created__empty")
     created_gt: list[str] | None = Field(None, alias="created__gt")
     created_gte: list[str] | None = Field(None, alias="created__gte")
     created_lt: list[str] | None = Field(None, alias="created__lt")
@@ -9032,7 +9044,7 @@ class DcimPowerOutletsRootGetQuery(BaseModel):
     label_nisw: list[str] | None = Field(None, alias="label__nisw")
     label_regex: list[str] | None = Field(None, alias="label__regex")
     last_updated: list[str] | None = None
-    last_updated_empty: list[str] | None = Field(None, alias="last_updated__empty")
+    last_updated_empty: bool | None = Field(None, alias="last_updated__empty")
     last_updated_gt: list[str] | None = Field(None, alias="last_updated__gt")
     last_updated_gte: list[str] | None = Field(None, alias="last_updated__gte")
     last_updated_lt: list[str] | None = Field(None, alias="last_updated__lt")
@@ -9081,14 +9093,14 @@ class DcimPowerOutletsRootGetQuery(BaseModel):
     rack_id_n: list[int] | None = Field(None, alias="rack_id__n")
     region: list[str] | None = None
     region_n: list[str] | None = Field(None, alias="region__n")
-    region_id: list[str] | None = None
-    region_id_n: list[str] | None = Field(None, alias="region_id__n")
+    region_id: list[int] | None = None
+    region_id_n: list[int] | None = Field(None, alias="region_id__n")
     site: list[str] | None = None
     site_n: list[str] | None = Field(None, alias="site__n")
     site_group: list[str] | None = None
     site_group_n: list[str] | None = Field(None, alias="site_group__n")
-    site_group_id: list[str] | None = None
-    site_group_id_n: list[str] | None = Field(None, alias="site_group_id__n")
+    site_group_id: list[int] | None = None
+    site_group_id_n: list[int] | None = Field(None, alias="site_group_id__n")
     site_id: list[int] | None = None
     site_id_n: list[int] | None = Field(None, alias="site_id__n")
     start: int | None = None
@@ -9167,12 +9179,12 @@ class DcimPowerPanelsRootGetQuery(BaseModel):
     brief: bool | None = None
     contact: list[int] | None = None
     contact_n: list[int] | None = Field(None, alias="contact__n")
-    contact_group: list[str] | None = None
-    contact_group_n: list[str] | None = Field(None, alias="contact_group__n")
+    contact_group: list[int] | None = None
+    contact_group_n: list[int] | None = Field(None, alias="contact_group__n")
     contact_role: list[int] | None = None
     contact_role_n: list[int] | None = Field(None, alias="contact_role__n")
     created: list[str] | None = None
-    created_empty: list[str] | None = Field(None, alias="created__empty")
+    created_empty: bool | None = Field(None, alias="created__empty")
     created_gt: list[str] | None = Field(None, alias="created__gt")
     created_gte: list[str] | None = Field(None, alias="created__gte")
     created_lt: list[str] | None = Field(None, alias="created__lt")
@@ -9201,15 +9213,15 @@ class DcimPowerPanelsRootGetQuery(BaseModel):
     id_lte: list[int] | None = Field(None, alias="id__lte")
     id_n: list[int] | None = Field(None, alias="id__n")
     last_updated: list[str] | None = None
-    last_updated_empty: list[str] | None = Field(None, alias="last_updated__empty")
+    last_updated_empty: bool | None = Field(None, alias="last_updated__empty")
     last_updated_gt: list[str] | None = Field(None, alias="last_updated__gt")
     last_updated_gte: list[str] | None = Field(None, alias="last_updated__gte")
     last_updated_lt: list[str] | None = Field(None, alias="last_updated__lt")
     last_updated_lte: list[str] | None = Field(None, alias="last_updated__lte")
     last_updated_n: list[str] | None = Field(None, alias="last_updated__n")
     limit: int | None = None
-    location_id: list[str] | None = None
-    location_id_n: list[str] | None = Field(None, alias="location_id__n")
+    location_id: list[int] | None = None
+    location_id_n: list[int] | None = Field(None, alias="location_id__n")
     modified_by_request: str | None = None
     name: list[str] | None = None
     name_empty: bool | None = Field(None, alias="name__empty")
@@ -9238,14 +9250,14 @@ class DcimPowerPanelsRootGetQuery(BaseModel):
     q: str | None = None
     region: list[str] | None = None
     region_n: list[str] | None = Field(None, alias="region__n")
-    region_id: list[str] | None = None
-    region_id_n: list[str] | None = Field(None, alias="region_id__n")
+    region_id: list[int] | None = None
+    region_id_n: list[int] | None = Field(None, alias="region_id__n")
     site: list[str] | None = None
     site_n: list[str] | None = Field(None, alias="site__n")
     site_group: list[str] | None = None
     site_group_n: list[str] | None = Field(None, alias="site_group__n")
-    site_group_id: list[str] | None = None
-    site_group_id_n: list[str] | None = Field(None, alias="site_group_id__n")
+    site_group_id: list[int] | None = None
+    site_group_id_n: list[int] | None = Field(None, alias="site_group_id__n")
     site_id: list[int] | None = None
     site_id_n: list[int] | None = Field(None, alias="site_id__n")
     start: int | None = None
@@ -9290,7 +9302,7 @@ class DcimPowerPortTemplatesRootGetQuery(BaseModel):
     allocated_draw_n: list[int] | None = Field(None, alias="allocated_draw__n")
     brief: bool | None = None
     created: list[str] | None = None
-    created_empty: list[str] | None = Field(None, alias="created__empty")
+    created_empty: bool | None = Field(None, alias="created__empty")
     created_gt: list[str] | None = Field(None, alias="created__gt")
     created_gte: list[str] | None = Field(None, alias="created__gte")
     created_lt: list[str] | None = Field(None, alias="created__lt")
@@ -9334,7 +9346,7 @@ class DcimPowerPortTemplatesRootGetQuery(BaseModel):
     label_nisw: list[str] | None = Field(None, alias="label__nisw")
     label_regex: list[str] | None = Field(None, alias="label__regex")
     last_updated: list[str] | None = None
-    last_updated_empty: list[str] | None = Field(None, alias="last_updated__empty")
+    last_updated_empty: bool | None = Field(None, alias="last_updated__empty")
     last_updated_gt: list[str] | None = Field(None, alias="last_updated__gt")
     last_updated_gte: list[str] | None = Field(None, alias="last_updated__gte")
     last_updated_lt: list[str] | None = Field(None, alias="last_updated__lt")
@@ -9475,7 +9487,7 @@ class DcimPowerPortsRootGetQuery(BaseModel):
     cabled: bool | None = None
     connected: bool | None = None
     created: list[str] | None = None
-    created_empty: list[str] | None = Field(None, alias="created__empty")
+    created_empty: bool | None = Field(None, alias="created__empty")
     created_gt: list[str] | None = Field(None, alias="created__gt")
     created_gte: list[str] | None = Field(None, alias="created__gte")
     created_lt: list[str] | None = Field(None, alias="created__lt")
@@ -9542,7 +9554,7 @@ class DcimPowerPortsRootGetQuery(BaseModel):
     label_nisw: list[str] | None = Field(None, alias="label__nisw")
     label_regex: list[str] | None = Field(None, alias="label__regex")
     last_updated: list[str] | None = None
-    last_updated_empty: list[str] | None = Field(None, alias="last_updated__empty")
+    last_updated_empty: bool | None = Field(None, alias="last_updated__empty")
     last_updated_gt: list[str] | None = Field(None, alias="last_updated__gt")
     last_updated_gte: list[str] | None = Field(None, alias="last_updated__gte")
     last_updated_lt: list[str] | None = Field(None, alias="last_updated__lt")
@@ -9596,14 +9608,14 @@ class DcimPowerPortsRootGetQuery(BaseModel):
     rack_id_n: list[int] | None = Field(None, alias="rack_id__n")
     region: list[str] | None = None
     region_n: list[str] | None = Field(None, alias="region__n")
-    region_id: list[str] | None = None
-    region_id_n: list[str] | None = Field(None, alias="region_id__n")
+    region_id: list[int] | None = None
+    region_id_n: list[int] | None = Field(None, alias="region_id__n")
     site: list[str] | None = None
     site_n: list[str] | None = Field(None, alias="site__n")
     site_group: list[str] | None = None
     site_group_n: list[str] | None = Field(None, alias="site_group__n")
-    site_group_id: list[str] | None = None
-    site_group_id_n: list[str] | None = Field(None, alias="site_group_id__n")
+    site_group_id: list[int] | None = None
+    site_group_id_n: list[int] | None = Field(None, alias="site_group_id__n")
     site_id: list[int] | None = None
     site_id_n: list[int] | None = Field(None, alias="site_id__n")
     start: int | None = None
@@ -9668,7 +9680,7 @@ class DcimRackGroupsRootDeleteQuery(BaseModel):
 class DcimRackGroupsRootGetQuery(BaseModel):
     brief: bool | None = None
     created: list[str] | None = None
-    created_empty: list[str] | None = Field(None, alias="created__empty")
+    created_empty: bool | None = Field(None, alias="created__empty")
     created_gt: list[str] | None = Field(None, alias="created__gt")
     created_gte: list[str] | None = Field(None, alias="created__gte")
     created_lt: list[str] | None = Field(None, alias="created__lt")
@@ -9697,7 +9709,7 @@ class DcimRackGroupsRootGetQuery(BaseModel):
     id_lte: list[int] | None = Field(None, alias="id__lte")
     id_n: list[int] | None = Field(None, alias="id__n")
     last_updated: list[str] | None = None
-    last_updated_empty: list[str] | None = Field(None, alias="last_updated__empty")
+    last_updated_empty: bool | None = Field(None, alias="last_updated__empty")
     last_updated_gt: list[str] | None = Field(None, alias="last_updated__gt")
     last_updated_gte: list[str] | None = Field(None, alias="last_updated__gte")
     last_updated_lt: list[str] | None = Field(None, alias="last_updated__lt")
@@ -9778,7 +9790,7 @@ class DcimRackReservationsRootDeleteQuery(BaseModel):
 class DcimRackReservationsRootGetQuery(BaseModel):
     brief: bool | None = None
     created: list[str] | None = None
-    created_empty: list[str] | None = Field(None, alias="created__empty")
+    created_empty: bool | None = Field(None, alias="created__empty")
     created_gt: list[str] | None = Field(None, alias="created__gt")
     created_gte: list[str] | None = Field(None, alias="created__gte")
     created_lt: list[str] | None = Field(None, alias="created__lt")
@@ -9811,7 +9823,7 @@ class DcimRackReservationsRootGetQuery(BaseModel):
     id_lte: list[int] | None = Field(None, alias="id__lte")
     id_n: list[int] | None = Field(None, alias="id__n")
     last_updated: list[str] | None = None
-    last_updated_empty: list[str] | None = Field(None, alias="last_updated__empty")
+    last_updated_empty: bool | None = Field(None, alias="last_updated__empty")
     last_updated_gt: list[str] | None = Field(None, alias="last_updated__gt")
     last_updated_gte: list[str] | None = Field(None, alias="last_updated__gte")
     last_updated_lt: list[str] | None = Field(None, alias="last_updated__lt")
@@ -9820,8 +9832,8 @@ class DcimRackReservationsRootGetQuery(BaseModel):
     limit: int | None = None
     location: list[str] | None = None
     location_n: list[str] | None = Field(None, alias="location__n")
-    location_id: list[str] | None = None
-    location_id_n: list[str] | None = Field(None, alias="location_id__n")
+    location_id: list[int] | None = None
+    location_id_n: list[int] | None = Field(None, alias="location_id__n")
     modified_by_request: str | None = None
     offset: int | None = None
     omit: str | None = None
@@ -9839,14 +9851,14 @@ class DcimRackReservationsRootGetQuery(BaseModel):
     rack_id_n: list[int] | None = Field(None, alias="rack_id__n")
     region: list[str] | None = None
     region_n: list[str] | None = Field(None, alias="region__n")
-    region_id: list[str] | None = None
-    region_id_n: list[str] | None = Field(None, alias="region_id__n")
+    region_id: list[int] | None = None
+    region_id_n: list[int] | None = Field(None, alias="region_id__n")
     site: list[str] | None = None
     site_n: list[str] | None = Field(None, alias="site__n")
     site_group: list[str] | None = None
     site_group_n: list[str] | None = Field(None, alias="site_group__n")
-    site_group_id: list[str] | None = None
-    site_group_id_n: list[str] | None = Field(None, alias="site_group_id__n")
+    site_group_id: list[int] | None = None
+    site_group_id_n: list[int] | None = Field(None, alias="site_group_id__n")
     site_id: list[int] | None = None
     site_id_n: list[int] | None = Field(None, alias="site_id__n")
     start: int | None = None
@@ -9873,12 +9885,12 @@ class DcimRackReservationsRootGetQuery(BaseModel):
     tenant_n: list[str] | None = Field(None, alias="tenant__n")
     tenant_group: list[str] | None = None
     tenant_group_n: list[str] | None = Field(None, alias="tenant_group__n")
-    tenant_group_id: list[str] | None = None
-    tenant_group_id_n: list[str] | None = Field(None, alias="tenant_group_id__n")
+    tenant_group_id: list[int] | None = None
+    tenant_group_id_n: list[int] | None = Field(None, alias="tenant_group_id__n")
     tenant_id: list[int] | None = None
     tenant_id_n: list[int] | None = Field(None, alias="tenant_id__n")
     unit: float | None = None
-    unit_empty: float | None = Field(None, alias="unit__empty")
+    unit_empty: bool | None = Field(None, alias="unit__empty")
     unit_gt: float | None = Field(None, alias="unit__gt")
     unit_gte: float | None = Field(None, alias="unit__gte")
     unit_lt: float | None = Field(None, alias="unit__lt")
@@ -9931,7 +9943,7 @@ class DcimRackRolesRootGetQuery(BaseModel):
     color_nisw: list[str] | None = Field(None, alias="color__nisw")
     color_regex: list[str] | None = Field(None, alias="color__regex")
     created: list[str] | None = None
-    created_empty: list[str] | None = Field(None, alias="created__empty")
+    created_empty: bool | None = Field(None, alias="created__empty")
     created_gt: list[str] | None = Field(None, alias="created__gt")
     created_gte: list[str] | None = Field(None, alias="created__gte")
     created_lt: list[str] | None = Field(None, alias="created__lt")
@@ -9960,7 +9972,7 @@ class DcimRackRolesRootGetQuery(BaseModel):
     id_lte: list[int] | None = Field(None, alias="id__lte")
     id_n: list[int] | None = Field(None, alias="id__n")
     last_updated: list[str] | None = None
-    last_updated_empty: list[str] | None = Field(None, alias="last_updated__empty")
+    last_updated_empty: bool | None = Field(None, alias="last_updated__empty")
     last_updated_gt: list[str] | None = Field(None, alias="last_updated__gt")
     last_updated_gte: list[str] | None = Field(None, alias="last_updated__gte")
     last_updated_lt: list[str] | None = Field(None, alias="last_updated__lt")
@@ -10061,7 +10073,7 @@ class DcimRackTypesRootGetQuery(BaseModel):
     cooling_capacity_lte: list[float] | None = Field(None, alias="cooling_capacity__lte")
     cooling_capacity_n: list[float] | None = Field(None, alias="cooling_capacity__n")
     created: list[str] | None = None
-    created_empty: list[str] | None = Field(None, alias="created__empty")
+    created_empty: bool | None = Field(None, alias="created__empty")
     created_gt: list[str] | None = Field(None, alias="created__gt")
     created_gte: list[str] | None = Field(None, alias="created__gte")
     created_lt: list[str] | None = Field(None, alias="created__lt")
@@ -10104,7 +10116,7 @@ class DcimRackTypesRootGetQuery(BaseModel):
     id_lte: list[int] | None = Field(None, alias="id__lte")
     id_n: list[int] | None = Field(None, alias="id__n")
     last_updated: list[str] | None = None
-    last_updated_empty: list[str] | None = Field(None, alias="last_updated__empty")
+    last_updated_empty: bool | None = Field(None, alias="last_updated__empty")
     last_updated_gt: list[str] | None = Field(None, alias="last_updated__gt")
     last_updated_gte: list[str] | None = Field(None, alias="last_updated__gte")
     last_updated_lt: list[str] | None = Field(None, alias="last_updated__lt")
@@ -10340,8 +10352,8 @@ class DcimRacksRootGetQuery(BaseModel):
     brief: bool | None = None
     contact: list[int] | None = None
     contact_n: list[int] | None = Field(None, alias="contact__n")
-    contact_group: list[str] | None = None
-    contact_group_n: list[str] | None = Field(None, alias="contact_group__n")
+    contact_group: list[int] | None = None
+    contact_group_n: list[int] | None = Field(None, alias="contact_group__n")
     contact_role: list[int] | None = None
     contact_role_n: list[int] | None = Field(None, alias="contact_role__n")
     cooling_capability: list[str] | None = None
@@ -10365,7 +10377,7 @@ class DcimRacksRootGetQuery(BaseModel):
     cooling_capacity_lte: list[float] | None = Field(None, alias="cooling_capacity__lte")
     cooling_capacity_n: list[float] | None = Field(None, alias="cooling_capacity__n")
     created: list[str] | None = None
-    created_empty: list[str] | None = Field(None, alias="created__empty")
+    created_empty: bool | None = Field(None, alias="created__empty")
     created_gt: list[str] | None = Field(None, alias="created__gt")
     created_gte: list[str] | None = Field(None, alias="created__gte")
     created_lt: list[str] | None = Field(None, alias="created__lt")
@@ -10425,7 +10437,7 @@ class DcimRacksRootGetQuery(BaseModel):
     id_lte: list[int] | None = Field(None, alias="id__lte")
     id_n: list[int] | None = Field(None, alias="id__n")
     last_updated: list[str] | None = None
-    last_updated_empty: list[str] | None = Field(None, alias="last_updated__empty")
+    last_updated_empty: bool | None = Field(None, alias="last_updated__empty")
     last_updated_gt: list[str] | None = Field(None, alias="last_updated__gt")
     last_updated_gte: list[str] | None = Field(None, alias="last_updated__gte")
     last_updated_lt: list[str] | None = Field(None, alias="last_updated__lt")
@@ -10434,8 +10446,8 @@ class DcimRacksRootGetQuery(BaseModel):
     limit: int | None = None
     location: list[str] | None = None
     location_n: list[str] | None = Field(None, alias="location__n")
-    location_id: list[str] | None = None
-    location_id_n: list[str] | None = Field(None, alias="location_id__n")
+    location_id: list[int] | None = None
+    location_id_n: list[int] | None = Field(None, alias="location_id__n")
     manufacturer: list[str] | None = None
     manufacturer_n: list[str] | None = Field(None, alias="manufacturer__n")
     manufacturer_id: list[int] | None = None
@@ -10520,8 +10532,8 @@ class DcimRacksRootGetQuery(BaseModel):
     rack_type_id_n: list[int] | None = Field(None, alias="rack_type_id__n")
     region: list[str] | None = None
     region_n: list[str] | None = Field(None, alias="region__n")
-    region_id: list[str] | None = None
-    region_id_n: list[str] | None = Field(None, alias="region_id__n")
+    region_id: list[int] | None = None
+    region_id_n: list[int] | None = Field(None, alias="region_id__n")
     role: list[str] | None = None
     role_n: list[str] | None = Field(None, alias="role__n")
     role_id: list[int] | None = None
@@ -10543,8 +10555,8 @@ class DcimRacksRootGetQuery(BaseModel):
     site_n: list[str] | None = Field(None, alias="site__n")
     site_group: list[str] | None = None
     site_group_n: list[str] | None = Field(None, alias="site_group__n")
-    site_group_id: list[str] | None = None
-    site_group_id_n: list[str] | None = Field(None, alias="site_group_id__n")
+    site_group_id: list[int] | None = None
+    site_group_id_n: list[int] | None = Field(None, alias="site_group_id__n")
     site_id: list[int] | None = None
     site_id_n: list[int] | None = Field(None, alias="site_id__n")
     start: int | None = None
@@ -10578,8 +10590,8 @@ class DcimRacksRootGetQuery(BaseModel):
     tenant_n: list[str] | None = Field(None, alias="tenant__n")
     tenant_group: list[str] | None = None
     tenant_group_n: list[str] | None = Field(None, alias="tenant_group__n")
-    tenant_group_id: list[str] | None = None
-    tenant_group_id_n: list[str] | None = Field(None, alias="tenant_group_id__n")
+    tenant_group_id: list[int] | None = None
+    tenant_group_id_n: list[int] | None = Field(None, alias="tenant_group_id__n")
     tenant_id: list[int] | None = None
     tenant_id_n: list[int] | None = Field(None, alias="tenant_id__n")
     u_height: list[int] | None = None
@@ -10664,7 +10676,7 @@ class DcimRearPortTemplatesRootGetQuery(BaseModel):
     color_nisw: list[str] | None = Field(None, alias="color__nisw")
     color_regex: list[str] | None = Field(None, alias="color__regex")
     created: list[str] | None = None
-    created_empty: list[str] | None = Field(None, alias="created__empty")
+    created_empty: bool | None = Field(None, alias="created__empty")
     created_gt: list[str] | None = Field(None, alias="created__gt")
     created_gte: list[str] | None = Field(None, alias="created__gte")
     created_lt: list[str] | None = Field(None, alias="created__lt")
@@ -10710,7 +10722,7 @@ class DcimRearPortTemplatesRootGetQuery(BaseModel):
     label_nisw: list[str] | None = Field(None, alias="label__nisw")
     label_regex: list[str] | None = Field(None, alias="label__regex")
     last_updated: list[str] | None = None
-    last_updated_empty: list[str] | None = Field(None, alias="last_updated__empty")
+    last_updated_empty: bool | None = Field(None, alias="last_updated__empty")
     last_updated_gt: list[str] | None = Field(None, alias="last_updated__gt")
     last_updated_gte: list[str] | None = Field(None, alias="last_updated__gte")
     last_updated_lt: list[str] | None = Field(None, alias="last_updated__lt")
@@ -10828,7 +10840,7 @@ class DcimRearPortsRootGetQuery(BaseModel):
     color_nisw: list[str] | None = Field(None, alias="color__nisw")
     color_regex: list[str] | None = Field(None, alias="color__regex")
     created: list[str] | None = None
-    created_empty: list[str] | None = Field(None, alias="created__empty")
+    created_empty: bool | None = Field(None, alias="created__empty")
     created_gt: list[str] | None = Field(None, alias="created__gt")
     created_gte: list[str] | None = Field(None, alias="created__gte")
     created_lt: list[str] | None = Field(None, alias="created__lt")
@@ -10897,7 +10909,7 @@ class DcimRearPortsRootGetQuery(BaseModel):
     label_nisw: list[str] | None = Field(None, alias="label__nisw")
     label_regex: list[str] | None = Field(None, alias="label__regex")
     last_updated: list[str] | None = None
-    last_updated_empty: list[str] | None = Field(None, alias="last_updated__empty")
+    last_updated_empty: bool | None = Field(None, alias="last_updated__empty")
     last_updated_gt: list[str] | None = Field(None, alias="last_updated__gt")
     last_updated_gte: list[str] | None = Field(None, alias="last_updated__gte")
     last_updated_lt: list[str] | None = Field(None, alias="last_updated__lt")
@@ -10951,14 +10963,14 @@ class DcimRearPortsRootGetQuery(BaseModel):
     rack_id_n: list[int] | None = Field(None, alias="rack_id__n")
     region: list[str] | None = None
     region_n: list[str] | None = Field(None, alias="region__n")
-    region_id: list[str] | None = None
-    region_id_n: list[str] | None = Field(None, alias="region_id__n")
+    region_id: list[int] | None = None
+    region_id_n: list[int] | None = Field(None, alias="region_id__n")
     site: list[str] | None = None
     site_n: list[str] | None = Field(None, alias="site__n")
     site_group: list[str] | None = None
     site_group_n: list[str] | None = Field(None, alias="site_group__n")
-    site_group_id: list[str] | None = None
-    site_group_id_n: list[str] | None = Field(None, alias="site_group_id__n")
+    site_group_id: list[int] | None = None
+    site_group_id_n: list[int] | None = Field(None, alias="site_group_id__n")
     site_id: list[int] | None = None
     site_id_n: list[int] | None = Field(None, alias="site_id__n")
     start: int | None = None
@@ -11017,17 +11029,17 @@ class DcimRegionsRootDeleteQuery(BaseModel):
 class DcimRegionsRootGetQuery(BaseModel):
     ancestor: list[str] | None = None
     ancestor_n: list[str] | None = Field(None, alias="ancestor__n")
-    ancestor_id: list[str] | None = None
-    ancestor_id_n: list[str] | None = Field(None, alias="ancestor_id__n")
+    ancestor_id: list[int] | None = None
+    ancestor_id_n: list[int] | None = Field(None, alias="ancestor_id__n")
     brief: bool | None = None
     contact: list[int] | None = None
     contact_n: list[int] | None = Field(None, alias="contact__n")
-    contact_group: list[str] | None = None
-    contact_group_n: list[str] | None = Field(None, alias="contact_group__n")
+    contact_group: list[int] | None = None
+    contact_group_n: list[int] | None = Field(None, alias="contact_group__n")
     contact_role: list[int] | None = None
     contact_role_n: list[int] | None = Field(None, alias="contact_role__n")
     created: list[str] | None = None
-    created_empty: list[str] | None = Field(None, alias="created__empty")
+    created_empty: bool | None = Field(None, alias="created__empty")
     created_gt: list[str] | None = Field(None, alias="created__gt")
     created_gte: list[str] | None = Field(None, alias="created__gte")
     created_lt: list[str] | None = Field(None, alias="created__lt")
@@ -11056,7 +11068,7 @@ class DcimRegionsRootGetQuery(BaseModel):
     id_lte: list[int] | None = Field(None, alias="id__lte")
     id_n: list[int] | None = Field(None, alias="id__n")
     last_updated: list[str] | None = None
-    last_updated_empty: list[str] | None = Field(None, alias="last_updated__empty")
+    last_updated_empty: bool | None = Field(None, alias="last_updated__empty")
     last_updated_gt: list[str] | None = Field(None, alias="last_updated__gt")
     last_updated_gte: list[str] | None = Field(None, alias="last_updated__gte")
     last_updated_lt: list[str] | None = Field(None, alias="last_updated__lt")
@@ -11141,17 +11153,17 @@ class DcimSiteGroupsRootDeleteQuery(BaseModel):
 class DcimSiteGroupsRootGetQuery(BaseModel):
     ancestor: list[str] | None = None
     ancestor_n: list[str] | None = Field(None, alias="ancestor__n")
-    ancestor_id: list[str] | None = None
-    ancestor_id_n: list[str] | None = Field(None, alias="ancestor_id__n")
+    ancestor_id: list[int] | None = None
+    ancestor_id_n: list[int] | None = Field(None, alias="ancestor_id__n")
     brief: bool | None = None
     contact: list[int] | None = None
     contact_n: list[int] | None = Field(None, alias="contact__n")
-    contact_group: list[str] | None = None
-    contact_group_n: list[str] | None = Field(None, alias="contact_group__n")
+    contact_group: list[int] | None = None
+    contact_group_n: list[int] | None = Field(None, alias="contact_group__n")
     contact_role: list[int] | None = None
     contact_role_n: list[int] | None = Field(None, alias="contact_role__n")
     created: list[str] | None = None
-    created_empty: list[str] | None = Field(None, alias="created__empty")
+    created_empty: bool | None = Field(None, alias="created__empty")
     created_gt: list[str] | None = Field(None, alias="created__gt")
     created_gte: list[str] | None = Field(None, alias="created__gte")
     created_lt: list[str] | None = Field(None, alias="created__lt")
@@ -11180,7 +11192,7 @@ class DcimSiteGroupsRootGetQuery(BaseModel):
     id_lte: list[int] | None = Field(None, alias="id__lte")
     id_n: list[int] | None = Field(None, alias="id__n")
     last_updated: list[str] | None = None
-    last_updated_empty: list[str] | None = Field(None, alias="last_updated__empty")
+    last_updated_empty: bool | None = Field(None, alias="last_updated__empty")
     last_updated_gt: list[str] | None = Field(None, alias="last_updated__gt")
     last_updated_gte: list[str] | None = Field(None, alias="last_updated__gte")
     last_updated_lt: list[str] | None = Field(None, alias="last_updated__lt")
@@ -11270,12 +11282,12 @@ class DcimSitesRootGetQuery(BaseModel):
     brief: bool | None = None
     contact: list[int] | None = None
     contact_n: list[int] | None = Field(None, alias="contact__n")
-    contact_group: list[str] | None = None
-    contact_group_n: list[str] | None = Field(None, alias="contact_group__n")
+    contact_group: list[int] | None = None
+    contact_group_n: list[int] | None = Field(None, alias="contact_group__n")
     contact_role: list[int] | None = None
     contact_role_n: list[int] | None = Field(None, alias="contact_role__n")
     created: list[str] | None = None
-    created_empty: list[str] | None = Field(None, alias="created__empty")
+    created_empty: bool | None = Field(None, alias="created__empty")
     created_gt: list[str] | None = Field(None, alias="created__gt")
     created_gte: list[str] | None = Field(None, alias="created__gte")
     created_lt: list[str] | None = Field(None, alias="created__lt")
@@ -11311,8 +11323,8 @@ class DcimSitesRootGetQuery(BaseModel):
     fields: str | None = None
     group: list[str] | None = None
     group_n: list[str] | None = Field(None, alias="group__n")
-    group_id: list[str] | None = None
-    group_id_n: list[str] | None = Field(None, alias="group_id__n")
+    group_id: list[int] | None = None
+    group_id_n: list[int] | None = Field(None, alias="group_id__n")
     id: list[int] | None = None
     id_empty: bool | None = Field(None, alias="id__empty")
     id_gt: list[int] | None = Field(None, alias="id__gt")
@@ -11321,7 +11333,7 @@ class DcimSitesRootGetQuery(BaseModel):
     id_lte: list[int] | None = Field(None, alias="id__lte")
     id_n: list[int] | None = Field(None, alias="id__n")
     last_updated: list[str] | None = None
-    last_updated_empty: list[str] | None = Field(None, alias="last_updated__empty")
+    last_updated_empty: bool | None = Field(None, alias="last_updated__empty")
     last_updated_gt: list[str] | None = Field(None, alias="last_updated__gt")
     last_updated_gte: list[str] | None = Field(None, alias="last_updated__gte")
     last_updated_lt: list[str] | None = Field(None, alias="last_updated__lt")
@@ -11370,8 +11382,8 @@ class DcimSitesRootGetQuery(BaseModel):
     q: str | None = None
     region: list[str] | None = None
     region_n: list[str] | None = Field(None, alias="region__n")
-    region_id: list[str] | None = None
-    region_id_n: list[str] | None = Field(None, alias="region_id__n")
+    region_id: list[int] | None = None
+    region_id_n: list[int] | None = Field(None, alias="region_id__n")
     slug: list[str] | None = None
     slug_empty: bool | None = Field(None, alias="slug__empty")
     slug_ic: list[str] | None = Field(None, alias="slug__ic")
@@ -11409,8 +11421,8 @@ class DcimSitesRootGetQuery(BaseModel):
     tenant_n: list[str] | None = Field(None, alias="tenant__n")
     tenant_group: list[str] | None = None
     tenant_group_n: list[str] | None = Field(None, alias="tenant_group__n")
-    tenant_group_id: list[str] | None = None
-    tenant_group_id_n: list[str] | None = Field(None, alias="tenant_group_id__n")
+    tenant_group_id: list[int] | None = None
+    tenant_group_id_n: list[int] | None = Field(None, alias="tenant_group_id__n")
     tenant_id: list[int] | None = None
     tenant_id_n: list[int] | None = Field(None, alias="tenant_id__n")
     time_zone: list[str] | None = None
@@ -11453,7 +11465,7 @@ class DcimVirtualChassisRootDeleteQuery(BaseModel):
 class DcimVirtualChassisRootGetQuery(BaseModel):
     brief: bool | None = None
     created: list[str] | None = None
-    created_empty: list[str] | None = Field(None, alias="created__empty")
+    created_empty: bool | None = Field(None, alias="created__empty")
     created_gt: list[str] | None = Field(None, alias="created__gt")
     created_gte: list[str] | None = Field(None, alias="created__gte")
     created_lt: list[str] | None = Field(None, alias="created__lt")
@@ -11495,7 +11507,7 @@ class DcimVirtualChassisRootGetQuery(BaseModel):
     id_lte: list[int] | None = Field(None, alias="id__lte")
     id_n: list[int] | None = Field(None, alias="id__n")
     last_updated: list[str] | None = None
-    last_updated_empty: list[str] | None = Field(None, alias="last_updated__empty")
+    last_updated_empty: bool | None = Field(None, alias="last_updated__empty")
     last_updated_gt: list[str] | None = Field(None, alias="last_updated__gt")
     last_updated_gte: list[str] | None = Field(None, alias="last_updated__gte")
     last_updated_lt: list[str] | None = Field(None, alias="last_updated__lt")
@@ -11541,14 +11553,14 @@ class DcimVirtualChassisRootGetQuery(BaseModel):
     q: str | None = None
     region: list[str] | None = None
     region_n: list[str] | None = Field(None, alias="region__n")
-    region_id: list[str] | None = None
-    region_id_n: list[str] | None = Field(None, alias="region_id__n")
+    region_id: list[int] | None = None
+    region_id_n: list[int] | None = Field(None, alias="region_id__n")
     site: list[str] | None = None
     site_n: list[str] | None = Field(None, alias="site__n")
     site_group: list[str] | None = None
     site_group_n: list[str] | None = Field(None, alias="site_group__n")
-    site_group_id: list[str] | None = None
-    site_group_id_n: list[str] | None = Field(None, alias="site_group_id__n")
+    site_group_id: list[int] | None = None
+    site_group_id_n: list[int] | None = Field(None, alias="site_group_id__n")
     site_id: list[int] | None = None
     site_id_n: list[int] | None = Field(None, alias="site_id__n")
     start: int | None = None
@@ -11590,7 +11602,7 @@ class DcimVirtualDeviceContextsRootDeleteQuery(BaseModel):
 class DcimVirtualDeviceContextsRootGetQuery(BaseModel):
     brief: bool | None = None
     created: list[str] | None = None
-    created_empty: list[str] | None = Field(None, alias="created__empty")
+    created_empty: bool | None = Field(None, alias="created__empty")
     created_gt: list[str] | None = Field(None, alias="created__gt")
     created_gte: list[str] | None = Field(None, alias="created__gte")
     created_lt: list[str] | None = Field(None, alias="created__lt")
@@ -11633,7 +11645,7 @@ class DcimVirtualDeviceContextsRootGetQuery(BaseModel):
     interface_id: list[int] | None = None
     interface_id_n: list[int] | None = Field(None, alias="interface_id__n")
     last_updated: list[str] | None = None
-    last_updated_empty: list[str] | None = Field(None, alias="last_updated__empty")
+    last_updated_empty: bool | None = Field(None, alias="last_updated__empty")
     last_updated_gt: list[str] | None = Field(None, alias="last_updated__gt")
     last_updated_gte: list[str] | None = Field(None, alias="last_updated__gte")
     last_updated_lt: list[str] | None = Field(None, alias="last_updated__lt")
@@ -11698,8 +11710,8 @@ class DcimVirtualDeviceContextsRootGetQuery(BaseModel):
     tenant_n: list[str] | None = Field(None, alias="tenant__n")
     tenant_group: list[str] | None = None
     tenant_group_n: list[str] | None = Field(None, alias="tenant_group__n")
-    tenant_group_id: list[str] | None = None
-    tenant_group_id_n: list[str] | None = Field(None, alias="tenant_group_id__n")
+    tenant_group_id: list[int] | None = None
+    tenant_group_id_n: list[int] | None = Field(None, alias="tenant_group_id__n")
     tenant_id: list[int] | None = None
     tenant_id_n: list[int] | None = Field(None, alias="tenant_id__n")
     updated_by_request: str | None = None
@@ -11749,7 +11761,7 @@ class ExtrasBookmarksRootGetQuery(BaseModel):
     object_type: list[str] | None = None
     object_type_n: list[str] | None = Field(None, alias="object_type__n")
     object_type_id: list[int] | None = None
-    object_type_id_empty: list[int] | None = Field(None, alias="object_type_id__empty")
+    object_type_id_empty: bool | None = Field(None, alias="object_type_id__empty")
     object_type_id_gt: list[int] | None = Field(None, alias="object_type_id__gt")
     object_type_id_gte: list[int] | None = Field(None, alias="object_type_id__gte")
     object_type_id_lt: list[int] | None = Field(None, alias="object_type_id__lt")
@@ -11791,7 +11803,7 @@ class ExtrasConfigContextProfilesRootGetQuery(BaseModel):
     auto_sync_enabled: bool | None = None
     brief: bool | None = None
     created: list[str] | None = None
-    created_empty: list[str] | None = Field(None, alias="created__empty")
+    created_empty: bool | None = Field(None, alias="created__empty")
     created_gt: list[str] | None = Field(None, alias="created__gt")
     created_gte: list[str] | None = Field(None, alias="created__gte")
     created_lt: list[str] | None = Field(None, alias="created__lt")
@@ -11831,7 +11843,7 @@ class ExtrasConfigContextProfilesRootGetQuery(BaseModel):
     id_lte: list[int] | None = Field(None, alias="id__lte")
     id_n: list[int] | None = Field(None, alias="id__n")
     last_updated: list[str] | None = None
-    last_updated_empty: list[str] | None = Field(None, alias="last_updated__empty")
+    last_updated_empty: bool | None = Field(None, alias="last_updated__empty")
     last_updated_gt: list[str] | None = Field(None, alias="last_updated__gt")
     last_updated_gte: list[str] | None = Field(None, alias="last_updated__gte")
     last_updated_lt: list[str] | None = Field(None, alias="last_updated__lt")
@@ -11910,7 +11922,7 @@ class ExtrasConfigContextsRootGetQuery(BaseModel):
     cluster_type_id: list[int] | None = None
     cluster_type_id_n: list[int] | None = Field(None, alias="cluster_type_id__n")
     created: list[str] | None = None
-    created_empty: list[str] | None = Field(None, alias="created__empty")
+    created_empty: bool | None = Field(None, alias="created__empty")
     created_gt: list[str] | None = Field(None, alias="created__gt")
     created_gte: list[str] | None = Field(None, alias="created__gte")
     created_lt: list[str] | None = Field(None, alias="created__lt")
@@ -11957,7 +11969,7 @@ class ExtrasConfigContextsRootGetQuery(BaseModel):
     id_n: list[int] | None = Field(None, alias="id__n")
     is_active: bool | None = None
     last_updated: list[str] | None = None
-    last_updated_empty: list[str] | None = Field(None, alias="last_updated__empty")
+    last_updated_empty: bool | None = Field(None, alias="last_updated__empty")
     last_updated_gt: list[str] | None = Field(None, alias="last_updated__gt")
     last_updated_gte: list[str] | None = Field(None, alias="last_updated__gte")
     last_updated_lt: list[str] | None = Field(None, alias="last_updated__lt")
@@ -12068,7 +12080,7 @@ class ExtrasConfigTemplatesRootGetQuery(BaseModel):
     auto_sync_enabled: bool | None = None
     brief: bool | None = None
     created: list[str] | None = None
-    created_empty: list[str] | None = Field(None, alias="created__empty")
+    created_empty: bool | None = Field(None, alias="created__empty")
     created_gt: list[str] | None = Field(None, alias="created__gt")
     created_gte: list[str] | None = Field(None, alias="created__gte")
     created_lt: list[str] | None = Field(None, alias="created__lt")
@@ -12135,7 +12147,7 @@ class ExtrasConfigTemplatesRootGetQuery(BaseModel):
     id_lte: list[int] | None = Field(None, alias="id__lte")
     id_n: list[int] | None = Field(None, alias="id__n")
     last_updated: list[str] | None = None
-    last_updated_empty: list[str] | None = Field(None, alias="last_updated__empty")
+    last_updated_empty: bool | None = Field(None, alias="last_updated__empty")
     last_updated_gt: list[str] | None = Field(None, alias="last_updated__gt")
     last_updated_gte: list[str] | None = Field(None, alias="last_updated__gte")
     last_updated_lt: list[str] | None = Field(None, alias="last_updated__lt")
@@ -12239,7 +12251,7 @@ class ExtrasCustomFieldChoiceSetsRootGetQuery(BaseModel):
     choice: list[str] | None = None
     choice_colors: list[Any] | None = None
     created: list[str] | None = None
-    created_empty: list[str] | None = Field(None, alias="created__empty")
+    created_empty: bool | None = Field(None, alias="created__empty")
     created_gt: list[str] | None = Field(None, alias="created__gt")
     created_gte: list[str] | None = Field(None, alias="created__gte")
     created_lt: list[str] | None = Field(None, alias="created__lt")
@@ -12268,7 +12280,7 @@ class ExtrasCustomFieldChoiceSetsRootGetQuery(BaseModel):
     id_lte: list[int] | None = Field(None, alias="id__lte")
     id_n: list[int] | None = Field(None, alias="id__n")
     last_updated: list[str] | None = None
-    last_updated_empty: list[str] | None = Field(None, alias="last_updated__empty")
+    last_updated_empty: bool | None = Field(None, alias="last_updated__empty")
     last_updated_gt: list[str] | None = Field(None, alias="last_updated__gt")
     last_updated_gte: list[str] | None = Field(None, alias="last_updated__gte")
     last_updated_lt: list[str] | None = Field(None, alias="last_updated__lt")
@@ -12335,7 +12347,7 @@ class ExtrasCustomFieldsRootGetQuery(BaseModel):
     choice_set_id: list[int] | None = None
     choice_set_id_n: list[int] | None = Field(None, alias="choice_set_id__n")
     created: list[str] | None = None
-    created_empty: list[str] | None = Field(None, alias="created__empty")
+    created_empty: bool | None = Field(None, alias="created__empty")
     created_gt: list[str] | None = Field(None, alias="created__gt")
     created_gte: list[str] | None = Field(None, alias="created__gte")
     created_lt: list[str] | None = Field(None, alias="created__lt")
@@ -12406,7 +12418,7 @@ class ExtrasCustomFieldsRootGetQuery(BaseModel):
     label_nisw: list[str] | None = Field(None, alias="label__nisw")
     label_regex: list[str] | None = Field(None, alias="label__regex")
     last_updated: list[str] | None = None
-    last_updated_empty: list[str] | None = Field(None, alias="last_updated__empty")
+    last_updated_empty: bool | None = Field(None, alias="last_updated__empty")
     last_updated_gt: list[str] | None = Field(None, alias="last_updated__gt")
     last_updated_gte: list[str] | None = Field(None, alias="last_updated__gte")
     last_updated_lt: list[str] | None = Field(None, alias="last_updated__lt")
@@ -12429,17 +12441,7 @@ class ExtrasCustomFieldsRootGetQuery(BaseModel):
     name_regex: list[str] | None = Field(None, alias="name__regex")
     nulls_first: bool | None = None
     object_type: list[str] | None = None
-    object_type_ic: list[str] | None = Field(None, alias="object_type__ic")
-    object_type_ie: list[str] | None = Field(None, alias="object_type__ie")
-    object_type_iew: list[str] | None = Field(None, alias="object_type__iew")
-    object_type_iregex: list[str] | None = Field(None, alias="object_type__iregex")
-    object_type_isw: list[str] | None = Field(None, alias="object_type__isw")
     object_type_n: list[str] | None = Field(None, alias="object_type__n")
-    object_type_nic: list[str] | None = Field(None, alias="object_type__nic")
-    object_type_nie: list[str] | None = Field(None, alias="object_type__nie")
-    object_type_niew: list[str] | None = Field(None, alias="object_type__niew")
-    object_type_nisw: list[str] | None = Field(None, alias="object_type__nisw")
-    object_type_regex: list[str] | None = Field(None, alias="object_type__regex")
     object_type_id: list[int] | None = None
     object_type_id_n: list[int] | None = Field(None, alias="object_type_id__n")
     offset: int | None = None
@@ -12641,7 +12643,7 @@ class ExtrasCustomLinksRootGetQuery(BaseModel):
     button_class_nisw: list[str] | None = Field(None, alias="button_class__nisw")
     button_class_regex: list[str] | None = Field(None, alias="button_class__regex")
     created: list[str] | None = None
-    created_empty: list[str] | None = Field(None, alias="created__empty")
+    created_empty: bool | None = Field(None, alias="created__empty")
     created_gt: list[str] | None = Field(None, alias="created__gt")
     created_gte: list[str] | None = Field(None, alias="created__gte")
     created_lt: list[str] | None = Field(None, alias="created__lt")
@@ -12671,7 +12673,7 @@ class ExtrasCustomLinksRootGetQuery(BaseModel):
     id_lte: list[int] | None = Field(None, alias="id__lte")
     id_n: list[int] | None = Field(None, alias="id__n")
     last_updated: list[str] | None = None
-    last_updated_empty: list[str] | None = Field(None, alias="last_updated__empty")
+    last_updated_empty: bool | None = Field(None, alias="last_updated__empty")
     last_updated_gt: list[str] | None = Field(None, alias="last_updated__gt")
     last_updated_gte: list[str] | None = Field(None, alias="last_updated__gte")
     last_updated_lt: list[str] | None = Field(None, alias="last_updated__lt")
@@ -12718,17 +12720,7 @@ class ExtrasCustomLinksRootGetQuery(BaseModel):
     name_regex: list[str] | None = Field(None, alias="name__regex")
     new_window: bool | None = None
     object_type: list[str] | None = None
-    object_type_ic: list[str] | None = Field(None, alias="object_type__ic")
-    object_type_ie: list[str] | None = Field(None, alias="object_type__ie")
-    object_type_iew: list[str] | None = Field(None, alias="object_type__iew")
-    object_type_iregex: list[str] | None = Field(None, alias="object_type__iregex")
-    object_type_isw: list[str] | None = Field(None, alias="object_type__isw")
     object_type_n: list[str] | None = Field(None, alias="object_type__n")
-    object_type_nic: list[str] | None = Field(None, alias="object_type__nic")
-    object_type_nie: list[str] | None = Field(None, alias="object_type__nie")
-    object_type_niew: list[str] | None = Field(None, alias="object_type__niew")
-    object_type_nisw: list[str] | None = Field(None, alias="object_type__nisw")
-    object_type_regex: list[str] | None = Field(None, alias="object_type__regex")
     object_type_id: list[int] | None = None
     object_type_id_n: list[int] | None = Field(None, alias="object_type_id__n")
     offset: int | None = None
@@ -12785,7 +12777,7 @@ class ExtrasEventRulesRootDeleteQuery(BaseModel):
 class ExtrasEventRulesRootGetQuery(BaseModel):
     action_is_available: bool | None = None
     action_object_id: list[int] | None = None
-    action_object_id_empty: list[int] | None = Field(None, alias="action_object_id__empty")
+    action_object_id_empty: bool | None = Field(None, alias="action_object_id__empty")
     action_object_id_gt: list[int] | None = Field(None, alias="action_object_id__gt")
     action_object_id_gte: list[int] | None = Field(None, alias="action_object_id__gte")
     action_object_id_lt: list[int] | None = Field(None, alias="action_object_id__lt")
@@ -12808,7 +12800,7 @@ class ExtrasEventRulesRootGetQuery(BaseModel):
     action_type_regex: list[str] | None = Field(None, alias="action_type__regex")
     brief: bool | None = None
     created: list[str] | None = None
-    created_empty: list[str] | None = Field(None, alias="created__empty")
+    created_empty: bool | None = Field(None, alias="created__empty")
     created_gt: list[str] | None = Field(None, alias="created__gt")
     created_gte: list[str] | None = Field(None, alias="created__gte")
     created_lt: list[str] | None = Field(None, alias="created__lt")
@@ -12839,7 +12831,7 @@ class ExtrasEventRulesRootGetQuery(BaseModel):
     id_lte: list[int] | None = Field(None, alias="id__lte")
     id_n: list[int] | None = Field(None, alias="id__n")
     last_updated: list[str] | None = None
-    last_updated_empty: list[str] | None = Field(None, alias="last_updated__empty")
+    last_updated_empty: bool | None = Field(None, alias="last_updated__empty")
     last_updated_gt: list[str] | None = Field(None, alias="last_updated__gt")
     last_updated_gte: list[str] | None = Field(None, alias="last_updated__gte")
     last_updated_lt: list[str] | None = Field(None, alias="last_updated__lt")
@@ -12861,17 +12853,7 @@ class ExtrasEventRulesRootGetQuery(BaseModel):
     name_nisw: list[str] | None = Field(None, alias="name__nisw")
     name_regex: list[str] | None = Field(None, alias="name__regex")
     object_type: list[str] | None = None
-    object_type_ic: list[str] | None = Field(None, alias="object_type__ic")
-    object_type_ie: list[str] | None = Field(None, alias="object_type__ie")
-    object_type_iew: list[str] | None = Field(None, alias="object_type__iew")
-    object_type_iregex: list[str] | None = Field(None, alias="object_type__iregex")
-    object_type_isw: list[str] | None = Field(None, alias="object_type__isw")
     object_type_n: list[str] | None = Field(None, alias="object_type__n")
-    object_type_nic: list[str] | None = Field(None, alias="object_type__nic")
-    object_type_nie: list[str] | None = Field(None, alias="object_type__nie")
-    object_type_niew: list[str] | None = Field(None, alias="object_type__niew")
-    object_type_nisw: list[str] | None = Field(None, alias="object_type__nisw")
-    object_type_regex: list[str] | None = Field(None, alias="object_type__regex")
     object_type_id: list[int] | None = None
     object_type_id_n: list[int] | None = Field(None, alias="object_type_id__n")
     offset: int | None = None
@@ -12923,7 +12905,7 @@ class ExtrasExportTemplatesRootGetQuery(BaseModel):
     auto_sync_enabled: bool | None = None
     brief: bool | None = None
     created: list[str] | None = None
-    created_empty: list[str] | None = Field(None, alias="created__empty")
+    created_empty: bool | None = Field(None, alias="created__empty")
     created_gt: list[str] | None = Field(None, alias="created__gt")
     created_gte: list[str] | None = Field(None, alias="created__gte")
     created_lt: list[str] | None = Field(None, alias="created__lt")
@@ -12989,7 +12971,7 @@ class ExtrasExportTemplatesRootGetQuery(BaseModel):
     id_lte: list[int] | None = Field(None, alias="id__lte")
     id_n: list[int] | None = Field(None, alias="id__n")
     last_updated: list[str] | None = None
-    last_updated_empty: list[str] | None = Field(None, alias="last_updated__empty")
+    last_updated_empty: bool | None = Field(None, alias="last_updated__empty")
     last_updated_gt: list[str] | None = Field(None, alias="last_updated__gt")
     last_updated_gte: list[str] | None = Field(None, alias="last_updated__gte")
     last_updated_lt: list[str] | None = Field(None, alias="last_updated__lt")
@@ -13024,17 +13006,7 @@ class ExtrasExportTemplatesRootGetQuery(BaseModel):
     name_nisw: list[str] | None = Field(None, alias="name__nisw")
     name_regex: list[str] | None = Field(None, alias="name__regex")
     object_type: list[str] | None = None
-    object_type_ic: list[str] | None = Field(None, alias="object_type__ic")
-    object_type_ie: list[str] | None = Field(None, alias="object_type__ie")
-    object_type_iew: list[str] | None = Field(None, alias="object_type__iew")
-    object_type_iregex: list[str] | None = Field(None, alias="object_type__iregex")
-    object_type_isw: list[str] | None = Field(None, alias="object_type__isw")
     object_type_n: list[str] | None = Field(None, alias="object_type__n")
-    object_type_nic: list[str] | None = Field(None, alias="object_type__nic")
-    object_type_nie: list[str] | None = Field(None, alias="object_type__nie")
-    object_type_niew: list[str] | None = Field(None, alias="object_type__niew")
-    object_type_nisw: list[str] | None = Field(None, alias="object_type__nisw")
-    object_type_regex: list[str] | None = Field(None, alias="object_type__regex")
     object_type_id: list[int] | None = None
     object_type_id_n: list[int] | None = Field(None, alias="object_type_id__n")
     offset: int | None = None
@@ -13078,7 +13050,7 @@ class ExtrasImageAttachmentsRootDeleteQuery(BaseModel):
 class ExtrasImageAttachmentsRootGetQuery(BaseModel):
     brief: bool | None = None
     created: list[str] | None = None
-    created_empty: list[str] | None = Field(None, alias="created__empty")
+    created_empty: bool | None = Field(None, alias="created__empty")
     created_gt: list[str] | None = Field(None, alias="created__gt")
     created_gte: list[str] | None = Field(None, alias="created__gte")
     created_lt: list[str] | None = Field(None, alias="created__lt")
@@ -13128,7 +13100,7 @@ class ExtrasImageAttachmentsRootGetQuery(BaseModel):
     image_width_lte: list[int] | None = Field(None, alias="image_width__lte")
     image_width_n: list[int] | None = Field(None, alias="image_width__n")
     last_updated: list[str] | None = None
-    last_updated_empty: list[str] | None = Field(None, alias="last_updated__empty")
+    last_updated_empty: bool | None = Field(None, alias="last_updated__empty")
     last_updated_gt: list[str] | None = Field(None, alias="last_updated__gt")
     last_updated_gte: list[str] | None = Field(None, alias="last_updated__gte")
     last_updated_lt: list[str] | None = Field(None, alias="last_updated__lt")
@@ -13232,7 +13204,7 @@ class ExtrasJournalEntriesRootGetQuery(BaseModel):
     kind_nisw: list[str] | None = Field(None, alias="kind__nisw")
     kind_regex: list[str] | None = Field(None, alias="kind__regex")
     last_updated: list[str] | None = None
-    last_updated_empty: list[str] | None = Field(None, alias="last_updated__empty")
+    last_updated_empty: bool | None = Field(None, alias="last_updated__empty")
     last_updated_gt: list[str] | None = Field(None, alias="last_updated__gt")
     last_updated_gte: list[str] | None = Field(None, alias="last_updated__gte")
     last_updated_lt: list[str] | None = Field(None, alias="last_updated__lt")
@@ -13343,7 +13315,7 @@ class ExtrasSavedFiltersRootDeleteQuery(BaseModel):
 class ExtrasSavedFiltersRootGetQuery(BaseModel):
     brief: bool | None = None
     created: list[str] | None = None
-    created_empty: list[str] | None = Field(None, alias="created__empty")
+    created_empty: bool | None = Field(None, alias="created__empty")
     created_gt: list[str] | None = Field(None, alias="created__gt")
     created_gte: list[str] | None = Field(None, alias="created__gte")
     created_lt: list[str] | None = Field(None, alias="created__lt")
@@ -13373,7 +13345,7 @@ class ExtrasSavedFiltersRootGetQuery(BaseModel):
     id_lte: list[int] | None = Field(None, alias="id__lte")
     id_n: list[int] | None = Field(None, alias="id__n")
     last_updated: list[str] | None = None
-    last_updated_empty: list[str] | None = Field(None, alias="last_updated__empty")
+    last_updated_empty: bool | None = Field(None, alias="last_updated__empty")
     last_updated_gt: list[str] | None = Field(None, alias="last_updated__gt")
     last_updated_gte: list[str] | None = Field(None, alias="last_updated__gte")
     last_updated_lt: list[str] | None = Field(None, alias="last_updated__lt")
@@ -13395,17 +13367,7 @@ class ExtrasSavedFiltersRootGetQuery(BaseModel):
     name_nisw: list[str] | None = Field(None, alias="name__nisw")
     name_regex: list[str] | None = Field(None, alias="name__regex")
     object_type: list[str] | None = None
-    object_type_ic: list[str] | None = Field(None, alias="object_type__ic")
-    object_type_ie: list[str] | None = Field(None, alias="object_type__ie")
-    object_type_iew: list[str] | None = Field(None, alias="object_type__iew")
-    object_type_iregex: list[str] | None = Field(None, alias="object_type__iregex")
-    object_type_isw: list[str] | None = Field(None, alias="object_type__isw")
     object_type_n: list[str] | None = Field(None, alias="object_type__n")
-    object_type_nic: list[str] | None = Field(None, alias="object_type__nic")
-    object_type_nie: list[str] | None = Field(None, alias="object_type__nie")
-    object_type_niew: list[str] | None = Field(None, alias="object_type__niew")
-    object_type_nisw: list[str] | None = Field(None, alias="object_type__nisw")
-    object_type_regex: list[str] | None = Field(None, alias="object_type__regex")
     object_type_id: list[int] | None = None
     object_type_id_n: list[int] | None = Field(None, alias="object_type_id__n")
     offset: int | None = None
@@ -13547,7 +13509,7 @@ class ExtrasTableConfigsRootDeleteQuery(BaseModel):
 class ExtrasTableConfigsRootGetQuery(BaseModel):
     brief: bool | None = None
     created: list[str] | None = None
-    created_empty: list[str] | None = Field(None, alias="created__empty")
+    created_empty: bool | None = Field(None, alias="created__empty")
     created_gt: list[str] | None = Field(None, alias="created__gt")
     created_gte: list[str] | None = Field(None, alias="created__gte")
     created_lt: list[str] | None = Field(None, alias="created__lt")
@@ -13577,7 +13539,7 @@ class ExtrasTableConfigsRootGetQuery(BaseModel):
     id_lte: list[int] | None = Field(None, alias="id__lte")
     id_n: list[int] | None = Field(None, alias="id__n")
     last_updated: list[str] | None = None
-    last_updated_empty: list[str] | None = Field(None, alias="last_updated__empty")
+    last_updated_empty: bool | None = Field(None, alias="last_updated__empty")
     last_updated_gt: list[str] | None = Field(None, alias="last_updated__gt")
     last_updated_gte: list[str] | None = Field(None, alias="last_updated__gte")
     last_updated_lt: list[str] | None = Field(None, alias="last_updated__lt")
@@ -13715,7 +13677,7 @@ class ExtrasTagsRootGetQuery(BaseModel):
     content_type: list[str] | None = None
     content_type_id: list[int] | None = None
     created: list[str] | None = None
-    created_empty: list[str] | None = Field(None, alias="created__empty")
+    created_empty: bool | None = Field(None, alias="created__empty")
     created_gt: list[str] | None = Field(None, alias="created__gt")
     created_gte: list[str] | None = Field(None, alias="created__gte")
     created_lt: list[str] | None = Field(None, alias="created__lt")
@@ -13745,7 +13707,7 @@ class ExtrasTagsRootGetQuery(BaseModel):
     id_lte: list[int] | None = Field(None, alias="id__lte")
     id_n: list[int] | None = Field(None, alias="id__n")
     last_updated: list[str] | None = None
-    last_updated_empty: list[str] | None = Field(None, alias="last_updated__empty")
+    last_updated_empty: bool | None = Field(None, alias="last_updated__empty")
     last_updated_gt: list[str] | None = Field(None, alias="last_updated__gt")
     last_updated_gte: list[str] | None = Field(None, alias="last_updated__gte")
     last_updated_lt: list[str] | None = Field(None, alias="last_updated__lt")
@@ -13842,7 +13804,7 @@ class ExtrasWebhooksRootGetQuery(BaseModel):
     ca_file_path_nisw: list[str] | None = Field(None, alias="ca_file_path__nisw")
     ca_file_path_regex: list[str] | None = Field(None, alias="ca_file_path__regex")
     created: list[str] | None = None
-    created_empty: list[str] | None = Field(None, alias="created__empty")
+    created_empty: bool | None = Field(None, alias="created__empty")
     created_gt: list[str] | None = Field(None, alias="created__gt")
     created_gte: list[str] | None = Field(None, alias="created__gte")
     created_lt: list[str] | None = Field(None, alias="created__lt")
@@ -13897,7 +13859,7 @@ class ExtrasWebhooksRootGetQuery(BaseModel):
     id_lte: list[int] | None = Field(None, alias="id__lte")
     id_n: list[int] | None = Field(None, alias="id__n")
     last_updated: list[str] | None = None
-    last_updated_empty: list[str] | None = Field(None, alias="last_updated__empty")
+    last_updated_empty: bool | None = Field(None, alias="last_updated__empty")
     last_updated_gt: list[str] | None = Field(None, alias="last_updated__gt")
     last_updated_gte: list[str] | None = Field(None, alias="last_updated__gte")
     last_updated_lt: list[str] | None = Field(None, alias="last_updated__lt")
@@ -13988,12 +13950,12 @@ class IpamAggregatesRootGetQuery(BaseModel):
     brief: bool | None = None
     contact: list[int] | None = None
     contact_n: list[int] | None = Field(None, alias="contact__n")
-    contact_group: list[str] | None = None
-    contact_group_n: list[str] | None = Field(None, alias="contact_group__n")
+    contact_group: list[int] | None = None
+    contact_group_n: list[int] | None = Field(None, alias="contact_group__n")
     contact_role: list[int] | None = None
     contact_role_n: list[int] | None = Field(None, alias="contact_role__n")
     created: list[str] | None = None
-    created_empty: list[str] | None = Field(None, alias="created__empty")
+    created_empty: bool | None = Field(None, alias="created__empty")
     created_gt: list[str] | None = Field(None, alias="created__gt")
     created_gte: list[str] | None = Field(None, alias="created__gte")
     created_lt: list[str] | None = Field(None, alias="created__lt")
@@ -14030,7 +13992,7 @@ class IpamAggregatesRootGetQuery(BaseModel):
     id_lte: list[int] | None = Field(None, alias="id__lte")
     id_n: list[int] | None = Field(None, alias="id__n")
     last_updated: list[str] | None = None
-    last_updated_empty: list[str] | None = Field(None, alias="last_updated__empty")
+    last_updated_empty: bool | None = Field(None, alias="last_updated__empty")
     last_updated_gt: list[str] | None = Field(None, alias="last_updated__gt")
     last_updated_gte: list[str] | None = Field(None, alias="last_updated__gte")
     last_updated_lt: list[str] | None = Field(None, alias="last_updated__lt")
@@ -14066,8 +14028,8 @@ class IpamAggregatesRootGetQuery(BaseModel):
     tenant_n: list[str] | None = Field(None, alias="tenant__n")
     tenant_group: list[str] | None = None
     tenant_group_n: list[str] | None = Field(None, alias="tenant_group__n")
-    tenant_group_id: list[str] | None = None
-    tenant_group_id_n: list[str] | None = Field(None, alias="tenant_group_id__n")
+    tenant_group_id: list[int] | None = None
+    tenant_group_id_n: list[int] | None = Field(None, alias="tenant_group_id__n")
     tenant_id: list[int] | None = None
     tenant_id_n: list[int] | None = Field(None, alias="tenant_id__n")
     updated_by_request: str | None = None
@@ -14104,7 +14066,7 @@ class IpamAsnRangesRootDeleteQuery(BaseModel):
 class IpamAsnRangesRootGetQuery(BaseModel):
     brief: bool | None = None
     created: list[str] | None = None
-    created_empty: list[str] | None = Field(None, alias="created__empty")
+    created_empty: bool | None = Field(None, alias="created__empty")
     created_gt: list[str] | None = Field(None, alias="created__gt")
     created_gte: list[str] | None = Field(None, alias="created__gte")
     created_lt: list[str] | None = Field(None, alias="created__lt")
@@ -14140,7 +14102,7 @@ class IpamAsnRangesRootGetQuery(BaseModel):
     id_lte: list[int] | None = Field(None, alias="id__lte")
     id_n: list[int] | None = Field(None, alias="id__n")
     last_updated: list[str] | None = None
-    last_updated_empty: list[str] | None = Field(None, alias="last_updated__empty")
+    last_updated_empty: bool | None = Field(None, alias="last_updated__empty")
     last_updated_gt: list[str] | None = Field(None, alias="last_updated__gt")
     last_updated_gte: list[str] | None = Field(None, alias="last_updated__gte")
     last_updated_lt: list[str] | None = Field(None, alias="last_updated__lt")
@@ -14207,8 +14169,8 @@ class IpamAsnRangesRootGetQuery(BaseModel):
     tenant_n: list[str] | None = Field(None, alias="tenant__n")
     tenant_group: list[str] | None = None
     tenant_group_n: list[str] | None = Field(None, alias="tenant_group__n")
-    tenant_group_id: list[str] | None = None
-    tenant_group_id_n: list[str] | None = Field(None, alias="tenant_group_id__n")
+    tenant_group_id: list[int] | None = None
+    tenant_group_id_n: list[int] | None = Field(None, alias="tenant_group_id__n")
     tenant_id: list[int] | None = None
     tenant_id_n: list[int] | None = Field(None, alias="tenant_id__n")
     updated_by_request: str | None = None
@@ -14246,7 +14208,7 @@ class IpamAsnsRootGetQuery(BaseModel):
     asn_n: list[int] | None = Field(None, alias="asn__n")
     brief: bool | None = None
     created: list[str] | None = None
-    created_empty: list[str] | None = Field(None, alias="created__empty")
+    created_empty: bool | None = Field(None, alias="created__empty")
     created_gt: list[str] | None = Field(None, alias="created__gt")
     created_gte: list[str] | None = Field(None, alias="created__gte")
     created_lt: list[str] | None = Field(None, alias="created__lt")
@@ -14275,7 +14237,7 @@ class IpamAsnsRootGetQuery(BaseModel):
     id_lte: list[int] | None = Field(None, alias="id__lte")
     id_n: list[int] | None = Field(None, alias="id__n")
     last_updated: list[str] | None = None
-    last_updated_empty: list[str] | None = Field(None, alias="last_updated__empty")
+    last_updated_empty: bool | None = Field(None, alias="last_updated__empty")
     last_updated_gt: list[str] | None = Field(None, alias="last_updated__gt")
     last_updated_gte: list[str] | None = Field(None, alias="last_updated__gte")
     last_updated_lt: list[str] | None = Field(None, alias="last_updated__lt")
@@ -14311,8 +14273,8 @@ class IpamAsnsRootGetQuery(BaseModel):
     site_n: list[str] | None = Field(None, alias="site__n")
     site_group: list[str] | None = None
     site_group_n: list[str] | None = Field(None, alias="site_group__n")
-    site_group_id: list[str] | None = None
-    site_group_id_n: list[str] | None = Field(None, alias="site_group_id__n")
+    site_group_id: list[int] | None = None
+    site_group_id_n: list[int] | None = Field(None, alias="site_group_id__n")
     site_id: list[int] | None = None
     site_id_n: list[int] | None = Field(None, alias="site_id__n")
     start: int | None = None
@@ -14326,8 +14288,8 @@ class IpamAsnsRootGetQuery(BaseModel):
     tenant_n: list[str] | None = Field(None, alias="tenant__n")
     tenant_group: list[str] | None = None
     tenant_group_n: list[str] | None = Field(None, alias="tenant_group__n")
-    tenant_group_id: list[str] | None = None
-    tenant_group_id_n: list[str] | None = Field(None, alias="tenant_group_id__n")
+    tenant_group_id: list[int] | None = None
+    tenant_group_id_n: list[int] | None = Field(None, alias="tenant_group_id__n")
     tenant_id: list[int] | None = None
     tenant_id_n: list[int] | None = Field(None, alias="tenant_id__n")
     updated_by_request: str | None = None
@@ -14358,7 +14320,7 @@ class IpamFhrpGroupAssignmentsRootDeleteQuery(BaseModel):
 class IpamFhrpGroupAssignmentsRootGetQuery(BaseModel):
     brief: bool | None = None
     created: list[str] | None = None
-    created_empty: list[str] | None = Field(None, alias="created__empty")
+    created_empty: bool | None = Field(None, alias="created__empty")
     created_gt: list[str] | None = Field(None, alias="created__gt")
     created_gte: list[str] | None = Field(None, alias="created__gte")
     created_lt: list[str] | None = Field(None, alias="created__lt")
@@ -14387,7 +14349,7 @@ class IpamFhrpGroupAssignmentsRootGetQuery(BaseModel):
     interface_type: list[str] | None = None
     interface_type_n: list[str] | None = Field(None, alias="interface_type__n")
     last_updated: list[str] | None = None
-    last_updated_empty: list[str] | None = Field(None, alias="last_updated__empty")
+    last_updated_empty: bool | None = Field(None, alias="last_updated__empty")
     last_updated_gt: list[str] | None = Field(None, alias="last_updated__gt")
     last_updated_gte: list[str] | None = Field(None, alias="last_updated__gte")
     last_updated_lt: list[str] | None = Field(None, alias="last_updated__lt")
@@ -14462,7 +14424,7 @@ class IpamFhrpGroupsRootGetQuery(BaseModel):
     auth_type_regex: list[str] | None = Field(None, alias="auth_type__regex")
     brief: bool | None = None
     created: list[str] | None = None
-    created_empty: list[str] | None = Field(None, alias="created__empty")
+    created_empty: bool | None = Field(None, alias="created__empty")
     created_gt: list[str] | None = Field(None, alias="created__gt")
     created_gte: list[str] | None = Field(None, alias="created__gte")
     created_lt: list[str] | None = Field(None, alias="created__lt")
@@ -14498,7 +14460,7 @@ class IpamFhrpGroupsRootGetQuery(BaseModel):
     id_lte: list[int] | None = Field(None, alias="id__lte")
     id_n: list[int] | None = Field(None, alias="id__n")
     last_updated: list[str] | None = None
-    last_updated_empty: list[str] | None = Field(None, alias="last_updated__empty")
+    last_updated_empty: bool | None = Field(None, alias="last_updated__empty")
     last_updated_gt: list[str] | None = Field(None, alias="last_updated__gt")
     last_updated_gte: list[str] | None = Field(None, alias="last_updated__gte")
     last_updated_lt: list[str] | None = Field(None, alias="last_updated__lt")
@@ -14544,7 +14506,7 @@ class IpamFhrpGroupsRootGetQuery(BaseModel):
     protocol_nisw: list[str] | None = Field(None, alias="protocol__nisw")
     protocol_regex: list[str] | None = Field(None, alias="protocol__regex")
     q: str | None = None
-    related_ip: list[str] | None = None
+    related_ip: list[int] | None = None
     start: int | None = None
     tag: list[str] | None = None
     tag_any: list[str] | None = Field(None, alias="tag__any")
@@ -14593,12 +14555,12 @@ class IpamIpAddressesRootGetQuery(BaseModel):
     brief: bool | None = None
     contact: list[int] | None = None
     contact_n: list[int] | None = Field(None, alias="contact__n")
-    contact_group: list[str] | None = None
-    contact_group_n: list[str] | None = Field(None, alias="contact_group__n")
+    contact_group: list[int] | None = None
+    contact_group_n: list[int] | None = Field(None, alias="contact_group__n")
     contact_role: list[int] | None = None
     contact_role_n: list[int] | None = Field(None, alias="contact_role__n")
     created: list[str] | None = None
-    created_empty: list[str] | None = Field(None, alias="created__empty")
+    created_empty: bool | None = Field(None, alias="created__empty")
     created_gt: list[str] | None = Field(None, alias="created__gt")
     created_gte: list[str] | None = Field(None, alias="created__gte")
     created_lt: list[str] | None = Field(None, alias="created__lt")
@@ -14649,7 +14611,7 @@ class IpamIpAddressesRootGetQuery(BaseModel):
     interface_id: list[int] | None = None
     interface_id_n: list[int] | None = Field(None, alias="interface_id__n")
     last_updated: list[str] | None = None
-    last_updated_empty: list[str] | None = Field(None, alias="last_updated__empty")
+    last_updated_empty: bool | None = Field(None, alias="last_updated__empty")
     last_updated_gt: list[str] | None = Field(None, alias="last_updated__gt")
     last_updated_gte: list[str] | None = Field(None, alias="last_updated__gte")
     last_updated_lt: list[str] | None = Field(None, alias="last_updated__lt")
@@ -14675,7 +14637,7 @@ class IpamIpAddressesRootGetQuery(BaseModel):
     owner_id_n: list[int] | None = Field(None, alias="owner_id__n")
     parent: list[str] | None = None
     present_in_vrf: str | None = None
-    present_in_vrf_id: str | None = None
+    present_in_vrf_id: int | None = None
     q: str | None = None
     role: list[str] | None = None
     role_empty: bool | None = Field(None, alias="role__empty")
@@ -14716,8 +14678,8 @@ class IpamIpAddressesRootGetQuery(BaseModel):
     tenant_n: list[str] | None = Field(None, alias="tenant__n")
     tenant_group: list[str] | None = None
     tenant_group_n: list[str] | None = Field(None, alias="tenant_group__n")
-    tenant_group_id: list[str] | None = None
-    tenant_group_id_n: list[str] | None = Field(None, alias="tenant_group_id__n")
+    tenant_group_id: list[int] | None = None
+    tenant_group_id_n: list[int] | None = Field(None, alias="tenant_group_id__n")
     tenant_id: list[int] | None = None
     tenant_id_n: list[int] | None = Field(None, alias="tenant_id__n")
     updated_by_request: str | None = None
@@ -14765,13 +14727,13 @@ class IpamIpRangesRootGetQuery(BaseModel):
     brief: bool | None = None
     contact: list[int] | None = None
     contact_n: list[int] | None = Field(None, alias="contact__n")
-    contact_group: list[str] | None = None
-    contact_group_n: list[str] | None = Field(None, alias="contact_group__n")
+    contact_group: list[int] | None = None
+    contact_group_n: list[int] | None = Field(None, alias="contact_group__n")
     contact_role: list[int] | None = None
     contact_role_n: list[int] | None = Field(None, alias="contact_role__n")
     contains: str | None = None
     created: list[str] | None = None
-    created_empty: list[str] | None = Field(None, alias="created__empty")
+    created_empty: bool | None = Field(None, alias="created__empty")
     created_gt: list[str] | None = Field(None, alias="created__gt")
     created_gte: list[str] | None = Field(None, alias="created__gte")
     created_lt: list[str] | None = Field(None, alias="created__lt")
@@ -14802,7 +14764,7 @@ class IpamIpRangesRootGetQuery(BaseModel):
     id_lte: list[int] | None = Field(None, alias="id__lte")
     id_n: list[int] | None = Field(None, alias="id__n")
     last_updated: list[str] | None = None
-    last_updated_empty: list[str] | None = Field(None, alias="last_updated__empty")
+    last_updated_empty: bool | None = Field(None, alias="last_updated__empty")
     last_updated_gt: list[str] | None = Field(None, alias="last_updated__gt")
     last_updated_gte: list[str] | None = Field(None, alias="last_updated__gte")
     last_updated_lt: list[str] | None = Field(None, alias="last_updated__lt")
@@ -14861,8 +14823,8 @@ class IpamIpRangesRootGetQuery(BaseModel):
     tenant_n: list[str] | None = Field(None, alias="tenant__n")
     tenant_group: list[str] | None = None
     tenant_group_n: list[str] | None = Field(None, alias="tenant_group__n")
-    tenant_group_id: list[str] | None = None
-    tenant_group_id_n: list[str] | None = Field(None, alias="tenant_group_id__n")
+    tenant_group_id: list[int] | None = None
+    tenant_group_id_n: list[int] | None = Field(None, alias="tenant_group_id__n")
     tenant_id: list[int] | None = None
     tenant_id_n: list[int] | None = Field(None, alias="tenant_id__n")
     updated_by_request: str | None = None
@@ -14909,7 +14871,7 @@ class IpamPrefixesRootDeleteQuery(BaseModel):
 class IpamPrefixesRootGetQuery(BaseModel):
     brief: bool | None = None
     children: list[int] | None = None
-    children_empty: list[int] | None = Field(None, alias="children__empty")
+    children_empty: bool | None = Field(None, alias="children__empty")
     children_gt: list[int] | None = Field(None, alias="children__gt")
     children_gte: list[int] | None = Field(None, alias="children__gte")
     children_lt: list[int] | None = Field(None, alias="children__lt")
@@ -14917,13 +14879,13 @@ class IpamPrefixesRootGetQuery(BaseModel):
     children_n: list[int] | None = Field(None, alias="children__n")
     contact: list[int] | None = None
     contact_n: list[int] | None = Field(None, alias="contact__n")
-    contact_group: list[str] | None = None
-    contact_group_n: list[str] | None = Field(None, alias="contact_group__n")
+    contact_group: list[int] | None = None
+    contact_group_n: list[int] | None = Field(None, alias="contact_group__n")
     contact_role: list[int] | None = None
     contact_role_n: list[int] | None = Field(None, alias="contact_role__n")
     contains: str | None = None
     created: list[str] | None = None
-    created_empty: list[str] | None = Field(None, alias="created__empty")
+    created_empty: bool | None = Field(None, alias="created__empty")
     created_gt: list[str] | None = Field(None, alias="created__gt")
     created_gte: list[str] | None = Field(None, alias="created__gte")
     created_lt: list[str] | None = Field(None, alias="created__lt")
@@ -14931,7 +14893,7 @@ class IpamPrefixesRootGetQuery(BaseModel):
     created_n: list[str] | None = Field(None, alias="created__n")
     created_by_request: str | None = None
     depth: list[int] | None = None
-    depth_empty: list[int] | None = Field(None, alias="depth__empty")
+    depth_empty: bool | None = Field(None, alias="depth__empty")
     depth_gt: list[int] | None = Field(None, alias="depth__gt")
     depth_gte: list[int] | None = Field(None, alias="depth__gte")
     depth_lt: list[int] | None = Field(None, alias="depth__lt")
@@ -14961,7 +14923,7 @@ class IpamPrefixesRootGetQuery(BaseModel):
     id_n: list[int] | None = Field(None, alias="id__n")
     is_pool: bool | None = None
     last_updated: list[str] | None = None
-    last_updated_empty: list[str] | None = Field(None, alias="last_updated__empty")
+    last_updated_empty: bool | None = Field(None, alias="last_updated__empty")
     last_updated_gt: list[str] | None = Field(None, alias="last_updated__gt")
     last_updated_gte: list[str] | None = Field(None, alias="last_updated__gte")
     last_updated_lt: list[str] | None = Field(None, alias="last_updated__lt")
@@ -14970,8 +14932,8 @@ class IpamPrefixesRootGetQuery(BaseModel):
     limit: int | None = None
     location: list[str] | None = None
     location_n: list[str] | None = Field(None, alias="location__n")
-    location_id: list[str] | None = None
-    location_id_n: list[str] | None = Field(None, alias="location_id__n")
+    location_id: list[int] | None = None
+    location_id_n: list[int] | None = Field(None, alias="location_id__n")
     mark_utilized: bool | None = None
     mask_length: list[int] | None = None
     mask_length_gte: float | None = Field(None, alias="mask_length__gte")
@@ -14990,12 +14952,12 @@ class IpamPrefixesRootGetQuery(BaseModel):
     owner_id_n: list[int] | None = Field(None, alias="owner_id__n")
     prefix: list[str] | None = None
     present_in_vrf: str | None = None
-    present_in_vrf_id: str | None = None
+    present_in_vrf_id: int | None = None
     q: str | None = None
     region: list[str] | None = None
     region_n: list[str] | None = Field(None, alias="region__n")
-    region_id: list[str] | None = None
-    region_id_n: list[str] | None = Field(None, alias="region_id__n")
+    region_id: list[int] | None = None
+    region_id_n: list[int] | None = Field(None, alias="region_id__n")
     role: list[str] | None = None
     role_n: list[str] | None = Field(None, alias="role__n")
     role_id: list[int] | None = None
@@ -15013,8 +14975,8 @@ class IpamPrefixesRootGetQuery(BaseModel):
     site_n: list[str] | None = Field(None, alias="site__n")
     site_group: list[str] | None = None
     site_group_n: list[str] | None = Field(None, alias="site_group__n")
-    site_group_id: list[str] | None = None
-    site_group_id_n: list[str] | None = Field(None, alias="site_group_id__n")
+    site_group_id: list[int] | None = None
+    site_group_id_n: list[int] | None = Field(None, alias="site_group_id__n")
     site_id: list[int] | None = None
     site_id_n: list[int] | None = Field(None, alias="site_id__n")
     start: int | None = None
@@ -15041,8 +15003,8 @@ class IpamPrefixesRootGetQuery(BaseModel):
     tenant_n: list[str] | None = Field(None, alias="tenant__n")
     tenant_group: list[str] | None = None
     tenant_group_n: list[str] | None = Field(None, alias="tenant_group__n")
-    tenant_group_id: list[str] | None = None
-    tenant_group_id_n: list[str] | None = Field(None, alias="tenant_group_id__n")
+    tenant_group_id: list[int] | None = None
+    tenant_group_id_n: list[int] | None = Field(None, alias="tenant_group_id__n")
     tenant_id: list[int] | None = None
     tenant_id_n: list[int] | None = Field(None, alias="tenant_id__n")
     updated_by_request: str | None = None
@@ -15053,7 +15015,7 @@ class IpamPrefixesRootGetQuery(BaseModel):
     vlan_id: list[int] | None = None
     vlan_id_n: list[int] | None = Field(None, alias="vlan_id__n")
     vlan_vid: int | None = None
-    vlan_vid_empty: int | None = Field(None, alias="vlan_vid__empty")
+    vlan_vid_empty: bool | None = Field(None, alias="vlan_vid__empty")
     vlan_vid_gt: int | None = Field(None, alias="vlan_vid__gt")
     vlan_vid_gte: int | None = Field(None, alias="vlan_vid__gte")
     vlan_vid_lt: int | None = Field(None, alias="vlan_vid__lt")
@@ -15092,7 +15054,7 @@ class IpamRirsRootDeleteQuery(BaseModel):
 class IpamRirsRootGetQuery(BaseModel):
     brief: bool | None = None
     created: list[str] | None = None
-    created_empty: list[str] | None = Field(None, alias="created__empty")
+    created_empty: bool | None = Field(None, alias="created__empty")
     created_gt: list[str] | None = Field(None, alias="created__gt")
     created_gte: list[str] | None = Field(None, alias="created__gte")
     created_lt: list[str] | None = Field(None, alias="created__lt")
@@ -15122,7 +15084,7 @@ class IpamRirsRootGetQuery(BaseModel):
     id_n: list[int] | None = Field(None, alias="id__n")
     is_private: bool | None = None
     last_updated: list[str] | None = None
-    last_updated_empty: list[str] | None = Field(None, alias="last_updated__empty")
+    last_updated_empty: bool | None = Field(None, alias="last_updated__empty")
     last_updated_gt: list[str] | None = Field(None, alias="last_updated__gt")
     last_updated_gte: list[str] | None = Field(None, alias="last_updated__gte")
     last_updated_lt: list[str] | None = Field(None, alias="last_updated__lt")
@@ -15203,7 +15165,7 @@ class IpamRolesRootDeleteQuery(BaseModel):
 class IpamRolesRootGetQuery(BaseModel):
     brief: bool | None = None
     created: list[str] | None = None
-    created_empty: list[str] | None = Field(None, alias="created__empty")
+    created_empty: bool | None = Field(None, alias="created__empty")
     created_gt: list[str] | None = Field(None, alias="created__gt")
     created_gte: list[str] | None = Field(None, alias="created__gte")
     created_lt: list[str] | None = Field(None, alias="created__lt")
@@ -15232,7 +15194,7 @@ class IpamRolesRootGetQuery(BaseModel):
     id_lte: list[int] | None = Field(None, alias="id__lte")
     id_n: list[int] | None = Field(None, alias="id__n")
     last_updated: list[str] | None = None
-    last_updated_empty: list[str] | None = Field(None, alias="last_updated__empty")
+    last_updated_empty: bool | None = Field(None, alias="last_updated__empty")
     last_updated_gt: list[str] | None = Field(None, alias="last_updated__gt")
     last_updated_gte: list[str] | None = Field(None, alias="last_updated__gte")
     last_updated_lt: list[str] | None = Field(None, alias="last_updated__lt")
@@ -15320,7 +15282,7 @@ class IpamRouteTargetsRootDeleteQuery(BaseModel):
 class IpamRouteTargetsRootGetQuery(BaseModel):
     brief: bool | None = None
     created: list[str] | None = None
-    created_empty: list[str] | None = Field(None, alias="created__empty")
+    created_empty: bool | None = Field(None, alias="created__empty")
     created_gt: list[str] | None = Field(None, alias="created__gt")
     created_gte: list[str] | None = Field(None, alias="created__gte")
     created_lt: list[str] | None = Field(None, alias="created__lt")
@@ -15365,7 +15327,7 @@ class IpamRouteTargetsRootGetQuery(BaseModel):
     importing_vrf_id: list[int] | None = None
     importing_vrf_id_n: list[int] | None = Field(None, alias="importing_vrf_id__n")
     last_updated: list[str] | None = None
-    last_updated_empty: list[str] | None = Field(None, alias="last_updated__empty")
+    last_updated_empty: bool | None = Field(None, alias="last_updated__empty")
     last_updated_gt: list[str] | None = Field(None, alias="last_updated__gt")
     last_updated_gte: list[str] | None = Field(None, alias="last_updated__gte")
     last_updated_lt: list[str] | None = Field(None, alias="last_updated__lt")
@@ -15409,8 +15371,8 @@ class IpamRouteTargetsRootGetQuery(BaseModel):
     tenant_n: list[str] | None = Field(None, alias="tenant__n")
     tenant_group: list[str] | None = None
     tenant_group_n: list[str] | None = Field(None, alias="tenant_group__n")
-    tenant_group_id: list[str] | None = None
-    tenant_group_id_n: list[str] | None = Field(None, alias="tenant_group_id__n")
+    tenant_group_id: list[int] | None = None
+    tenant_group_id_n: list[int] | None = Field(None, alias="tenant_group_id__n")
     tenant_id: list[int] | None = None
     tenant_id_n: list[int] | None = Field(None, alias="tenant_id__n")
     updated_by_request: str | None = None
@@ -15441,7 +15403,7 @@ class IpamServiceTemplatesRootDeleteQuery(BaseModel):
 class IpamServiceTemplatesRootGetQuery(BaseModel):
     brief: bool | None = None
     created: list[str] | None = None
-    created_empty: list[str] | None = Field(None, alias="created__empty")
+    created_empty: bool | None = Field(None, alias="created__empty")
     created_gt: list[str] | None = Field(None, alias="created__gt")
     created_gte: list[str] | None = Field(None, alias="created__gte")
     created_lt: list[str] | None = Field(None, alias="created__lt")
@@ -15470,7 +15432,7 @@ class IpamServiceTemplatesRootGetQuery(BaseModel):
     id_lte: list[int] | None = Field(None, alias="id__lte")
     id_n: list[int] | None = Field(None, alias="id__n")
     last_updated: list[str] | None = None
-    last_updated_empty: list[str] | None = Field(None, alias="last_updated__empty")
+    last_updated_empty: bool | None = Field(None, alias="last_updated__empty")
     last_updated_gt: list[str] | None = Field(None, alias="last_updated__gt")
     last_updated_gte: list[str] | None = Field(None, alias="last_updated__gte")
     last_updated_lt: list[str] | None = Field(None, alias="last_updated__lt")
@@ -15549,12 +15511,12 @@ class IpamServicesRootGetQuery(BaseModel):
     brief: bool | None = None
     contact: list[int] | None = None
     contact_n: list[int] | None = Field(None, alias="contact__n")
-    contact_group: list[str] | None = None
-    contact_group_n: list[str] | None = Field(None, alias="contact_group__n")
+    contact_group: list[int] | None = None
+    contact_group_n: list[int] | None = Field(None, alias="contact_group__n")
     contact_role: list[int] | None = None
     contact_role_n: list[int] | None = Field(None, alias="contact_role__n")
     created: list[str] | None = None
-    created_empty: list[str] | None = Field(None, alias="created__empty")
+    created_empty: bool | None = Field(None, alias="created__empty")
     created_gt: list[str] | None = Field(None, alias="created__gt")
     created_gte: list[str] | None = Field(None, alias="created__gte")
     created_lt: list[str] | None = Field(None, alias="created__lt")
@@ -15591,7 +15553,7 @@ class IpamServicesRootGetQuery(BaseModel):
     ip_address_id: list[int] | None = None
     ip_address_id_n: list[int] | None = Field(None, alias="ip_address_id__n")
     last_updated: list[str] | None = None
-    last_updated_empty: list[str] | None = Field(None, alias="last_updated__empty")
+    last_updated_empty: bool | None = Field(None, alias="last_updated__empty")
     last_updated_gt: list[str] | None = Field(None, alias="last_updated__gt")
     last_updated_gte: list[str] | None = Field(None, alias="last_updated__gte")
     last_updated_lt: list[str] | None = Field(None, alias="last_updated__lt")
@@ -15689,7 +15651,7 @@ class IpamVlanGroupsRootGetQuery(BaseModel):
     cluster_group: list[int] | None = None
     contains_vid: float | None = None
     created: list[str] | None = None
-    created_empty: list[str] | None = Field(None, alias="created__empty")
+    created_empty: bool | None = Field(None, alias="created__empty")
     created_gt: list[str] | None = Field(None, alias="created__gt")
     created_gte: list[str] | None = Field(None, alias="created__gte")
     created_lt: list[str] | None = Field(None, alias="created__lt")
@@ -15718,7 +15680,7 @@ class IpamVlanGroupsRootGetQuery(BaseModel):
     id_lte: list[int] | None = Field(None, alias="id__lte")
     id_n: list[int] | None = Field(None, alias="id__n")
     last_updated: list[str] | None = None
-    last_updated_empty: list[str] | None = Field(None, alias="last_updated__empty")
+    last_updated_empty: bool | None = Field(None, alias="last_updated__empty")
     last_updated_gt: list[str] | None = Field(None, alias="last_updated__gt")
     last_updated_gte: list[str] | None = Field(None, alias="last_updated__gte")
     last_updated_lt: list[str] | None = Field(None, alias="last_updated__lt")
@@ -15790,8 +15752,8 @@ class IpamVlanGroupsRootGetQuery(BaseModel):
     tenant_n: list[str] | None = Field(None, alias="tenant__n")
     tenant_group: list[str] | None = None
     tenant_group_n: list[str] | None = Field(None, alias="tenant_group__n")
-    tenant_group_id: list[str] | None = None
-    tenant_group_id_n: list[str] | None = Field(None, alias="tenant_group_id__n")
+    tenant_group_id: list[int] | None = None
+    tenant_group_id_n: list[int] | None = Field(None, alias="tenant_group_id__n")
     tenant_id: list[int] | None = None
     tenant_id_n: list[int] | None = Field(None, alias="tenant_id__n")
     total_vlan_ids: list[int] | None = None
@@ -15829,7 +15791,7 @@ class IpamVlanTranslationPoliciesRootDeleteQuery(BaseModel):
 class IpamVlanTranslationPoliciesRootGetQuery(BaseModel):
     brief: bool | None = None
     created: list[str] | None = None
-    created_empty: list[str] | None = Field(None, alias="created__empty")
+    created_empty: bool | None = Field(None, alias="created__empty")
     created_gt: list[str] | None = Field(None, alias="created__gt")
     created_gte: list[str] | None = Field(None, alias="created__gte")
     created_lt: list[str] | None = Field(None, alias="created__lt")
@@ -15858,7 +15820,7 @@ class IpamVlanTranslationPoliciesRootGetQuery(BaseModel):
     id_lte: list[int] | None = Field(None, alias="id__lte")
     id_n: list[int] | None = Field(None, alias="id__n")
     last_updated: list[str] | None = None
-    last_updated_empty: list[str] | None = Field(None, alias="last_updated__empty")
+    last_updated_empty: bool | None = Field(None, alias="last_updated__empty")
     last_updated_gt: list[str] | None = Field(None, alias="last_updated__gt")
     last_updated_gte: list[str] | None = Field(None, alias="last_updated__gte")
     last_updated_lt: list[str] | None = Field(None, alias="last_updated__lt")
@@ -15926,7 +15888,7 @@ class IpamVlanTranslationRulesRootDeleteQuery(BaseModel):
 class IpamVlanTranslationRulesRootGetQuery(BaseModel):
     brief: bool | None = None
     created: list[str] | None = None
-    created_empty: list[str] | None = Field(None, alias="created__empty")
+    created_empty: bool | None = Field(None, alias="created__empty")
     created_gt: list[str] | None = Field(None, alias="created__gt")
     created_gte: list[str] | None = Field(None, alias="created__gte")
     created_lt: list[str] | None = Field(None, alias="created__lt")
@@ -15955,7 +15917,7 @@ class IpamVlanTranslationRulesRootGetQuery(BaseModel):
     id_lte: list[int] | None = Field(None, alias="id__lte")
     id_n: list[int] | None = Field(None, alias="id__n")
     last_updated: list[str] | None = None
-    last_updated_empty: list[str] | None = Field(None, alias="last_updated__empty")
+    last_updated_empty: bool | None = Field(None, alias="last_updated__empty")
     last_updated_gt: list[str] | None = Field(None, alias="last_updated__gt")
     last_updated_gte: list[str] | None = Field(None, alias="last_updated__gte")
     last_updated_lt: list[str] | None = Field(None, alias="last_updated__lt")
@@ -16018,13 +15980,13 @@ class IpamVlansRootDeleteQuery(BaseModel):
 
 
 class IpamVlansRootGetQuery(BaseModel):
-    available_at_site: str | None = None
-    available_at_site_group: str | None = None
-    available_on_device: str | None = None
-    available_on_virtualmachine: str | None = None
+    available_at_site: int | None = None
+    available_at_site_group: int | None = None
+    available_on_device: int | None = None
+    available_on_virtualmachine: int | None = None
     brief: bool | None = None
     created: list[str] | None = None
-    created_empty: list[str] | None = Field(None, alias="created__empty")
+    created_empty: bool | None = Field(None, alias="created__empty")
     created_gt: list[str] | None = Field(None, alias="created__gt")
     created_gte: list[str] | None = Field(None, alias="created__gte")
     created_lt: list[str] | None = Field(None, alias="created__lt")
@@ -16062,7 +16024,7 @@ class IpamVlansRootGetQuery(BaseModel):
     l2vpn_id: list[int] | None = None
     l2vpn_id_n: list[int] | None = Field(None, alias="l2vpn_id__n")
     last_updated: list[str] | None = None
-    last_updated_empty: list[str] | None = Field(None, alias="last_updated__empty")
+    last_updated_empty: bool | None = Field(None, alias="last_updated__empty")
     last_updated_gt: list[str] | None = Field(None, alias="last_updated__gt")
     last_updated_gte: list[str] | None = Field(None, alias="last_updated__gte")
     last_updated_lt: list[str] | None = Field(None, alias="last_updated__lt")
@@ -16111,7 +16073,7 @@ class IpamVlansRootGetQuery(BaseModel):
     qinq_svlan_id: list[int] | None = None
     qinq_svlan_id_n: list[int] | None = Field(None, alias="qinq_svlan_id__n")
     qinq_svlan_vid: list[int] | None = None
-    qinq_svlan_vid_empty: list[int] | None = Field(None, alias="qinq_svlan_vid__empty")
+    qinq_svlan_vid_empty: bool | None = Field(None, alias="qinq_svlan_vid__empty")
     qinq_svlan_vid_gt: list[int] | None = Field(None, alias="qinq_svlan_vid__gt")
     qinq_svlan_vid_gte: list[int] | None = Field(None, alias="qinq_svlan_vid__gte")
     qinq_svlan_vid_lt: list[int] | None = Field(None, alias="qinq_svlan_vid__lt")
@@ -16119,8 +16081,10 @@ class IpamVlansRootGetQuery(BaseModel):
     qinq_svlan_vid_n: list[int] | None = Field(None, alias="qinq_svlan_vid__n")
     region: list[str] | None = None
     region_n: list[str] | None = Field(None, alias="region__n")
-    region_id: list[str] | None = None
-    region_id_n: list[str] | None = Field(None, alias="region_id__n")
+    region_id: list[int] | None = None
+    region_id_n: list[int] | None = Field(None, alias="region_id__n")
+    related_to_site: list[int] | None = None
+    related_to_site_n: list[int] | None = Field(None, alias="related_to_site__n")
     role: list[str] | None = None
     role_n: list[str] | None = Field(None, alias="role__n")
     role_id: list[int] | None = None
@@ -16129,8 +16093,8 @@ class IpamVlansRootGetQuery(BaseModel):
     site_n: list[str] | None = Field(None, alias="site__n")
     site_group: list[str] | None = None
     site_group_n: list[str] | None = Field(None, alias="site_group__n")
-    site_group_id: list[str] | None = None
-    site_group_id_n: list[str] | None = Field(None, alias="site_group_id__n")
+    site_group_id: list[int] | None = None
+    site_group_id_n: list[int] | None = Field(None, alias="site_group_id__n")
     site_id: list[int] | None = None
     site_id_n: list[int] | None = Field(None, alias="site_id__n")
     start: int | None = None
@@ -16157,8 +16121,8 @@ class IpamVlansRootGetQuery(BaseModel):
     tenant_n: list[str] | None = Field(None, alias="tenant__n")
     tenant_group: list[str] | None = None
     tenant_group_n: list[str] | None = Field(None, alias="tenant_group__n")
-    tenant_group_id: list[str] | None = None
-    tenant_group_id_n: list[str] | None = Field(None, alias="tenant_group_id__n")
+    tenant_group_id: list[int] | None = None
+    tenant_group_id_n: list[int] | None = Field(None, alias="tenant_group_id__n")
     tenant_id: list[int] | None = None
     tenant_id_n: list[int] | None = Field(None, alias="tenant_id__n")
     updated_by_request: str | None = None
@@ -16197,7 +16161,7 @@ class IpamVrfsRootDeleteQuery(BaseModel):
 class IpamVrfsRootGetQuery(BaseModel):
     brief: bool | None = None
     created: list[str] | None = None
-    created_empty: list[str] | None = Field(None, alias="created__empty")
+    created_empty: bool | None = Field(None, alias="created__empty")
     created_gt: list[str] | None = Field(None, alias="created__gt")
     created_gte: list[str] | None = Field(None, alias="created__gte")
     created_lt: list[str] | None = Field(None, alias="created__lt")
@@ -16235,7 +16199,7 @@ class IpamVrfsRootGetQuery(BaseModel):
     import_target_id: list[int] | None = None
     import_target_id_n: list[int] | None = Field(None, alias="import_target_id__n")
     last_updated: list[str] | None = None
-    last_updated_empty: list[str] | None = Field(None, alias="last_updated__empty")
+    last_updated_empty: bool | None = Field(None, alias="last_updated__empty")
     last_updated_gt: list[str] | None = Field(None, alias="last_updated__gt")
     last_updated_gte: list[str] | None = Field(None, alias="last_updated__gte")
     last_updated_lt: list[str] | None = Field(None, alias="last_updated__lt")
@@ -16292,8 +16256,8 @@ class IpamVrfsRootGetQuery(BaseModel):
     tenant_n: list[str] | None = Field(None, alias="tenant__n")
     tenant_group: list[str] | None = None
     tenant_group_n: list[str] | None = Field(None, alias="tenant_group__n")
-    tenant_group_id: list[str] | None = None
-    tenant_group_id_n: list[str] | None = Field(None, alias="tenant_group_id__n")
+    tenant_group_id: list[int] | None = None
+    tenant_group_id_n: list[int] | None = Field(None, alias="tenant_group_id__n")
     tenant_id: list[int] | None = None
     tenant_id_n: list[int] | None = Field(None, alias="tenant_id__n")
     updated_by_request: str | None = None
@@ -16326,7 +16290,7 @@ class TenancyContactAssignmentsRootGetQuery(BaseModel):
     contact_id: list[int] | None = None
     contact_id_n: list[int] | None = Field(None, alias="contact_id__n")
     created: list[str] | None = None
-    created_empty: list[str] | None = Field(None, alias="created__empty")
+    created_empty: bool | None = Field(None, alias="created__empty")
     created_gt: list[str] | None = Field(None, alias="created__gt")
     created_gte: list[str] | None = Field(None, alias="created__gte")
     created_lt: list[str] | None = Field(None, alias="created__lt")
@@ -16336,8 +16300,8 @@ class TenancyContactAssignmentsRootGetQuery(BaseModel):
     fields: str | None = None
     group: list[str] | None = None
     group_n: list[str] | None = Field(None, alias="group__n")
-    group_id: list[str] | None = None
-    group_id_n: list[str] | None = Field(None, alias="group_id__n")
+    group_id: list[int] | None = None
+    group_id_n: list[int] | None = Field(None, alias="group_id__n")
     id: list[int] | None = None
     id_empty: bool | None = Field(None, alias="id__empty")
     id_gt: list[int] | None = Field(None, alias="id__gt")
@@ -16346,7 +16310,7 @@ class TenancyContactAssignmentsRootGetQuery(BaseModel):
     id_lte: list[int] | None = Field(None, alias="id__lte")
     id_n: list[int] | None = Field(None, alias="id__n")
     last_updated: list[str] | None = None
-    last_updated_empty: list[str] | None = Field(None, alias="last_updated__empty")
+    last_updated_empty: bool | None = Field(None, alias="last_updated__empty")
     last_updated_gt: list[str] | None = Field(None, alias="last_updated__gt")
     last_updated_gte: list[str] | None = Field(None, alias="last_updated__gte")
     last_updated_lt: list[str] | None = Field(None, alias="last_updated__lt")
@@ -16423,13 +16387,13 @@ class TenancyContactGroupsRootDeleteQuery(BaseModel):
 class TenancyContactGroupsRootGetQuery(BaseModel):
     ancestor: list[str] | None = None
     ancestor_n: list[str] | None = Field(None, alias="ancestor__n")
-    ancestor_id: list[str] | None = None
-    ancestor_id_n: list[str] | None = Field(None, alias="ancestor_id__n")
+    ancestor_id: list[int] | None = None
+    ancestor_id_n: list[int] | None = Field(None, alias="ancestor_id__n")
     brief: bool | None = None
     contact_id: list[int] | None = None
     contact_id_n: list[int] | None = Field(None, alias="contact_id__n")
     created: list[str] | None = None
-    created_empty: list[str] | None = Field(None, alias="created__empty")
+    created_empty: bool | None = Field(None, alias="created__empty")
     created_gt: list[str] | None = Field(None, alias="created__gt")
     created_gte: list[str] | None = Field(None, alias="created__gte")
     created_lt: list[str] | None = Field(None, alias="created__lt")
@@ -16458,7 +16422,7 @@ class TenancyContactGroupsRootGetQuery(BaseModel):
     id_lte: list[int] | None = Field(None, alias="id__lte")
     id_n: list[int] | None = Field(None, alias="id__n")
     last_updated: list[str] | None = None
-    last_updated_empty: list[str] | None = Field(None, alias="last_updated__empty")
+    last_updated_empty: bool | None = Field(None, alias="last_updated__empty")
     last_updated_gt: list[str] | None = Field(None, alias="last_updated__gt")
     last_updated_gte: list[str] | None = Field(None, alias="last_updated__gte")
     last_updated_lt: list[str] | None = Field(None, alias="last_updated__lt")
@@ -16543,7 +16507,7 @@ class TenancyContactRolesRootDeleteQuery(BaseModel):
 class TenancyContactRolesRootGetQuery(BaseModel):
     brief: bool | None = None
     created: list[str] | None = None
-    created_empty: list[str] | None = Field(None, alias="created__empty")
+    created_empty: bool | None = Field(None, alias="created__empty")
     created_gt: list[str] | None = Field(None, alias="created__gt")
     created_gte: list[str] | None = Field(None, alias="created__gte")
     created_lt: list[str] | None = Field(None, alias="created__lt")
@@ -16572,7 +16536,7 @@ class TenancyContactRolesRootGetQuery(BaseModel):
     id_lte: list[int] | None = Field(None, alias="id__lte")
     id_n: list[int] | None = Field(None, alias="id__n")
     last_updated: list[str] | None = None
-    last_updated_empty: list[str] | None = Field(None, alias="last_updated__empty")
+    last_updated_empty: bool | None = Field(None, alias="last_updated__empty")
     last_updated_gt: list[str] | None = Field(None, alias="last_updated__gt")
     last_updated_gte: list[str] | None = Field(None, alias="last_updated__gte")
     last_updated_lt: list[str] | None = Field(None, alias="last_updated__lt")
@@ -16666,7 +16630,7 @@ class TenancyContactsRootGetQuery(BaseModel):
     address_regex: list[str] | None = Field(None, alias="address__regex")
     brief: bool | None = None
     created: list[str] | None = None
-    created_empty: list[str] | None = Field(None, alias="created__empty")
+    created_empty: bool | None = Field(None, alias="created__empty")
     created_gt: list[str] | None = Field(None, alias="created__gt")
     created_gte: list[str] | None = Field(None, alias="created__gte")
     created_lt: list[str] | None = Field(None, alias="created__lt")
@@ -16702,8 +16666,8 @@ class TenancyContactsRootGetQuery(BaseModel):
     fields: str | None = None
     group: list[str] | None = None
     group_n: list[str] | None = Field(None, alias="group__n")
-    group_id: list[str] | None = None
-    group_id_n: list[str] | None = Field(None, alias="group_id__n")
+    group_id: list[int] | None = None
+    group_id_n: list[int] | None = Field(None, alias="group_id__n")
     id: list[int] | None = None
     id_empty: bool | None = Field(None, alias="id__empty")
     id_gt: list[int] | None = Field(None, alias="id__gt")
@@ -16712,7 +16676,7 @@ class TenancyContactsRootGetQuery(BaseModel):
     id_lte: list[int] | None = Field(None, alias="id__lte")
     id_n: list[int] | None = Field(None, alias="id__n")
     last_updated: list[str] | None = None
-    last_updated_empty: list[str] | None = Field(None, alias="last_updated__empty")
+    last_updated_empty: bool | None = Field(None, alias="last_updated__empty")
     last_updated_gt: list[str] | None = Field(None, alias="last_updated__gt")
     last_updated_gte: list[str] | None = Field(None, alias="last_updated__gte")
     last_updated_lt: list[str] | None = Field(None, alias="last_updated__lt")
@@ -16819,11 +16783,11 @@ class TenancyTenantGroupsRootDeleteQuery(BaseModel):
 class TenancyTenantGroupsRootGetQuery(BaseModel):
     ancestor: list[str] | None = None
     ancestor_n: list[str] | None = Field(None, alias="ancestor__n")
-    ancestor_id: list[str] | None = None
-    ancestor_id_n: list[str] | None = Field(None, alias="ancestor_id__n")
+    ancestor_id: list[int] | None = None
+    ancestor_id_n: list[int] | None = Field(None, alias="ancestor_id__n")
     brief: bool | None = None
     created: list[str] | None = None
-    created_empty: list[str] | None = Field(None, alias="created__empty")
+    created_empty: bool | None = Field(None, alias="created__empty")
     created_gt: list[str] | None = Field(None, alias="created__gt")
     created_gte: list[str] | None = Field(None, alias="created__gte")
     created_lt: list[str] | None = Field(None, alias="created__lt")
@@ -16852,7 +16816,7 @@ class TenancyTenantGroupsRootGetQuery(BaseModel):
     id_lte: list[int] | None = Field(None, alias="id__lte")
     id_n: list[int] | None = Field(None, alias="id__n")
     last_updated: list[str] | None = None
-    last_updated_empty: list[str] | None = Field(None, alias="last_updated__empty")
+    last_updated_empty: bool | None = Field(None, alias="last_updated__empty")
     last_updated_gt: list[str] | None = Field(None, alias="last_updated__gt")
     last_updated_gte: list[str] | None = Field(None, alias="last_updated__gte")
     last_updated_lt: list[str] | None = Field(None, alias="last_updated__lt")
@@ -16938,12 +16902,12 @@ class TenancyTenantsRootGetQuery(BaseModel):
     brief: bool | None = None
     contact: list[int] | None = None
     contact_n: list[int] | None = Field(None, alias="contact__n")
-    contact_group: list[str] | None = None
-    contact_group_n: list[str] | None = Field(None, alias="contact_group__n")
+    contact_group: list[int] | None = None
+    contact_group_n: list[int] | None = Field(None, alias="contact_group__n")
     contact_role: list[int] | None = None
     contact_role_n: list[int] | None = Field(None, alias="contact_role__n")
     created: list[str] | None = None
-    created_empty: list[str] | None = Field(None, alias="created__empty")
+    created_empty: bool | None = Field(None, alias="created__empty")
     created_gt: list[str] | None = Field(None, alias="created__gt")
     created_gte: list[str] | None = Field(None, alias="created__gte")
     created_lt: list[str] | None = Field(None, alias="created__lt")
@@ -16966,8 +16930,8 @@ class TenancyTenantsRootGetQuery(BaseModel):
     fields: str | None = None
     group: list[str] | None = None
     group_n: list[str] | None = Field(None, alias="group__n")
-    group_id: list[str] | None = None
-    group_id_n: list[str] | None = Field(None, alias="group_id__n")
+    group_id: list[int] | None = None
+    group_id_n: list[int] | None = Field(None, alias="group_id__n")
     id: list[int] | None = None
     id_empty: bool | None = Field(None, alias="id__empty")
     id_gt: list[int] | None = Field(None, alias="id__gt")
@@ -16976,7 +16940,7 @@ class TenancyTenantsRootGetQuery(BaseModel):
     id_lte: list[int] | None = Field(None, alias="id__lte")
     id_n: list[int] | None = Field(None, alias="id__n")
     last_updated: list[str] | None = None
-    last_updated_empty: list[str] | None = Field(None, alias="last_updated__empty")
+    last_updated_empty: bool | None = Field(None, alias="last_updated__empty")
     last_updated_gt: list[str] | None = Field(None, alias="last_updated__gt")
     last_updated_gte: list[str] | None = Field(None, alias="last_updated__gte")
     last_updated_lt: list[str] | None = Field(None, alias="last_updated__lt")
@@ -17327,17 +17291,7 @@ class UsersPermissionsRootGetQuery(BaseModel):
     name_nisw: list[str] | None = Field(None, alias="name__nisw")
     name_regex: list[str] | None = Field(None, alias="name__regex")
     object_type: list[str] | None = None
-    object_type_ic: list[str] | None = Field(None, alias="object_type__ic")
-    object_type_ie: list[str] | None = Field(None, alias="object_type__ie")
-    object_type_iew: list[str] | None = Field(None, alias="object_type__iew")
-    object_type_iregex: list[str] | None = Field(None, alias="object_type__iregex")
-    object_type_isw: list[str] | None = Field(None, alias="object_type__isw")
     object_type_n: list[str] | None = Field(None, alias="object_type__n")
-    object_type_nic: list[str] | None = Field(None, alias="object_type__nic")
-    object_type_nie: list[str] | None = Field(None, alias="object_type__nie")
-    object_type_niew: list[str] | None = Field(None, alias="object_type__niew")
-    object_type_nisw: list[str] | None = Field(None, alias="object_type__nisw")
-    object_type_regex: list[str] | None = Field(None, alias="object_type__regex")
     object_type_id: list[int] | None = None
     object_type_id_n: list[int] | None = Field(None, alias="object_type_id__n")
     object_types: list[int] | None = None
@@ -17599,12 +17553,12 @@ class VirtualizationClusterGroupsRootGetQuery(BaseModel):
     brief: bool | None = None
     contact: list[int] | None = None
     contact_n: list[int] | None = Field(None, alias="contact__n")
-    contact_group: list[str] | None = None
-    contact_group_n: list[str] | None = Field(None, alias="contact_group__n")
+    contact_group: list[int] | None = None
+    contact_group_n: list[int] | None = Field(None, alias="contact_group__n")
     contact_role: list[int] | None = None
     contact_role_n: list[int] | None = Field(None, alias="contact_role__n")
     created: list[str] | None = None
-    created_empty: list[str] | None = Field(None, alias="created__empty")
+    created_empty: bool | None = Field(None, alias="created__empty")
     created_gt: list[str] | None = Field(None, alias="created__gt")
     created_gte: list[str] | None = Field(None, alias="created__gte")
     created_lt: list[str] | None = Field(None, alias="created__lt")
@@ -17633,7 +17587,7 @@ class VirtualizationClusterGroupsRootGetQuery(BaseModel):
     id_lte: list[int] | None = Field(None, alias="id__lte")
     id_n: list[int] | None = Field(None, alias="id__n")
     last_updated: list[str] | None = None
-    last_updated_empty: list[str] | None = Field(None, alias="last_updated__empty")
+    last_updated_empty: bool | None = Field(None, alias="last_updated__empty")
     last_updated_gt: list[str] | None = Field(None, alias="last_updated__gt")
     last_updated_gte: list[str] | None = Field(None, alias="last_updated__gte")
     last_updated_lt: list[str] | None = Field(None, alias="last_updated__lt")
@@ -17714,7 +17668,7 @@ class VirtualizationClusterTypesRootDeleteQuery(BaseModel):
 class VirtualizationClusterTypesRootGetQuery(BaseModel):
     brief: bool | None = None
     created: list[str] | None = None
-    created_empty: list[str] | None = Field(None, alias="created__empty")
+    created_empty: bool | None = Field(None, alias="created__empty")
     created_gt: list[str] | None = Field(None, alias="created__gt")
     created_gte: list[str] | None = Field(None, alias="created__gte")
     created_lt: list[str] | None = Field(None, alias="created__lt")
@@ -17743,7 +17697,7 @@ class VirtualizationClusterTypesRootGetQuery(BaseModel):
     id_lte: list[int] | None = Field(None, alias="id__lte")
     id_n: list[int] | None = Field(None, alias="id__n")
     last_updated: list[str] | None = None
-    last_updated_empty: list[str] | None = Field(None, alias="last_updated__empty")
+    last_updated_empty: bool | None = Field(None, alias="last_updated__empty")
     last_updated_gt: list[str] | None = Field(None, alias="last_updated__gt")
     last_updated_gte: list[str] | None = Field(None, alias="last_updated__gte")
     last_updated_lt: list[str] | None = Field(None, alias="last_updated__lt")
@@ -17825,12 +17779,12 @@ class VirtualizationClustersRootGetQuery(BaseModel):
     brief: bool | None = None
     contact: list[int] | None = None
     contact_n: list[int] | None = Field(None, alias="contact__n")
-    contact_group: list[str] | None = None
-    contact_group_n: list[str] | None = Field(None, alias="contact_group__n")
+    contact_group: list[int] | None = None
+    contact_group_n: list[int] | None = Field(None, alias="contact_group__n")
     contact_role: list[int] | None = None
     contact_role_n: list[int] | None = Field(None, alias="contact_role__n")
     created: list[str] | None = None
-    created_empty: list[str] | None = Field(None, alias="created__empty")
+    created_empty: bool | None = Field(None, alias="created__empty")
     created_gt: list[str] | None = Field(None, alias="created__gt")
     created_gte: list[str] | None = Field(None, alias="created__gte")
     created_lt: list[str] | None = Field(None, alias="created__lt")
@@ -17863,7 +17817,7 @@ class VirtualizationClustersRootGetQuery(BaseModel):
     id_lte: list[int] | None = Field(None, alias="id__lte")
     id_n: list[int] | None = Field(None, alias="id__n")
     last_updated: list[str] | None = None
-    last_updated_empty: list[str] | None = Field(None, alias="last_updated__empty")
+    last_updated_empty: bool | None = Field(None, alias="last_updated__empty")
     last_updated_gt: list[str] | None = Field(None, alias="last_updated__gt")
     last_updated_gte: list[str] | None = Field(None, alias="last_updated__gte")
     last_updated_lt: list[str] | None = Field(None, alias="last_updated__lt")
@@ -17872,8 +17826,8 @@ class VirtualizationClustersRootGetQuery(BaseModel):
     limit: int | None = None
     location: list[str] | None = None
     location_n: list[str] | None = Field(None, alias="location__n")
-    location_id: list[str] | None = None
-    location_id_n: list[str] | None = Field(None, alias="location_id__n")
+    location_id: list[int] | None = None
+    location_id_n: list[int] | None = Field(None, alias="location_id__n")
     modified_by_request: str | None = None
     name: list[str] | None = None
     name_empty: bool | None = Field(None, alias="name__empty")
@@ -17902,8 +17856,8 @@ class VirtualizationClustersRootGetQuery(BaseModel):
     q: str | None = None
     region: list[str] | None = None
     region_n: list[str] | None = Field(None, alias="region__n")
-    region_id: list[str] | None = None
-    region_id_n: list[str] | None = Field(None, alias="region_id__n")
+    region_id: list[int] | None = None
+    region_id_n: list[int] | None = Field(None, alias="region_id__n")
     scope_id: list[int] | None = None
     scope_id_empty: bool | None = Field(None, alias="scope_id__empty")
     scope_id_gt: list[int] | None = Field(None, alias="scope_id__gt")
@@ -17917,8 +17871,8 @@ class VirtualizationClustersRootGetQuery(BaseModel):
     site_n: list[str] | None = Field(None, alias="site__n")
     site_group: list[str] | None = None
     site_group_n: list[str] | None = Field(None, alias="site_group__n")
-    site_group_id: list[str] | None = None
-    site_group_id_n: list[str] | None = Field(None, alias="site_group_id__n")
+    site_group_id: list[int] | None = None
+    site_group_id_n: list[int] | None = Field(None, alias="site_group_id__n")
     site_id: list[int] | None = None
     site_id_n: list[int] | None = Field(None, alias="site_id__n")
     start: int | None = None
@@ -17945,8 +17899,8 @@ class VirtualizationClustersRootGetQuery(BaseModel):
     tenant_n: list[str] | None = Field(None, alias="tenant__n")
     tenant_group: list[str] | None = None
     tenant_group_n: list[str] | None = Field(None, alias="tenant_group__n")
-    tenant_group_id: list[str] | None = None
-    tenant_group_id_n: list[str] | None = Field(None, alias="tenant_group_id__n")
+    tenant_group_id: list[int] | None = None
+    tenant_group_id_n: list[int] | None = Field(None, alias="tenant_group_id__n")
     tenant_id: list[int] | None = None
     tenant_id_n: list[int] | None = Field(None, alias="tenant_id__n")
     type: list[str] | None = None
@@ -17987,7 +17941,7 @@ class VirtualizationInterfacesRootGetQuery(BaseModel):
     cluster_id: list[int] | None = None
     cluster_id_n: list[int] | None = Field(None, alias="cluster_id__n")
     created: list[str] | None = None
-    created_empty: list[str] | None = Field(None, alias="created__empty")
+    created_empty: bool | None = Field(None, alias="created__empty")
     created_gt: list[str] | None = Field(None, alias="created__gt")
     created_gte: list[str] | None = Field(None, alias="created__gte")
     created_lt: list[str] | None = Field(None, alias="created__lt")
@@ -18021,7 +17975,7 @@ class VirtualizationInterfacesRootGetQuery(BaseModel):
     l2vpn_id: list[int] | None = None
     l2vpn_id_n: list[int] | None = Field(None, alias="l2vpn_id__n")
     last_updated: list[str] | None = None
-    last_updated_empty: list[str] | None = Field(None, alias="last_updated__empty")
+    last_updated_empty: bool | None = Field(None, alias="last_updated__empty")
     last_updated_gt: list[str] | None = Field(None, alias="last_updated__gt")
     last_updated_gte: list[str] | None = Field(None, alias="last_updated__gte")
     last_updated_lt: list[str] | None = Field(None, alias="last_updated__lt")
@@ -18104,8 +18058,8 @@ class VirtualizationInterfacesRootGetQuery(BaseModel):
     virtual_machine_n: list[str] | None = Field(None, alias="virtual_machine__n")
     virtual_machine_id: list[int] | None = None
     virtual_machine_id_n: list[int] | None = Field(None, alias="virtual_machine_id__n")
-    vlan: str | None = None
-    vlan_id: str | None = None
+    vlan: float | None = None
+    vlan_id: int | None = None
     vlan_translation_policy: list[str] | None = None
     vlan_translation_policy_n: list[str] | None = Field(None, alias="vlan_translation_policy__n")
     vlan_translation_policy_id: list[int] | None = None
@@ -18143,7 +18097,7 @@ class VirtualizationVirtualDisksRootDeleteQuery(BaseModel):
 class VirtualizationVirtualDisksRootGetQuery(BaseModel):
     brief: bool | None = None
     created: list[str] | None = None
-    created_empty: list[str] | None = Field(None, alias="created__empty")
+    created_empty: bool | None = Field(None, alias="created__empty")
     created_gt: list[str] | None = Field(None, alias="created__gt")
     created_gte: list[str] | None = Field(None, alias="created__gte")
     created_lt: list[str] | None = Field(None, alias="created__lt")
@@ -18172,7 +18126,7 @@ class VirtualizationVirtualDisksRootGetQuery(BaseModel):
     id_lte: list[int] | None = Field(None, alias="id__lte")
     id_n: list[int] | None = Field(None, alias="id__n")
     last_updated: list[str] | None = None
-    last_updated_empty: list[str] | None = Field(None, alias="last_updated__empty")
+    last_updated_empty: bool | None = Field(None, alias="last_updated__empty")
     last_updated_gt: list[str] | None = Field(None, alias="last_updated__gt")
     last_updated_gte: list[str] | None = Field(None, alias="last_updated__gte")
     last_updated_lt: list[str] | None = Field(None, alias="last_updated__lt")
@@ -18251,7 +18205,7 @@ class VirtualizationVirtualMachineTypesRootDeleteQuery(BaseModel):
 class VirtualizationVirtualMachineTypesRootGetQuery(BaseModel):
     brief: bool | None = None
     created: list[str] | None = None
-    created_empty: list[str] | None = Field(None, alias="created__empty")
+    created_empty: bool | None = Field(None, alias="created__empty")
     created_gt: list[str] | None = Field(None, alias="created__gt")
     created_gte: list[str] | None = Field(None, alias="created__gte")
     created_lt: list[str] | None = Field(None, alias="created__lt")
@@ -18267,8 +18221,8 @@ class VirtualizationVirtualMachineTypesRootGetQuery(BaseModel):
     default_memory_n: list[int] | None = Field(None, alias="default_memory__n")
     default_platform: list[str] | None = None
     default_platform_n: list[str] | None = Field(None, alias="default_platform__n")
-    default_platform_id: list[str] | None = None
-    default_platform_id_n: list[str] | None = Field(None, alias="default_platform_id__n")
+    default_platform_id: list[int] | None = None
+    default_platform_id_n: list[int] | None = Field(None, alias="default_platform_id__n")
     default_vcpus: list[float] | None = None
     default_vcpus_empty: bool | None = Field(None, alias="default_vcpus__empty")
     default_vcpus_gt: list[float] | None = Field(None, alias="default_vcpus__gt")
@@ -18298,7 +18252,7 @@ class VirtualizationVirtualMachineTypesRootGetQuery(BaseModel):
     id_lte: list[int] | None = Field(None, alias="id__lte")
     id_n: list[int] | None = Field(None, alias="id__n")
     last_updated: list[str] | None = None
-    last_updated_empty: list[str] | None = Field(None, alias="last_updated__empty")
+    last_updated_empty: bool | None = Field(None, alias="last_updated__empty")
     last_updated_gt: list[str] | None = Field(None, alias="last_updated__gt")
     last_updated_gte: list[str] | None = Field(None, alias="last_updated__gte")
     last_updated_lt: list[str] | None = Field(None, alias="last_updated__lt")
@@ -18405,12 +18359,12 @@ class VirtualizationVirtualMachinesRootGetQuery(BaseModel):
     config_template_id_n: list[int] | None = Field(None, alias="config_template_id__n")
     contact: list[int] | None = None
     contact_n: list[int] | None = Field(None, alias="contact__n")
-    contact_group: list[str] | None = None
-    contact_group_n: list[str] | None = Field(None, alias="contact_group__n")
+    contact_group: list[int] | None = None
+    contact_group_n: list[int] | None = Field(None, alias="contact_group__n")
     contact_role: list[int] | None = None
     contact_role_n: list[int] | None = Field(None, alias="contact_role__n")
     created: list[str] | None = None
-    created_empty: list[str] | None = Field(None, alias="created__empty")
+    created_empty: bool | None = Field(None, alias="created__empty")
     created_gt: list[str] | None = Field(None, alias="created__gt")
     created_gte: list[str] | None = Field(None, alias="created__gte")
     created_lt: list[str] | None = Field(None, alias="created__lt")
@@ -18458,7 +18412,7 @@ class VirtualizationVirtualMachinesRootGetQuery(BaseModel):
     interface_count_lte: list[int] | None = Field(None, alias="interface_count__lte")
     interface_count_n: list[int] | None = Field(None, alias="interface_count__n")
     last_updated: list[str] | None = None
-    last_updated_empty: list[str] | None = Field(None, alias="last_updated__empty")
+    last_updated_empty: bool | None = Field(None, alias="last_updated__empty")
     last_updated_gt: list[str] | None = Field(None, alias="last_updated__gt")
     last_updated_gte: list[str] | None = Field(None, alias="last_updated__gte")
     last_updated_lt: list[str] | None = Field(None, alias="last_updated__lt")
@@ -18512,8 +18466,8 @@ class VirtualizationVirtualMachinesRootGetQuery(BaseModel):
     owner_id_n: list[int] | None = Field(None, alias="owner_id__n")
     platform: list[str] | None = None
     platform_n: list[str] | None = Field(None, alias="platform__n")
-    platform_id: list[str] | None = None
-    platform_id_n: list[str] | None = Field(None, alias="platform_id__n")
+    platform_id: list[int] | None = None
+    platform_id_n: list[int] | None = Field(None, alias="platform_id__n")
     primary_ip4: list[str] | None = None
     primary_ip4_n: list[str] | None = Field(None, alias="primary_ip4__n")
     primary_ip4_id: list[int] | None = None
@@ -18525,12 +18479,12 @@ class VirtualizationVirtualMachinesRootGetQuery(BaseModel):
     q: str | None = None
     region: list[str] | None = None
     region_n: list[str] | None = Field(None, alias="region__n")
-    region_id: list[str] | None = None
-    region_id_n: list[str] | None = Field(None, alias="region_id__n")
+    region_id: list[int] | None = None
+    region_id_n: list[int] | None = Field(None, alias="region_id__n")
     role: list[str] | None = None
     role_n: list[str] | None = Field(None, alias="role__n")
-    role_id: list[str] | None = None
-    role_id_n: list[str] | None = Field(None, alias="role_id__n")
+    role_id: list[int] | None = None
+    role_id_n: list[int] | None = Field(None, alias="role_id__n")
     serial: list[str] | None = None
     serial_empty: bool | None = Field(None, alias="serial__empty")
     serial_ic: list[str] | None = Field(None, alias="serial__ic")
@@ -18548,8 +18502,8 @@ class VirtualizationVirtualMachinesRootGetQuery(BaseModel):
     site_n: list[str] | None = Field(None, alias="site__n")
     site_group: list[str] | None = None
     site_group_n: list[str] | None = Field(None, alias="site_group__n")
-    site_group_id: list[str] | None = None
-    site_group_id_n: list[str] | None = Field(None, alias="site_group_id__n")
+    site_group_id: list[int] | None = None
+    site_group_id_n: list[int] | None = Field(None, alias="site_group_id__n")
     site_id: list[int] | None = None
     site_id_n: list[int] | None = Field(None, alias="site_id__n")
     start: int | None = None
@@ -18589,8 +18543,8 @@ class VirtualizationVirtualMachinesRootGetQuery(BaseModel):
     tenant_n: list[str] | None = Field(None, alias="tenant__n")
     tenant_group: list[str] | None = None
     tenant_group_n: list[str] | None = Field(None, alias="tenant_group__n")
-    tenant_group_id: list[str] | None = None
-    tenant_group_id_n: list[str] | None = Field(None, alias="tenant_group_id__n")
+    tenant_group_id: list[int] | None = None
+    tenant_group_id_n: list[int] | None = Field(None, alias="tenant_group_id__n")
     tenant_id: list[int] | None = None
     tenant_id_n: list[int] | None = Field(None, alias="tenant_id__n")
     updated_by_request: str | None = None
@@ -18639,7 +18593,7 @@ class VpnIkePoliciesRootDeleteQuery(BaseModel):
 class VpnIkePoliciesRootGetQuery(BaseModel):
     brief: bool | None = None
     created: list[str] | None = None
-    created_empty: list[str] | None = Field(None, alias="created__empty")
+    created_empty: bool | None = Field(None, alias="created__empty")
     created_gt: list[str] | None = Field(None, alias="created__gt")
     created_gte: list[str] | None = Field(None, alias="created__gte")
     created_lt: list[str] | None = Field(None, alias="created__lt")
@@ -18672,7 +18626,7 @@ class VpnIkePoliciesRootGetQuery(BaseModel):
     ike_proposal_id: list[int] | None = None
     ike_proposal_id_n: list[int] | None = Field(None, alias="ike_proposal_id__n")
     last_updated: list[str] | None = None
-    last_updated_empty: list[str] | None = Field(None, alias="last_updated__empty")
+    last_updated_empty: bool | None = Field(None, alias="last_updated__empty")
     last_updated_gt: list[str] | None = Field(None, alias="last_updated__gt")
     last_updated_gte: list[str] | None = Field(None, alias="last_updated__gte")
     last_updated_lt: list[str] | None = Field(None, alias="last_updated__lt")
@@ -18829,7 +18783,7 @@ class VpnIkeProposalsRootGetQuery(BaseModel):
     )
     brief: bool | None = None
     created: list[str] | None = None
-    created_empty: list[str] | None = Field(None, alias="created__empty")
+    created_empty: bool | None = Field(None, alias="created__empty")
     created_gt: list[str] | None = Field(None, alias="created__gt")
     created_gte: list[str] | None = Field(None, alias="created__gte")
     created_lt: list[str] | None = Field(None, alias="created__lt")
@@ -18889,7 +18843,7 @@ class VpnIkeProposalsRootGetQuery(BaseModel):
     ike_policy_id: list[int] | None = None
     ike_policy_id_n: list[int] | None = Field(None, alias="ike_policy_id__n")
     last_updated: list[str] | None = None
-    last_updated_empty: list[str] | None = Field(None, alias="last_updated__empty")
+    last_updated_empty: bool | None = Field(None, alias="last_updated__empty")
     last_updated_gt: list[str] | None = Field(None, alias="last_updated__gt")
     last_updated_gte: list[str] | None = Field(None, alias="last_updated__gte")
     last_updated_lt: list[str] | None = Field(None, alias="last_updated__lt")
@@ -18964,7 +18918,7 @@ class VpnIpsecPoliciesRootDeleteQuery(BaseModel):
 class VpnIpsecPoliciesRootGetQuery(BaseModel):
     brief: bool | None = None
     created: list[str] | None = None
-    created_empty: list[str] | None = Field(None, alias="created__empty")
+    created_empty: bool | None = Field(None, alias="created__empty")
     created_gt: list[str] | None = Field(None, alias="created__gt")
     created_gte: list[str] | None = Field(None, alias="created__gte")
     created_lt: list[str] | None = Field(None, alias="created__lt")
@@ -18997,7 +18951,7 @@ class VpnIpsecPoliciesRootGetQuery(BaseModel):
     ipsec_proposal_id: list[int] | None = None
     ipsec_proposal_id_n: list[int] | None = Field(None, alias="ipsec_proposal_id__n")
     last_updated: list[str] | None = None
-    last_updated_empty: list[str] | None = Field(None, alias="last_updated__empty")
+    last_updated_empty: bool | None = Field(None, alias="last_updated__empty")
     last_updated_gt: list[str] | None = Field(None, alias="last_updated__gt")
     last_updated_gte: list[str] | None = Field(None, alias="last_updated__gte")
     last_updated_lt: list[str] | None = Field(None, alias="last_updated__lt")
@@ -19077,7 +19031,7 @@ class VpnIpsecProfilesRootDeleteQuery(BaseModel):
 class VpnIpsecProfilesRootGetQuery(BaseModel):
     brief: bool | None = None
     created: list[str] | None = None
-    created_empty: list[str] | None = Field(None, alias="created__empty")
+    created_empty: bool | None = Field(None, alias="created__empty")
     created_gt: list[str] | None = Field(None, alias="created__gt")
     created_gte: list[str] | None = Field(None, alias="created__gte")
     created_lt: list[str] | None = Field(None, alias="created__lt")
@@ -19114,7 +19068,7 @@ class VpnIpsecProfilesRootGetQuery(BaseModel):
     ipsec_policy_id: list[int] | None = None
     ipsec_policy_id_n: list[int] | None = Field(None, alias="ipsec_policy_id__n")
     last_updated: list[str] | None = None
-    last_updated_empty: list[str] | None = Field(None, alias="last_updated__empty")
+    last_updated_empty: bool | None = Field(None, alias="last_updated__empty")
     last_updated_gt: list[str] | None = Field(None, alias="last_updated__gt")
     last_updated_gte: list[str] | None = Field(None, alias="last_updated__gte")
     last_updated_lt: list[str] | None = Field(None, alias="last_updated__lt")
@@ -19230,7 +19184,7 @@ class VpnIpsecProposalsRootGetQuery(BaseModel):
     )
     brief: bool | None = None
     created: list[str] | None = None
-    created_empty: list[str] | None = Field(None, alias="created__empty")
+    created_empty: bool | None = Field(None, alias="created__empty")
     created_gt: list[str] | None = Field(None, alias="created__gt")
     created_gte: list[str] | None = Field(None, alias="created__gte")
     created_lt: list[str] | None = Field(None, alias="created__lt")
@@ -19278,7 +19232,7 @@ class VpnIpsecProposalsRootGetQuery(BaseModel):
     ipsec_policy_id: list[int] | None = None
     ipsec_policy_id_n: list[int] | None = Field(None, alias="ipsec_policy_id__n")
     last_updated: list[str] | None = None
-    last_updated_empty: list[str] | None = Field(None, alias="last_updated__empty")
+    last_updated_empty: bool | None = Field(None, alias="last_updated__empty")
     last_updated_gt: list[str] | None = Field(None, alias="last_updated__gt")
     last_updated_gte: list[str] | None = Field(None, alias="last_updated__gte")
     last_updated_lt: list[str] | None = Field(None, alias="last_updated__lt")
@@ -19371,7 +19325,7 @@ class VpnL2vpnTerminationsRootGetQuery(BaseModel):
     assigned_object_type_id_n: list[int] | None = Field(None, alias="assigned_object_type_id__n")
     brief: bool | None = None
     created: list[str] | None = None
-    created_empty: list[str] | None = Field(None, alias="created__empty")
+    created_empty: bool | None = Field(None, alias="created__empty")
     created_gt: list[str] | None = Field(None, alias="created__gt")
     created_gte: list[str] | None = Field(None, alias="created__gte")
     created_lt: list[str] | None = Field(None, alias="created__lt")
@@ -19399,7 +19353,7 @@ class VpnL2vpnTerminationsRootGetQuery(BaseModel):
     l2vpn_id: list[int] | None = None
     l2vpn_id_n: list[int] | None = Field(None, alias="l2vpn_id__n")
     last_updated: list[str] | None = None
-    last_updated_empty: list[str] | None = Field(None, alias="last_updated__empty")
+    last_updated_empty: bool | None = Field(None, alias="last_updated__empty")
     last_updated_gt: list[str] | None = Field(None, alias="last_updated__gt")
     last_updated_gte: list[str] | None = Field(None, alias="last_updated__gte")
     last_updated_lt: list[str] | None = Field(None, alias="last_updated__lt")
@@ -19432,7 +19386,7 @@ class VpnL2vpnTerminationsRootGetQuery(BaseModel):
     vlan_id: list[int] | None = None
     vlan_id_n: list[int] | None = Field(None, alias="vlan_id__n")
     vlan_vid: int | None = None
-    vlan_vid_empty: int | None = Field(None, alias="vlan_vid__empty")
+    vlan_vid_empty: bool | None = Field(None, alias="vlan_vid__empty")
     vlan_vid_gt: int | None = Field(None, alias="vlan_vid__gt")
     vlan_vid_gte: int | None = Field(None, alias="vlan_vid__gte")
     vlan_vid_lt: int | None = Field(None, alias="vlan_vid__lt")
@@ -19470,12 +19424,12 @@ class VpnL2vpnsRootGetQuery(BaseModel):
     brief: bool | None = None
     contact: list[int] | None = None
     contact_n: list[int] | None = Field(None, alias="contact__n")
-    contact_group: list[str] | None = None
-    contact_group_n: list[str] | None = Field(None, alias="contact_group__n")
+    contact_group: list[int] | None = None
+    contact_group_n: list[int] | None = Field(None, alias="contact_group__n")
     contact_role: list[int] | None = None
     contact_role_n: list[int] | None = Field(None, alias="contact_role__n")
     created: list[str] | None = None
-    created_empty: list[str] | None = Field(None, alias="created__empty")
+    created_empty: bool | None = Field(None, alias="created__empty")
     created_gt: list[str] | None = Field(None, alias="created__gt")
     created_gte: list[str] | None = Field(None, alias="created__gte")
     created_lt: list[str] | None = Field(None, alias="created__lt")
@@ -19519,7 +19473,7 @@ class VpnL2vpnsRootGetQuery(BaseModel):
     import_target_id: list[int] | None = None
     import_target_id_n: list[int] | None = Field(None, alias="import_target_id__n")
     last_updated: list[str] | None = None
-    last_updated_empty: list[str] | None = Field(None, alias="last_updated__empty")
+    last_updated_empty: bool | None = Field(None, alias="last_updated__empty")
     last_updated_gt: list[str] | None = Field(None, alias="last_updated__gt")
     last_updated_gte: list[str] | None = Field(None, alias="last_updated__gte")
     last_updated_lt: list[str] | None = Field(None, alias="last_updated__lt")
@@ -19589,8 +19543,8 @@ class VpnL2vpnsRootGetQuery(BaseModel):
     tenant_n: list[str] | None = Field(None, alias="tenant__n")
     tenant_group: list[str] | None = None
     tenant_group_n: list[str] | None = Field(None, alias="tenant_group__n")
-    tenant_group_id: list[str] | None = None
-    tenant_group_id_n: list[str] | None = Field(None, alias="tenant_group_id__n")
+    tenant_group_id: list[int] | None = None
+    tenant_group_id_n: list[int] | None = Field(None, alias="tenant_group_id__n")
     tenant_id: list[int] | None = None
     tenant_id_n: list[int] | None = Field(None, alias="tenant_id__n")
     type: list[str] | None = None
@@ -19635,12 +19589,12 @@ class VpnTunnelGroupsRootGetQuery(BaseModel):
     brief: bool | None = None
     contact: list[int] | None = None
     contact_n: list[int] | None = Field(None, alias="contact__n")
-    contact_group: list[str] | None = None
-    contact_group_n: list[str] | None = Field(None, alias="contact_group__n")
+    contact_group: list[int] | None = None
+    contact_group_n: list[int] | None = Field(None, alias="contact_group__n")
     contact_role: list[int] | None = None
     contact_role_n: list[int] | None = Field(None, alias="contact_role__n")
     created: list[str] | None = None
-    created_empty: list[str] | None = Field(None, alias="created__empty")
+    created_empty: bool | None = Field(None, alias="created__empty")
     created_gt: list[str] | None = Field(None, alias="created__gt")
     created_gte: list[str] | None = Field(None, alias="created__gte")
     created_lt: list[str] | None = Field(None, alias="created__lt")
@@ -19669,7 +19623,7 @@ class VpnTunnelGroupsRootGetQuery(BaseModel):
     id_lte: list[int] | None = Field(None, alias="id__lte")
     id_n: list[int] | None = Field(None, alias="id__n")
     last_updated: list[str] | None = None
-    last_updated_empty: list[str] | None = Field(None, alias="last_updated__empty")
+    last_updated_empty: bool | None = Field(None, alias="last_updated__empty")
     last_updated_gt: list[str] | None = Field(None, alias="last_updated__gt")
     last_updated_gte: list[str] | None = Field(None, alias="last_updated__gte")
     last_updated_lt: list[str] | None = Field(None, alias="last_updated__lt")
@@ -19750,7 +19704,7 @@ class VpnTunnelTerminationsRootDeleteQuery(BaseModel):
 class VpnTunnelTerminationsRootGetQuery(BaseModel):
     brief: bool | None = None
     created: list[str] | None = None
-    created_empty: list[str] | None = Field(None, alias="created__empty")
+    created_empty: bool | None = Field(None, alias="created__empty")
     created_gt: list[str] | None = Field(None, alias="created__gt")
     created_gte: list[str] | None = Field(None, alias="created__gte")
     created_lt: list[str] | None = Field(None, alias="created__lt")
@@ -19770,7 +19724,7 @@ class VpnTunnelTerminationsRootGetQuery(BaseModel):
     interface_id: list[int] | None = None
     interface_id_n: list[int] | None = Field(None, alias="interface_id__n")
     last_updated: list[str] | None = None
-    last_updated_empty: list[str] | None = Field(None, alias="last_updated__empty")
+    last_updated_empty: bool | None = Field(None, alias="last_updated__empty")
     last_updated_gt: list[str] | None = Field(None, alias="last_updated__gt")
     last_updated_gte: list[str] | None = Field(None, alias="last_updated__gte")
     last_updated_lt: list[str] | None = Field(None, alias="last_updated__lt")
@@ -19850,12 +19804,12 @@ class VpnTunnelsRootGetQuery(BaseModel):
     brief: bool | None = None
     contact: list[int] | None = None
     contact_n: list[int] | None = Field(None, alias="contact__n")
-    contact_group: list[str] | None = None
-    contact_group_n: list[str] | None = Field(None, alias="contact_group__n")
+    contact_group: list[int] | None = None
+    contact_group_n: list[int] | None = Field(None, alias="contact_group__n")
     contact_role: list[int] | None = None
     contact_role_n: list[int] | None = Field(None, alias="contact_role__n")
     created: list[str] | None = None
-    created_empty: list[str] | None = Field(None, alias="created__empty")
+    created_empty: bool | None = Field(None, alias="created__empty")
     created_gt: list[str] | None = Field(None, alias="created__gt")
     created_gte: list[str] | None = Field(None, alias="created__gte")
     created_lt: list[str] | None = Field(None, alias="created__lt")
@@ -19905,7 +19859,7 @@ class VpnTunnelsRootGetQuery(BaseModel):
     ipsec_profile_id: list[int] | None = None
     ipsec_profile_id_n: list[int] | None = Field(None, alias="ipsec_profile_id__n")
     last_updated: list[str] | None = None
-    last_updated_empty: list[str] | None = Field(None, alias="last_updated__empty")
+    last_updated_empty: bool | None = Field(None, alias="last_updated__empty")
     last_updated_gt: list[str] | None = Field(None, alias="last_updated__gt")
     last_updated_gte: list[str] | None = Field(None, alias="last_updated__gte")
     last_updated_lt: list[str] | None = Field(None, alias="last_updated__lt")
@@ -19962,8 +19916,8 @@ class VpnTunnelsRootGetQuery(BaseModel):
     tenant_n: list[str] | None = Field(None, alias="tenant__n")
     tenant_group: list[str] | None = None
     tenant_group_n: list[str] | None = Field(None, alias="tenant_group__n")
-    tenant_group_id: list[str] | None = None
-    tenant_group_id_n: list[str] | None = Field(None, alias="tenant_group_id__n")
+    tenant_group_id: list[int] | None = None
+    tenant_group_id_n: list[int] | None = Field(None, alias="tenant_group_id__n")
     tenant_id: list[int] | None = None
     tenant_id_n: list[int] | None = Field(None, alias="tenant_id__n")
     tunnel_id: list[int] | None = None
@@ -20001,11 +19955,11 @@ class WirelessWirelessLanGroupsRootDeleteQuery(BaseModel):
 class WirelessWirelessLanGroupsRootGetQuery(BaseModel):
     ancestor: list[str] | None = None
     ancestor_n: list[str] | None = Field(None, alias="ancestor__n")
-    ancestor_id: list[str] | None = None
-    ancestor_id_n: list[str] | None = Field(None, alias="ancestor_id__n")
+    ancestor_id: list[int] | None = None
+    ancestor_id_n: list[int] | None = Field(None, alias="ancestor_id__n")
     brief: bool | None = None
     created: list[str] | None = None
-    created_empty: list[str] | None = Field(None, alias="created__empty")
+    created_empty: bool | None = Field(None, alias="created__empty")
     created_gt: list[str] | None = Field(None, alias="created__gt")
     created_gte: list[str] | None = Field(None, alias="created__gte")
     created_lt: list[str] | None = Field(None, alias="created__lt")
@@ -20034,7 +19988,7 @@ class WirelessWirelessLanGroupsRootGetQuery(BaseModel):
     id_lte: list[int] | None = Field(None, alias="id__lte")
     id_n: list[int] | None = Field(None, alias="id__n")
     last_updated: list[str] | None = None
-    last_updated_empty: list[str] | None = Field(None, alias="last_updated__empty")
+    last_updated_empty: bool | None = Field(None, alias="last_updated__empty")
     last_updated_gt: list[str] | None = Field(None, alias="last_updated__gt")
     last_updated_gte: list[str] | None = Field(None, alias="last_updated__gte")
     last_updated_lt: list[str] | None = Field(None, alias="last_updated__lt")
@@ -20158,7 +20112,7 @@ class WirelessWirelessLansRootGetQuery(BaseModel):
     auth_type_regex: list[str] | None = Field(None, alias="auth_type__regex")
     brief: bool | None = None
     created: list[str] | None = None
-    created_empty: list[str] | None = Field(None, alias="created__empty")
+    created_empty: bool | None = Field(None, alias="created__empty")
     created_gt: list[str] | None = Field(None, alias="created__gt")
     created_gte: list[str] | None = Field(None, alias="created__gte")
     created_lt: list[str] | None = Field(None, alias="created__lt")
@@ -20181,8 +20135,8 @@ class WirelessWirelessLansRootGetQuery(BaseModel):
     fields: str | None = None
     group: list[str] | None = None
     group_n: list[str] | None = Field(None, alias="group__n")
-    group_id: list[str] | None = None
-    group_id_n: list[str] | None = Field(None, alias="group_id__n")
+    group_id: list[int] | None = None
+    group_id_n: list[int] | None = Field(None, alias="group_id__n")
     id: list[int] | None = None
     id_empty: bool | None = Field(None, alias="id__empty")
     id_gt: list[int] | None = Field(None, alias="id__gt")
@@ -20193,7 +20147,7 @@ class WirelessWirelessLansRootGetQuery(BaseModel):
     interface_id: list[int] | None = None
     interface_id_n: list[int] | None = Field(None, alias="interface_id__n")
     last_updated: list[str] | None = None
-    last_updated_empty: list[str] | None = Field(None, alias="last_updated__empty")
+    last_updated_empty: bool | None = Field(None, alias="last_updated__empty")
     last_updated_gt: list[str] | None = Field(None, alias="last_updated__gt")
     last_updated_gte: list[str] | None = Field(None, alias="last_updated__gte")
     last_updated_lt: list[str] | None = Field(None, alias="last_updated__lt")
@@ -20202,8 +20156,8 @@ class WirelessWirelessLansRootGetQuery(BaseModel):
     limit: int | None = None
     location: list[str] | None = None
     location_n: list[str] | None = Field(None, alias="location__n")
-    location_id: list[str] | None = None
-    location_id_n: list[str] | None = Field(None, alias="location_id__n")
+    location_id: list[int] | None = None
+    location_id_n: list[int] | None = Field(None, alias="location_id__n")
     modified_by_request: str | None = None
     offset: int | None = None
     omit: str | None = None
@@ -20219,8 +20173,8 @@ class WirelessWirelessLansRootGetQuery(BaseModel):
     q: str | None = None
     region: list[str] | None = None
     region_n: list[str] | None = Field(None, alias="region__n")
-    region_id: list[str] | None = None
-    region_id_n: list[str] | None = Field(None, alias="region_id__n")
+    region_id: list[int] | None = None
+    region_id_n: list[int] | None = Field(None, alias="region_id__n")
     scope_id: list[int] | None = None
     scope_id_empty: bool | None = Field(None, alias="scope_id__empty")
     scope_id_gt: list[int] | None = Field(None, alias="scope_id__gt")
@@ -20234,8 +20188,8 @@ class WirelessWirelessLansRootGetQuery(BaseModel):
     site_n: list[str] | None = Field(None, alias="site__n")
     site_group: list[str] | None = None
     site_group_n: list[str] | None = Field(None, alias="site_group__n")
-    site_group_id: list[str] | None = None
-    site_group_id_n: list[str] | None = Field(None, alias="site_group_id__n")
+    site_group_id: list[int] | None = None
+    site_group_id_n: list[int] | None = Field(None, alias="site_group_id__n")
     site_id: list[int] | None = None
     site_id_n: list[int] | None = Field(None, alias="site_id__n")
     ssid: list[str] | None = None
@@ -20275,8 +20229,8 @@ class WirelessWirelessLansRootGetQuery(BaseModel):
     tenant_n: list[str] | None = Field(None, alias="tenant__n")
     tenant_group: list[str] | None = None
     tenant_group_n: list[str] | None = Field(None, alias="tenant_group__n")
-    tenant_group_id: list[str] | None = None
-    tenant_group_id_n: list[str] | None = Field(None, alias="tenant_group_id__n")
+    tenant_group_id: list[int] | None = None
+    tenant_group_id_n: list[int] | None = Field(None, alias="tenant_group_id__n")
     tenant_id: list[int] | None = None
     tenant_id_n: list[int] | None = Field(None, alias="tenant_id__n")
     updated_by_request: str | None = None
@@ -20348,7 +20302,7 @@ class WirelessWirelessLinksRootGetQuery(BaseModel):
     auth_type_regex: list[str] | None = Field(None, alias="auth_type__regex")
     brief: bool | None = None
     created: list[str] | None = None
-    created_empty: list[str] | None = Field(None, alias="created__empty")
+    created_empty: bool | None = Field(None, alias="created__empty")
     created_gt: list[str] | None = Field(None, alias="created__gt")
     created_gte: list[str] | None = Field(None, alias="created__gte")
     created_lt: list[str] | None = Field(None, alias="created__lt")
@@ -20403,7 +20357,7 @@ class WirelessWirelessLinksRootGetQuery(BaseModel):
     interface_b_id: list[int] | None = None
     interface_b_id_n: list[int] | None = Field(None, alias="interface_b_id__n")
     last_updated: list[str] | None = None
-    last_updated_empty: list[str] | None = Field(None, alias="last_updated__empty")
+    last_updated_empty: bool | None = Field(None, alias="last_updated__empty")
     last_updated_gt: list[str] | None = Field(None, alias="last_updated__gt")
     last_updated_gte: list[str] | None = Field(None, alias="last_updated__gte")
     last_updated_lt: list[str] | None = Field(None, alias="last_updated__lt")
@@ -20460,8 +20414,8 @@ class WirelessWirelessLinksRootGetQuery(BaseModel):
     tenant_n: list[str] | None = Field(None, alias="tenant__n")
     tenant_group: list[str] | None = None
     tenant_group_n: list[str] | None = Field(None, alias="tenant_group__n")
-    tenant_group_id: list[str] | None = None
-    tenant_group_id_n: list[str] | None = Field(None, alias="tenant_group_id__n")
+    tenant_group_id: list[int] | None = None
+    tenant_group_id_n: list[int] | None = Field(None, alias="tenant_group_id__n")
     tenant_id: list[int] | None = None
     tenant_id_n: list[int] | None = Field(None, alias="tenant_id__n")
     updated_by_request: str | None = None
@@ -22562,15 +22516,15 @@ class CoreDataSourcesSync(TypedAppBase):
     def __init__(self, api: TypedApiBase) -> None:
         super().__init__(api)
 
-    async def create(self, id: int | str, body: WritableDataSourceRequest) -> DataSource:
+    async def create(self, id: int | str) -> DataSource:
         path = f"/api/core/data-sources/{id}/sync/"
         return await self._typed_json_request(
             "POST",
             path,
             query_model=None,
             query=None,
-            body_model=WritableDataSourceRequest,
-            body=body,
+            body_model=None,
+            body=None,
             response_model=DataSource,
             return_none_on_404=False,
         )
@@ -34961,7 +34915,7 @@ class IpamPrefixesAvailablePrefixes(TypedAppBase):
         )
 
     async def create(
-        self, id: int | str, body: list[PrefixLengthRequest]
+        self, id: int | str, body: list[CreateAvailablePrefixRequest]
     ) -> list[Prefix] | list[list[Prefix]]:
         path = f"/api/ipam/prefixes/{id}/available-prefixes/"
         return await self._typed_json_request(
@@ -34969,7 +34923,7 @@ class IpamPrefixesAvailablePrefixes(TypedAppBase):
             path,
             query_model=None,
             query=None,
-            body_model=list[PrefixLengthRequest],
+            body_model=list[CreateAvailablePrefixRequest],
             body=body,
             response_model=list[Prefix],
             return_none_on_404=False,

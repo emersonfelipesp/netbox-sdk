@@ -409,7 +409,7 @@ jobs:
     strategy:
       fail-fast: false
       matrix:
-        netbox-version: ["v4.5.10", "v4.6.2", "v4.6.3", "v4.6.6", "v4.7.0"]
+        netbox-version: ["v4.5.10", "v4.6.2", "v4.6.3", "v4.6.6", "v4.7.0", "v4.7.6"]
         include:
           - netbox-version: "v4.5.10"
             release_commit: "b78bd713294564e0421c36c936a909e64da04b8d"
@@ -433,9 +433,14 @@ jobs:
             image_digest: ""
           - netbox-version: "v4.7.0"
             release_commit: "5f06007e4c9bacc93ce17c1e645fc1143d60df3d"
-            sdk_release_line: "4.7"
+            sdk_release_line: ""
             netbox_image: "ghcr.io/netbox-community/netbox@sha256:a2cdf00fab61d2ae37e4f987adaa403fad5c4049a63bc960768b7bbf804e2cb6"
             image_digest: "sha256:a2cdf00fab61d2ae37e4f987adaa403fad5c4049a63bc960768b7bbf804e2cb6"
+          - netbox-version: "v4.7.6"
+            release_commit: "4cfaa8f7b45fc2e8bf95309909880c70e80bef64"
+            sdk_release_line: "4.7"
+            netbox_image: "ghcr.io/netbox-community/netbox@sha256:b8df1ddcef0e7a1844b975f20daa0d50fc72820cddb06cb71f21b86bd83a9eb0"
+            image_digest: "sha256:b8df1ddcef0e7a1844b975f20daa0d50fc72820cddb06cb71f21b86bd83a9eb0"
     # Only postgres and redis as service containers — netbox is started
     # manually in a step so postgres is healthy before netbox connects.
     services:
@@ -546,7 +551,7 @@ jobs:
           fi
 
           if [ "$sdk_release_line" = "4.7" ]; then
-            echo "NetBox 4.7.0 requires a reviewed immutable OCI image" >&2
+            echo "The NetBox 4.7 schema-validation row requires a reviewed immutable OCI image" >&2
             exit 1
           fi
           echo "No reviewed OCI digest is configured; using the verified source checkout"

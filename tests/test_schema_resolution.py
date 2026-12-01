@@ -123,7 +123,7 @@ def test_resolution_state_discards_a_document_loaded_through_a_test_double(
             assert loaded.schema["_source"] == "test-double"
 
     restored = schema_resolution.bundled_index("4.7")
-    assert restored.schema["info"]["version"] == "4.7.0"
+    assert restored.schema["info"]["version"] == "4.7.6"
     assert "/api/dcim/cooling-sources/" in restored.schema["paths"]
 
 

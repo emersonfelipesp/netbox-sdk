@@ -109,7 +109,7 @@ flowchart TB
         netbox-openapi-4.4.json
         netbox-openapi-4.5.json
         netbox-openapi-4.6.json
-        netbox-openapi-4.7.json (default, official v4.7.0 GA)
+        netbox-openapi-4.7.json (default, official v4.7.6)
 
     netbox_cli/
       __init__.py

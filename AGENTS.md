@@ -167,7 +167,7 @@ local NetBox checkout instead, use:
 
 ```bash
 uv run --locked python scripts/refresh_django_model_builds.py \
-  --netbox-checkout /path/to/netbox --tag v4.7.0
+  --netbox-checkout /path/to/netbox --tag v4.7.6
 ```
 
 A local-tag build is accepted only when `HEAD` resolves to the requested tag
@@ -383,8 +383,8 @@ the transport loss as a warning rather than a job error.
   `netbox_sdk.schema_resolution` is the single bundled/live resolution policy
   used by SDK, CLI, TUI, and MCP. Bundled typed and OpenAPI support currently
   targets stable NetBox release lines `4.7`, `4.6`, `4.5`, `4.4`, and `4.3`; the
-  default is 4.7. `4.7` is bundled from the official upstream `v4.7.0` GA
-  release and registered with `status="stable"`. Live CI exercises `v4.7.0`,
+  default is 4.7. `4.7` is bundled from the official upstream `v4.7.6`
+  release and registered with `status="stable"`. Live CI exercises `v4.7.6`, `v4.7.0`,
   `v4.6.6`, `v4.6.3`, `v4.6.2`, and `v4.5.10`. The **bundled release-line matrix**
   still
   runs one CI job per registered line against the bundled schema.

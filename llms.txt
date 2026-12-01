@@ -27,7 +27,7 @@ surfaces; `netbox_cli` lazy-loads TUI entry points; `netbox_mcp` imports only
 ## Supported NetBox Contracts
 
 Bundled stable release lines are `4.7`, `4.6`, `4.5`, `4.4`, and `4.3`; `4.7`
-is the default and uses the official NetBox `v4.7.0` GA schema. Explicit pins,
+is the default and uses the official NetBox `v4.7.6` schema. Explicit pins,
 connected-instance detection, live schema fetching, and default fallback share
 one policy in `netbox_sdk.schema_resolution`. CLI fallback is compatibility
 behavior; SDK and MCP live-resolution failures fail closed. MCP reads its pin

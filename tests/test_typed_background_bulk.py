@@ -4,7 +4,7 @@
 with a job reference rather than executing synchronously — it exists to avoid
 proxy timeouts on large batches.
 
-The pinned upstream artifact (``v4.7.0``) does not describe the capability,
+The pinned upstream artifact (``v4.7.6``) does not describe the capability,
 so the generated bindings were faithful to a schema that omits it and the typed
 client simply could not ask. A generator overlay declares the parameter, and the
 runtime selects the response model from the request.

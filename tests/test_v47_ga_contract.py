@@ -181,14 +181,14 @@ def test_bulk_update_error_exposes_object_id_without_index() -> None:
     )
 
 
-async def test_detected_47_ga_uses_the_47_bundle_without_live_schema_fetch() -> None:
-    """A 4.7.0 server resolves to the bundled GA schema, now also the default."""
+async def test_detected_47_uses_the_47_bundle_without_live_schema_fetch() -> None:
+    """A 4.7.6 server resolves to the bundled schema, which is also the default."""
     assert DEFAULT_NETBOX_VERSION == "4.7"
-    client = _StatusClient("4.7.0")
+    client = _StatusClient("4.7.6")
     index = await resolve_index(client)
     assert client.openapi_calls == 0
-    assert index.schema["info"]["version"] == "4.7.0"
+    assert index.schema["info"]["version"] == "4.7.6"
     assert "/api/dcim/cooling-sources/" in index.schema["paths"]
     default = load_openapi_schema(version=DEFAULT_NETBOX_VERSION)
-    assert default["info"]["version"] == "4.7.0"
+    assert default["info"]["version"] == "4.7.6"
     assert "/api/dcim/cooling-sources/" in default["paths"]

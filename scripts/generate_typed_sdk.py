@@ -29,12 +29,12 @@ BYTE_FAITHFUL_RELEASE_BUNDLE_VERSIONS: frozenset[str] = frozenset({"4.7"})
 
 RELEASE_PROVENANCE: dict[str, dict[str, str]] = {
     "4.7": {
-        "netbox_release": "v4.7.0",
-        "release_commit": "5f06007e4c9bacc93ce17c1e645fc1143d60df3d",
+        "netbox_release": "v4.7.6",
+        "release_commit": "4cfaa8f7b45fc2e8bf95309909880c70e80bef64",
         "source_path": "contrib/openapi.json",
-        "source_blob_sha": "ea7f7e9c38c37d2139c6600db584b249571524a6",
-        "source_sha256": "be7f971179b1d6ba03b590c08ebe65966a32220ea8fdfd272f60dc5d66ea9008",
-        "source_url": "https://github.com/netbox-community/netbox/blob/v4.7.0/contrib/openapi.json",
+        "source_blob_sha": "a0e98ce23adb100931aa92473a1bd8037834a510",
+        "source_sha256": "49fc697478e784a87a45aa51a100c53c4ca35522b6d3b77a6ab3abe7ef569352",
+        "source_url": "https://github.com/netbox-community/netbox/blob/v4.7.6/contrib/openapi.json",
     },
     "4.6": {
         "netbox_release": "v4.6.6",
@@ -47,7 +47,7 @@ RELEASE_PROVENANCE: dict[str, dict[str, str]] = {
 }
 
 SCHEMA_SOURCES = {
-    "4.7": Path("/tmp/netbox-v4.7.0-openapi.json"),
+    "4.7": Path("/tmp/netbox-v4.7.6-openapi.json"),
     "4.6": Path("/tmp/netbox-v4.6-openapi.json"),
     "4.5": Path("/tmp/netbox-v4.5.5/contrib/openapi.json"),
     "4.4": Path("/tmp/netbox-v4.4.10/contrib/openapi.json"),
@@ -727,7 +727,7 @@ def build_bindings(version: str, schema: dict[str, Any]) -> str:
 # paths, answering 202 with a job reference instead of executing synchronously.
 # It exists specifically to avoid proxy timeouts on large batches.
 #
-# The pinned upstream artifact is ``v4.7.0``, whose OpenAPI document does not
+# The pinned upstream artifact is ``v4.7.6``, whose OpenAPI document does not
 # describe the capability at all (0 ``background`` parameters, 0 ``202``
 # responses -- asserted by a guard test). The generated bindings are therefore
 # *faithful to the artifact*, and the typed surface simply cannot reach a feature
@@ -1155,6 +1155,7 @@ def _regenerate_release_artifacts(
     typed_output = output_root / f"typed-v{suffix}.py"
     generate_models(version, bundled_path, model_output)
     _prepend_models_module_doc(model_output, version)
+    _append_models_compatibility_aliases(model_output, version)
     schema = load_schema(bundled_path)
     typed_output.write_text(
         build_bindings(version, apply_background_bulk_overlay(version, schema)),
@@ -1259,6 +1260,17 @@ def _prepend_models_module_doc(output_path: Path, version: str) -> None:
     output_path.write_text("".join(lines[:i]) + doc + "".join(lines[i:]), encoding="utf-8")
 
 
+def _append_models_compatibility_aliases(output_path: Path, version: str) -> None:
+    """Append release-line compatibility aliases to a generated models module."""
+    if version != "4.7":
+        return
+    with output_path.open("a", encoding="utf-8") as output:
+        output.write(
+            "\n\n# Backward-compatible name from the NetBox v4.7.0 schema.\n"
+            "PrefixLengthRequest = CreateAvailablePrefixRequest\n"
+        )
+
+
 def load_schema(path: Path) -> dict[str, Any]:
     text = path.read_text(encoding="utf-8")
     if path.suffix.lower() in {".yaml", ".yml"}:
@@ -1330,6 +1342,7 @@ def main() -> None:
         model_output = MODELS_ROOT / f"v{version_suffix}.py"
         generate_models(version, bundled_path, model_output)
         _prepend_models_module_doc(model_output, version)
+        _append_models_compatibility_aliases(model_output, version)
         typed_output = TYPED_ROOT / f"v{version_suffix}.py"
         # Bindings are generated from the background-overlaid schema so the typed
         # surface can reach 4.7's background bulk mode; the committed bundle above
