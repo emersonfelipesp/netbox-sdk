@@ -2616,6 +2616,25 @@ def test_approved_rc_tag_uses_the_shared_release_rule() -> None:
     assert _approved_rc_tag(("git", "tag", "-a", "v0.0.13RC1"), "0.0.13") is None
 
 
+def _documented_release_tag_version() -> tuple[str, str]:
+    """Return the project version and the release-command version its README documents.
+
+    A final or post tree documents its exact ``gh release create`` command. An RC
+    tree documents only the generic ``vX.Y.Z`` final-release template, so the
+    mutation guards below target that template instead.
+    """
+    version = _pyproject_version()
+    _final, is_candidate = _release_documentation_mode(version)
+    return version, ("X.Y.Z" if is_candidate else version)
+
+
+def _documented_rc_push_line(readme: str) -> str:
+    """Return the single documented RC push line, present in both RC and final guides."""
+    lines = re.findall(r"^git push gitea v\S+rc\S*\n", readme, flags=re.MULTILINE)
+    assert len(lines) == 1
+    return lines[0]
+
+
 @pytest.mark.parametrize(
     "dynamic_command",
     [
@@ -2632,9 +2651,8 @@ def test_release_docs_reject_dynamic_release_tag_and_push_commands(
 ) -> None:
     version = _pyproject_version()
     readme = Path("README.md").read_text(encoding="utf-8")
-    marker = f"gh release create v{version} \\\n"
-    assert readme.count(marker) == 1
-    mutated = readme.replace(marker, f"{dynamic_command}\n{marker}", 1)
+    marker = _documented_rc_push_line(readme)
+    mutated = readme.replace(marker, f"{marker}{dynamic_command}\n", 1)
     with pytest.raises(AssertionError, match="approved literal RC commands"):
         _assert_release_documentation(mutated, version)
 
@@ -2642,11 +2660,10 @@ def test_release_docs_reject_dynamic_release_tag_and_push_commands(
 def test_release_docs_reject_command_substitution_release_bypass() -> None:
     version = _pyproject_version()
     readme = Path("README.md").read_text(encoding="utf-8")
-    marker = f"gh release create v{version} \\\n"
-    assert readme.count(marker) == 1
+    marker = _documented_rc_push_line(readme)
     mutated = readme.replace(
         marker,
-        f'echo "$(gh release create "$WRONG_TAG")"\n{marker}',
+        f'{marker}echo "$(gh release create "$WRONG_TAG")"\n',
         1,
     )
     with pytest.raises(AssertionError, match="command substitutions or backticks"):
@@ -2654,18 +2671,18 @@ def test_release_docs_reject_command_substitution_release_bypass() -> None:
 
 
 def test_release_docs_reject_release_before_exact_tag_absence_precheck() -> None:
-    version = _pyproject_version()
+    version, documented = _documented_release_tag_version()
     readme = Path("README.md").read_text(encoding="utf-8")
-    refs_path = f"/tmp/netbox-sdk-v{version}-tag-refs"
-    safe_block = f"""git ls-remote origin refs/tags/v{version} > {refs_path} && \\
+    refs_path = f"/tmp/netbox-sdk-v{documented}-tag-refs"
+    safe_block = f"""git ls-remote origin refs/tags/v{documented} > {refs_path} && \\
 test ! -s {refs_path} && \\
-gh release create v{version} \\
-  --title "netbox-sdk v{version}" \\
+gh release create v{documented} \\
+  --title "netbox-sdk v{documented}" \\
   --target <canonical-main-sha>"""
-    unsafe_block = f"""gh release create v{version} \\
-  --title "netbox-sdk v{version}" \\
+    unsafe_block = f"""gh release create v{documented} \\
+  --title "netbox-sdk v{documented}" \\
   --target <canonical-main-sha> && \\
-git ls-remote origin refs/tags/v{version} > {refs_path} && \\
+git ls-remote origin refs/tags/v{documented} > {refs_path} && \\
 test ! -s {refs_path} && \\
 true"""
     assert readme.count(safe_block) == 1
@@ -2678,19 +2695,19 @@ true"""
 
 
 def test_release_docs_reject_alternate_branch_after_tag_absence_check() -> None:
-    version = _pyproject_version()
+    version, documented = _documented_release_tag_version()
     readme = Path("README.md").read_text(encoding="utf-8")
-    refs_path = f"/tmp/netbox-sdk-v{version}-tag-refs"
-    safe_block = f"""git ls-remote origin refs/tags/v{version} > {refs_path} && \\
+    refs_path = f"/tmp/netbox-sdk-v{documented}-tag-refs"
+    safe_block = f"""git ls-remote origin refs/tags/v{documented} > {refs_path} && \\
 test ! -s {refs_path} && \\
-gh release create v{version} \\
-  --title "netbox-sdk v{version}" \\
+gh release create v{documented} \\
+  --title "netbox-sdk v{documented}" \\
   --target <canonical-main-sha>"""
-    bypass_block = f"""git ls-remote origin refs/tags/v{version} > {refs_path} && \\
+    bypass_block = f"""git ls-remote origin refs/tags/v{documented} > {refs_path} && \\
 test ! -s {refs_path} && \\
 true || \\
-gh release create v{version} \\
-  --title "netbox-sdk v{version}" \\
+gh release create v{documented} \\
+  --title "netbox-sdk v{documented}" \\
   --target <canonical-main-sha>"""
     assert readme.count(safe_block) == 1
     mutated = readme.replace(safe_block, bypass_block, 1)

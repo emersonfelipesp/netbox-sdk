@@ -460,16 +460,17 @@ self-verify the protection that authorized its own trigger.
 
 ### Release-candidate procedure
 
-A direct annotated tag push belongs only to a release candidate. The following
-commands show the already validated candidate for this release line; they do
-not authorize the final release:
+A direct annotated tag push belongs only to a release candidate. The current
+source candidate is **`0.0.14rc1`**, an RC. RC publication is
+direct-tag/TestPyPI-only: the commands below create and push its exact
+annotated tag. They do not authorize the final release:
 
 ```bash
-git tag -a v0.0.13rc1 -m "Release v0.0.13rc1"
-git push gitea v0.0.13rc1
+git tag -a v0.0.14rc1 -m "Release v0.0.14rc1"
+git push gitea v0.0.14rc1
 ```
 
-Do not create a GitHub Release for an RC because that event authorizes
+Do not create a GitHub Release for this RC because that event authorizes
 publication to the default PyPI index.
 
 The private workflow accepts only canonical `vX.Y.ZrcN`, `vX.Y.Z`, and
@@ -479,10 +480,11 @@ still declares the version cannot publish a stale tree; alpha, beta,
 development, local, noncanonical,
 and leading-zero versions fail before any build.
 
-### Final-release procedure for the current tree
+### Future final-release procedure (not for the current RC)
 
-The current source candidate is the final **`0.0.13`** tree. Do not authorize
-this final with a direct tag push. Confirm that the intended final tag is absent,
+Use this procedure only after the RC is validated and a separate final-version
+tree has been prepared and reviewed. Do not authorize a final with a direct tag
+push. Confirm that the intended final tag is absent,
 then publish through the GitHub Release event with the title pattern
 `netbox-sdk vX.Y.Z`. `--target` is ignored when the tag already exists, so any
 failed query or nonempty result must stop release creation. The generic
@@ -493,17 +495,6 @@ git ls-remote origin refs/tags/vX.Y.Z > /tmp/netbox-sdk-vX.Y.Z-tag-refs && \
 test ! -s /tmp/netbox-sdk-vX.Y.Z-tag-refs && \
 gh release create vX.Y.Z \
   --title "netbox-sdk vX.Y.Z" \
-  --target <canonical-main-sha>
-```
-
-For this reviewed final tree, use the exact version and bind the release to the
-reviewed default-branch commit:
-
-```bash
-git ls-remote origin refs/tags/v0.0.13 > /tmp/netbox-sdk-v0.0.13-tag-refs && \
-test ! -s /tmp/netbox-sdk-v0.0.13-tag-refs && \
-gh release create v0.0.13 \
-  --title "netbox-sdk v0.0.13" \
   --target <canonical-main-sha>
 ```
 

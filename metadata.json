@@ -1,5 +1,5 @@
 {
-  "release": "0.0.13",
+  "release": "0.0.14rc1",
   "python": "3.13+",
   "netbox": [
     "4.3",
@@ -8,11 +8,11 @@
     "4.6",
     "4.7"
   ],
-  "generated_at": "2026-12-01T19:46:07Z",
+  "generated_at": "2026-12-01T20:07:06Z",
   "source": {
     "repo": "emersonfelipesp/netbox-sdk",
-    "version": "0.0.13",
-    "commit": "8ad9d38cc69ef303e9b48239f532bce2a329d02e",
-    "content_id": "995706752030b2daeb47dc18526499d2aeb246db79696dd63a6033fd241ebd15"
+    "version": "0.0.14rc1",
+    "commit": "427a9afe52c161062576fb5bd2ea300662f9291e",
+    "content_id": "8f64bff96bcb44e273313e9dfaf29a9e1d0def84d2598a671f876f0ea17f913b"
   }
 }
