@@ -21,7 +21,7 @@ completa, todos os módulos de segurança do SDK/CLI/TUI, MkDocs estrito,
 metadados da distribuição e um smoke test do wheel instalado. Ele não pode
 publicar, implantar, enviar commits ou acessar um serviço NetBox real.
 
-O GitHub continua responsável pelas matrizes Python 3.11–3.13 e NetBox real. O
+O GitHub continua responsável pelas matrizes Python 3.13–3.14 e NetBox real. O
 Gitea valida `refs/pull/<N>/head`; a proteção da branch deve exigir que o head do
 PR esteja atualizado com `main`, além de exigir todos os contextos terminais.
 Um job na fila com `runner_id: 0` é evidência ausente e nunca deve ser tratado

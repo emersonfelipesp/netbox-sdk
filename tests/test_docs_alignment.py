@@ -401,7 +401,7 @@ def test_certification_matrices_track_the_source_candidate_and_ci_contract() -> 
                 "| `netbox-sdk` release | Python | Typed NetBox API lines | "
                 "Live CI NetBox targets |",
                 "| --- | --- | --- | --- |",
-                f"| `{version}` source candidate | `>=3.11,<3.14` | {typed_lines} | "
+                f"| `{version}` source candidate | `>=3.13,<3.15` | {typed_lines} | "
                 f"{live_targets}; one bundled-schema job per release line |",
             ],
         ),
@@ -411,7 +411,7 @@ def test_certification_matrices_track_the_source_candidate_and_ci_contract() -> 
                 "| Release `netbox-sdk` | Python | Linhas de API NetBox tipadas | "
                 "Alvos live NetBox na CI |",
                 "| --- | --- | --- | --- |",
-                f"| candidato de código-fonte `{version}` | `>=3.11,<3.14` | "
+                f"| candidato de código-fonte `{version}` | `>=3.13,<3.15` | "
                 f"{typed_lines} | {live_targets}; um job com schema integrado por "
                 "linha de release |",
             ],
@@ -1327,7 +1327,7 @@ def _use_vector_repository(monkeypatch: pytest.MonkeyPatch, repository: Path) ->
         "_load_project",
         lambda: {
             "version": "1.2.3",
-            "requires-python": ">=3.11,<3.14",
+            "requires-python": ">=3.13,<3.15",
             "urls": {"Repository": "https://github.com/emersonfelipesp/netbox-sdk"},
         },
     )
@@ -1406,7 +1406,7 @@ def test_default_verify_cli_hashes_head_not_the_dirty_worktree(
     _use_vector_repository(monkeypatch, repository)
     metadata = {
         "release": "1.2.3",
-        "python": "3.11+",
+        "python": "3.13+",
         "netbox": ["4.7"],
         "generated_at": "2026-09-14T00:00:00Z",
         "source": {

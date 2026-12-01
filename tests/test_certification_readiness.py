@@ -20,7 +20,7 @@ def test_package_metadata_declares_sdk_certification_basics() -> None:
     assert project["name"] == "netbox-sdk"
     assert project["license"] == "Apache-2.0"
     assert project["license-files"] == ["LICENSE.txt"]
-    assert project["requires-python"] == ">=3.11,<3.14"
+    assert project["requires-python"] == ">=3.13,<3.15"
     assert "License :: OSI Approved :: Apache Software License" not in project["classifiers"]
     assert project["urls"]["Repository"] == "https://github.com/emersonfelipesp/netbox-sdk"
     assert project["urls"]["Documentation"] == "https://emersonfelipesp.github.io/netbox-sdk/"

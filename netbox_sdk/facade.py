@@ -9,7 +9,7 @@ from collections import deque
 from collections.abc import AsyncIterator, Iterator
 from contextlib import asynccontextmanager
 from dataclasses import dataclass
-from typing import TYPE_CHECKING, Any, ClassVar, Literal, Self, TypeAlias, cast
+from typing import TYPE_CHECKING, Any, ClassVar, Literal, Self, cast
 from urllib.parse import parse_qsl, urlsplit
 
 from netbox_sdk.client import ApiResponse, JSONScalar, JSONValue, NetBoxApiClient
@@ -30,7 +30,7 @@ logger = logging.getLogger(__name__)
 
 PaginationMode = Literal["cursor", "offset", "auto"]
 ResolvedPaginationMode = Literal["cursor", "offset"]
-RecordData: TypeAlias = dict[str, Any]
+type RecordData = dict[str, Any]
 DEFAULT_CURSOR_PAGE_SIZE = 50
 _PAGINATION_MODE_ENV_VAR = "NETBOX_SDK_PAGINATION_MODE"
 _VALID_PAGINATION_MODES = ("cursor", "offset", "auto")

@@ -9,7 +9,7 @@ description = "SDK-first NetBox toolkit with Python SDK, CLI, MCP server, and Te
 readme = "README.md"
 license = "Apache-2.0"
 license-files = ["LICENSE.txt"]
-requires-python = ">=3.11,<3.14"
+requires-python = ">=3.13,<3.15"
 authors = [
   { name = "Emerson Felipe", email = "emerson@netdevopsbr.com" }
 ]
@@ -24,9 +24,8 @@ classifiers = [
   "Intended Audience :: System Administrators",
   "Operating System :: OS Independent",
   "Programming Language :: Python :: 3",
-  "Programming Language :: Python :: 3.11",
-  "Programming Language :: Python :: 3.12",
   "Programming Language :: Python :: 3.13",
+  "Programming Language :: Python :: 3.14",
   "Topic :: Internet",
   "Topic :: System :: Networking",
   "Topic :: System :: Systems Administration",
@@ -187,7 +186,7 @@ markers = [
 ]
 
 [tool.ruff]
-target-version = "py311"
+target-version = "py313"
 line-length = 100
 
 [tool.ruff.lint]
@@ -221,6 +220,9 @@ exclude = [
   "netbox_sdk/typed_versions/**",
 ]
 
+[tool.ty.environment]
+python-version = "3.13"
+
 [tool.ty.rules]
 invalid-argument-type = "ignore"
 invalid-assignment = "ignore"
@@ -239,7 +241,7 @@ exclude = [
   "netbox_sdk/typed_versions/**",
   "tests/**",
 ]
-pythonVersion = "3.11"
+pythonVersion = "3.13"
 typeCheckingMode = "basic"
 venvPath = "."
 venv = ".venv"

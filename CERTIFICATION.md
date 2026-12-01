@@ -35,7 +35,7 @@ live API compatibility tests.
 
 | Surface | Compatibility evidence |
 | --- | --- |
-| Python | `requires-python = ">=3.11,<3.14"`; CI runs Python 3.11, 3.12, and 3.13 |
+| Python | `requires-python = ">=3.13,<3.15"`; CI runs Python 3.13 and 3.14 |
 | NetBox typed SDK | Stable versioned generated clients for NetBox `4.7`, `4.6`, `4.5`, `4.4`, and `4.3`; NetBox 4.7 is generated from the official `v4.7.6` schema |
 | NetBox live API | CI live-tests the SDK against NetBox `v4.7.6`, `v4.7.0`, `v4.6.6`, `v4.6.3`, `v4.6.2`, and `v4.5.10` |
 | Pagination | Runtime pagination selection covers NetBox 4.6 cursor pagination and older offset pagination |
@@ -47,7 +47,7 @@ live API compatibility tests.
 GitHub Actions cover the package as an SDK/integration artifact:
 
 - `Lint and Format`: type checks plus pre-commit lint/format gates.
-- `Tests`: mock SDK/CLI/TUI/MCP suites on Python 3.11, 3.12, and 3.13.
+- `Tests`: mock SDK/CLI/TUI/MCP suites on Python 3.13 and 3.14.
 - `Tests` main-branch live suite: NetBox API integration against supported
   NetBox release tags.
 - `Security Tests`: scoped SDK, CLI, TUI, and MCP security tests.

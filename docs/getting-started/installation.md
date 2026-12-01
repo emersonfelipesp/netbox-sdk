@@ -1,6 +1,6 @@
 # Installation
 
-`netbox-sdk` requires Python 3.11 or newer.
+`netbox-sdk` requires Python 3.13 or newer and supports Python 3.13 and 3.14.
 
 --8<-- "snippets/documented-release-en.md"
 

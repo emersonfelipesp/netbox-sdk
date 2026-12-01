@@ -20,7 +20,7 @@ complete offline mocked suite, all SDK/CLI/TUI security modules, strict MkDocs,
 distribution metadata, and an installed-wheel smoke. It cannot publish, deploy,
 push, or contact a live NetBox service.
 
-GitHub continues to own the Python 3.11–3.13 and live-NetBox matrices. Gitea
+GitHub continues to own the Python 3.13–3.14 and live-NetBox matrices. Gitea
 validates `refs/pull/<N>/head`; branch protection must require the PR head to be
 current with `main` as well as requiring all terminal contexts. A queued job
 with `runner_id: 0` is missing evidence and must never be treated as a pass.

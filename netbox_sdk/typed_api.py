@@ -3,7 +3,7 @@
 from __future__ import annotations
 
 from importlib import import_module
-from typing import TYPE_CHECKING, Literal, TypeAlias, overload
+from typing import TYPE_CHECKING, Literal, overload
 
 from netbox_sdk.versioning import (
     SupportedNetBoxVersion,
@@ -18,9 +18,7 @@ if TYPE_CHECKING:
     from netbox_sdk.typed_versions.v4_6 import TypedApiV4_6
     from netbox_sdk.typed_versions.v4_7 import TypedApiV4_7
 
-    TypedApiClient: TypeAlias = (
-        TypedApiV4_3 | TypedApiV4_4 | TypedApiV4_5 | TypedApiV4_6 | TypedApiV4_7
-    )
+    type TypedApiClient = TypedApiV4_3 | TypedApiV4_4 | TypedApiV4_5 | TypedApiV4_6 | TypedApiV4_7
 else:
     TypedApiClient = object
 

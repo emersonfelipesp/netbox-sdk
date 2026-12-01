@@ -178,7 +178,7 @@ Constraints improve quality.
 Examples:
 
 - Do not use tables.
-- Assume Python 3.12.
+- Assume Python 3.13.
 - Target Ubuntu 24.04.
 - Give only production-safe commands.
 - Avoid vendor-locked solutions.
@@ -437,7 +437,7 @@ Example:
 > Design the best architecture for reliability and maintainability.
 >
 > Constraints:
-> - Python 3.12
+> - Python 3.13
 > - async-first
 > - schema-driven
 > - must support testing and future TUI integration

@@ -885,7 +885,7 @@ def generate_models(version: str, input_path: Path, output_path: Path) -> None:
             "--output-model-type",
             "pydantic_v2.BaseModel",
             "--target-python-version",
-            "3.11",
+            "3.13",
             "--use-title-as-name",
             "--reuse-model",
             "--enum-field-as-literal",

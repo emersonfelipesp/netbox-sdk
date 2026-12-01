@@ -146,7 +146,7 @@ jobs:
     strategy:
       fail-fast: false
       matrix:
-        python-version: ["3.11", "3.12", "3.13"]
+        python-version: ["3.13", "3.14"]
     steps:
       - name: Checkout repository
         uses: actions/checkout@v6
@@ -175,7 +175,7 @@ jobs:
     strategy:
       fail-fast: false
       matrix:
-        python-version: ["3.11", "3.12", "3.13"]
+        python-version: ["3.13", "3.14"]
     steps:
       - name: Checkout repository
         uses: actions/checkout@v6
@@ -202,7 +202,7 @@ jobs:
     strategy:
       fail-fast: false
       matrix:
-        python-version: ["3.11", "3.12", "3.13"]
+        python-version: ["3.13", "3.14"]
     steps:
       - name: Checkout repository
         uses: actions/checkout@v6
@@ -229,7 +229,7 @@ jobs:
     strategy:
       fail-fast: false
       matrix:
-        python-version: ["3.11", "3.12", "3.13"]
+        python-version: ["3.13", "3.14"]
     steps:
       - name: Checkout repository
         uses: actions/checkout@v6
@@ -256,7 +256,7 @@ jobs:
     strategy:
       fail-fast: false
       matrix:
-        python-version: ["3.11", "3.12", "3.13"]
+        python-version: ["3.13", "3.14"]
     steps:
       - name: Checkout repository
         uses: actions/checkout@v6
@@ -293,7 +293,7 @@ jobs:
   # ------------------------------------------------------------------ #
 
   test-bundled-release-lines:
-    name: bundled NetBox ${{ matrix.bundled-netbox-version }} / Python 3.11
+    name: bundled NetBox ${{ matrix.bundled-netbox-version }} / Python 3.13
     needs: changes
     # Also gated on cli/mcp: the parity step imports netbox_cli.runtime and
     # netbox_mcp.service, so a change to either consumer must re-run it.
@@ -309,10 +309,10 @@ jobs:
         with:
           fetch-depth: 0
 
-      - name: Set up Python 3.11
+      - name: Set up Python 3.13
         uses: actions/setup-python@v6
         with:
-          python-version: "3.11"
+          python-version: "3.13"
 
       - name: Set up uv
         uses: astral-sh/setup-uv@v7
@@ -378,7 +378,7 @@ jobs:
     strategy:
       fail-fast: false
       matrix:
-        python-version: ["3.11", "3.12", "3.13"]
+        python-version: ["3.13", "3.14"]
     steps:
       - name: Checkout repository
         uses: actions/checkout@v6
@@ -400,7 +400,7 @@ jobs:
         run: uv run pytest -v --tb=short -p no:randomly
 
   test-live-netbox:
-    name: live NetBox ${{ matrix.netbox-version }} / Python 3.11
+    name: live NetBox ${{ matrix.netbox-version }} / Python 3.13
     env:
       NETBOX_EXPECTED_VERSION: ${{ matrix.netbox-version }}
     needs: changes
@@ -471,10 +471,10 @@ jobs:
         with:
           fetch-depth: 0
 
-      - name: Set up Python 3.11
+      - name: Set up Python 3.13
         uses: actions/setup-python@a309ff8b426b58ec0e2a45f0f869d46889d02405 # v6.2.0
         with:
-          python-version: "3.11"
+          python-version: "3.13"
 
       - name: Set up uv
         uses: astral-sh/setup-uv@37802adc94f370d6bfd71619e3f0bf239e1f3b78 # v7.6.0

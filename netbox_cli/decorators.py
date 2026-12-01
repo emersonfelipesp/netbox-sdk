@@ -7,7 +7,7 @@ import json
 from collections.abc import Awaitable, Callable
 from dataclasses import dataclass
 from functools import wraps
-from typing import Any, Literal, ParamSpec, TypeVar
+from typing import Any, Literal
 
 import typer
 
@@ -18,12 +18,10 @@ from netbox_sdk.exceptions import (
     BranchJobTimeoutError,
 )
 
-P = ParamSpec("P")
-R = TypeVar("R")
-CommandResource = TypeVar("CommandResource")
-
-CommandOperation = Callable[[CommandResource], Awaitable[R]]
-CommandResourceFactory = Callable[[], tuple[CommandResource, Any]]
+type CommandOperation[CommandResource, R] = Callable[[CommandResource], Awaitable[R]]
+type CommandResourceFactory[CommandResource] = Callable[[], tuple[CommandResource, Any]]
+type CommandCallback[**P, CommandResource, R] = Callable[P, CommandOperation[CommandResource, R]]
+type CliCommand[**P] = Callable[P, None]
 
 
 @dataclass(frozen=True, slots=True)
@@ -65,7 +63,7 @@ async def _close_resource(resource: Any) -> None:
         await result
 
 
-async def _run_with_resource(
+async def _run_with_resource[CommandResource, R](
     resource_factory: CommandResourceFactory[CommandResource],
     operation: CommandOperation[CommandResource, R],
 ) -> R:
@@ -104,20 +102,17 @@ def raise_branching_cli_error(exc: Exception) -> None:
     raise exc
 
 
-def resource_command(
+def resource_command[**P, CommandResource, R](
     *,
     resource_factory: CommandResourceFactory[CommandResource],
     renderer: CliResultRenderer,
     error_handler: Callable[[Exception], None] | None = None,
-) -> Callable[
-    [Callable[P, CommandOperation[CommandResource, R]]],
-    Callable[P, None],
-]:
+) -> Callable[[CommandCallback[P, CommandResource, R]], CliCommand[P]]:
     """Run a returned async operation against a managed command resource."""
 
     def _decorator(
-        func: Callable[P, CommandOperation[CommandResource, R]],
-    ) -> Callable[P, None]:
+        func: CommandCallback[P, CommandResource, R],
+    ) -> CliCommand[P]:
         @wraps(func)
         def _wrapper(*args: P.args, **kwargs: P.kwargs) -> None:
             operation = func(*args, **kwargs)
@@ -129,6 +124,6 @@ def resource_command(
                 raise
             render_cli_result(result, renderer)
 
-        return _wrapper
+        return _wrapper  # ty: ignore[invalid-return-type]
 
-    return _decorator
+    return _decorator  # ty: ignore[invalid-return-type]

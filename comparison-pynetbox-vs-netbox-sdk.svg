@@ -32,7 +32,7 @@
   <line x1="0" y1="224" x2="760" y2="224" stroke="#373e47" stroke-width="1"/>
   <text x="12" y="211" fill="#768390" font-family="ui-monospace, 'SF Mono', SFMono-Regular, Menlo, Consolas, 'Liberation Mono', monospace" font-size="12">python</text>
   <text x="212" y="211" fill="#57ab5a" font-family="ui-monospace, 'SF Mono', SFMono-Regular, Menlo, Consolas, 'Liberation Mono', monospace" font-size="12">3.10+</text>
-  <text x="492" y="211" fill="#adbac7" font-family="ui-monospace, 'SF Mono', SFMono-Regular, Menlo, Consolas, 'Liberation Mono', monospace" font-size="12">3.11+</text>
+  <text x="492" y="211" fill="#adbac7" font-family="ui-monospace, 'SF Mono', SFMono-Regular, Menlo, Consolas, 'Liberation Mono', monospace" font-size="12">3.13+</text>
   <rect x="0" y="224" width="760" height="36" fill="#161b22"/>
   <line x1="0" y1="260" x2="760" y2="260" stroke="#373e47" stroke-width="1"/>
   <text x="12" y="247" fill="#768390" font-family="ui-monospace, 'SF Mono', SFMono-Regular, Menlo, Consolas, 'Liberation Mono', monospace" font-size="12">response format</text>

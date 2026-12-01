@@ -24,7 +24,7 @@ import time
 from collections.abc import AsyncIterator, Awaitable, Callable, Iterator
 from contextlib import contextmanager
 from pathlib import Path
-from typing import IO, TYPE_CHECKING, Any, TypeAlias
+from typing import IO, TYPE_CHECKING, Any
 from urllib.parse import urljoin, urlsplit
 
 from pydantic import BaseModel, ConfigDict, Field
@@ -61,9 +61,9 @@ logger = logging.getLogger(__name__)
 _ENCODED_PATH_SEPARATOR_RE = re.compile(r"%(?:2f|5c)", re.IGNORECASE)
 _API_VERSION_RE = re.compile(r"^([0-9]+)\.([0-9]+)(?:\.[0-9]+(?:[-+][A-Za-z0-9.-]+)?)?$")
 
-JSONScalar: TypeAlias = str | int | float | bool | None
-JSONValue: TypeAlias = JSONScalar | list["JSONValue"] | dict[str, "JSONValue"]
-FileLike: TypeAlias = IO[bytes] | IO[str]
+type JSONScalar = str | int | float | bool | None
+type JSONValue = JSONScalar | list[JSONValue] | dict[str, JSONValue]
+type FileLike = IO[bytes] | IO[str]
 
 
 def _api_release_line(raw: object) -> str | None:

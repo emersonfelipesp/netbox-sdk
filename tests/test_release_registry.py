@@ -161,8 +161,8 @@ def test_typed_api_typing_surface_covers_every_registered_line() -> None:
     # TypedApiClient union members
     union_members: set[str] = set()
     for node in ast.walk(tree):
-        if isinstance(node, ast.AnnAssign) and isinstance(node.target, ast.Name):
-            if node.target.id == "TypedApiClient" and node.value is not None:
+        if isinstance(node, ast.TypeAlias) and isinstance(node.name, ast.Name):
+            if node.name.id == "TypedApiClient":
                 union_members = _flatten_union(node.value)
 
     # names imported under TYPE_CHECKING

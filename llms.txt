@@ -1,7 +1,7 @@
 # netbox-sdk — LLM Project Guide
 
 API-first NetBox toolkit at version `0.0.13`, supporting Python
-`>=3.11,<3.14`. One schema/version-resolution runtime serves four public
+`>=3.13,<3.15`. One schema/version-resolution runtime serves four public
 packages: the standalone `netbox_sdk` Python SDK, `netbox_cli` Typer CLI,
 `netbox_tui` Textual applications, and schema-driven `netbox_mcp` server.
 

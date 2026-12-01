@@ -97,7 +97,7 @@ description = "Fixture"
 readme = "README.md"
 license = "Apache-2.0"
 license-files = ["LICENSE.txt"]
-requires-python = ">=3.11,<3.14"
+requires-python = ">=3.13,<3.15"
 authors = [{name = "Release Author", email = "author@example.invalid"}]
 maintainers = [{name = "Release Maintainer", email = "maintainer@example.invalid"}]
 keywords = ["fixture", "release"]
@@ -153,7 +153,7 @@ def _metadata() -> bytes:
         b"Keywords: fixture,release\n"
         b"Classifier: Development Status :: 3 - Alpha\n"
         b"Classifier: Typing :: Typed\n"
-        b"Requires-Python: <3.14,>=3.11\n"
+        b"Requires-Python: <3.15,>=3.13\n"
         b"Description-Content-Type: text/markdown\n"
         b"License-File: LICENSE.txt\n"
         b"Requires-Dist: demo-dependency>=1\n"
@@ -1474,7 +1474,7 @@ def _assert_workflow_required_text(text: str) -> None:
         "--no-isolation",
         "--locked --only-group publish --no-install-project",
         "uv 0.11.28 (x86_64-unknown-linux-gnu)",
-        "3.12.13",
+        "3.13.14",
         "for BUILD_ID in a b",
         'SOURCE_DATE_EPOCH="$SOURCE_EPOCH" PYTHONHASHSEED=0',
         "normalize-build",
@@ -1940,7 +1940,7 @@ def test_private_registry_bootstrap_clears_poisoned_uv_environment(tmp_path: Pat
     lines = install_step["run"].splitlines()
     start = next(index for index, line in enumerate(lines) if line.startswith("while IFS="))
     end = next(
-        index for index, line in enumerate(lines[start:], start=start) if line.strip() == "3.12.13"
+        index for index, line in enumerate(lines[start:], start=start) if line.strip() == "3.13.14"
     )
     command = "\n".join(lines[start : end + 1])
 
@@ -1991,7 +1991,7 @@ def test_private_registry_bootstrap_clears_poisoned_uv_environment(tmp_path: Pat
         str(python_root),
         "--managed-python",
         "--no-bin",
-        "3.12.13",
+        "3.13.14",
     ]
 
 

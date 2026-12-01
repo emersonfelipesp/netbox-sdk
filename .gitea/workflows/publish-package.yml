@@ -66,7 +66,7 @@ jobs:
             --install-dir "$BOOTSTRAP_PYTHON_ROOT" \
             --managed-python \
             --no-bin \
-            3.12.13
+            3.13.14
 
       - name: Prepare locked release tools
         env:
@@ -88,10 +88,10 @@ jobs:
             --cache-dir "$BUILD_ROOT/uv-cache" \
             --managed-python \
             --no-python-downloads \
-            --python 3.12.13 \
+            --python 3.13.14 \
             --locked --only-group publish --no-install-project
           test "$("$PUBLISHER_UV" --version)" = "uv 0.11.28 (x86_64-unknown-linux-gnu)"
-          test "$("$BUILD_ROOT/venv/bin/python" -c 'import platform; print(platform.python_version())')" = "3.12.13"
+          test "$("$BUILD_ROOT/venv/bin/python" -c 'import platform; print(platform.python_version())')" = "3.13.14"
           case "$(readlink -f "$BUILD_ROOT/venv/bin/python")" in
             "$MANAGED_PYTHON_ROOT"/*) ;;
             *) exit 1 ;;
@@ -239,7 +239,7 @@ jobs:
             --install-dir "$BOOTSTRAP_PYTHON_ROOT" \
             --managed-python \
             --no-bin \
-            3.12.13
+            3.13.14
 
       - name: Prepare isolated locked publisher tools
         env:
@@ -263,10 +263,10 @@ jobs:
             --cache-dir "$PUBLISH_ROOT/uv-cache" \
             --managed-python \
             --no-python-downloads \
-            --python 3.12.13 \
+            --python 3.13.14 \
             --locked --only-group publish --no-install-project
           test "$("$PUBLISHER_UV" --version)" = "uv 0.11.28 (x86_64-unknown-linux-gnu)"
-          test "$("$PUBLISH_ROOT/venv/bin/python" -c 'import platform; print(platform.python_version())')" = "3.12.13"
+          test "$("$PUBLISH_ROOT/venv/bin/python" -c 'import platform; print(platform.python_version())')" = "3.13.14"
           case "$(readlink -f "$PUBLISH_ROOT/venv/bin/python")" in
             "$MANAGED_PYTHON_ROOT"/*) ;;
             *) exit 1 ;;
@@ -420,7 +420,7 @@ jobs:
             --install-dir "$BOOTSTRAP_PYTHON_ROOT" \
             --managed-python \
             --no-bin \
-            3.12.13
+            3.13.14
 
       - name: Prepare isolated locked publisher tool
         env:
@@ -444,10 +444,10 @@ jobs:
             --cache-dir "$PUBLISH_ROOT/uv-cache" \
             --managed-python \
             --no-python-downloads \
-            --python 3.12.13 \
+            --python 3.13.14 \
             --locked --only-group publish --no-install-project
           test "$("$PUBLISHER_UV" --version)" = "uv 0.11.28 (x86_64-unknown-linux-gnu)"
-          test "$("$PUBLISH_ROOT/venv/bin/python" -c 'import platform; print(platform.python_version())')" = "3.12.13"
+          test "$("$PUBLISH_ROOT/venv/bin/python" -c 'import platform; print(platform.python_version())')" = "3.13.14"
           case "$(readlink -f "$PUBLISH_ROOT/venv/bin/python")" in
             "$MANAGED_PYTHON_ROOT"/*) ;;
             *) exit 1 ;;

@@ -64,7 +64,7 @@ require the head to be current with its base before merge.
   - runs pre-commit as the formatting/lint gate
 - `workflows/test.yml`
   - detects whether a change affects `netbox_sdk`, `netbox_cli`, `netbox_tui`, `netbox_mcp`, or shared repo-wide validation inputs
-  - runs `suite_sdk`, `suite_cli`, `suite_tui`, or `suite_mcp` on Python 3.11, 3.12, and 3.13 for branch/PR changes
+  - runs `suite_sdk`, `suite_cli`, `suite_tui`, or `suite_mcp` on Python 3.13 and 3.14 for branch/PR changes
   - escalates to a full `pytest` matrix when shared files change or when the push targets `main`
   - adds the `mock` extra for mock API coverage and runs live NetBox tests for SDK-affecting branch/PR changes and every mirrored canonical `main` source update against `v4.7.0`, `v4.6.6`, `v4.6.3`, `v4.6.2`, and `v4.5.10`. Each source checkout must resolve its tag to the reviewed full commit. The `v4.7.0` image is pulled by reviewed OCI digest and the inspected RepoDigests must contain that exact digest; lines without a reviewed image digest run from their verified source checkout. Provenance-managed lines also verify the upstream tag, commit, source blob, independent source SHA-256, and normalized committed bundle before startup. `/api/status/` must then match the exact matrix version after stripping a leading `v`
   - runs the **bundled release-line matrix** (`test-bundled-release-lines`) on the same trigger: one job per registered NetBox line, pinning `NETBOX_SDK_NETBOX_VERSION`/`NETBOX_MOCK_VERSION` and running the version-sensitive suites plus a CLI-vs-MCP resolution parity check. It needs no live NetBox, so it still covers lines that remain live-exempt for CI cost (`4.3`, `4.4`). The matrix must match `netbox_sdk.versioning.SUPPORTED_NETBOX_VERSIONS`; `tests/test_release_line_coverage.py` fails if it drifts, and also fails if a line has neither a live job nor a documented self-retiring exception
@@ -72,7 +72,7 @@ require the head to be current with its base before merge.
   - routes release policy, metadata generation, and metadata-workflow changes through the complete suite
 - `workflows/security.yml`
   - path-routes SDK, CLI, and TUI security tests
-  - runs the relevant `tests/test_security_*.py` module on Python 3.11, 3.12, and 3.13
+  - runs the relevant `tests/test_security_*.py` module on Python 3.13 and 3.14
 - `workflows/docs.yml`
   - builds docs with docs+dev groups plus CLI/TUI/demo extras
   - optionally regenerates captured docs when demo secrets are available
@@ -101,7 +101,7 @@ require the head to be current with its base before merge.
   - authorizes direct pushes only for exact `v*rc*` candidates and authorizes final/post PyPI publication only from `release: published`
   - builds and uploads the single `netbox-sdk` distribution to TestPyPI and optionally PyPI
   - runs full-history type, pre-commit, and complete pytest preflight before any registry upload
-  - retains the Python 3.11–3.13 full pytest matrix as post-TestPyPI validation
+  - retains the Python 3.13–3.14 full pytest matrix as post-TestPyPI validation
   - validates exactly one correctly identified wheel plus one sdist and captures them immediately after the locked build/check; network-installed wheel smoke dependencies run only against a downstream copy
   - compares the exact registry filename set and SHA-256 digests before upload, uploads only validator-approved files from fresh directories without `--skip-existing`, and rejects collisions or unexpected local/remote artifacts
   - installs the exact TestPyPI-only wheel URL with its verified SHA-256 fragment and checks its distribution/import version on every supported Python
