@@ -24,3 +24,14 @@ GitHub continues to own the Python 3.11–3.13 and live-NetBox matrices. Gitea
 validates `refs/pull/<N>/head`; branch protection must require the PR head to be
 current with `main` as well as requiring all terminal contexts. A queued job
 with `runner_id: 0` is missing evidence and must never be treated as a pass.
+
+## Private publisher boundary
+
+Candidate builds use `ci-untrusted-python312`, but trusted sealing requires
+`release-builder` and credentialed publishing requires `release-publisher`.
+Neither trusted lane executes pull-request code. The publisher fetches the exact
+canonical tag anonymously, rebuilds wheel and sdist twice with locked tools, and
+compares their bytes with the sealed artifacts before exposing the credential
+only in the final step. The seal-manifest SHA-256 is carried through job outputs
+and recomputed before publication. RC tag policy and immutable artifacts remain
+unchanged; final-package support requires a separate capability change.

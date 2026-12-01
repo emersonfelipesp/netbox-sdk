@@ -436,8 +436,9 @@ and passes the managed-Python, install, and cache choices explicitly. The
 package-write credential comes from the repository `PACKAGE_WRITE_TOKEN` secret
 and is introduced only in the final sealed publish step; the upstream Gitea
 Actions job token is not a supported package-registry credential.
-All three release stages run as separate disposable `ci-untrusted-python312`
-jobs. The built-in job token stays package-read-only throughout; package write
+Candidate builds use disposable `ci-untrusted-python312` jobs. Trusted sealing
+requires `release-builder`, and credentialed publication requires
+`release-publisher`; neither trusted lane may execute pull-request workloads. The built-in job token stays package-read-only throughout; package write
 authority exists only in the repository secret mapped into the final publish
 step. Neither release nor PR code may target persistent `mirror-host`.
 
@@ -535,9 +536,12 @@ credential-free source worktrees, derives canonical archive metadata from the
 validated source-commit timestamp, and requires both wheel/sdist pairs to be
 byte-identical. A separate credential-free job binds the archives and complete
 distribution metadata to the exact canonical Git source, then emits only a
-private, read-only seal and its two exact files. The package-write job checks out
-the helper at the immutable tag-event SHA, rejects any upstream source-SHA
-mismatch, parses only the small seal,
+private, read-only seal and its two exact files. The package-write job fetches
+the exact canonical tag anonymously, binds its helper to the immutable event
+SHA, rejects any upstream source-SHA mismatch, and independently rebuilds both
+distributions twice using locked tools. It compares the deterministic byte pairs
+with the sealed artifacts and recomputes the carried seal-manifest digest before
+exposing the credential only in the final step. That step parses only the small seal,
 re-hashes the two regular files, and accepts only an absent or already-exact
 remote set associated with this repository. The public package workflow uses the `publish` dependency group from
 `uv.lock` for build and Twine execution, validates exactly one correctly named

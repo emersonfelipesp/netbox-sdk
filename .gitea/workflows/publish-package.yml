@@ -182,10 +182,11 @@ jobs:
   verify-and-seal:
     name: Verify source and seal without package credentials
     needs: build-candidate
-    runs-on: ci-untrusted-python312
+    runs-on: release-builder
     permissions:
       contents: read
     outputs:
+      seal_sha256: ${{ steps.seal.outputs.seal_sha256 }}
       package_name: ${{ steps.policy.outputs.package_name }}
       source_epoch: ${{ steps.policy.outputs.source_epoch }}
       source_sha: ${{ steps.policy.outputs.source_sha }}
@@ -310,6 +311,7 @@ jobs:
           git checkout --detach refs/release-policy/candidate
 
       - name: Validate source and create private publication seal without credentials
+        id: seal
         env:
           PACKAGE_NAME: ${{ steps.policy.outputs.package_name }}
           PUBLISH_ROOT: ${{ runner.temp }}/netbox-sdk-publish-${{ github.run_id }}-${{ github.run_attempt }}
@@ -328,6 +330,8 @@ jobs:
             --version "$RELEASE_VERSION" \
             --source-sha "$SOURCE_SHA" \
             --source-epoch "$SOURCE_EPOCH"
+          SEAL_SHA256="$(sha256sum "$PUBLISH_ROOT/sealed/release-seal.json")"
+          printf 'seal_sha256=%s\n' "${SEAL_SHA256%% *}" >> "$GITHUB_OUTPUT"
 
       - name: Transfer only the verified sealed set
         uses: actions/upload-artifact@c6a3b2bd78b3985e4b2f15397fec357f0fd808de # v3.2.2-node20
@@ -340,14 +344,16 @@ jobs:
   publish-candidate:
     name: Publish only the verified sealed candidate
     needs: verify-and-seal
-    runs-on: ci-untrusted-python312
+    runs-on: release-publisher
+    timeout-minutes: 20
     permissions:
       contents: read
       packages: read
     steps:
-      - name: Fetch trusted publisher tool anonymously
+      - name: Fetch exact canonical tag anonymously for publisher rebuild
         env:
           EVENT_SOURCE_SHA: ${{ github.sha }}
+          EVENT_TAG: ${{ github.ref_name }}
           TOOL_ROOT: ${{ github.workspace }}/publisher-tool-${{ github.run_id }}-${{ github.run_attempt }}
         run: |
           set -euo pipefail
@@ -355,8 +361,10 @@ jobs:
           git init "$TOOL_ROOT"
           git -C "$TOOL_ROOT" remote add origin \
             https://git.nmulti.cloud/emersonfelipesp/netbox-sdk.git
-          git -C "$TOOL_ROOT" fetch --force --no-tags origin "$EVENT_SOURCE_SHA"
-          git -C "$TOOL_ROOT" checkout --detach FETCH_HEAD
+          git -C "$TOOL_ROOT" fetch --force --no-tags origin \
+            "+refs/tags/${EVENT_TAG}:refs/release-policy/publisher-tag"
+          git -C "$TOOL_ROOT" checkout --detach "$EVENT_SOURCE_SHA"
+          test "$(git -C "$TOOL_ROOT" rev-parse "refs/release-policy/publisher-tag^{commit}")" = "$EVENT_SOURCE_SHA"
           test "$(git -C "$TOOL_ROOT" rev-parse HEAD)" = "$EVENT_SOURCE_SHA"
 
       - name: Bind trusted publisher authority to the immutable event source
@@ -365,9 +373,12 @@ jobs:
           EVENT_SOURCE_SHA: ${{ github.sha }}
           TOOL_ROOT: ${{ github.workspace }}/publisher-tool-${{ github.run_id }}-${{ github.run_attempt }}
           VERIFIED_SOURCE_SHA: ${{ needs.verify-and-seal.outputs.source_sha }}
+          EXPECTED_SEAL_SHA256: ${{ needs.verify-and-seal.outputs.seal_sha256 }}
         run: |
           set -euo pipefail
           test "$VERIFIED_SOURCE_SHA" = "$EVENT_SOURCE_SHA"
+          test "${#EXPECTED_SEAL_SHA256}" -eq 64
+          case "$EXPECTED_SEAL_SHA256" in *[!0-9a-f]*) exit 1 ;; esac
           test "$(git -C "$TOOL_ROOT" rev-parse HEAD)" = "$EVENT_SOURCE_SHA"
           SOURCE_EPOCH="$(git -C "$TOOL_ROOT" show -s --format=%ct "$EVENT_SOURCE_SHA")"
           case "$SOURCE_EPOCH" in
@@ -467,9 +478,56 @@ jobs:
             --source-sha "$SOURCE_SHA" \
             --source-epoch "$SOURCE_EPOCH"
 
+      - name: Independently rebuild twice and compare the sealed distributions
+        env:
+          PACKAGE_NAME: ${{ needs.verify-and-seal.outputs.package_name }}
+          PUBLISH_ROOT: ${{ runner.temp }}/netbox-sdk-final-${{ github.run_id }}-${{ github.run_attempt }}
+          RELEASE_VERSION: ${{ needs.verify-and-seal.outputs.version }}
+          SOURCE_EPOCH: ${{ steps.authority.outputs.source_epoch }}
+          SOURCE_SHA: ${{ github.sha }}
+          TOOL_ROOT: ${{ github.workspace }}/publisher-tool-${{ github.run_id }}-${{ github.run_attempt }}
+          EXPECTED_SEAL_SHA256: ${{ needs.verify-and-seal.outputs.seal_sha256 }}
+        run: |
+          set -euo pipefail
+          cd "$TOOL_ROOT"
+          printf '%s  %s\n' "$EXPECTED_SEAL_SHA256" "$PUBLISH_ROOT/sealed/release-seal.json" | sha256sum --check --strict
+          for BUILD_ID in a b; do
+            SOURCE_ROOT="$PUBLISH_ROOT/rebuild-source-$BUILD_ID"
+            DIST_ROOT="$PUBLISH_ROOT/rebuild-dist-$BUILD_ID"
+            git worktree add --detach "$SOURCE_ROOT" "$SOURCE_SHA"
+            mkdir "$DIST_ROOT"
+            (
+              cd "$SOURCE_ROOT"
+              SOURCE_DATE_EPOCH="$SOURCE_EPOCH" PYTHONHASHSEED=0 \
+                "$PUBLISH_ROOT/venv/bin/python" -m build --no-isolation --outdir "$DIST_ROOT"
+            )
+            "$PUBLISH_ROOT/venv/bin/python" -m scripts.gitea_release normalize-build \
+              --dist-dir "$DIST_ROOT" \
+              --package "$PACKAGE_NAME" \
+              --version "$RELEASE_VERSION" \
+              --source-epoch "$SOURCE_EPOCH"
+            "$PUBLISH_ROOT/venv/bin/python" -m twine check \
+              "$DIST_ROOT/netbox_sdk-${RELEASE_VERSION}-py3-none-any.whl" \
+              "$DIST_ROOT/netbox_sdk-${RELEASE_VERSION}.tar.gz"
+          done
+          "$PUBLISH_ROOT/venv/bin/python" -m scripts.gitea_release compare-builds \
+            --first-dir "$PUBLISH_ROOT/rebuild-dist-a" \
+            --second-dir "$PUBLISH_ROOT/rebuild-dist-b" \
+            --package "$PACKAGE_NAME" \
+            --version "$RELEASE_VERSION"
+          mkdir "$PUBLISH_ROOT/sealed-dist"
+          cp "$PUBLISH_ROOT/sealed/netbox_sdk-${RELEASE_VERSION}-py3-none-any.whl" \
+            "$PUBLISH_ROOT/sealed/netbox_sdk-${RELEASE_VERSION}.tar.gz" "$PUBLISH_ROOT/sealed-dist/"
+          "$PUBLISH_ROOT/venv/bin/python" -m scripts.gitea_release compare-builds \
+            --first-dir "$PUBLISH_ROOT/sealed-dist" \
+            --second-dir "$PUBLISH_ROOT/rebuild-dist-a" \
+            --package "$PACKAGE_NAME" \
+            --version "$RELEASE_VERSION"
+
       - name: Publish the sealed exact package
         timeout-minutes: 5
         env:
+          EXPECTED_SEAL_SHA256: ${{ needs.verify-and-seal.outputs.seal_sha256 }}
           GITEA_TOKEN: ${{ secrets.PACKAGE_WRITE_TOKEN }}
           PACKAGE_NAME: ${{ needs.verify-and-seal.outputs.package_name }}
           PUBLISH_ROOT: ${{ runner.temp }}/netbox-sdk-final-${{ github.run_id }}-${{ github.run_attempt }}
@@ -480,6 +538,7 @@ jobs:
         run: |
           set -euo pipefail
           cd "$TOOL_ROOT"
+          printf '%s  %s\n' "$EXPECTED_SEAL_SHA256" "$PUBLISH_ROOT/sealed/release-seal.json" | sha256sum --check --strict
           "$PUBLISH_ROOT/venv/bin/python" -m scripts.gitea_release publish \
             --sealed-dir "$PUBLISH_ROOT/sealed" \
             --package "$PACKAGE_NAME" \

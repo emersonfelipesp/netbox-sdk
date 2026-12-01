@@ -432,15 +432,17 @@ path. It accepts only an exact annotated RC tag at explicitly fetched canonical
 `main`; manual dispatch is forbidden. Candidate code builds twice without
 credentials on a disposable `ci-untrusted-python312` job, canonicalizes archive
 metadata from the validated commit epoch, and must produce byte-identical
-wheel/sdist pairs. A separate disposable, credential-free job on the same label
+wheel/sdist pairs. A separate disposable, credential-free job on `release-builder`
 clones canonical source into `$SOURCE_ROOT` rather than checking out
 `github.workspace`, performs all Git/archive/metadata parsing, independently
 canonicalizes private copies, requires byte equality with the untouched incoming
 artifacts, and emits a private exact seal. Every `python -m scripts.gitea_release`
 invocation in that job must `cd "$SOURCE_ROOT"` before the first import because
-the Gitea host workspace is not a source tree. A third disposable job checks out its helper at
+the Gitea host workspace is not a source tree. A third disposable job on `release-publisher` anonymously fetches the exact tag and binds its helper at
 `${{ github.sha }}`, rejects any verify-job source-SHA mismatch, changes to that
-exact tool root, and only validates the bounded seal, re-hashes the two files,
+exact tool root, independently rebuilds twice with locked tools, compares both
+deterministic distributions with the sealed pair, recomputes the trusted
+seal-manifest SHA-256 carried through job outputs, and only then re-hashes the two files,
 and performs bounded registry/Twine operations. Its built-in token remains
 package-read-only; only its final step receives the repository-scoped
 `PACKAGE_WRITE_TOKEN` secret. The publish helper is given the public HTTPS origin
@@ -476,7 +478,7 @@ When updating a release or topic branch from `main`, **`main` has priority on me
 - The private-registry publisher builds twice from independent source worktrees, canonicalizes wheel/sdist archive metadata from the validated source-commit epoch, and requires byte equality. All Git/archive/core-metadata/README validation happens in a separate credential-free job that clones into `$SOURCE_ROOT` (no `actions/checkout`) and emits only a private exact seal; that job must `cd "$SOURCE_ROOT"` before the first `python -m scripts.gitea_release` because `github.workspace` is not a source tree. Trusted jobs fetch the public canonical source anonymously at exact refs, and the package-write job binds its trusted helper to the immutable event SHA before exposing the repository `PACKAGE_WRITE_TOKEN` secret only to the final timeout-bounded seal-rehash/registry/Twine step, with `--server-url https://git.nmulti.cloud` rather than `${{ github.server_url }}` (the runner origin is internal HTTP). It accepts only an absent version or the exact two-file set with matching bytes and repository association. Partial, extra, mismatched, redirected, oversized, timed-out, or wrongly associated states fail closed; ambiguous upload/link responses recover only after an independent exact-state GET.
 - Private Gitea artifact handoffs pin the maintained Node 20 backports `actions/upload-artifact` v3.2.2-node20 and `actions/download-artifact` v3.1.0-node20 by full SHA. This Gitea Actions runtime rejects v4+ because its artifact service is not implemented; `.gitea/workflows/artifact-v3-compatibility.yml` must pass across separate isolated untrusted jobs on the release PR before a candidate tag, and the major must not advance without a new explicit compatibility run. PR-triggered code must never target the credential-bearing `mirror-host` label.
 - Private publishers must download the pinned uv archive directly, verify the reviewed SHA-256 before extraction, use only the resulting absolute executable, clear inherited `UV_*` state before install and sync, disable discovered uv configuration, and explicitly select new per-run managed-Python and cache roots; only the final sealed publish step may receive the repository `PACKAGE_WRITE_TOKEN` credential. The Gitea Actions job token is not a package-registry credential.
-- All private-release stages must run as separate disposable `ci-untrusted-python312` jobs. Keep the built-in job token package-read-only; package-write authority comes only from `PACKAGE_WRITE_TOKEN` in the final publish step. Never schedule release or PR code on the persistent `mirror-host` label.
+- Private candidate builds use `ci-untrusted-python312`; trusted sealing requires `release-builder` and credentialed publication requires `release-publisher`. PR workloads must never run on either trusted release lane. Keep the built-in job token package-read-only; package-write authority comes only from `PACKAGE_WRITE_TOKEN` in the final publish step. Never schedule release or PR code on the persistent `mirror-host` label.
 - Every private-publisher stage requires the exact complete pinned uv identity, including `x86_64-unknown-linux-gnu`; shortened, suffixed, wrong-version, or wrong-platform output fails before candidate processing.
 - Before creating any release tag, capture `GET /repos/emersonfelipesp/netbox-sdk/tag_protections` with `nms git api --output`, then run `python -m scripts.gitea_release validate-tag-protection --policy-file .gitea/release-tag-policy.json --evidence-file <file>`. The server must expose exactly the repository-owned `v*` rule with only `emersonfelipesp` allowlisted and no teams. This external authorization is not self-verified by the tag-triggered workflow.
 - Treat a partial private-registry version as terminal and immutable: never delete, overwrite, or retry that version; fix the cause and advance to the next unused `rcN` through the complete release preflight.

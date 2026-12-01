@@ -26,3 +26,14 @@ Gitea valida `refs/pull/<N>/head`; a proteção da branch deve exigir que o head
 PR esteja atualizado com `main`, além de exigir todos os contextos terminais.
 Um job na fila com `runner_id: 0` é evidência ausente e nunca deve ser tratado
 como aprovação.
+
+## Fronteira do publicador privado
+
+O candidato usa `ci-untrusted-python312`, mas a selagem confiável exige
+`release-builder` e a publicação com credencial exige `release-publisher`.
+Essas duas filas não executam código de pull requests. O publicador busca a tag
+canônica exata anonimamente, reconstrói wheel e sdist duas vezes com ferramentas
+travadas e compara os bytes com os arquivos selados antes de expor a credencial
+na etapa final. O SHA-256 do manifesto do selo é transmitido entre jobs e
+recalculado antes da publicação. A política de tags RC e os artefatos imutáveis
+permanecem inalterados; suporte a pacotes finais exige uma mudança separada.

@@ -1463,7 +1463,8 @@ def _publish_server_urls(run: str) -> list[str]:
     return urls
 
 
-def _assert_workflow_policy(text: str) -> None:
+def _assert_workflow_required_text(text: str) -> None:
+    """Validate required text without weakening the contract."""
     required = (
         '      - "v*rc*"',
         "group: private-package-${{ github.repository }}-netbox-sdk-${{ github.ref }}",
@@ -1497,19 +1498,26 @@ def _assert_workflow_policy(text: str) -> None:
         'cd "$TOOL_ROOT"',
     )
     assert all(value in text for value in required)
+
+
+def _assert_workflow_bootstrap_pins(text: str) -> None:
+    """Validate bootstrap pins without weakening the contract."""
     assert text.count('>> "$GITHUB_ENV"') == 6
     assert (
         text.count(
-            "https://github.com/astral-sh/uv/releases/download/0.11.28/"
-            "uv-x86_64-unknown-linux-gnu.tar.gz"
+            "https://github.com/astral-sh/uv/releases/download/0.11.28/uv-x86_64-unknown-linux-gnu.tar.gz"
         )
         == 3
     )
     assert text.count("e490a6464492183c5d4534a5527fb4440f7f2bb2f228162ad7e4afe076dc0224") == 3
-    assert text.count("sha256sum --check --strict") == 3
+    assert text.count("sha256sum --check --strict") == 5
     assert text.count("uv-x86_64-unknown-linux-gnu/uv") == 3
     assert text.count("UV_BIN=%s") == 3
     assert text.count("while IFS='=' read -r VARIABLE _; do") == 6
+
+
+def _assert_workflow_tool_isolation(text: str) -> None:
+    """Validate tool isolation without weakening the contract."""
     assert text.count('case "$VARIABLE" in UV_*) unset "$VARIABLE" ;; esac') == 6
     assert text.count("--no-config") == 6
     assert text.count("--cache-dir") == 6
@@ -1518,14 +1526,22 @@ def _assert_workflow_policy(text: str) -> None:
     assert text.count("--no-python-downloads") == 3
     assert text.count('--install-dir "$BOOTSTRAP_PYTHON_ROOT"') == 3
     assert text.count('UV_PYTHON_INSTALL_DIR="$MANAGED_PYTHON_ROOT"') == 3
+
+
+def _assert_workflow_token_and_runner_text(text: str) -> None:
+    """Validate token and runner text without weakening the contract."""
     assert text.count("${{ github.token }}") == 0
     assert "${{ github.server_url }}" not in text
     assert text.count("${{ secrets.PACKAGE_WRITE_TOKEN }}") == 1
     assert text.count('"$MANAGED_PYTHON_ROOT"/*) ;;') == 3
     assert "UV_MANAGED_PYTHON" not in text
     assert "--depth=1" not in text
-    assert text.count("runs-on: ci-untrusted-python312") == 3
+    assert text.count("runs-on: ci-untrusted-python312") == 1
     assert "runs-on: mirror-host" not in text
+
+
+def _assert_workflow_tool_identity_and_permissions(text: str) -> None:
+    """Validate tool identity and permissions without weakening the contract."""
     exact_uv_guard = 'test "$("$PUBLISHER_UV" --version)" = "uv 0.11.28 (x86_64-unknown-linux-gnu)"'
     assert sum(line.strip() == exact_uv_guard for line in text.splitlines()) == 3
     assert text.count("contents: read") == 4
@@ -1536,6 +1552,10 @@ def _assert_workflow_policy(text: str) -> None:
     assert "github-token:" not in text
     assert "workflow_dispatch:" not in text
     assert "pull_request:" not in text and "release:" not in text
+
+
+def _assert_workflow_credential_step_boundary(text: str) -> None:
+    """Validate credential step boundary without weakening the contract."""
     concurrency = next(line for line in text.splitlines() if line.lstrip().startswith("group:"))
     assert "run_id" not in concurrency and "run_attempt" not in concurrency
     publish_step = text.index("- name: Publish the sealed exact package")
@@ -1548,6 +1568,10 @@ def _assert_workflow_policy(text: str) -> None:
     token_block = text[publish_step:]
     assert "--source-root" not in token_block
     assert "--transfer-dir" not in token_block
+
+
+def _assert_workflow_artifact_action_pins(text: str) -> None:
+    """Validate artifact action pins without weakening the contract."""
     for line in text.splitlines():
         if "uses:" in line:
             assert "@" in line and len(line.split("@", 1)[1].split()[0]) == 40
@@ -1557,6 +1581,10 @@ def _assert_workflow_policy(text: str) -> None:
     assert "include-hidden-files:" not in text
     assert "compression-level:" not in text
     assert "overwrite:" not in text
+
+
+def _assert_workflow_job_graph(text: str) -> None:
+    """Validate job graph without weakening the contract."""
     parsed = yaml.load(text, Loader=yaml.BaseLoader)
     assert parsed["on"] == {"push": {"tags": ["v*rc*"]}}
     jobs = parsed["jobs"]
@@ -1565,10 +1593,13 @@ def _assert_workflow_policy(text: str) -> None:
     assert jobs["verify-and-seal"]["needs"] == "build-candidate"
     assert jobs["verify-and-seal"]["permissions"] == {"contents": "read"}
     assert jobs["publish-candidate"]["needs"] == "verify-and-seal"
-    assert jobs["publish-candidate"]["permissions"] == {
-        "contents": "read",
-        "packages": "read",
-    }
+    assert jobs["publish-candidate"]["permissions"] == {"contents": "read", "packages": "read"}
+
+
+def _assert_workflow_artifact_handoffs(text: str) -> None:
+    """Validate artifact handoffs without weakening the contract."""
+    parsed = yaml.load(text, Loader=yaml.BaseLoader)
+    jobs = parsed["jobs"]
     verify_job = str(jobs["verify-and-seal"])
     publisher_job = str(jobs["publish-candidate"])
     assert "seal-transfer" in verify_job and "GITEA_TOKEN" not in verify_job
@@ -1578,26 +1609,44 @@ def _assert_workflow_policy(text: str) -> None:
     assert "validate_archive_source_binding" not in publisher_job
     assert "--source-root" not in publisher_job and "--transfer-dir" not in publisher_job
     assert publisher_job.count("${{ secrets.PACKAGE_WRITE_TOKEN }}") == 1
+
+
+def _assert_workflow_publisher_fetch(text: str) -> None:
+    """Validate publisher fetch without weakening the contract."""
+    parsed = yaml.load(text, Loader=yaml.BaseLoader)
+    jobs = parsed["jobs"]
     publisher_checkout = jobs["publish-candidate"]["steps"][0]
     assert publisher_checkout["env"] == {
         "EVENT_SOURCE_SHA": "${{ github.sha }}",
+        "EVENT_TAG": "${{ github.ref_name }}",
         "TOOL_ROOT": "${{ github.workspace }}/publisher-tool-${{ github.run_id }}-${{ github.run_attempt }}",
     }
-    assert (
-        'git -C "$TOOL_ROOT" fetch --force --no-tags origin "$EVENT_SOURCE_SHA"'
-        in publisher_checkout["run"]
-    )
-    assert 'git -C "$TOOL_ROOT" checkout --detach FETCH_HEAD' in publisher_checkout["run"]
+    assert "+refs/tags/${EVENT_TAG}:refs/release-policy/publisher-tag" in publisher_checkout["run"]
+    assert 'git -C "$TOOL_ROOT" checkout --detach "$EVENT_SOURCE_SHA"' in publisher_checkout["run"]
+
+
+def _assert_workflow_publisher_authority(text: str) -> None:
+    """Validate publisher authority without weakening the contract."""
+    parsed = yaml.load(text, Loader=yaml.BaseLoader)
+    jobs = parsed["jobs"]
     authority = jobs["publish-candidate"]["steps"][1]
     assert authority["id"] == "authority"
     assert authority["env"] == {
         "EVENT_SOURCE_SHA": "${{ github.sha }}",
         "TOOL_ROOT": "${{ github.workspace }}/publisher-tool-${{ github.run_id }}-${{ github.run_attempt }}",
         "VERIFIED_SOURCE_SHA": "${{ needs.verify-and-seal.outputs.source_sha }}",
+        "EXPECTED_SEAL_SHA256": "${{ needs.verify-and-seal.outputs.seal_sha256 }}",
     }
     assert 'test "$VERIFIED_SOURCE_SHA" = "$EVENT_SOURCE_SHA"' in authority["run"]
     assert 'git -C "$TOOL_ROOT" rev-parse HEAD' in authority["run"]
     assert 'git -C "$TOOL_ROOT" show -s --format=%ct "$EVENT_SOURCE_SHA"' in authority["run"]
+
+
+def _assert_workflow_publisher_imports(text: str) -> None:
+    """Validate publisher imports without weakening the contract."""
+    parsed = yaml.load(text, Loader=yaml.BaseLoader)
+    jobs = parsed["jobs"]
+    authority = jobs["publish-candidate"]["steps"][1]
     final_steps = {
         step["name"]: step for step in jobs["publish-candidate"]["steps"] if "run" in step
     }
@@ -1611,10 +1660,14 @@ def _assert_workflow_policy(text: str) -> None:
         assert step["env"]["SOURCE_EPOCH"] == "${{ steps.authority.outputs.source_epoch }}"
         assert 'cd "$TOOL_ROOT"' in step["run"]
         assert step["run"].index('cd "$TOOL_ROOT"') < step["run"].index("-m scripts.gitea_release")
-
     publish = final_steps["Publish the sealed exact package"]
     assert _publish_server_urls(publish["run"]) == ["https://git.nmulti.cloud"]
 
+
+def _assert_workflow_verifier_imports(text: str) -> None:
+    """Validate verifier imports without weakening the contract."""
+    parsed = yaml.load(text, Loader=yaml.BaseLoader)
+    jobs = parsed["jobs"]
     verify_script_steps = [
         step
         for step in jobs["verify-and-seal"]["steps"]
@@ -1627,17 +1680,44 @@ def _assert_workflow_policy(text: str) -> None:
             "-m scripts.gitea_release"
         ), step.get("name")
 
+
+def _assert_workflow_guide_contract(text: str) -> None:
+    """Keep all documented provenance and credential constraints aligned."""
+    required = (
+        "separate disposable, credential-free job",
+        "A third disposable job",
+        'cd "$SOURCE_ROOT"',
+        "canonical-main squash SHA",
+        "github.server_url",
+        "built-in token remains\npackage-read-only",
+        "`PACKAGE_WRITE_TOKEN` secret",
+        "`release-builder`",
+        "`release-publisher`",
+    )
     for guide in ("AGENTS.md",):
         guide_text = Path(guide).read_text(encoding="utf-8")
-        assert "separate disposable, credential-free job" in guide_text
-        assert "A third disposable job" in guide_text
-        assert 'cd "$SOURCE_ROOT"' in guide_text
-        assert "canonical-main squash SHA" in guide_text
-        assert "github.server_url" in guide_text
-        assert "built-in token remains\npackage-read-only" in guide_text
-        assert "`PACKAGE_WRITE_TOKEN` secret" in guide_text
+        assert all(value in guide_text for value in required)
         assert "credential-free `mirror-host`" not in guide_text
         assert "receives the ephemeral job token" not in guide_text
+
+
+def _assert_workflow_policy(text: str) -> None:
+    """Validate each independent private publisher boundary."""
+    _assert_trusted_publisher_policy(text)
+    _assert_workflow_required_text(text)
+    _assert_workflow_bootstrap_pins(text)
+    _assert_workflow_tool_isolation(text)
+    _assert_workflow_token_and_runner_text(text)
+    _assert_workflow_tool_identity_and_permissions(text)
+    _assert_workflow_credential_step_boundary(text)
+    _assert_workflow_artifact_action_pins(text)
+    _assert_workflow_job_graph(text)
+    _assert_workflow_artifact_handoffs(text)
+    _assert_workflow_publisher_fetch(text)
+    _assert_workflow_publisher_authority(text)
+    _assert_workflow_publisher_imports(text)
+    _assert_workflow_verifier_imports(text)
+    _assert_workflow_guide_contract(text)
 
 
 def test_private_registry_workflow_security_contract_and_mutations() -> None:
@@ -1682,7 +1762,7 @@ def test_private_registry_workflow_security_contract_and_mutations() -> None:
         ("for BUILD_ID in a b", "for BUILD_ID in a"),
         ("compare-builds", "compare_artifacts"),
         ("timeout-minutes: 5", "timeout-minutes-disabled: 5"),
-        ('origin "$EVENT_SOURCE_SHA"', "origin refs/heads/main"),
+        ("+refs/tags/${EVENT_TAG}:refs/release-policy/publisher-tag", "refs/heads/main"),
         (
             'test "$VERIFIED_SOURCE_SHA" = "$EVENT_SOURCE_SHA"',
             'test -n "$VERIFIED_SOURCE_SHA"',
@@ -1802,9 +1882,10 @@ def test_pull_request_workflows_never_target_credential_bearing_runner() -> None
             continue
         for job_name, job in parsed.get("jobs", {}).items():
             runner_selection = yaml.safe_dump(job.get("runs-on", ""))
-            assert "mirror-host" not in runner_selection, (
-                f"{workflow_path}:{job_name} exposes the credential-bearing runner to PR code"
-            )
+            assert all(
+                lane not in runner_selection
+                for lane in ("mirror-host", "release-builder", "release-publisher")
+            ), f"{workflow_path}:{job_name} exposes the credential-bearing runner to PR code"
 
 
 @pytest.mark.parametrize(
@@ -2487,3 +2568,155 @@ gh release create v{version} \\
     mutated = readme.replace(safe_block, bypass_block, 1)
     with pytest.raises(AssertionError, match="contiguous &&-only chain"):
         _assert_release_documentation(mutated, version)
+
+
+def _assert_trusted_release_lanes(jobs: dict) -> None:
+    """Keep trusted sealing and credentials away from pull-request runners."""
+    assert jobs["build-candidate"]["runs-on"] == "ci-untrusted-python312"
+    assert jobs["verify-and-seal"]["runs-on"] == "release-builder"
+    assert jobs["publish-candidate"]["runs-on"] == "release-publisher"
+    publisher = jobs["publish-candidate"]
+    assert publisher["timeout-minutes"] == "20"
+    assert not any("actions/checkout@" in step.get("uses", "") for step in publisher["steps"])
+
+
+def _assert_anonymous_publisher_source(steps: list[dict]) -> None:
+    """Require an exact canonical tag and event SHA before trusted execution."""
+    source = steps[0]
+    script = source["run"]
+    assert re.findall(r"https://[^\s]+", script) == [
+        "https://git.nmulti.cloud/emersonfelipesp/netbox-sdk.git"
+    ]
+    assert source["env"]["EVENT_TAG"] == "${{ github.ref_name }}"
+    assert "+refs/tags/${EVENT_TAG}:refs/release-policy/publisher-tag" in script
+    assert 'checkout --detach "$EVENT_SOURCE_SHA"' in script
+    assert (
+        'rev-parse "refs/release-policy/publisher-tag^{commit}")" = "$EVENT_SOURCE_SHA"' in script
+    )
+    assert 'rev-parse HEAD)" = "$EVENT_SOURCE_SHA"' in script
+
+
+def _assert_independent_publisher_rebuild(steps: list[dict]) -> None:
+    """Require two locked canonical builds and exact sealed-byte comparison."""
+    by_name = {step["name"]: step for step in steps}
+    name = "Independently rebuild twice and compare the sealed distributions"
+    rebuild = by_name[name]
+    script = rebuild["run"]
+    required = (
+        'cd "$TOOL_ROOT"',
+        'git worktree add --detach "$SOURCE_ROOT" "$SOURCE_SHA"',
+        "for BUILD_ID in a b",
+        'SOURCE_DATE_EPOCH="$SOURCE_EPOCH" PYTHONHASHSEED=0',
+        '-m build --no-isolation --outdir "$DIST_ROOT"',
+        "-m scripts.gitea_release normalize-build",
+        '--first-dir "$PUBLISH_ROOT/rebuild-dist-a"',
+        '--second-dir "$PUBLISH_ROOT/rebuild-dist-b"',
+        '--first-dir "$PUBLISH_ROOT/sealed-dist"',
+        '--second-dir "$PUBLISH_ROOT/rebuild-dist-a"',
+    )
+    assert all(value in script for value in required)
+    assert script.count("-m scripts.gitea_release compare-builds") == 2
+    assert rebuild["env"]["SOURCE_SHA"] == "${{ github.sha }}"
+    assert steps.index(rebuild) < steps.index(by_name["Publish the sealed exact package"])
+    tools = by_name["Prepare isolated locked publisher tool"]
+    assert "--locked --only-group publish --no-install-project" in tools["run"]
+    assert steps.index(tools) < steps.index(rebuild)
+
+
+def _assert_seal_digest_recheck(step: dict, expected: str) -> None:
+    """Require the trusted carried digest to be recomputed over the exact seal."""
+    assert step["env"]["EXPECTED_SEAL_SHA256"] == expected
+    assert (
+        '"$EXPECTED_SEAL_SHA256" "$PUBLISH_ROOT/sealed/release-seal.json" | sha256sum --check --strict'
+        in step["run"]
+    )
+
+
+def _assert_publisher_seal_digest(jobs: dict) -> None:
+    """Bind the transferred seal to a trusted output and recompute before upload."""
+    verify = jobs["verify-and-seal"]
+    assert verify["outputs"]["seal_sha256"] == "${{ steps.seal.outputs.seal_sha256 }}"
+    seal = next(step for step in verify["steps"] if step.get("id") == "seal")
+    assert 'sha256sum "$PUBLISH_ROOT/sealed/release-seal.json"' in seal["run"]
+    assert "seal_sha256=%s" in seal["run"]
+    publisher = jobs["publish-candidate"]
+    required_digest = "${{ needs.verify-and-seal.outputs.seal_sha256 }}"
+    for name in (
+        "Independently rebuild twice and compare the sealed distributions",
+        "Publish the sealed exact package",
+    ):
+        step = next(step for step in publisher["steps"] if step["name"] == name)
+        _assert_seal_digest_recheck(step, required_digest)
+
+
+def _assert_trusted_publisher_policy(text: str) -> None:
+    """Check the independent trust boundary in addition to existing release policy."""
+    parsed = yaml.load(text, Loader=yaml.BaseLoader)
+    jobs = parsed["jobs"]
+    _assert_trusted_release_lanes(jobs)
+    _assert_anonymous_publisher_source(jobs["publish-candidate"]["steps"])
+    _assert_independent_publisher_rebuild(jobs["publish-candidate"]["steps"])
+    _assert_publisher_seal_digest(jobs)
+    publish = jobs["publish-candidate"]["steps"][-1]
+    assert publish["name"] == "Publish the sealed exact package"
+    assert publish["env"]["GITEA_TOKEN"] == "${{ secrets.PACKAGE_WRITE_TOKEN }}"
+    assert text.count("${{ secrets.PACKAGE_WRITE_TOKEN }}") == 1
+    expected_counts = {
+        "for BUILD_ID in a b": 2,
+        "--no-isolation": 2,
+        "-m scripts.gitea_release compare-builds": 3,
+    }
+    assert all(text.count(value) == count for value, count in expected_counts.items())
+
+
+@pytest.mark.parametrize(
+    "job,old,new",
+    [
+        ("verify-and-seal", "runs-on: release-builder", "runs-on: ci-untrusted-python312"),
+        ("publish-candidate", "runs-on: release-publisher", "runs-on: ci-untrusted-python312"),
+        (
+            "publish-candidate",
+            "https://git.nmulti.cloud/emersonfelipesp/netbox-sdk.git",
+            "https://attacker.example/netbox-sdk.git",
+        ),
+        (
+            "publish-candidate",
+            "+refs/tags/${EVENT_TAG}:refs/release-policy/publisher-tag",
+            "refs/heads/main",
+        ),
+        ("publish-candidate", "for BUILD_ID in a b", "for BUILD_ID in a"),
+        ("publish-candidate", "-m build --no-isolation", "-m build --isolation"),
+        (
+            "publish-candidate",
+            '--first-dir "$PUBLISH_ROOT/sealed-dist"',
+            '--first-dir "$PUBLISH_ROOT/rebuild-dist-a"',
+        ),
+        ("publish-candidate", "sha256sum --check --strict", "true # removed seal check"),
+        ("verify-and-seal", "seal_sha256=%s", "ignored_sha256=%s"),
+        (
+            "publish-candidate",
+            "${{ needs.verify-and-seal.outputs.seal_sha256 }}",
+            "untrusted-digest",
+        ),
+        (
+            "publish-candidate",
+            "id: authority",
+            "env:\n          TOKEN: ${{ secrets.PACKAGE_WRITE_TOKEN }}\n        id: authority",
+        ),
+        (
+            "publish-candidate",
+            "      - name: Fetch exact canonical tag anonymously for publisher rebuild",
+            "      - uses: actions/checkout@de0fac2e4500dabe0009e67214ff5f5447ce83dd\n      - name: Fetch exact canonical tag anonymously for publisher rebuild",
+        ),
+    ],
+)
+def test_trusted_publisher_boundary_rejects_mutations(job: str, old: str, new: str) -> None:
+    """Reject concrete lane, source, rebuild, digest, and credential regressions."""
+    workflow = Path(".gitea/workflows/publish-package.yml").read_text()
+    _assert_workflow_policy(workflow)
+    start = workflow.index(f"  {job}:")
+    prefix, target = workflow[:start], workflow[start:]
+    assert old in target
+    mutated = prefix + target.replace(old, new, 1)
+    with pytest.raises(AssertionError):
+        _assert_workflow_policy(mutated)

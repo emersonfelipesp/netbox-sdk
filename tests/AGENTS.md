@@ -328,3 +328,12 @@ owns the fresh installed-wheel qualification using the exact
 Its startup audit hook measures all SDK imports, denies filesystem mutations
 and unexpected network access, and checks profile/cache metadata around actual
 loopback TLS requests. It must not use managed credentials or a live instance.
+
+## Trusted publisher mutation coverage
+
+Private release contracts must reject untrusted sealing or publishing lanes,
+checkout actions or non-canonical source fetches in the publisher, credentials
+outside the final step, removed independent deterministic rebuilds, and removed
+seal-output/digest checks. Preserve the existing immutable tag, archive, metadata,
+bootstrap, and artifact-handoff assertions when updating the workflow. Refactor
+contract responsibilities rather than growing a high-complexity checker.
