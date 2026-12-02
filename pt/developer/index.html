@@ -3278,6 +3278,17 @@
   
 </li>
       
+        <li class="md-nav__item">
+  <a href="#fronteira-do-publicador-privado" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Fronteira do publicador privado
+      
+    </span>
+  </a>
+  
+</li>
+      
     </ul>
   
 </nav>
@@ -3366,11 +3377,26 @@ workflows, ty, Pyright, pre-commit em todos os arquivos, a suíte mock offline
 completa, todos os módulos de segurança do SDK/CLI/TUI, MkDocs estrito,
 metadados da distribuição e um smoke test do wheel instalado. Ele não pode
 publicar, implantar, enviar commits ou acessar um serviço NetBox real.</p>
-<p>O GitHub continua responsável pelas matrizes Python 3.11–3.13 e NetBox real. O
+<p>O GitHub continua responsável pelas matrizes Python 3.13–3.14 e NetBox real. O
 Gitea valida <code>refs/pull/&lt;N&gt;/head</code>; a proteção da branch deve exigir que o head do
 PR esteja atualizado com <code>main</code>, além de exigir todos os contextos terminais.
 Um job na fila com <code>runner_id: 0</code> é evidência ausente e nunca deve ser tratado
 como aprovação.</p>
+<h2 id="fronteira-do-publicador-privado">Fronteira do publicador privado<a class="headerlink" href="#fronteira-do-publicador-privado" title="Permanent link">&para;</a></h2>
+<p>Builds de candidatos, versões finais e pós-lançamentos usam
+<code>ci-untrusted-python312</code>, mas a selagem confiável exige
+<code>release-builder</code> e a publicação com credencial exige <code>release-publisher</code>.
+Essas duas filas não executam código de pull requests. O publicador busca a tag
+canônica exata anonimamente, reconstrói wheel e sdist duas vezes com ferramentas
+travadas e compara os bytes com os arquivos selados antes de expor a credencial
+na etapa final. O SHA-256 do manifesto do selo é transmitido entre jobs e
+recalculado antes da publicação. O gatilho aceita somente tags canônicas
+<code>vX.Y.ZrcN</code>, <code>vX.Y.Z</code> e <code>vX.Y.Z.postN</code>. Toda tag deve apontar para o commit
+exato da <code>main</code> canônica, e tags finais e pós-lançamento também devem ser
+anotadas. Uma versão já existente no registro privado
+sempre causa falha fechada, e a leitura final deve corresponder à versão, aos
+arquivos, aos tamanhos e aos digests selados. Não há importação histórica; a
+versão final <code>0.0.13</code> não publicada foi substituída pela <code>0.0.14</code>.</p>
 
 
 

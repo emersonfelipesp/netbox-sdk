@@ -1207,6 +1207,17 @@
   
 </li>
       
+        <li class="md-nav__item">
+  <a href="#cache-free-diagnostic-transport" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Cache-free diagnostic transport
+      
+    </span>
+  </a>
+  
+</li>
+      
     </ul>
   
 </nav>
@@ -4032,6 +4043,17 @@
   
 </li>
       
+        <li class="md-nav__item">
+  <a href="#cache-free-diagnostic-transport" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Cache-free diagnostic transport
+      
+    </span>
+  </a>
+  
+</li>
+      
     </ul>
   
 </nav>
@@ -4204,7 +4226,7 @@ payloads, and version-specific endpoint models.</p>
 </span></code></pre></div>
 <p>The typed client supports the stable NetBox release lines <code>4.7</code>, <code>4.6</code>, <code>4.5</code>, <code>4.4</code>, and <code>4.3</code>. Generated
 models for those release lines are committed in the repository and shipped
-with the package. The CI live-NetBox suite exercises <code>v4.7.0</code>, <code>v4.6.6</code>,
+with the package. The CI live-NetBox suite exercises <code>v4.7.6</code>, <code>v4.7.0</code>, <code>v4.6.6</code>,
 <code>v4.6.3</code>, <code>v4.6.2</code>, and <code>v4.5.10</code>.</p>
 <hr />
 <h2 id="low-level-client-usage">Low-level client usage<a class="headerlink" href="#low-level-client-usage" title="Permanent link">&para;</a></h2>
@@ -4474,10 +4496,38 @@ payload contains file-like values:</p>
 </span><span id="__span-31-2"><a id="__codelineno-31-2" name="__codelineno-31-2" href="#__codelineno-31-2"></a><span class="n">version</span> <span class="o">=</span> <span class="k">await</span> <span class="n">client</span><span class="o">.</span><span class="n">get_version</span><span class="p">()</span>
 </span><span id="__span-31-3"><a id="__codelineno-31-3" name="__codelineno-31-3" href="#__codelineno-31-3"></a><span class="n">spec</span> <span class="o">=</span> <span class="k">await</span> <span class="n">client</span><span class="o">.</span><span class="n">openapi</span><span class="p">()</span>
 </span></code></pre></div>
+<p><code>get_version()</code> returns the API release line (for example, <code>4.7</code> for NetBox
+<code>4.7.0</code>). It reads the root <code>API-Version</code> header without depending on header
+case. The root probe is bounded, does not follow redirects, and does not use a
+version header on a redirect response. If that value is
+missing or invalid, it reads the fixed <code>/api/status/</code> endpoint with another
+bounded, non-redirecting request and validates its
+<code>netbox-version</code>. It raises an error if neither response establishes a version.
+<code>probe_connection()</code> remains a single root request, so its <code>version</code> may be empty
+even when <code>get_version()</code> can resolve the release line.</p>
 <p>Token provisioning is also available:</p>
 <div class="language-python highlight"><pre><span></span><code><span id="__span-32-1"><a id="__codelineno-32-1" name="__codelineno-32-1" href="#__codelineno-32-1"></a><span class="n">token_response</span> <span class="o">=</span> <span class="k">await</span> <span class="n">client</span><span class="o">.</span><span class="n">create_token</span><span class="p">(</span><span class="s2">&quot;admin&quot;</span><span class="p">,</span> <span class="s2">&quot;password&quot;</span><span class="p">)</span>
 </span><span id="__span-32-2"><a id="__codelineno-32-2" name="__codelineno-32-2" href="#__codelineno-32-2"></a><span class="nb">print</span><span class="p">(</span><span class="n">token_response</span><span class="o">.</span><span class="n">json</span><span class="p">()[</span><span class="s2">&quot;key&quot;</span><span class="p">])</span>
 </span></code></pre></div>
+<h2 id="cache-free-diagnostic-transport">Cache-free diagnostic transport<a class="headerlink" href="#cache-free-diagnostic-transport" title="Permanent link">&para;</a></h2>
+<p><code>NetBoxApiClient(config, http_cache=False)</code> selects the disabled-cache path before
+calling either <code>cache_dir()</code> or <code>HttpCacheStore</code>. Ordinary clients keep their
+existing eager filesystem cache. Disabled clients bypass cache policies and
+write invalidation without creating a cache directory.</p>
+<p>For a bounded nonreplaying read, <code>request_one_shot()</code> accepts opt-in
+<code>single_attempt=True</code> and <code>identity_encoding=True</code>. The first uses a per-request
+middleware guard to stop an internal HTTP transport retry before dispatch. The
+second disables decompression and refuses non-identity response encoding before
+reading the body. It also rejects repeated Content-Type, Content-Encoding, and
+Content-Length fields on the raw response headers before dictionary conversion,
+including exact-name repetitions. Other repeatable headers remain supported.
+Send <code>Accept-Encoding: identity</code> with that option. Defaults
+preserve ordinary request behavior. The shared bounded response reader retains
+both declared-length and streamed-byte limits.</p>
+<p>For the complete no-persistence profile/status contract, use the supported
+<code>python -I -B -m netbox_sdk.readonly_status</code> CLI described in the command guide.
+That surface also owns strict existing-profile reads, credential selection,
+verified TLS, fixed method/path, deadlines, closed metadata and secret-free errors.</p>
 
 
 

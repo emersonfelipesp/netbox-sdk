@@ -27,7 +27,7 @@
     
     
       
-        <title>docs — MkDocs Documentation Site — AGENTS.md Mirror - NetBox SDK</title>
+        <title>docs — MkDocs Documentation Site - NetBox SDK</title>
       
     
     
@@ -80,7 +80,7 @@
     <div data-md-component="skip">
       
         
-        <a href="#docs-mkdocs-documentation-site-agentsmd-mirror" class="md-skip">
+        <a href="#docs-mkdocs-documentation-site" class="md-skip">
           Skip to content
         </a>
       
@@ -115,7 +115,7 @@
         <div class="md-header__topic" data-md-component="header-topic">
           <span class="md-ellipsis">
             
-              docs — MkDocs Documentation Site — AGENTS.md Mirror
+              docs — MkDocs Documentation Site
             
           </span>
         </div>
@@ -3259,10 +3259,54 @@
     <ul class="md-nav__list" data-md-component="toc" data-md-scrollfix>
       
         <li class="md-nav__item">
-  <a href="#source" class="md-nav__link">
+  <a href="#workspace-context" class="md-nav__link">
     <span class="md-ellipsis">
       
-        Source
+        Workspace Context
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#directory-structure" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Directory Structure
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#hookspy" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        hooks.py
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#generated" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        generated/
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#navigation-from-mkdocsyml" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Navigation (from mkdocs.yml)
       
     </span>
   </a>
@@ -3297,11 +3341,6 @@
   
 
 
-<h1 id="docs-mkdocs-documentation-site-agentsmd-mirror">docs — MkDocs Documentation Site — AGENTS.md Mirror<a class="headerlink" href="#docs-mkdocs-documentation-site-agentsmd-mirror" title="Permanent link">&para;</a></h1>
-<p>This file mirrors the sibling <code>CLAUDE.md</code> guidance for agents that read <code>AGENTS.md</code>. Treat <code>CLAUDE.md</code> as the source material; the content below preserves the current guide.</p>
-<h2 id="source">Source<a class="headerlink" href="#source" title="Permanent link">&para;</a></h2>
-<p>@CLAUDE.md</p>
-<hr />
 <h1 id="docs-mkdocs-documentation-site">docs — MkDocs Documentation Site<a class="headerlink" href="#docs-mkdocs-documentation-site" title="Permanent link">&para;</a></h1>
 <h2 id="workspace-context">Workspace Context<a class="headerlink" href="#workspace-context" title="Permanent link">&para;</a></h2>
 <p>This file lives at <code>/root/personal-context/nmulticloud-context/netbox-sdk/docs/CLAUDE.md</code> inside the <code>personal-context</code> workspace.
@@ -3411,11 +3450,14 @@ remain source/TestPyPI-only.</p>
 </span><span id="__span-3-76"><a id="__codelineno-3-76" name="__codelineno-3-76" href="#__codelineno-3-76"></a>│           ├── logs-viewer.md
 </span><span id="__span-3-77"><a id="__codelineno-3-77" name="__codelineno-3-77" href="#__codelineno-3-77"></a>│           ├── developer-workbench.md
 </span><span id="__span-3-78"><a id="__codelineno-3-78" name="__codelineno-3-78" href="#__codelineno-3-78"></a>│           ├── proxbox-tui.md
-</span><span id="__span-3-79"><a id="__codelineno-3-79" name="__codelineno-3-79" href="#__codelineno-3-79"></a>│           ├── cli-builder.md
-</span><span id="__span-3-80"><a id="__codelineno-3-80" name="__codelineno-3-80" href="#__codelineno-3-80"></a>│           └── django-models-browser.md
-</span><span id="__span-3-81"><a id="__codelineno-3-81" name="__codelineno-3-81" href="#__codelineno-3-81"></a>└── generated/                      # ← AUTO-GENERATED, do not edit by hand
-</span><span id="__span-3-82"><a id="__codelineno-3-82" name="__codelineno-3-82" href="#__codelineno-3-82"></a>    └── raw/                        # JSON output from each captured command
-</span><span id="__span-3-83"><a id="__codelineno-3-83" name="__codelineno-3-83" href="#__codelineno-3-83"></a>        └── *.json
+</span><span id="__span-3-79"><a id="__codelineno-3-79" name="__codelineno-3-79" href="#__codelineno-3-79"></a>│           ├── graphql-tui.md
+</span><span id="__span-3-80"><a id="__codelineno-3-80" name="__codelineno-3-80" href="#__codelineno-3-80"></a>│           ├── cli-builder.md
+</span><span id="__span-3-81"><a id="__codelineno-3-81" name="__codelineno-3-81" href="#__codelineno-3-81"></a>│           └── django-models-browser.md
+</span><span id="__span-3-82"><a id="__codelineno-3-82" name="__codelineno-3-82" href="#__codelineno-3-82"></a>└── generated/                      # ← AUTO-GENERATED, do not edit by hand
+</span><span id="__span-3-83"><a id="__codelineno-3-83" name="__codelineno-3-83" href="#__codelineno-3-83"></a>    ├── raw/                        # JSON output from each captured command
+</span><span id="__span-3-84"><a id="__codelineno-3-84" name="__codelineno-3-84" href="#__codelineno-3-84"></a>    │   └── *.json
+</span><span id="__span-3-85"><a id="__codelineno-3-85" name="__codelineno-3-85" href="#__codelineno-3-85"></a>    └── tui-simulation/             # SVGs + manifest from nbx docs generate-tui-simulation
+</span><span id="__span-3-86"><a id="__codelineno-3-86" name="__codelineno-3-86" href="#__codelineno-3-86"></a>        └── main-browser-&lt;state&gt;-&lt;theme&gt;.svg
 </span></code></pre></div>
 <hr />
 <h2 id="hookspy">hooks.py<a class="headerlink" href="#hookspy" title="Permanent link">&para;</a></h2>
@@ -3449,10 +3491,15 @@ remain source/TestPyPI-only.</p>
 </span><span id="__span-6-10"><a id="__codelineno-6-10" name="__codelineno-6-10" href="#__codelineno-6-10"></a>CLI Captures    → index, Core Commands, Schema Discovery, GraphQL and HTTP,
 </span><span id="__span-6-11"><a id="__codelineno-6-11" name="__codelineno-6-11" href="#__codelineno-6-11"></a>                  Dynamic Commands, Developer Tools, Demo Profile
 </span><span id="__span-6-12"><a id="__codelineno-6-12" name="__codelineno-6-12" href="#__codelineno-6-12"></a>TUI Captures    → index, Main Browser, Logs Viewer, Developer Workbench,
-</span><span id="__span-6-13"><a id="__codelineno-6-13" name="__codelineno-6-13" href="#__codelineno-6-13"></a>                  CLI Builder, Django Models Browser
+</span><span id="__span-6-13"><a id="__codelineno-6-13" name="__codelineno-6-13" href="#__codelineno-6-13"></a>                  GraphQL TUI, CLI Builder, Django Models Browser
 </span><span id="__span-6-14"><a id="__codelineno-6-14" name="__codelineno-6-14" href="#__codelineno-6-14"></a>Developer Guide → Architecture, Design Principles, Textual Composition Pattern, Documentation Generation,
 </span><span id="__span-6-15"><a id="__codelineno-6-15" name="__codelineno-6-15" href="#__codelineno-6-15"></a>                  IDE Support, Integration, Package Integration, SDK Internals
 </span></code></pre></div>
+<p>The English and Portuguese OpenBao guides must stay aligned with the fixed
+plugin commit, typed credential and assignment workflows, no-secret-on-argv
+rule, mode-<code>0600</code> material output, destructive identity confirmation, separate
+material-response/secret-write refusal with ordinary GET access, and capability failure behavior. The CLI guide includes the
+short agent-operation rules.</p>
 <p>To add a new page: create the English <code>.md</code> file, add a matching <code>*.pt.md</code> Portuguese mirror, add an entry to the <code>nav:</code> section in <code>mkdocs.yml</code>, and add the English nav label to <code>nav_translations</code> under the <code>pt</code> language block in the <code>i18n</code> plugin config. <code>tests/test_docs_alignment.py</code> asserts every <code>nav</code> Markdown path has a <code>*.pt.md</code> sibling.</p>
 <p>Keep repo metadata aligned with the docs:
 - <code>mkdocs.yml</code> branding and repo links should point to <code>netbox-sdk</code>

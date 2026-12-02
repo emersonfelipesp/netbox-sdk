@@ -3631,6 +3631,36 @@ etapa do Twine revalida o manifesto aprovado de nomes/digests, e uma verificaç�
 final limitada exige que o PyPI exponha exatamente os nomes e hashes locais do
 wheel e do sdist. Os jobs de registro instalam somente o grupo de dependências
 <code>publish</code> auditado e bloqueado pelo lockfile.</p>
+<p>O workflow privado separado do Gitea aceita exatamente as formas de tag
+canônicas <code>vX.Y.ZrcN</code>, <code>vX.Y.Z</code> e <code>vX.Y.Z.postN</code>. Candidatos, versões finais e
+pós-lançamentos percorrem o mesmo build não confiável, selo confiável sem
+credenciais, reconstrução dupla e independente, comparação com os bytes
+selados, verificação do digest do selo e etapa final única com credencial. Toda
+tag deve apontar para o commit exato da <code>main</code> canônica, e tags finais e
+pós-lançamento também devem ser anotadas. O
+workflow começa somente quando a versão está ausente no registro e nunca
+sobrescreve nem exclui uma versão existente. A leitura pós-upload exige que a
+versão, os nomes exatos do wheel e do sdist, os tamanhos e os digests SHA-256
+correspondam aos artefatos selados. Não há caminho de importação histórica ou
+backfill: a versão final privada <code>0.0.13</code> não publicada foi substituída pela
+<code>0.0.14</code>.</p>
+<p>A API JSON de um registro pode atrasar minutos em relação a um upload aceito.
+Por isso, toda leitura posterior ao upload (validação no TestPyPI, a nova
+verificação do TestPyPI antes do upload de produção e a verificação final no
+PyPI) passa <code>--propagation-timeout</code> para <code>scripts/prepare_testpypi_upload.py</code>.
+A janela é um prazo monotônico que inclui as requisições e as esperas: nenhuma
+leitura começa depois dele, e uma leitura já em andamento é julgada pelo seu
+conteúdo. Cada etapa também tem um limite <code>timeout-minutes</code>. O script repete a leitura com
+espera exponencial limitada a 60 segundos, e
+somente enquanto os artefatos exigidos ainda não estão visíveis ou a requisição
+falha de forma transitória (erro de conexão, timeout, resposta truncada,
+HTTP 429 ou 5xx).
+Divergência de digest, artefato inesperado, metadados malformados ou qualquer
+outro status HTTP falham na primeira leitura. Um estado ainda não observável ao
+fim da janela faz o job falhar. Se um job de release ainda falhar apenas porque um artefato não está
+visível, execute novamente os jobs com falha da mesma execução depois que o
+índice se atualizar: o workflow é idempotente. Nunca consuma um novo número de
+versão por essa falha.</p>
 <h2 id="atualizacoes-do-catalogo-de-builds-dos-modelos-django">Atualizações do catálogo de builds dos modelos Django<a class="headerlink" href="#atualizacoes-do-catalogo-de-builds-dos-modelos-django" title="Permanent link">&para;</a></h2>
 <p>O arquivo do repositório em <code>django_models_builds/</code> é a fonte do catálogo de
 versões compatíveis empacotado em <code>netbox_sdk/django_models/model_builds/</code>.
@@ -3653,7 +3683,7 @@ regenera o catálogo empacotado de versões compatíveis com
 <code>git status</code> para revisão. O mesmo comando pode construir os dados a
 partir de um checkout local existente do NetBox:</p>
 <div class="language-bash highlight"><pre><span></span><code><span id="__span-1-1"><a id="__codelineno-1-1" name="__codelineno-1-1" href="#__codelineno-1-1"></a>uv<span class="w"> </span>run<span class="w"> </span>--locked<span class="w"> </span>python<span class="w"> </span>scripts/refresh_django_model_builds.py<span class="w"> </span><span class="se">\</span>
-</span><span id="__span-1-2"><a id="__codelineno-1-2" name="__codelineno-1-2" href="#__codelineno-1-2"></a><span class="w">  </span>--netbox-checkout<span class="w"> </span>/path/to/netbox<span class="w"> </span>--tag<span class="w"> </span>v4.7.0
+</span><span id="__span-1-2"><a id="__codelineno-1-2" name="__codelineno-1-2" href="#__codelineno-1-2"></a><span class="w">  </span>--netbox-checkout<span class="w"> </span>/path/to/netbox<span class="w"> </span>--tag<span class="w"> </span>v4.7.6
 </span></code></pre></div>
 <p>A geração por tag local exige que <code>HEAD</code> resolva para o commit da tag solicitada
 e que <code>git status --porcelain --untracked-files=all</code> esteja vazio. Arquivos

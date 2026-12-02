@@ -671,6 +671,17 @@
     <ul class="md-nav__list" data-md-component="toc" data-md-scrollfix>
       
         <li class="md-nav__item">
+  <a href="#cache-http-por-tarefa" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Cache HTTP por tarefa
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
   <a href="#configuracao-interativa" class="md-nav__link">
     <span class="md-ellipsis">
       
@@ -3464,6 +3475,17 @@
     <ul class="md-nav__list" data-md-component="toc" data-md-scrollfix>
       
         <li class="md-nav__item">
+  <a href="#cache-http-por-tarefa" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Cache HTTP por tarefa
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
   <a href="#configuracao-interativa" class="md-nav__link">
     <span class="md-ellipsis">
       
@@ -3681,6 +3703,13 @@
 
 
 <h1 id="configuracao">Configuração<a class="headerlink" href="#configuracao" title="Permanent link">&para;</a></h1>
+<h2 id="cache-http-por-tarefa">Cache HTTP por tarefa<a class="headerlink" href="#cache-http-por-tarefa" title="Permanent link">&para;</a></h2>
+<p>Defina <code>NETBOX_SDK_HTTP_CACHE_DIR</code> com um diretório absoluto para mover somente o cache HTTP.
+Essa opção não altera o perfil, as credenciais, <code>HOME</code> nem o local da configuração.
+Sem a variável, o cache permanece no diretório <code>http-cache</code> ao lado de <code>config.json</code>.
+Caminhos vazios, relativos, raiz, com componentes <code>..</code> ou caracteres de controle são rejeitados. Não há expansão de shell.
+Use um diretório dedicado e gravável. As permissões privadas e as chaves derivadas das credenciais permanecem inalteradas.
+As respostas armazenadas podem conter dados sensíveis; proteja esse diretório como outros dados da aplicação.</p>
 <p>O <code>netbox-sdk</code> armazena configurações de conexão em um arquivo JSON e suporta dois
 perfis nomeados: <code>default</code> e <code>demo</code>.</p>
 <hr />

@@ -3278,6 +3278,17 @@
   
 </li>
       
+        <li class="md-nav__item">
+  <a href="#private-publisher-boundary" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Private publisher boundary
+      
+    </span>
+  </a>
+  
+</li>
+      
     </ul>
   
 </nav>
@@ -3365,10 +3376,22 @@ locked environment, workflow policy, ty, Pyright, all-files pre-commit, the
 complete offline mocked suite, all SDK/CLI/TUI security modules, strict MkDocs,
 distribution metadata, and an installed-wheel smoke. It cannot publish, deploy,
 push, or contact a live NetBox service.</p>
-<p>GitHub continues to own the Python 3.11–3.13 and live-NetBox matrices. Gitea
+<p>GitHub continues to own the Python 3.13–3.14 and live-NetBox matrices. Gitea
 validates <code>refs/pull/&lt;N&gt;/head</code>; branch protection must require the PR head to be
 current with <code>main</code> as well as requiring all terminal contexts. A queued job
 with <code>runner_id: 0</code> is missing evidence and must never be treated as a pass.</p>
+<h2 id="private-publisher-boundary">Private publisher boundary<a class="headerlink" href="#private-publisher-boundary" title="Permanent link">&para;</a></h2>
+<p>Candidate, final, and post-release builds use <code>ci-untrusted-python312</code>, but trusted sealing requires
+<code>release-builder</code> and credentialed publishing requires <code>release-publisher</code>.
+Neither trusted lane executes pull-request code. The publisher fetches the exact
+canonical tag anonymously, rebuilds wheel and sdist twice with locked tools, and
+compares their bytes with the sealed artifacts before exposing the credential
+only in the final step. The seal-manifest SHA-256 is carried through job outputs
+and recomputed before publication. The trigger accepts only canonical
+<code>vX.Y.ZrcN</code>, <code>vX.Y.Z</code>, and <code>vX.Y.Z.postN</code> tags. Every tag must point at the
+exact canonical <code>main</code> commit, and final and post tags must also be annotated. An existing private-registry version always fails closed, and the final
+read must match the sealed version, files, sizes, and digests. No historical
+import exists; the unpublished <code>0.0.13</code> final is superseded by <code>0.0.14</code>.</p>
 
 
 

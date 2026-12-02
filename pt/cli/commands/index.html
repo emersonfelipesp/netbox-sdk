@@ -1658,6 +1658,17 @@
   
 </li>
       
+        <li class="md-nav__item">
+  <a href="#modulo-de-status-somente-leitura" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Módulo de status somente leitura
+      
+    </span>
+  </a>
+  
+</li>
+      
     </ul>
   
 </nav>
@@ -3845,6 +3856,17 @@
   
 </li>
       
+        <li class="md-nav__item">
+  <a href="#modulo-de-status-somente-leitura" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Módulo de status somente leitura
+      
+    </span>
+  </a>
+  
+</li>
+      
     </ul>
   
 </nav>
@@ -4439,6 +4461,44 @@ renderizados são definidos em <code>netbox_cli/tui_simulation.py</code>. Difere
 <code>generate-capture</code>, este comando usa dados de fixture e não requer uma instância
 NetBox ativa nem credenciais demo.</p>
 <p>Veja <a href="../../developer/docgen/">Geração de documentação</a> para o pipeline completo.</p>
+<h2 id="modulo-de-status-somente-leitura">Módulo de status somente leitura<a class="headerlink" href="#modulo-de-status-somente-leitura" title="Permanent link">&para;</a></h2>
+<p>O SDK fornece uma interface de linha de comando não interativa que evita a
+inicialização normal de logs, reparo de configuração e descoberta do <code>nbx</code>:</p>
+<div class="language-bash highlight"><pre><span></span><code><span id="__span-24-1"><a id="__codelineno-24-1" name="__codelineno-24-1" href="#__codelineno-24-1"></a>python<span class="w"> </span>-I<span class="w"> </span>-B<span class="w"> </span>-m<span class="w"> </span>netbox_sdk.readonly_status
+</span><span id="__span-24-2"><a id="__codelineno-24-2" name="__codelineno-24-2" href="#__codelineno-24-2"></a>python<span class="w"> </span>-I<span class="w"> </span>-B<span class="w"> </span>-m<span class="w"> </span>netbox_sdk.readonly_status<span class="w"> </span>--profile<span class="w"> </span>monitoring
+</span></code></pre></div>
+<p>Mantenha as duas opções: <code>-I</code> isola a inicialização do Python e <code>-B</code> impede a
+escrita de cache de bytecode. A operação lê somente o perfil existente selecionado
+em <code>$XDG_CONFIG_HOME/netbox-sdk/config.json</code>, ou no diretório normal de configuração
+do usuário quando XDG_CONFIG_HOME está ausente. Não usa o diretório legado, outro
+perfil, credenciais do ambiente ou login interativo como alternativa. Não cria
+nem altera perfis, caches, diretórios de logs, modelos ou esquemas. Os comandos
+normais do <code>nbx</code> mantêm seu comportamento atual.</p>
+<p>Este caminho exige suporte Linux a abertura sem seguir links e sem atualizar
+atime. O perfil deve pertencer ao usuário atual, ser um arquivo regular privado
+com um único link e modo 0400 ou 0600, e ter diretório pai privado com leitura e
+busca pelo proprietário (modo 0500 ou 0700). Links simbólicos, ancestrais inseguros,
+documentos mistos planos/aninhados, objetos malformados, chaves duplicadas e JSON
+não finito são recusados. Um documento legado plano seleciona somente <code>default</code>;
+um documento aninhado seleciona exatamente o perfil nomeado. Prepare os perfis
+separadamente pelo fluxo normal de configuração. A operação nunca repara
+permissões ou configurações ausentes.</p>
+<p>O perfil deve conter credenciais completas, origem HTTPS explícita e
+<code>ssl_verify: true</code>. Substituições de URL, token e TLS pelo ambiente são ignoradas.
+A operação faz somente GET <code>/api/status/</code>, pelo transporte do SDK, com prazo de
+dez segundos, limite de 64 KiB, codificação identity e TLS verificado. Não segue
+redirecionamentos, repete conexões, troca o formato do token ou renova autenticação.
+A telemetria opcional não é executada nesse caminho.
+Campos Content-Type, Content-Encoding ou Content-Length repetidos na resposta
+são recusados antes da conversão dos cabeçalhos originais para um dicionário.</p>
+<p>O sucesso retorna um objeto JSON compacto com <code>schema</code>, <code>ok</code>, <code>http_status</code>,
+<code>tls_verified</code>, <code>profile_sha256</code>, <code>netbox_version</code>, <code>python_version</code> e <code>plugins</code>.
+Metadados opcionais ausentes de Python ou plugins são null. Retorna somente
+versões e identificadores limitados; outros campos são omitidos. Essas observações
+não certificam compatibilidade nem autorizam implantação. Falhas retornam somente
+<code>schema</code>, <code>ok: false</code> e um código fechado em <code>error</code>, com saída 1. Credenciais,
+conteúdo do perfil, caminhos, origens, corpos e exceções não são expostos.
+<code>--help</code> é local e não faz requisição.</p>
 
 
 

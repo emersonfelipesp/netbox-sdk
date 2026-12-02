@@ -1364,6 +1364,17 @@
   
 </li>
       
+        <li class="md-nav__item">
+  <a href="#native-mock-server-telemetry" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Native mock server telemetry
+      
+    </span>
+  </a>
+  
+</li>
+      
     </ul>
   
 </nav>
@@ -3502,6 +3513,17 @@
   
 </li>
       
+        <li class="md-nav__item">
+  <a href="#native-mock-server-telemetry" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Native mock server telemetry
+      
+    </span>
+  </a>
+  
+</li>
+      
     </ul>
   
 </nav>
@@ -3592,7 +3614,7 @@
 <tbody>
 <tr>
 <td><code>NETBOX_MOCK_VERSION</code></td>
-<td><code>4.5</code></td>
+<td><code>4.7</code></td>
 <td>NetBox OpenAPI version to generate routes from</td>
 </tr>
 <tr>
@@ -3676,7 +3698,7 @@
 <div class="language-python highlight"><pre><span></span><code><span id="__span-5-1"><a id="__codelineno-5-1" name="__codelineno-5-1" href="#__codelineno-5-1"></a><span class="kn">import</span><span class="w"> </span><span class="nn">uvicorn</span>
 </span><span id="__span-5-2"><a id="__codelineno-5-2" name="__codelineno-5-2" href="#__codelineno-5-2"></a><span class="kn">from</span><span class="w"> </span><span class="nn">netbox_sdk.mock</span><span class="w"> </span><span class="kn">import</span> <span class="n">create_mock_app</span>
 </span><span id="__span-5-3"><a id="__codelineno-5-3" name="__codelineno-5-3" href="#__codelineno-5-3"></a>
-</span><span id="__span-5-4"><a id="__codelineno-5-4" name="__codelineno-5-4" href="#__codelineno-5-4"></a><span class="n">app</span> <span class="o">=</span> <span class="n">create_mock_app</span><span class="p">(</span><span class="n">version</span><span class="o">=</span><span class="s2">&quot;4.5&quot;</span><span class="p">)</span>
+</span><span id="__span-5-4"><a id="__codelineno-5-4" name="__codelineno-5-4" href="#__codelineno-5-4"></a><span class="n">app</span> <span class="o">=</span> <span class="n">create_mock_app</span><span class="p">(</span><span class="n">version</span><span class="o">=</span><span class="s2">&quot;4.7&quot;</span><span class="p">)</span>
 </span><span id="__span-5-5"><a id="__codelineno-5-5" name="__codelineno-5-5" href="#__codelineno-5-5"></a>
 </span><span id="__span-5-6"><a id="__codelineno-5-6" name="__codelineno-5-6" href="#__codelineno-5-6"></a><span class="k">if</span> <span class="vm">__name__</span> <span class="o">==</span> <span class="s2">&quot;__main__&quot;</span><span class="p">:</span>
 </span><span id="__span-5-7"><a id="__codelineno-5-7" name="__codelineno-5-7" href="#__codelineno-5-7"></a>    <span class="n">uvicorn</span><span class="o">.</span><span class="n">run</span><span class="p">(</span><span class="n">app</span><span class="p">,</span> <span class="n">host</span><span class="o">=</span><span class="s2">&quot;127.0.0.1&quot;</span><span class="p">,</span> <span class="n">port</span><span class="o">=</span><span class="mi">8001</span><span class="p">,</span> <span class="n">log_level</span><span class="o">=</span><span class="s2">&quot;info&quot;</span><span class="p">)</span>
@@ -3697,6 +3719,33 @@
 <p>Then start the server with:</p>
 <div class="language-bash highlight"><pre><span></span><code><span id="__span-7-1"><a id="__codelineno-7-1" name="__codelineno-7-1" href="#__codelineno-7-1"></a><span class="nv">NETBOX_MOCK_DATA_PATH</span><span class="o">=</span>/path/to/seed.json<span class="w"> </span>nbx-mock
 </span></code></pre></div>
+<h2 id="native-mock-server-telemetry">Native mock server telemetry<a class="headerlink" href="#native-mock-server-telemetry" title="Permanent link">&para;</a></h2>
+<p>The optional mock server uses FastAPI[standard]&gt;=0.142.2 native HTTP traces,
+request-duration metrics, validation/error logs, and WebSocket traces/logs. Server
+export is opt-in through <code>OTEL_EXPORTER_OTLP_ENDPOINT</code> or signal-specific endpoints;
+there is no application collector default. Explicit empty values, SDK disable,
+sampling, exporter disable, signal endpoints, headers, resources, and protocol
+settings remain authoritative. Automatic native export supports HTTP/protobuf.
+<code>NETBOX_OTEL_ENABLED</code> controls outbound client tracing only; client request metrics
+retain their endpoint-based activation.</p>
+<p>Library-owned native server tracer/meter providers are separate from SDK-owned
+global client providers, preventing duplicate exporters in either startup order
+while preserving cross-provider trace context. Existing caller global providers
+and explicit providers passed to <code>create_mock_app(telemetry=...)</code> remain
+caller-owned. Native lifespan flushes its exporter components without shutting
+down client or caller providers. For already-configured caller exporters, select
+<code>auto_configure=False</code> and retain caller responsibility for flushing/shutdown.</p>
+<p>Native privacy processors apply only to the <code>fastapi</code> scope: concrete paths/query
+values are redacted and exception message/stacktrace omitted, preserving route
+templates, exception types, and static log bodies. Install caller log exporters
+after <code>native_server_configuration()</code> so filtering precedes exporter snapshots.
+Existing caller exporters are preserved and require caller-owned sanitization.
+Never capture credentials, auth headers, cookies, or request/response bodies.
+Standalone SDK imports and mock schema/state helpers remain usable without FastAPI
+or OpenTelemetry; server imports belong only to the optional mock surface.</p>
+<p>Outbound client failures retain a type-only exception event and an ERROR status
+without an exception message, stacktrace, or status description. The original
+exception still propagates to the caller.</p>
 
 
 

@@ -3339,8 +3339,11 @@
 
 <h1 id="sdk-openbao">SDK OpenBao<a class="headerlink" href="#sdk-openbao" title="Permanent link">&para;</a></h1>
 <p><code>netbox_sdk.openbao</code> é o contrato mantido do SDK para <code>netbox-openbao</code>. Ele
-contém um inventário fixo das dez coleções REST do plugin e de todas as ações
-personalizadas expostas pela API canônica. A descoberta dinâmica continua
+contém um inventário fixo das doze coleções REST do plugin e de todas as ações
+personalizadas expostas pelo commit <code>43a9a42</code> do branch develop do
+netbox-openbao. O catálogo inclui <code>auth-material</code>, <code>ssh-public-keys</code>, revelação
+por atribuição, configurações singleton, descoberta de tipos de objeto e
+resolução de objetos. A descoberta dinâmica continua
 disponível para plugins desconhecidos, mas não é a autoridade para esta
 superfície sensível à segurança.</p>
 <div class="language-python highlight"><pre><span></span><code><span id="__span-0-1"><a id="__codelineno-0-1" name="__codelineno-0-1" href="#__codelineno-0-1"></a><span class="kn">from</span><span class="w"> </span><span class="nn">netbox_sdk.openbao</span><span class="w"> </span><span class="kn">import</span> <span class="n">OpenBaoClient</span>
@@ -3362,6 +3365,17 @@ consumidas uma única vez e não podem ser registradas, persistidas ou incluída
 em mensagens de exceção. O SDK não repete essas operações automaticamente;
 após uma falha de transporte, verifique o estado do servidor antes de repetir
 uma mutação.</p>
+<p><code>is_openbao_material_response_path()</code> e <code>is_openbao_secret_write_path()</code> são a
+fronteira compartilhada do despacho genérico. Elas decodificam percentuais,
+reduzem barras duplicadas, resolvem segmentos de ponto e comparam sem diferenciar
+maiúsculas de minúsculas. Superfícies genéricas recusam ações que retornam
+segredos em qualquer método e POST/PUT/PATCH que transportam segredos. Respostas
+GET comuns não incluem campos somente de escrita e continuam disponíveis e
+armazenáveis em cache. Somente respostas com material são excluídas do cache.</p>
+<p>Uma resposta HTTP <code>404</code> ou <code>405</code> de uma ação gera
+<code>OpenBaoCapabilityError</code> com o nome da ação. O cliente nunca tenta outra rota ou
+método. A revelação de credenciais usa POST por padrão no SDK e aceita somente
+POST na CLI, evitando colocar a justificativa na query string.</p>
 <p>Snapshots Raft usam <code>download_snapshot()</code> e <code>upload_snapshot()</code>, com limites
 explícitos de bytes e transporte <code>application/octet-stream</code>. O upload exige
 <code>reason</code>, a <code>confirmation</code> exata, <code>openbao_cluster_id</code> e <code>configuration_index</code>,

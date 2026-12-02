@@ -773,6 +773,23 @@
     </span>
   </a>
   
+    <nav class="md-nav" aria-label="Config file location">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#task-scoped-http-cache" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Task-scoped HTTP cache
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
 </li>
       
         <li class="md-nav__item">
@@ -3566,6 +3583,23 @@
     </span>
   </a>
   
+    <nav class="md-nav" aria-label="Config file location">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#task-scoped-http-cache" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Task-scoped HTTP cache
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
 </li>
       
         <li class="md-nav__item">
@@ -3775,6 +3809,13 @@ named profiles: <code>default</code> and <code>demo</code>.</p>
 </table>
 <p>Older <code>netbox-cli</code> config files are still read automatically if the new
 <code>netbox-sdk</code> path is not present yet.</p>
+<h3 id="task-scoped-http-cache">Task-scoped HTTP cache<a class="headerlink" href="#task-scoped-http-cache" title="Permanent link">&para;</a></h3>
+<p>Set <code>NETBOX_SDK_HTTP_CACHE_DIR</code> to an absolute directory to relocate only the HTTP cache.
+This process-local option does not change the connection profile, credentials, <code>HOME</code>, or configuration location.
+An unset variable preserves the <code>http-cache</code> directory beside <code>config.json</code>.
+Empty, relative, root, parent-traversal, and control-character paths are rejected. Shell expansion is not applied.
+Use a dedicated writable directory. The existing cache store retains private directory and file permissions and credential-fingerprinted keys.
+Cached responses can contain sensitive data; protect this directory as you protect other application state.</p>
 <p>The file uses a <code>profiles</code> structure:</p>
 <div class="language-json highlight"><pre><span></span><code><span id="__span-3-1"><a id="__codelineno-3-1" name="__codelineno-3-1" href="#__codelineno-3-1"></a><span class="p">{</span>
 </span><span id="__span-3-2"><a id="__codelineno-3-2" name="__codelineno-3-2" href="#__codelineno-3-2"></a><span class="w">  </span><span class="nt">&quot;profiles&quot;</span><span class="p">:</span><span class="w"> </span><span class="p">{</span>

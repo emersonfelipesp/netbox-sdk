@@ -3339,8 +3339,10 @@
 
 <h1 id="openbao-sdk">OpenBao SDK<a class="headerlink" href="#openbao-sdk" title="Permanent link">&para;</a></h1>
 <p><code>netbox_sdk.openbao</code> is the maintained SDK contract for <code>netbox-openbao</code>. It
-contains a fixed inventory of the plugin's ten REST collections and every
-custom action exposed by the canonical plugin API. Runtime discovery remains
+contains a fixed inventory of the plugin's twelve REST collections and every
+custom action exposed by netbox-openbao develop commit <code>43a9a42</code>. The catalog
+includes <code>auth-material</code>, <code>ssh-public-keys</code>, assignment reveal, singleton
+settings, object-type discovery, and object resolution. Runtime discovery remains
 available for unknown plugins, but it is not the authority for this
 security-sensitive surface.</p>
 <div class="language-python highlight"><pre><span></span><code><span id="__span-0-1"><a id="__codelineno-0-1" name="__codelineno-0-1" href="#__codelineno-0-1"></a><span class="kn">from</span><span class="w"> </span><span class="nn">netbox_sdk.openbao</span><span class="w"> </span><span class="kn">import</span> <span class="n">OpenBaoClient</span>
@@ -3367,6 +3369,17 @@ responses must be consumed once and must not be logged, persisted, or included
 in exception messages. The SDK does not retry these operations automatically:
 after a transport failure, inspect server state before deciding whether to
 repeat a mutation.</p>
+<p><code>is_openbao_material_response_path()</code> and <code>is_openbao_secret_write_path()</code> are
+the shared generic-dispatch boundary. They percent-decode paths, collapse
+duplicate slashes, resolve dot segments, and match case-insensitively. Generic
+surfaces refuse secret-returning actions for every method and secret-bearing
+POST/PUT/PATCH requests. Ordinary collection/detail GET responses contain no
+write-only serializer fields and remain available and cacheable. Only material
+response paths are excluded from the HTTP cache.</p>
+<p>An action response with HTTP <code>404</code> or <code>405</code> raises <code>OpenBaoCapabilityError</code>
+with the action name. The client never falls back to another route or method.
+Credential reveal defaults to POST in the SDK and is POST-only in the CLI so a
+reason never needs to appear in a query string.</p>
 <p>Raft snapshots use <code>download_snapshot()</code> and <code>upload_snapshot()</code>. Both enforce
 explicit byte bounds. Upload opens a regular file without following symlinks and
 requires <code>reason</code>, the exact <code>confirmation</code>, <code>openbao_cluster_id</code>, and

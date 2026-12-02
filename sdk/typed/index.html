@@ -3612,7 +3612,7 @@ facade.</p>
 <p>Patch versions normalize to their release line, so <code>4.4.10</code> selects the <code>4.4</code>
 typed client.</p>
 <p>Continuous integration exercises the live-NetBox suite against
-<code>v4.7.0</code>, <code>v4.6.6</code>, <code>v4.6.3</code>, <code>v4.6.2</code>, and <code>v4.5.10</code>.</p>
+<code>v4.7.6</code>, <code>v4.7.0</code>, <code>v4.6.6</code>, <code>v4.6.3</code>, <code>v4.6.2</code>, and <code>v4.5.10</code>.</p>
 <h2 id="example">Example<a class="headerlink" href="#example" title="Permanent link">&para;</a></h2>
 <div class="language-python highlight"><pre><span></span><code><span id="__span-1-1"><a id="__codelineno-1-1" name="__codelineno-1-1" href="#__codelineno-1-1"></a><span class="kn">import</span><span class="w"> </span><span class="nn">asyncio</span>
 </span><span id="__span-1-2"><a id="__codelineno-1-2" name="__codelineno-1-2" href="#__codelineno-1-2"></a>
@@ -3671,7 +3671,7 @@ body shape, because a queued batch returns a job for either a single object or a
 list. Without the flag, nothing changes.</p>
 <blockquote>
 <p><strong>This is an overlay, pending upstream schema support.</strong> The pinned 4.7
-artifact (<code>v4.7.0</code>) does not describe the parameter, so the generator
+artifact (<code>v4.7.6</code>) does not describe the parameter, so the generator
 declares it on bulk JSON-array writes while keeping the committed bundle
 byte-faithful to upstream. Singular collection paths such as the extras
 dashboard are not overlaid. A guard test fails once a refreshed 4.7 schema
@@ -3718,7 +3718,7 @@ only when they agree; a genuine conflict is rejected as ambiguous.</p>
 <code>protocol</code>/<code>ports</code>; a multi-protocol service reports <code>null</code> for both, because it
 cannot be expressed in the old format.</p>
 <blockquote>
-<p><strong>Generation note.</strong> The official <code>v4.7.0</code> GA schema emits <code>protocol</code>, <code>ports</code>,
+<p><strong>Generation note.</strong> The official <code>v4.7.6</code> schema emits <code>protocol</code>, <code>ports</code>,
 and <code>port_mappings</code> directly on every writable service and service-template
 model. The generator therefore consumes the upstream properties without a
 service compatibility overlay.</p>

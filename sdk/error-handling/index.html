@@ -3874,6 +3874,10 @@ in the OpenAPI schema:</p>
 </tr>
 </tbody>
 </table>
+<p>The root response can omit <code>API-Version</code>, leaving <code>probe.version</code> empty while
+<code>probe.ok</code> is true. Use <code>get_version()</code> when the API release line is required;
+it validates a bounded <code>/api/status/</code> fallback and raises if no valid version
+is available.</p>
 <p>Note: 403 counts as <code>ok=True</code> because it means the URL is valid — only the token is wrong.</p>
 <hr />
 <h2 id="network-errors">Network errors<a class="headerlink" href="#network-errors" title="Permanent link">&para;</a></h2>

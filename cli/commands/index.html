@@ -1658,6 +1658,17 @@
   
 </li>
       
+        <li class="md-nav__item">
+  <a href="#read-only-status-module" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Read-only status module
+      
+    </span>
+  </a>
+  
+</li>
+      
     </ul>
   
 </nav>
@@ -3845,6 +3856,17 @@
   
 </li>
       
+        <li class="md-nav__item">
+  <a href="#read-only-status-module" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Read-only status module
+      
+    </span>
+  </a>
+  
+</li>
+      
     </ul>
   
 </nav>
@@ -4436,6 +4458,43 @@ and states rendered are defined in <code>netbox_cli/tui_simulation.py</code>. Un
 <code>generate-capture</code>, this command uses fixture data and does not require a live
 NetBox instance or demo credentials.</p>
 <p>See <a href="../../developer/docgen/">Documentation Generation</a> for the full pipeline.</p>
+<h2 id="read-only-status-module">Read-only status module<a class="headerlink" href="#read-only-status-module" title="Permanent link">&para;</a></h2>
+<p>The SDK ships a dedicated noninteractive CLI surface that avoids the ordinary
+<code>nbx</code> logging, configuration repair, and discovery initialization:</p>
+<div class="language-bash highlight"><pre><span></span><code><span id="__span-24-1"><a id="__codelineno-24-1" name="__codelineno-24-1" href="#__codelineno-24-1"></a>python<span class="w"> </span>-I<span class="w"> </span>-B<span class="w"> </span>-m<span class="w"> </span>netbox_sdk.readonly_status
+</span><span id="__span-24-2"><a id="__codelineno-24-2" name="__codelineno-24-2" href="#__codelineno-24-2"></a>python<span class="w"> </span>-I<span class="w"> </span>-B<span class="w"> </span>-m<span class="w"> </span>netbox_sdk.readonly_status<span class="w"> </span>--profile<span class="w"> </span>monitoring
+</span></code></pre></div>
+<p>Keep both interpreter flags: <code>-I</code> isolates Python startup and <code>-B</code> prevents
+bytecode cache writes. The operation reads only the selected existing profile
+from <code>$XDG_CONFIG_HOME/netbox-sdk/config.json</code>, or the normal user configuration
+location when XDG_CONFIG_HOME is absent. It never falls back to the legacy
+configuration directory, another profile, environment credentials, or interactive
+login. It does not create or change profiles, caches, logging directories, model
+builds, or schemas. Ordinary <code>nbx</code> commands retain their existing behavior.</p>
+<p>This strict path requires Linux no-follow and no-atime file support. The profile
+must belong to the current user, be a private single-link regular file with mode
+0400 or 0600, and have a private owner-readable/searchable parent directory
+(mode 0500 or 0700). Symbolic links, unsafe ancestors, mixed flat/nested profile
+documents, malformed objects, duplicate keys, and nonfinite JSON refuse. A legacy
+flat document selects only <code>default</code>; nested documents select the exact named
+profile. Provision profiles separately through the normal configuration workflow.
+The read-only operation never repairs permissions or missing configuration.</p>
+<p>The selected profile must already have complete token credentials, an explicit
+HTTPS origin, and <code>ssl_verify: true</code>. URL, token, and TLS environment overrides
+are ignored. The operation makes only GET <code>/api/status/</code>, using the SDK transport
+with a ten-second deadline, a 64-KiB body limit, identity encoding, verified TLS,
+and no redirects, transport reconnect replay, token fallback, or authentication
+refresh. Optional telemetry does not run on this path.
+Ambiguous repeated Content-Type, Content-Encoding, or Content-Length response
+fields refuse before the raw headers are converted to a dictionary.</p>
+<p>Successful output is one compact JSON object with <code>schema</code>, <code>ok</code>, <code>http_status</code>,
+<code>tls_verified</code>, <code>profile_sha256</code>, <code>netbox_version</code>, <code>python_version</code>, and <code>plugins</code>.
+Missing optional Python/plugin metadata is null. Only bounded version strings
+and plugin identifiers are returned; other upstream fields are omitted. These
+observations do not certify runtime compatibility or authorize a deployment.
+Failures return only <code>schema</code>, <code>ok: false</code>, and a closed <code>error</code> code with exit
+status 1. Raw profile, credential, path, origin, upstream body, and exception
+contents are never included. <code>--help</code> is local and performs no request.</p>
 
 
 

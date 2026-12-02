@@ -1207,6 +1207,17 @@
   
 </li>
       
+        <li class="md-nav__item">
+  <a href="#transporte-de-diagnostico-sem-cache" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Transporte de diagnóstico sem cache
+      
+    </span>
+  </a>
+  
+</li>
+      
     </ul>
   
 </nav>
@@ -4032,6 +4043,17 @@
   
 </li>
       
+        <li class="md-nav__item">
+  <a href="#transporte-de-diagnostico-sem-cache" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Transporte de diagnóstico sem cache
+      
+    </span>
+  </a>
+  
+</li>
+      
     </ul>
   
 </nav>
@@ -4203,7 +4225,7 @@ resposta validados e modelos de endpoint específicos da versão.</p>
 </span></code></pre></div>
 <p>O cliente tipado suporta as linhas estáveis do NetBox <code>4.7</code>, <code>4.6</code>, <code>4.5</code>, <code>4.4</code> e <code>4.3</code>. Modelos gerados
 para essas linhas de release estão versionados no repositório e acompanham
-o pacote. A suíte live-NetBox de CI exercita <code>v4.7.0</code>, <code>v4.6.6</code>, <code>v4.6.3</code>, <code>v4.6.2</code> e <code>v4.5.10</code>.</p>
+o pacote. A suíte live-NetBox de CI exercita <code>v4.7.6</code>, <code>v4.7.0</code>, <code>v4.6.6</code>, <code>v4.6.3</code>, <code>v4.6.2</code> e <code>v4.5.10</code>.</p>
 <hr />
 <h2 id="uso-do-cliente-de-baixo-nivel">Uso do cliente de baixo nível<a class="headerlink" href="#uso-do-cliente-de-baixo-nivel" title="Permanent link">&para;</a></h2>
 <p>Chamadas HTTP diretas comuns passam por <code>NetBoxApiClient.request()</code>. Protocolos
@@ -4474,10 +4496,39 @@ payload contém valores semelhantes a arquivo:</p>
 </span><span id="__span-31-2"><a id="__codelineno-31-2" name="__codelineno-31-2" href="#__codelineno-31-2"></a><span class="n">version</span> <span class="o">=</span> <span class="k">await</span> <span class="n">client</span><span class="o">.</span><span class="n">get_version</span><span class="p">()</span>
 </span><span id="__span-31-3"><a id="__codelineno-31-3" name="__codelineno-31-3" href="#__codelineno-31-3"></a><span class="n">spec</span> <span class="o">=</span> <span class="k">await</span> <span class="n">client</span><span class="o">.</span><span class="n">openapi</span><span class="p">()</span>
 </span></code></pre></div>
+<p><code>get_version()</code> devolve a linha de versão da API (por exemplo, <code>4.7</code> para o
+NetBox <code>4.7.0</code>). Ele lê o cabeçalho <code>API-Version</code> da raiz sem depender de
+maiúsculas ou minúsculas. A verificação da raiz é limitada, não segue
+redirecionamentos e não usa um cabeçalho de versão de uma resposta de
+redirecionamento. Se o valor estiver ausente ou inválido, ele lê o endpoint
+fixo <code>/api/status/</code> com outra requisição limitada e sem redirecionamento
+e valida o campo <code>netbox-version</code>. Ele gera um erro se nenhuma das respostas
+estabelecer uma versão. <code>probe_connection()</code> continua a fazer apenas uma
+requisição à raiz; por isso, seu campo <code>version</code> pode estar vazio mesmo quando
+<code>get_version()</code> consegue determinar a linha de versão.</p>
 <p>Provisionamento de token também está disponível:</p>
 <div class="language-python highlight"><pre><span></span><code><span id="__span-32-1"><a id="__codelineno-32-1" name="__codelineno-32-1" href="#__codelineno-32-1"></a><span class="n">token_response</span> <span class="o">=</span> <span class="k">await</span> <span class="n">client</span><span class="o">.</span><span class="n">create_token</span><span class="p">(</span><span class="s2">&quot;admin&quot;</span><span class="p">,</span> <span class="s2">&quot;password&quot;</span><span class="p">)</span>
 </span><span id="__span-32-2"><a id="__codelineno-32-2" name="__codelineno-32-2" href="#__codelineno-32-2"></a><span class="nb">print</span><span class="p">(</span><span class="n">token_response</span><span class="o">.</span><span class="n">json</span><span class="p">()[</span><span class="s2">&quot;key&quot;</span><span class="p">])</span>
 </span></code></pre></div>
+<h2 id="transporte-de-diagnostico-sem-cache">Transporte de diagnóstico sem cache<a class="headerlink" href="#transporte-de-diagnostico-sem-cache" title="Permanent link">&para;</a></h2>
+<p><code>NetBoxApiClient(config, http_cache=False)</code> seleciona o caminho sem cache antes
+de chamar <code>cache_dir()</code> ou <code>HttpCacheStore</code>. Clientes normais mantêm a criação
+atual do cache em disco. Clientes com cache desativado ignoram políticas de cache
+e invalidação de escritas sem criar diretórios.</p>
+<p>Para uma leitura limitada sem repetição, <code>request_one_shot()</code> aceita as opções
+<code>single_attempt=True</code> e <code>identity_encoding=True</code>. A primeira impede uma tentativa
+interna adicional do transporte antes do envio, por um middleware da requisição.
+A segunda desativa descompressão e recusa codificações diferentes de identity
+antes de ler o corpo. Ela também recusa campos Content-Type, Content-Encoding e
+Content-Length repetidos nos cabeçalhos originais, antes da conversão para um
+dicionário, inclusive com nomes idênticos. Outros cabeçalhos repetíveis continuam
+permitidos. Envie <code>Accept-Encoding: identity</code> com essa opção. Os padrões
+mantêm o comportamento normal. O leitor compartilhado preserva os limites do
+tamanho declarado e dos bytes recebidos.</p>
+<p>Para o contrato completo de perfil/status sem persistência, use a interface
+oficial <code>python -I -B -m netbox_sdk.readonly_status</code>, descrita no guia de comandos.
+Ela também controla a leitura estrita do perfil existente, a seleção de credenciais,
+o TLS verificado, método/caminho fixos, prazos, metadados fechados e erros sem segredos.</p>
 
 
 

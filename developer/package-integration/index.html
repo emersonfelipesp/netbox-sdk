@@ -3630,6 +3630,32 @@ only missing PyPI files so partial uploads resume safely without
 manifest, and a bounded final check requires PyPI to expose exactly the local
 wheel/sdist filenames and hashes. Registry jobs install only the audited,
 locked <code>publish</code> dependency group.</p>
+<p>The separate private Gitea workflow accepts exactly the canonical tag forms
+<code>vX.Y.ZrcN</code>, <code>vX.Y.Z</code>, and <code>vX.Y.Z.postN</code>. Candidates, finals, and post releases
+all traverse the same untrusted build, credential-free trusted seal, independent
+trusted double rebuild, sealed-byte comparison, seal-digest check, and final
+single credentialed step. Every tag must point at the exact canonical <code>main</code>
+commit, and final and post tags must also be annotated. The workflow
+starts only when the version is absent from the registry and never overwrites or
+deletes an existing version. Its post-upload read requires the version, exact
+wheel/sdist filenames, sizes, and SHA-256 digests to match the sealed artifacts.
+There is no historical import or backfill path: the unpublished private
+<code>0.0.13</code> final is superseded by <code>0.0.14</code>.</p>
+<p>A registry's JSON API can lag an accepted upload by minutes. Every
+post-upload read (TestPyPI validation, the TestPyPI recheck before production
+upload, and the final PyPI check) therefore passes <code>--propagation-timeout</code> to
+<code>scripts/prepare_testpypi_upload.py</code>. The window is a monotonic deadline that
+covers requests as well as pauses: no read starts after it, and a read already
+in flight is judged on its content. Each step also has a <code>timeout-minutes</code>
+backstop. It re-reads with a doubling backoff capped at 60 seconds, and only
+while required artifacts are not visible yet or the
+request fails transiently (connection error, timeout, truncated response,
+HTTP 429 or 5xx). A digest
+mismatch, an unexpected artifact, malformed metadata, or any other HTTP status
+fails on the first read. A state that is still unobservable when the window
+closes fails the job. If a release job still fails only because an artifact is not visible,
+re-run the failed jobs of the same run after the index catches up: the
+workflow is idempotent. Never consume a new version number for that failure.</p>
 <h2 id="django-model-build-catalog-refreshes">Django model-build catalog refreshes<a class="headerlink" href="#django-model-build-catalog-refreshes" title="Permanent link">&para;</a></h2>
 <p>The repository archive under <code>django_models_builds/</code> is the source for the
 supported catalog packaged under <code>netbox_sdk/django_models/model_builds/</code>.
@@ -3650,7 +3676,7 @@ regenerates the supported package catalog with
 <code>scripts/build_model_catalog.py</code>, and prints the exact <code>git status</code> for
 review. The same command can build from an existing local NetBox checkout:</p>
 <div class="language-bash highlight"><pre><span></span><code><span id="__span-1-1"><a id="__codelineno-1-1" name="__codelineno-1-1" href="#__codelineno-1-1"></a>uv<span class="w"> </span>run<span class="w"> </span>--locked<span class="w"> </span>python<span class="w"> </span>scripts/refresh_django_model_builds.py<span class="w"> </span><span class="se">\</span>
-</span><span id="__span-1-2"><a id="__codelineno-1-2" name="__codelineno-1-2" href="#__codelineno-1-2"></a><span class="w">  </span>--netbox-checkout<span class="w"> </span>/path/to/netbox<span class="w"> </span>--tag<span class="w"> </span>v4.7.0
+</span><span id="__span-1-2"><a id="__codelineno-1-2" name="__codelineno-1-2" href="#__codelineno-1-2"></a><span class="w">  </span>--netbox-checkout<span class="w"> </span>/path/to/netbox<span class="w"> </span>--tag<span class="w"> </span>v4.7.6
 </span></code></pre></div>
 <p>Local-tag generation requires <code>HEAD</code> to resolve to the requested tag commit and
 requires <code>git status --porcelain --untracked-files=all</code> to be empty. Modified

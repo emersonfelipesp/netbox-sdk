@@ -3872,6 +3872,10 @@ no esquema OpenAPI:</p>
 </tr>
 </tbody>
 </table>
+<p>A resposta da raiz pode omitir <code>API-Version</code>, deixando <code>probe.version</code> vazio
+mesmo quando <code>probe.ok</code> é verdadeiro. Use <code>get_version()</code> quando a linha de
+versão da API for necessária; ele valida a resposta limitada de
+<code>/api/status/</code> e gera um erro se não houver uma versão válida.</p>
 <p>Nota: 403 conta como <code>ok=True</code> porque significa URL válida — apenas o token está errado.</p>
 <hr />
 <h2 id="erros-de-rede">Erros de rede<a class="headerlink" href="#erros-de-rede" title="Permanent link">&para;</a></h2>

@@ -1456,6 +1456,24 @@
         
       
       
+        <label class="md-nav__link md-nav__link--active" for="__toc">
+          
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    OpenBao
+  
+
+    
+  </span>
+  
+  
+
+          <span class="md-nav__icon md-icon"></span>
+        </label>
+      
       <a href="./" class="md-nav__link md-nav__link--active">
         
   
@@ -1472,6 +1490,36 @@
   
 
       </a>
+      
+        
+
+<nav class="md-nav md-nav--secondary" aria-label="Índice">
+  
+  
+  
+    
+  
+  
+    <label class="md-nav__title" for="__toc">
+      <span class="md-nav__icon md-icon"></span>
+      Índice
+    </label>
+    <ul class="md-nav__list" data-md-component="toc" data-md-scrollfix>
+      
+        <li class="md-nav__item">
+  <a href="#operacao-por-agentes" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Operação por agentes
+      
+    </span>
+  </a>
+  
+</li>
+      
+    </ul>
+  
+</nav>
       
     </li>
   
@@ -3274,6 +3322,25 @@
     
   
   
+    <label class="md-nav__title" for="__toc">
+      <span class="md-nav__icon md-icon"></span>
+      Índice
+    </label>
+    <ul class="md-nav__list" data-md-component="toc" data-md-scrollfix>
+      
+        <li class="md-nav__item">
+  <a href="#operacao-por-agentes" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Operação por agentes
+      
+    </span>
+  </a>
+  
+</li>
+      
+    </ul>
+  
 </nav>
                   </div>
                 </div>
@@ -3343,28 +3410,59 @@
 <h1 id="cli-openbao">CLI OpenBao<a class="headerlink" href="#cli-openbao" title="Permanent link">&para;</a></h1>
 <p><code>nbx openbao</code> expõe o contrato mantido de <code>netbox-openbao</code> sem acesso direto ao
 OpenBao. <code>nbx openbao resources</code> imprime o catálogo sem criar um cliente. As
-coleções usam somente as operações CRUD e em lote permitidas pelo contrato.</p>
+coleções usam somente as operações CRUD e em lote permitidas pelo contrato.
+<code>bulk-delete</code> não é oferecido, porque uma exclusão em lote não carrega a
+confirmação de identidade por objeto; todo <code>delete</code> exige <code>--confirm-identity</code>.</p>
 <div class="language-bash highlight"><pre><span></span><code><span id="__span-0-1"><a id="__codelineno-0-1" name="__codelineno-0-1" href="#__codelineno-0-1"></a>nbx<span class="w"> </span>openbao<span class="w"> </span>credentials<span class="w"> </span>list<span class="w"> </span>-q<span class="w"> </span><span class="nv">policy_id</span><span class="o">=</span><span class="m">4</span>
-</span><span id="__span-0-2"><a id="__codelineno-0-2" name="__codelineno-0-2" href="#__codelineno-0-2"></a>nbx<span class="w"> </span>openbao<span class="w"> </span>credentials<span class="w"> </span>create<span class="w"> </span><span class="se">\</span>
-</span><span id="__span-0-3"><a id="__codelineno-0-3" name="__codelineno-0-3" href="#__codelineno-0-3"></a><span class="w">  </span>--body-json<span class="w"> </span><span class="s1">&#39;{&quot;name&quot;:&quot;router&quot;,&quot;generate_ssh_key&quot;:true,&quot;ssh_key_type&quot;:&quot;ed25519&quot;}&#39;</span><span class="w"> </span><span class="se">\</span>
-</span><span id="__span-0-4"><a id="__codelineno-0-4" name="__codelineno-0-4" href="#__codelineno-0-4"></a><span class="w">  </span>--confirm
-</span><span id="__span-0-5"><a id="__codelineno-0-5" name="__codelineno-0-5" href="#__codelineno-0-5"></a>nbx<span class="w"> </span>openbao<span class="w"> </span>actions<span class="w"> </span>credential-rotate<span class="w"> </span>--id<span class="w"> </span><span class="m">12</span><span class="w"> </span><span class="se">\</span>
-</span><span id="__span-0-6"><a id="__codelineno-0-6" name="__codelineno-0-6" href="#__codelineno-0-6"></a><span class="w">  </span>--body-file<span class="w"> </span>rotation.json<span class="w"> </span>--confirm
+</span><span id="__span-0-2"><a id="__codelineno-0-2" name="__codelineno-0-2" href="#__codelineno-0-2"></a>chmod<span class="w"> </span><span class="m">600</span><span class="w"> </span>credential-secrets.json
+</span><span id="__span-0-3"><a id="__codelineno-0-3" name="__codelineno-0-3" href="#__codelineno-0-3"></a>nbx<span class="w"> </span>openbao<span class="w"> </span>credential<span class="w"> </span>create<span class="w"> </span>--name<span class="w"> </span>router<span class="w"> </span>--credential-type<span class="w"> </span>ssh-keypair<span class="w"> </span><span class="se">\</span>
+</span><span id="__span-0-4"><a id="__codelineno-0-4" name="__codelineno-0-4" href="#__codelineno-0-4"></a><span class="w">  </span>--policy<span class="w"> </span><span class="m">4</span><span class="w"> </span>--secrets-file<span class="w"> </span>credential-secrets.json<span class="w"> </span>--confirm
+</span><span id="__span-0-5"><a id="__codelineno-0-5" name="__codelineno-0-5" href="#__codelineno-0-5"></a>nbx<span class="w"> </span>openbao<span class="w"> </span>credential<span class="w"> </span>reveal<span class="w"> </span><span class="m">12</span><span class="w"> </span>--reason<span class="w"> </span><span class="s2">&quot;manutenção&quot;</span><span class="w"> </span><span class="se">\</span>
+</span><span id="__span-0-6"><a id="__codelineno-0-6" name="__codelineno-0-6" href="#__codelineno-0-6"></a><span class="w">  </span>--output-file<span class="w"> </span>credential-12.json<span class="w"> </span>--confirm
+</span><span id="__span-0-7"><a id="__codelineno-0-7" name="__codelineno-0-7" href="#__codelineno-0-7"></a>nbx<span class="w"> </span>openbao<span class="w"> </span>credential<span class="w"> </span>rotate<span class="w"> </span><span class="m">12</span><span class="w"> </span>--secrets-stdin<span class="w"> </span>--output-file<span class="w"> </span>rotate-result.json<span class="w"> </span>--confirm<span class="w"> </span>&lt;<span class="w"> </span>rotation.json
+</span><span id="__span-0-8"><a id="__codelineno-0-8" name="__codelineno-0-8" href="#__codelineno-0-8"></a>nbx<span class="w"> </span>openbao<span class="w"> </span>credential<span class="w"> </span>stage<span class="w"> </span><span class="m">12</span><span class="w"> </span>--secrets-file<span class="w"> </span>rotation.json<span class="w"> </span>--output-file<span class="w"> </span>stage-result.json<span class="w"> </span>--confirm
+</span><span id="__span-0-9"><a id="__codelineno-0-9" name="__codelineno-0-9" href="#__codelineno-0-9"></a>nbx<span class="w"> </span>openbao<span class="w"> </span>credential<span class="w"> </span>promote<span class="w"> </span><span class="m">12</span><span class="w"> </span>--verified<span class="w"> </span>--output-file<span class="w"> </span>promote-result.json<span class="w"> </span>--confirm
+</span><span id="__span-0-10"><a id="__codelineno-0-10" name="__codelineno-0-10" href="#__codelineno-0-10"></a>nbx<span class="w"> </span>openbao<span class="w"> </span>credential<span class="w"> </span>discard<span class="w"> </span><span class="m">12</span><span class="w"> </span>--confirm-identity<span class="w"> </span><span class="m">12</span><span class="w"> </span>--output-file<span class="w"> </span>discard-result.json
+</span><span id="__span-0-11"><a id="__codelineno-0-11" name="__codelineno-0-11" href="#__codelineno-0-11"></a>nbx<span class="w"> </span>openbao<span class="w"> </span>credential<span class="w"> </span>versions<span class="w"> </span><span class="m">12</span><span class="w"> </span>--json
+</span><span id="__span-0-12"><a id="__codelineno-0-12" name="__codelineno-0-12" href="#__codelineno-0-12"></a>nbx<span class="w"> </span>openbao<span class="w"> </span>credential<span class="w"> </span>assign<span class="w"> </span>--credential<span class="w"> </span><span class="m">12</span><span class="w"> </span>--object-type<span class="w"> </span>dcim.device<span class="w"> </span><span class="se">\</span>
+</span><span id="__span-0-13"><a id="__codelineno-0-13" name="__codelineno-0-13" href="#__codelineno-0-13"></a><span class="w">  </span>--object-id<span class="w"> </span><span class="m">1</span><span class="w"> </span>--purpose<span class="w"> </span>management<span class="w"> </span>--confirm
+</span><span id="__span-0-14"><a id="__codelineno-0-14" name="__codelineno-0-14" href="#__codelineno-0-14"></a>nbx<span class="w"> </span>openbao<span class="w"> </span>assignments<span class="w"> </span>reveal<span class="w"> </span><span class="m">7</span><span class="w"> </span>--reason<span class="w"> </span><span class="s2">&quot;manutenção aprovada&quot;</span><span class="w"> </span><span class="se">\</span>
+</span><span id="__span-0-15"><a id="__codelineno-0-15" name="__codelineno-0-15" href="#__codelineno-0-15"></a><span class="w">  </span>--output-file<span class="w"> </span>assignment-7.json<span class="w"> </span>--confirm
+</span><span id="__span-0-16"><a id="__codelineno-0-16" name="__codelineno-0-16" href="#__codelineno-0-16"></a>nbx<span class="w"> </span>openbao<span class="w"> </span>actions<span class="w"> </span>credential-rotate<span class="w"> </span>--id<span class="w"> </span><span class="m">12</span><span class="w"> </span><span class="se">\</span>
+</span><span id="__span-0-17"><a id="__codelineno-0-17" name="__codelineno-0-17" href="#__codelineno-0-17"></a><span class="w">  </span>--body-file<span class="w"> </span>rotation.json<span class="w"> </span>--confirm<span class="w"> </span>--json
 </span></code></pre></div>
-<p>Toda mutação e toda leitura que retorna material exige <code>--confirm</code> antes da
-criação do cliente. As
+<p>Toda mutação não destrutiva e toda leitura que retorna material exige
+<code>--confirm</code> antes da criação do cliente. Ações destrutivas exigem
+<code>--confirm-identity</code> com o ID ou nome exato; <code>--confirm</code> e <code>--yes</code> não atendem
+essa confirmação. As
 opções repetidas <code>--query</code>, <code>--header</code> e <code>--path-param</code> preservam o formato do
-transporte. A saída com segredos é deliberadamente de uso único no terminal:
-não a envie para logs, histórico do shell, armazenamento compartilhado ou
-artefatos de CI.</p>
+transporte. Corpos de ações com material aceitam somente <code>--body-stdin</code>, um
+<code>--body-file</code> privado do proprietário ou um prompt oculto. <code>--body-json</code> é
+recusado. O arquivo deve ser regular, não pode ser link simbólico, deve ter modo
+<code>0600</code> ou mais restritivo e tem limite de 1 MiB.</p>
+<p>Respostas com material exigem <code>--output-file</code> por padrão. O destino é criado
+sem seguir links simbólicos e com modo <code>0600</code>; um arquivo existente é recusado
+sem <code>--force</code>. <code>--show-secret</code> funciona somente em terminal interativo.
+<code>--json</code> sem arquivo de saída mostra apenas status e contagem de bytes, nunca o
+corpo. <code>nbx call</code>, comandos dinâmicos de plugin e ferramentas MCP recusam ações
+que retornam segredos em qualquer método e POST/PUT/PATCH com campos somente de
+escrita. Leituras GET comuns continuam disponíveis. Escritas tipadas de
+credenciais, material de autenticação, engines e clusters recusam <code>--body-json</code>,
+exigem <code>--body-file</code> ou <code>--body-stdin</code> e ocultam segredos na prévia dry-run.</p>
+<h2 id="operacao-por-agentes">Operação por agentes<a class="headerlink" href="#operacao-por-agentes" title="Permanent link">&para;</a></h2>
+<p>Agentes nunca devem colocar segredos na linha de comando. Use a entrada padrão,
+um arquivo JSON privado com modo <code>0600</code> ou um prompt oculto interativo.
+Revelações exigem justificativa e devem gravar em arquivo dedicado com modo
+<code>0600</code>. Agentes não devem usar <code>--show-secret</code>, pois sua saída padrão não é um
+terminal interativo do operador.</p>
 <p>Snapshots usam comandos dedicados e limitados:</p>
-<div class="language-bash highlight"><pre><span></span><code><span id="__span-1-1"><a id="__codelineno-1-1" name="__codelineno-1-1" href="#__codelineno-1-1"></a>nbx<span class="w"> </span>openbao<span class="w"> </span>snapshot<span class="w"> </span>download<span class="w"> </span>--id<span class="w"> </span><span class="m">3</span><span class="w"> </span>--output<span class="w"> </span>cluster.snap<span class="w"> </span>--max-bytes<span class="w"> </span><span class="m">536870912</span><span class="w"> </span>--confirm
+<div class="language-bash highlight"><pre><span></span><code><span id="__span-1-1"><a id="__codelineno-1-1" name="__codelineno-1-1" href="#__codelineno-1-1"></a>nbx<span class="w"> </span>openbao<span class="w"> </span>snapshot<span class="w"> </span>download<span class="w"> </span>--id<span class="w"> </span><span class="m">3</span><span class="w"> </span>--output-file<span class="w"> </span>cluster.snap<span class="w"> </span>--max-bytes<span class="w"> </span><span class="m">536870912</span><span class="w"> </span>--confirm
 </span><span id="__span-1-2"><a id="__codelineno-1-2" name="__codelineno-1-2" href="#__codelineno-1-2"></a>nbx<span class="w"> </span>openbao<span class="w"> </span>snapshot<span class="w"> </span>upload<span class="w"> </span>--id<span class="w"> </span><span class="m">3</span><span class="w"> </span>--input<span class="w"> </span>cluster.snap<span class="w"> </span><span class="se">\</span>
 </span><span id="__span-1-3"><a id="__codelineno-1-3" name="__codelineno-1-3" href="#__codelineno-1-3"></a><span class="w">  </span>--reason<span class="w"> </span><span class="s2">&quot;recuperação de desastre&quot;</span><span class="w"> </span>--confirmation<span class="w"> </span><span class="s2">&quot;RESTORE SNAPSHOT primary&quot;</span><span class="w"> </span><span class="se">\</span>
-</span><span id="__span-1-4"><a id="__codelineno-1-4" name="__codelineno-1-4" href="#__codelineno-1-4"></a><span class="w">  </span>--openbao-cluster-id<span class="w"> </span>raft-cluster-a<span class="w"> </span>--raft-index<span class="w"> </span><span class="m">17</span><span class="w"> </span>--confirm
+</span><span id="__span-1-4"><a id="__codelineno-1-4" name="__codelineno-1-4" href="#__codelineno-1-4"></a><span class="w">  </span>--openbao-cluster-id<span class="w"> </span>raft-cluster-a<span class="w"> </span>--raft-index<span class="w"> </span><span class="m">17</span><span class="w"> </span>--confirm-identity<span class="w"> </span><span class="m">3</span>
 </span></code></pre></div>
 <p>O download cria o destino atomicamente com modo <code>0600</code> e recusa sobrescrever um
-caminho existente. O upload abre o arquivo sem seguir links simbólicos, valida o
+caminho existente sem <code>--force</code>. O upload abre o arquivo sem seguir links simbólicos, valida o
 descritor e o limite de bytes e envia os quatro cabeçalhos obrigatórios a partir
 das opções tipadas. Não há repetição
 automática. Uma mutação com falha pode ter sido concluída; confira o estado
