@@ -1,6 +1,6 @@
 # netbox-sdk — LLM Project Guide
 
-API-first NetBox toolkit at version `0.0.14rc1`, supporting Python
+API-first NetBox toolkit at version `0.0.14rc2`, supporting Python
 `>=3.13,<3.15`. One schema/version-resolution runtime serves four public
 packages: the standalone `netbox_sdk` Python SDK, `netbox_cli` Typer CLI,
 `netbox_tui` Textual applications, and schema-driven `netbox_mcp` server.
@@ -102,7 +102,7 @@ silently repoint the server.
 ## Packaging Status
 - **Repository name**: `netbox-sdk`
 - **Current published package name**: `netbox-sdk` (PyPI `name = "netbox-sdk"` in `pyproject.toml`). `netbox-console` was a legacy alias published separately in earlier releases; it is not shipped from this project file.
-- **Current project version**: `0.0.14rc1`
+- **Current project version**: `0.0.14rc2`
 - **LLM generation**: no dedicated `llms.txt` generator exists. Keep this
   committed guide synchronized with the canonical agent guides, version
   registry, package metadata, and executable surface inventories; the CLI

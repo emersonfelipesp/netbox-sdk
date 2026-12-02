@@ -461,13 +461,13 @@ self-verify the protection that authorized its own trigger.
 ### Release-candidate procedure
 
 A direct annotated tag push belongs only to a release candidate. The current
-source candidate is **`0.0.14rc1`**, an RC. RC publication is
+source candidate is **`0.0.14rc2`**, an RC. RC publication is
 direct-tag/TestPyPI-only: the commands below create and push its exact
 annotated tag. They do not authorize the final release:
 
 ```bash
-git tag -a v0.0.14rc1 -m "Release v0.0.14rc1"
-git push gitea v0.0.14rc1
+git tag -a v0.0.14rc2 -m "Release v0.0.14rc2"
+git push gitea v0.0.14rc2
 ```
 
 Do not create a GitHub Release for this RC because that event authorizes

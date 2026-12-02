@@ -1000,6 +1000,21 @@ def test_metadata_has_traceable_source_commit() -> None:
     assert reason is None, reason
 
 
+def test_downloaded_release_artifacts_do_not_dirty_the_checkout() -> None:
+    """Release validation downloads wheels into ./dist inside the checkout.
+
+    Those artifacts must be ignored by git; otherwise the metadata content-ID
+    check treats them as candidate source changes and fails after a correct
+    publication.
+    """
+    git_probe = _run_git("rev-parse", "--show-toplevel")
+    if git_probe is None or git_probe.returncode != 0:
+        pytest.skip("not running inside a git checkout")
+    for artifact in ("dist/netbox_sdk-0.0.0-py3-none-any.whl", "dist/netbox_sdk-0.0.0.tar.gz"):
+        ignored = _run_git("check-ignore", "--no-index", "-q", artifact)
+        assert ignored is not None and ignored.returncode == 0, f"{artifact} must be git-ignored"
+
+
 def test_metadata_verification_allows_an_unavailable_informational_commit(
     tmp_path: Path,
     monkeypatch: pytest.MonkeyPatch,
