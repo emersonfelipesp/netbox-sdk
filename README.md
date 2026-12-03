@@ -460,10 +460,10 @@ self-verify the protection that authorized its own trigger.
 
 ### Release-candidate procedure
 
-A direct annotated tag push belongs only to a release candidate. The current
-source candidate is **`0.0.14rc2`**, an RC. RC publication is
-direct-tag/TestPyPI-only: the commands below create and push its exact
-annotated tag. They do not authorize the final release:
+A direct annotated tag push to GitHub belongs only to a release candidate. The
+last candidate of this release line was **`0.0.14rc2`**. RC publication is
+direct-tag/TestPyPI-only: commands of the form below create and push an exact
+annotated candidate tag. They never authorize a final release:
 
 ```bash
 git tag -a v0.0.14rc2 -m "Release v0.0.14rc2"
@@ -480,11 +480,10 @@ still declares the version cannot publish a stale tree; alpha, beta,
 development, local, noncanonical,
 and leading-zero versions fail before any build.
 
-### Future final-release procedure (not for the current RC)
+### Final-release procedure
 
 Use this procedure only after the RC is validated and a separate final-version
-tree has been prepared and reviewed. Do not authorize a final with a direct tag
-push. Confirm that the intended final tag is absent,
+tree has been prepared and reviewed. Confirm that the intended final tag is absent,
 then publish through the GitHub Release event with the title pattern
 `netbox-sdk vX.Y.Z`. `--target` is ignored when the tag already exists, so any
 failed query or nonempty result must stop release creation. The generic
@@ -495,6 +494,20 @@ git ls-remote origin refs/tags/vX.Y.Z > /tmp/netbox-sdk-vX.Y.Z-tag-refs && \
 test ! -s /tmp/netbox-sdk-vX.Y.Z-tag-refs && \
 gh release create vX.Y.Z \
   --title "netbox-sdk vX.Y.Z" \
+  --target <canonical-main-sha>
+```
+
+#### Final-release procedure for the current tree
+
+The current source candidate is the final **`0.0.14`** tree, prepared after
+`0.0.14rc2` was validated. Do not authorize this final with a direct tag push
+to GitHub. The public final is created by the GitHub Release event:
+
+```bash
+git ls-remote origin refs/tags/v0.0.14 > /tmp/netbox-sdk-v0.0.14-tag-refs && \
+test ! -s /tmp/netbox-sdk-v0.0.14-tag-refs && \
+gh release create v0.0.14 \
+  --title "netbox-sdk v0.0.14" \
   --target <canonical-main-sha>
 ```
 

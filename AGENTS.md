@@ -21,7 +21,7 @@ Submodule layout and cross-repo links: `/root/personal-context/claude-reference/
 
 ## Codebase Index
 
-Current package version: `0.0.14rc2`; supported Python: `>=3.13,<3.15`.
+Current package version: `0.0.14`; supported Python: `>=3.13,<3.15`.
 
 The repository ships four public import surfaces: `netbox_sdk`, `netbox_cli`,
 `netbox_tui`, and `netbox_mcp`. The base SDK owns schema/version resolution and
