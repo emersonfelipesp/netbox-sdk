@@ -172,13 +172,6 @@ nbx proxbox sync --confirm
 nbx proxbox sync pve-prod -t virtual-machines -t storage --confirm
 nbx proxbox sync-types
 
-# Official netbox-rpc catalog and execution lifecycle
-nbx rpc procedures available --target-type dcim.device
-nbx rpc executions create --body-json '{"procedure_id":1,"assigned_object_type":"dcim.device","assigned_object_id":42,"params":{}}' --confirm
-nbx rpc executions wait --id 100 --json
-nbx rpc executions events --id 100 --json
-nbx rpc executions cancel --id 100 --confirm
-
 # Official netbox-openbao catalog, credential lifecycle, and administration
 nbx openbao resources
 chmod 600 credential-secrets.json
@@ -195,9 +188,6 @@ nbx cli tui
 nbx logs
 ```
 
-The maintained contract, complete collection/action matrix, SDK examples, and
-automation safety rules are documented in the dedicated [RPC CLI](docs/cli/rpc.md)
-and [RPC SDK](docs/sdk/rpc.md) guides.
 The official OpenBao contract and its material-handling rules are documented in
 the [OpenBao CLI](docs/cli/openbao.md) and [OpenBao SDK](docs/sdk/openbao.md) guides.
 

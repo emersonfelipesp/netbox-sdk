@@ -100,7 +100,7 @@ def _job_row(**overrides: Any) -> dict[str, Any]:
 
 _FOREIGN_ROW = {
     "id": 24418,
-    "name": "RPC Execution: status_service",
+    "name": "Other Plugin Job: status_service",
     "status": {"value": "completed", "label": "Completed"},
     "queue_name": "default",
     "data": {},

@@ -13,7 +13,6 @@ It supports six complementary interaction modes:
 | **GraphQL** | `nbx graphql "{ sites { name } }"` | Cross-resource queries and schema experimentation |
 | **Plugin jobs** | `nbx proxbox sync -t storage` | Guided workflows for plugin job APIs |
 | **Proxbox CRUD** | `nbx proxbox firewall rules patch --id 7` | Dedicated `netbox-proxbox` catalog, CRUD, and TUI workflows |
-| **RPC** | `nbx rpc procedures available` | Official `netbox-rpc` catalog and audited execution lifecycle |
 
 ---
 
@@ -29,12 +28,6 @@ nbx
 ├── graphql                 execute GraphQL queries
 ├── call METHOD PATH        explicit HTTP request
 ├── proxbox                 Proxbox catalog, CRUD, sync, and TUI
-├── rpc                     RPC catalog, CRUD, intents, executions, events, and waiting
-│   ├── settings            list/get/patch plugin settings
-│   ├── procedures          CRUD, availability, and command discovery/creation
-│   ├── intents             CRUD and intent execution
-│   ├── executions          create/read, lifecycle actions, events, and bounded wait
-│   └── <collection>        policy-correct standard and bulk operations
 ├── tui                     launch the main Textual browser
 ├── logs                    show recent structured application logs
 ├── cli                     CLI-specific helpers
@@ -71,7 +64,6 @@ nbx
 - [Commands](commands.md) for the top-level command set
 - [Dynamic Commands](dynamic-commands.md) for OpenAPI-driven resource operations
 - [Proxbox](proxbox.md) for the dedicated `netbox-proxbox` catalog, CRUD, sync, and TUI commands
-- [RPC](rpc.md) for the complete `netbox-rpc` collection and workflow command contract
 - [GraphQL](graphql.md) for GraphQL-specific usage
 - [Demo Profile](demo-profile.md) for the `nbx demo` command tree
 - [Captured Command Output](../reference/cli/command-examples/index.md) for generated CLI examples

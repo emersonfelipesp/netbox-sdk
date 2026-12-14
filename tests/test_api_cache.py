@@ -108,8 +108,8 @@ async def test_api_client_explicit_cache_bypass_always_uses_transport(
 
     monkeypatch.setattr(NetBoxApiClient, "_request_once", _fake_request_once, raising=True)
 
-    first = await client.request("GET", "/api/plugins/rpc/executions/7/", use_cache=False)
-    second = await client.request("GET", "/api/plugins/rpc/executions/7/", use_cache=False)
+    first = await client.request("GET", "/api/dcim/devices/7/", use_cache=False)
+    second = await client.request("GET", "/api/dcim/devices/7/", use_cache=False)
 
     assert first.text == '{"sequence": 1}'
     assert second.text == '{"sequence": 2}'

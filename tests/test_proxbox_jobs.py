@@ -182,7 +182,7 @@ _PREDICATE_MATRIX: tuple[tuple[str, dict[str, Any], bool], ...] = (
     ),
     (
         "another plugin's job",
-        {"id": 10, "name": "RPC Execution: restart", "queue_name": "default", "data": {}},
+        {"id": 10, "name": "Other Plugin Job: restart", "queue_name": "default", "data": {}},
         False,
     ),
     (

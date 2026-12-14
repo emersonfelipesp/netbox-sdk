@@ -30,13 +30,6 @@ OFFICIAL_PLUGINS: tuple[OfficialPlugin, ...] = (
         description="Credential lifecycle and reviewed OpenBao administration workflows.",
     ),
     OfficialPlugin(
-        package="netbox-rpc",
-        api_slug="rpc",
-        sdk_module="netbox_sdk.rpc",
-        cli_command="rpc",
-        description="Audited procedure catalog and execution lifecycle.",
-    ),
-    OfficialPlugin(
         package="netbox-proxbox",
         api_slug="proxbox",
         sdk_module="netbox_sdk.proxbox",

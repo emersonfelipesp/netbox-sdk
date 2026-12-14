@@ -22,11 +22,7 @@ The SDK exposes three layers:
 | `netbox_sdk.schema` | OpenAPI schema loading and indexing |
 | `netbox_sdk.services` | Dynamic request resolution |
 | `netbox_sdk.plugin_discovery` | Runtime plugin/custom-object API discovery |
-| `netbox_sdk.plugins` | Official plugin registry (`netbox-rpc`, `netbox-proxbox`) |
-| `netbox_sdk.rpc` | Complete netbox-rpc collections, custom actions, and bounded polling |
-
-See [RPC Plugin](rpc.md) for the maintained collection matrix, SDK examples,
-workflow methods, polling semantics, and extension rules.
+| `netbox_sdk.plugins` | Official plugin registry (`netbox-openbao`, `netbox-proxbox`) |
 
 ## Installation
 

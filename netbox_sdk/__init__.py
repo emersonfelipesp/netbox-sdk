@@ -113,11 +113,6 @@ __all__ = [
     "OfficialPlugin",
     "official_plugin",
     "official_plugins",
-    "RPCClient",
-    "RPCResourceSpec",
-    "build_rpc_schema_index",
-    "find_rpc_resource",
-    "rpc_resources",
     "OpenBaoActionSpec",
     "OpenBaoCapabilityError",
     "OpenBaoClient",
@@ -254,13 +249,6 @@ from netbox_sdk.proxbox_sync import (
     SseFrame,
     SyncType,
     validate_sync_types,
-)
-from netbox_sdk.rpc import (
-    RPCClient,
-    RPCResourceSpec,
-    build_rpc_schema_index,
-    find_rpc_resource,
-    rpc_resources,
 )
 from netbox_sdk.schema import (
     FilterParam,

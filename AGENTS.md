@@ -54,7 +54,6 @@ netbox_sdk/   standalone runtime-independent API layer
     ├── exceptions.py
     ├── proxbox.py
     ├── plugins.py
-    ├── rpc.py
     ├── openbao.py
     ├── proxbox_jobs.py
     ├── proxbox_sync.py
@@ -98,7 +97,6 @@ netbox_cli/   optional Typer layer
     ├── runtime.py    config/index/client factories
     ├── dynamic.py    OpenAPI command registration/execution
     ├── proxbox.py    netbox-proxbox catalog, CRUD, TUI, and sync commands
-    ├── rpc.py        netbox-rpc catalog, CRUD, custom actions, events, and bounded wait
     ├── openbao.py    netbox-openbao collections, actions, and bounded snapshot transport
     ├── proxbox_jobs.py  nbx proxbox jobs — bounded, filtered sync-job retrieval (read-only)
     ├── support.py    shared CLI rendering/error helpers
@@ -250,10 +248,10 @@ Plugin auto-discovery also runs unconditionally in `runtime.py::_get_enriched_in
 
 Sub-namespaced endpoints (e.g. `endpoints/proxmox/`, `endpoints/pbs/`) are discovered through the same BFS as long as the plugin root links to the sub-namespace root, which `NetBoxRouter` includes automatically. `netbox-proxbox` satisfies all three requirements across all 29 of its ViewSets.
 
-## Official Plugin and RPC Contract
+## Official Plugin Contract
 
 `netbox_sdk.plugins` is the immutable registry of first-class integrations. It
-contains exactly `netbox-openbao`, `netbox-rpc`, and `netbox-proxbox`. Do not add a plugin merely
+contains exactly `netbox-openbao` and `netbox-proxbox`. Do not add a plugin merely
 because generic discovery can enumerate its standard REST resources: official
 support means the repository maintains workflow semantics, dedicated SDK/CLI
 surfaces, documentation, and fixed contract tests. Unknown plugins continue to
@@ -274,29 +272,6 @@ standard-input bodies and redact previews. Destructive OpenBao
 operations require an exact typed identity; ordinary write confirmation is not
 sufficient. HTTP `404` and `405` capability failures must identify the missing
 action and must never fall back to another route or method.
-
-`netbox_sdk.rpc` is the maintained `netbox-rpc` boundary. Its nine collection
-specifications are the source of truth for list/detail methods and generated
-CLI actions, including complete standard CRUD and bulk writes for both
-`linux-service-allowlist` and `netbox-plugin-allowlist`. Custom endpoints that
-OpenAPI discovery cannot infer are explicit
-`RPCClient` methods: procedure availability, procedure command GET/POST, intent
-run, execution cancel/approve/reject, execution events, and bounded execution
-polling. Keep `tests/test_rpc_support.py` and `tests/test_rpc_cli.py` as fixed
-oracles: every collection has an exact action set; the fixed route oracle must
-fail when any collection is omitted; procedures, intents, and
-every other mutable collection must exercise exact collection/detail CRUD and
-bulk transports with fixed expectations; and every custom CLI command must
-assert its exact HTTP method, path, query, and payload. Collection `create`
-accepts both an object and an array and therefore owns bulk creation; do not add
-a divergent `bulk-create` transport. Mutations must
-confirm before constructing a client; dry-run output must remain client-free
-and recursively redacted. Polling accepts only finite positive bounds and
-treats `succeeded`, `failed`, `cancelled`, `rejected`, and `expired` as terminal;
-`approved` remains nonterminal, and every state poll bypasses response caching.
-Semantic paginated reads forward repeated query keys without permitting query
-parameters on their POST forms. Update both bilingual RPC guides whenever this
-contract changes.
 
 ## Proxbox Surface
 
