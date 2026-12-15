@@ -562,10 +562,11 @@ def test_registry_upload_is_gated_by_source_preflight() -> None:
     assert "scripts/prepare_testpypi_upload.py" in workflow_text
     assert "scripts/release_policy.py" in workflow_text
     assert "--require-published" in workflow_text
-    assert "https://git.nmulti.cloud/emersonfelipesp/netbox-sdk.git" in workflow_text
-    assert "refs/remotes/gitea/release-policy-main" in workflow_text
+    assert "git.nmulti.cloud" not in workflow_text
+    assert workflow_text.count("secrets.RELEASE_SOURCE_URL") == 2
+    assert "refs/remotes/canonical/release-policy-main" in workflow_text
     assert "refs/remotes/origin/release-policy-main" not in workflow_text
-    assert "refs/release-policy/gitea-v0.0.10" in workflow_text
+    assert "refs/release-policy/canonical-v0.0.10" in workflow_text
     assert _IMMUTABLE_V0_0_10_TAG_OBJECT in workflow_text
     assert _IMMUTABLE_V0_0_10_COMMIT in workflow_text
     assert "needs.prepare-release.outputs.publish_pypi == 'true'" in workflow_text
@@ -765,7 +766,7 @@ def test_public_pypi_upload_immediately_revalidates_release_authorization() -> N
     assert "pypi-registry.outputs.upload_required == 'true'" in str(steps[upload_index]["if"])
 
     recheck = steps[upload_index - 2]
-    assert recheck["name"] == "Revalidate canonical Gitea and the exact TestPyPI artifact set"
+    assert recheck["name"] == "Revalidate canonical source and the exact TestPyPI artifact set"
     commands = str(recheck["run"])
     assert "git fetch --no-tags" in commands
     assert "scripts/release_policy.py" in commands

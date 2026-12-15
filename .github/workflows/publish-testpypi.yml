@@ -11,15 +11,14 @@ permissions:
   contents: read
 
 env:
-  CANONICAL_GITEA_URL: https://git.nmulti.cloud/emersonfelipesp/netbox-sdk.git
-  # Canonical Gitea is served behind a source-IP allowlist, so a GitHub-hosted
+  # Canonical source is served behind a source-IP allowlist, so a GitHub-hosted
   # runner cannot reach it. The mirror is the fallback source for the SAME refs.
   # This does not weaken the tag check: IMMUTABLE_TAG_OBJECT/COMMIT below are
   # pinned constants that are verified whichever source served the fetch, so a
   # tampered mirror still fails the policy validation.
   MIRROR_FALLBACK_URL: https://github.com/emersonfelipesp/netbox-sdk.git
-  CANONICAL_MAIN_REF: refs/remotes/gitea/release-policy-main
-  IMMUTABLE_TAG_REF: refs/release-policy/gitea-v0.0.10
+  CANONICAL_MAIN_REF: refs/remotes/canonical/release-policy-main
+  IMMUTABLE_TAG_REF: refs/release-policy/canonical-v0.0.10
   IMMUTABLE_TAG_OBJECT: e104bdd554ac2becf7abd38b238d8fb5509651f4
   IMMUTABLE_TAG_COMMIT: 3bcc86481f60f0f2d6fb1913c42d1561f5d5b77e
 
@@ -86,14 +85,16 @@ jobs:
         run: uv sync --only-group publish --locked
 
       - name: Fetch canonical main and immutable release tag
+        env:
+          RELEASE_SOURCE_URL: ${{ secrets.RELEASE_SOURCE_URL }}
         run: |
           set -euo pipefail
-          if git fetch --no-tags "$CANONICAL_GITEA_URL" \
+          if git fetch --no-tags "$RELEASE_SOURCE_URL" \
               "+refs/heads/main:${CANONICAL_MAIN_REF}" \
               "+refs/tags/v0.0.10:${IMMUTABLE_TAG_REF}"; then
-            echo "release-policy source: canonical Gitea"
+            echo "release-policy source: canonical source"
           else
-            echo "release-policy source: GitHub mirror (canonical Gitea unreachable)" >&2
+            echo "release-policy source: GitHub mirror (canonical source unreachable)" >&2
             git fetch --no-tags "$MIRROR_FALLBACK_URL" \
               "+refs/heads/main:${CANONICAL_MAIN_REF}" \
               "+refs/tags/v0.0.10:${IMMUTABLE_TAG_REF}"
@@ -361,21 +362,22 @@ jobs:
           name: dist
           path: dist
 
-      - name: Revalidate canonical Gitea and the exact TestPyPI artifact set
+      - name: Revalidate canonical source and the exact TestPyPI artifact set
         timeout-minutes: 10
         env:
+          RELEASE_SOURCE_URL: ${{ secrets.RELEASE_SOURCE_URL }}
           GITHUB_REF_NAME: ${{ github.event.release.tag_name || github.ref_name }}
           GITHUB_EVENT_NAME: ${{ github.event_name }}
           PACKAGE_NAME: ${{ needs.prepare-release.outputs.package_name }}
           PACKAGE_VERSION: ${{ needs.prepare-release.outputs.version }}
         run: |
           set -euo pipefail
-          if git fetch --no-tags "$CANONICAL_GITEA_URL" \
+          if git fetch --no-tags "$RELEASE_SOURCE_URL" \
               "+refs/heads/main:${CANONICAL_MAIN_REF}" \
               "+refs/tags/v0.0.10:${IMMUTABLE_TAG_REF}"; then
-            echo "release-policy source: canonical Gitea"
+            echo "release-policy source: canonical source"
           else
-            echo "release-policy source: GitHub mirror (canonical Gitea unreachable)" >&2
+            echo "release-policy source: GitHub mirror (canonical source unreachable)" >&2
             git fetch --no-tags "$MIRROR_FALLBACK_URL" \
               "+refs/heads/main:${CANONICAL_MAIN_REF}" \
               "+refs/tags/v0.0.10:${IMMUTABLE_TAG_REF}"

@@ -23,13 +23,13 @@ def _commands(job: dict[str, Any]) -> str:
     return "\n".join(str(step["run"]) for step in job.get("steps", []) if "run" in step)
 
 
-def test_gitea_ci_has_bounded_read_only_main_triggers() -> None:
+def test_gitea_ci_has_bounded_read_only_branch_triggers() -> None:
     workflow = _workflow()
 
     assert workflow["name"] == "Gitea CI"
     assert workflow["permissions"] == {"contents": "read"}
-    assert workflow["on"]["push"]["branches"] == ["main"]
-    assert workflow["on"]["pull_request"]["branches"] == ["main"]
+    assert workflow["on"]["push"]["branches"] == ["main", "develop"]
+    assert workflow["on"]["pull_request"]["branches"] == ["main", "develop"]
     assert workflow["on"]["pull_request"]["types"] == [
         "opened",
         "synchronize",
