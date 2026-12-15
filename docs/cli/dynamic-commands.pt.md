@@ -67,7 +67,7 @@ Nem todo recurso suporta todas as ações — a disponibilidade depende do esque
 
 | Flag | Descrição |
 |------|-------------|
-| `--netbox-version` / `--api-version` | Opção global para forçar uma linha de esquema integrada suportada (`4.3`, `4.4`, `4.5`, `4.6`, `4.7`) |
+| `--netbox-version` / `--api-version` | Opção global para forçar uma linha de esquema integrada suportada (`4.3`, `4.4`, `4.5`, `4.6`, `4.7`, `4.8` (preview)) |
 | `--id INTEGER` | ID do objeto para operações de detalhe (`get`, `update`, `patch`, `delete`) |
 | `-q` / `--query KEY=VALUE` | Filtro de query string (repetível) |
 | `-H` / `--header HEADER=VALUE` | Cabeçalho HTTP da requisição; `Header: Value` também é aceito (repetível) |
@@ -91,7 +91,7 @@ Nem todo recurso suporta todas as ações — a disponibilidade depende do esque
 
 ## Seleção de versão do NetBox
 
-`nbx` suporta em paralelo todas as superfícies de comando integradas (`4.3`, `4.4`, `4.5`, `4.6` e `4.7`):
+`nbx` suporta em paralelo todas as superfícies de comando integradas (`4.3`, `4.4`, `4.5`, `4.6`, `4.7` e `4.8` (preview)):
 
 - Por padrão, a árvore estática de comandos usa o schema oficial GA integrado do NetBox 4.7.
 - Durante a execução de comandos, auxiliares de descoberta e abertura de TUI, `nbx` verifica a versão da instância configurada e usa o esquema integrado correspondente quando a linha é suportada.

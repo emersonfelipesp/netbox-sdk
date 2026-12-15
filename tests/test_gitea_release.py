@@ -2174,7 +2174,7 @@ def _shell_commands(markdown: str) -> list[tuple[str, ...]]:
         markdown,
         re.MULTILINE | re.DOTALL,
     )
-    assert blocks, "README.md must contain fenced code blocks"
+    assert blocks, "MAINTAINERS.md must contain fenced code blocks"
     opening_fence_count = len(re.findall(r"^```[^\n]*$", markdown, re.MULTILINE))
     assert len(blocks) * 2 == opening_fence_count, (
         "every fenced code block must be closed and tokenizable"
@@ -2452,7 +2452,7 @@ def _assert_release_documentation(readme: str, version: str) -> None:
 
 def test_release_docs_require_external_tag_policy_preflight_and_terminal_recovery() -> None:
     _assert_release_documentation(
-        Path("README.md").read_text(encoding="utf-8"),
+        Path("MAINTAINERS.md").read_text(encoding="utf-8"),
         _pyproject_version(),
     )
 
@@ -2617,7 +2617,7 @@ def test_approved_rc_tag_uses_the_shared_release_rule() -> None:
 
 
 def _documented_release_tag_version() -> tuple[str, str]:
-    """Return the project version and the release-command version its README documents.
+    """Return the project version and the release-command version the maintainer guide documents.
 
     A final or post tree documents its exact ``gh release create`` command. An RC
     tree documents only the generic ``vX.Y.Z`` final-release template, so the
@@ -2650,7 +2650,7 @@ def test_release_docs_reject_dynamic_release_tag_and_push_commands(
     dynamic_command: str,
 ) -> None:
     version = _pyproject_version()
-    readme = Path("README.md").read_text(encoding="utf-8")
+    readme = Path("MAINTAINERS.md").read_text(encoding="utf-8")
     marker = _documented_rc_push_line(readme)
     mutated = readme.replace(marker, f"{marker}{dynamic_command}\n", 1)
     with pytest.raises(AssertionError, match="approved literal RC commands"):
@@ -2659,7 +2659,7 @@ def test_release_docs_reject_dynamic_release_tag_and_push_commands(
 
 def test_release_docs_reject_command_substitution_release_bypass() -> None:
     version = _pyproject_version()
-    readme = Path("README.md").read_text(encoding="utf-8")
+    readme = Path("MAINTAINERS.md").read_text(encoding="utf-8")
     marker = _documented_rc_push_line(readme)
     mutated = readme.replace(
         marker,
@@ -2672,7 +2672,7 @@ def test_release_docs_reject_command_substitution_release_bypass() -> None:
 
 def test_release_docs_reject_release_before_exact_tag_absence_precheck() -> None:
     version, documented = _documented_release_tag_version()
-    readme = Path("README.md").read_text(encoding="utf-8")
+    readme = Path("MAINTAINERS.md").read_text(encoding="utf-8")
     refs_path = f"/tmp/netbox-sdk-v{documented}-tag-refs"
     safe_block = f"""git ls-remote origin refs/tags/v{documented} > {refs_path} && \\
 test ! -s {refs_path} && \\
@@ -2696,7 +2696,7 @@ true"""
 
 def test_release_docs_reject_alternate_branch_after_tag_absence_check() -> None:
     version, documented = _documented_release_tag_version()
-    readme = Path("README.md").read_text(encoding="utf-8")
+    readme = Path("MAINTAINERS.md").read_text(encoding="utf-8")
     refs_path = f"/tmp/netbox-sdk-v{documented}-tag-refs"
     safe_block = f"""git ls-remote origin refs/tags/v{documented} > {refs_path} && \\
 test ! -s {refs_path} && \\

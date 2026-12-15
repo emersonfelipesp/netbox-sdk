@@ -16,6 +16,7 @@ This directory contains reference material packaged with or directly relevant to
 | Path | Purpose |
 |---|---|
 | `openapi/netbox-openapi.json` | Legacy compatibility alias; do not treat as the active default |
+| `openapi/netbox-openapi-4.8.json` | NetBox v4.8.0-beta1 preview schema |
 | `openapi/netbox-openapi-4.7.json` | Bundled official NetBox v4.7.6 release-line schema and default for `load_openapi_schema()` |
 | `openapi/netbox-openapi-4.6.json` | Bundled NetBox 4.6 release-line schema |
 | `openapi/netbox-openapi-4.6.provenance.json` | Immutable source and generator provenance for the NetBox 4.6 artifacts |

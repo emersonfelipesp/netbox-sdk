@@ -36,11 +36,12 @@ UPSTREAM_OBJECT_PACK = (
     ROOT
     / "tests"
     / "fixtures"
-    / "netbox-release-source-objects-a9dcc5c5294065e3af8249fb532becb1ee7ff234.pack"
+    / "netbox-release-source-objects-df6518027986a81750e0f107ca57a84d6b068c53.pack"
 )
-UPSTREAM_OBJECT_PACK_CHECKSUM = "a9dcc5c5294065e3af8249fb532becb1ee7ff234"
+UPSTREAM_OBJECT_PACK_CHECKSUM = "df6518027986a81750e0f107ca57a84d6b068c53"
 UPSTREAM_RELEASE_REFS = {
     "v4.6.6": "fb8c455ba61b57119a70670612dfdd05e8438b10",
+    "v4.8.0-beta1": "865309da76e7d5f60611cf7979e19d8258341f06",
     "v4.7.6": "4cfaa8f7b45fc2e8bf95309909880c70e80bef64",
 }
 

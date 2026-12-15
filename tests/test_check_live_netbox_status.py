@@ -88,3 +88,12 @@ def test_live_image_digest_guard_fails_closed_on_mutation(tmp_path) -> None:
 
 def test_live_provenance_guard_rejects_missing_evidence() -> None:
     assert provenance_main([]) == 1
+
+
+def test_preview_requires_the_pinned_build_and_base_version() -> None:
+    tag = "v4.8.0-beta1"
+    build = "4.8.0-beta1-Docker-5.1.2"
+    assert live_status_matches(tag, "4.8.0", build)
+    assert not live_status_matches(tag, "4.8.1", build)
+    assert not live_status_matches(tag, "4.8.0")
+    assert not live_status_matches(tag, "4.8.0", "4.8.0-beta2-Docker-5.1.2")

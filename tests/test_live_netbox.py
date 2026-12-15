@@ -39,22 +39,27 @@ async def test_live_core_status_schema_and_typed_list() -> None:
         expected = os.getenv("NETBOX_EXPECTED_VERSION")
         if expected:
             want = expected.removeprefix("v")
-            assert live_status_matches(expected, version), (
+            assert live_status_matches(expected, version, status.get("netbox-full-version")), (
                 f"live job expected NetBox {want}; /api/status/ reported {version}"
             )
         release_line = ".".join(version.split(".")[:2])
-        assert release_line in {"4.5", "4.6", "4.7"}
+        assert release_line in {"4.5", "4.6", "4.7", "4.8"}
 
         schema = await live_api.openapi()
         assert str(schema["info"]["version"]).startswith(release_line)
         assert "/api/dcim/devices/" in schema["paths"]
-        if release_line == "4.7":
+        if release_line == "4.8":
+            assert "/api/dcim/mac-blocks/" in schema["paths"]
+        if release_line in {"4.7", "4.8"}:
             assert "/api/dcim/cooling-sources/" in schema["paths"]
 
         typed = typed_api(url, token=token, netbox_version=release_line)
         cleanup.push_async_callback(typed.client.close)
         page = await typed.dcim.devices.list({"limit": 1})
         assert isinstance(page.results, list)
+        if release_line == "4.8":
+            blocks = await typed.dcim.mac_blocks.list({"limit": 1})
+            assert isinstance(blocks.results, list)
 
 
 async def test_live_v466_any_tag_filters() -> None:

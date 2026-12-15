@@ -6,6 +6,8 @@ hide:
 
 # NetBox SDK
 
+NetBox 4.8 preview support uses the `v4.8.0-beta1` schema. Select it with `--netbox-version 4.8` in the CLI.
+
 **SDK-first NetBox toolkit for Python, the terminal, and Textual UIs.**
 
 `netbox-sdk` is built as four sibling packages:
@@ -30,7 +32,7 @@ The SDK package itself exposes three layers:
 
 The current stable typed SDK release lines are NetBox `4.7`, `4.6`, `4.5`, `4.4`, and `4.3`; the default uses the official `v4.7.6` schema.
 Continuous integration exercises the live-NetBox suite against
-`v4.7.6`, `v4.7.0`, `v4.6.6`, `v4.6.3`, `v4.6.2`, and `v4.5.10`.
+`v4.8.0-beta1`, `v4.7.6`, `v4.7.0`, `v4.6.6`, `v4.6.3`, `v4.6.2`, and `v4.5.10`.
 
 --8<-- "snippets/documented-release-en.md"
 

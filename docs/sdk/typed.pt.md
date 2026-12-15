@@ -24,6 +24,7 @@ nb = typed_api(
 
 Linhas de release suportadas:
 
+- `4.8` (preview, `v4.8.0-beta1`)
 - `4.7` (padrão estável)
 - `4.6`
 - `4.5`
@@ -33,7 +34,7 @@ Linhas de release suportadas:
 Versões de patch normalizam para sua linha de release, então `4.4.10` seleciona o
 cliente tipado `4.4`.
 
-A integração contínua exercita a suíte live-NetBox contra `v4.7.6`, `v4.7.0`, `v4.6.6`, `v4.6.3`, `v4.6.2` e `v4.5.10`.
+A integração contínua exercita a suíte live-NetBox contra `v4.8.0-beta1`, `v4.7.6`, `v4.7.0`, `v4.6.6`, `v4.6.3`, `v4.6.2` e `v4.5.10`.
 
 ## Exemplo
 
@@ -123,11 +124,13 @@ necessário executar geração de código localmente.
 
 Módulos relevantes:
 
+- `netbox_sdk.models.v4_8`
 - `netbox_sdk.models.v4_7`
 - `netbox_sdk.models.v4_6`
 - `netbox_sdk.models.v4_5`
 - `netbox_sdk.models.v4_4`
 - `netbox_sdk.models.v4_3`
+- `netbox_sdk.typed_versions.v4_8`
 - `netbox_sdk.typed_versions.v4_7`
 - `netbox_sdk.typed_versions.v4_6`
 - `netbox_sdk.typed_versions.v4_5`

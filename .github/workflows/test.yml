@@ -302,7 +302,7 @@ jobs:
     strategy:
       fail-fast: false
       matrix:
-        bundled-netbox-version: ["4.3", "4.4", "4.5", "4.6", "4.7"]
+        bundled-netbox-version: ["4.3", "4.4", "4.5", "4.6", "4.7", "4.8"]
     steps:
       - name: Checkout repository
         uses: actions/checkout@v6
@@ -409,7 +409,7 @@ jobs:
     strategy:
       fail-fast: false
       matrix:
-        netbox-version: ["v4.5.10", "v4.6.2", "v4.6.3", "v4.6.6", "v4.7.0", "v4.7.6"]
+        netbox-version: ["v4.5.10", "v4.6.2", "v4.6.3", "v4.6.6", "v4.7.0", "v4.7.6", "v4.8.0-beta1"]
         include:
           - netbox-version: "v4.5.10"
             release_commit: "b78bd713294564e0421c36c936a909e64da04b8d"
@@ -441,6 +441,11 @@ jobs:
             sdk_release_line: "4.7"
             netbox_image: "ghcr.io/netbox-community/netbox@sha256:b8df1ddcef0e7a1844b975f20daa0d50fc72820cddb06cb71f21b86bd83a9eb0"
             image_digest: "sha256:b8df1ddcef0e7a1844b975f20daa0d50fc72820cddb06cb71f21b86bd83a9eb0"
+          - netbox-version: "v4.8.0-beta1"
+            release_commit: "865309da76e7d5f60611cf7979e19d8258341f06"
+            sdk_release_line: "4.8"
+            netbox_image: "ghcr.io/netbox-community/netbox@sha256:b2b253f98c88fc695d2cf56aac992f78b0608113cf9d5b2327abe2d3ead446b6"
+            image_digest: "sha256:b2b253f98c88fc695d2cf56aac992f78b0608113cf9d5b2327abe2d3ead446b6"
     # Only postgres and redis as service containers — netbox is started
     # manually in a step so postgres is healthy before netbox connects.
     services:
@@ -550,8 +555,8 @@ jobs:
             exit 0
           fi
 
-          if [ "$sdk_release_line" = "4.7" ]; then
-            echo "The NetBox 4.7 schema-validation row requires a reviewed immutable OCI image" >&2
+          if [ "$sdk_release_line" = "4.7" ] || [ "$sdk_release_line" = "4.8" ]; then
+            echo "The NetBox $sdk_release_line schema-validation row requires a reviewed immutable OCI image" >&2
             exit 1
           fi
           echo "No reviewed OCI digest is configured; using the verified source checkout"

@@ -477,3 +477,13 @@ def test_documentation_changes_route_to_a_job_that_runs_the_docs_guard() -> None
             f"{sample} routes to {matched}, but no job gated on those outputs runs "
             "the documentation alignment guard"
         )
+
+
+def test_preview_exposes_mac_blocks_and_ndx() -> None:
+    api = typed_api("https://netbox.example.com", token="t", netbox_version="4.8")
+    assert callable(api.dcim.mac_blocks.list)
+    assert callable(api.ndx.catalog.list)
+    schema = load_openapi_schema(version="4.8")
+    assert schema["info"]["version"] == "4.8.0-beta1"
+    assert "/api/dcim/mac-blocks/{id}/available-mac-addresses/" in schema["paths"]
+    assert "/api/ndx/catalog/" in schema["paths"]

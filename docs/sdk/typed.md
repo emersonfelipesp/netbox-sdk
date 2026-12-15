@@ -24,6 +24,7 @@ nb = typed_api(
 
 Supported release lines:
 
+- `4.8` (preview, `v4.8.0-beta1`)
 - `4.7` (stable default)
 - `4.6`
 - `4.5`
@@ -34,7 +35,7 @@ Patch versions normalize to their release line, so `4.4.10` selects the `4.4`
 typed client.
 
 Continuous integration exercises the live-NetBox suite against
-`v4.7.6`, `v4.7.0`, `v4.6.6`, `v4.6.3`, `v4.6.2`, and `v4.5.10`.
+`v4.8.0-beta1`, `v4.7.6`, `v4.7.0`, `v4.6.6`, `v4.6.3`, `v4.6.2`, and `v4.5.10`.
 
 ## Example
 
@@ -122,11 +123,13 @@ need to run code generation locally.
 
 Relevant modules:
 
+- `netbox_sdk.models.v4_8`
 - `netbox_sdk.models.v4_7`
 - `netbox_sdk.models.v4_6`
 - `netbox_sdk.models.v4_5`
 - `netbox_sdk.models.v4_4`
 - `netbox_sdk.models.v4_3`
+- `netbox_sdk.typed_versions.v4_8`
 - `netbox_sdk.typed_versions.v4_7`
 - `netbox_sdk.typed_versions.v4_6`
 - `netbox_sdk.typed_versions.v4_5`

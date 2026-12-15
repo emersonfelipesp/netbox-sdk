@@ -22,5 +22,5 @@ def test_public_fastapi_floor_and_latest_lock() -> None:
     assert fastapi[0]["version"] == "0.143.0"
     assert (
         "locked development verification targets FastAPI 0.143.0"
-        in (ROOT / "README.md").read_text()
+        in (ROOT / "MAINTAINERS.md").read_text()
     )

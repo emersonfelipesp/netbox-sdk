@@ -25,9 +25,17 @@ TYPED_ROOT = SDK_ROOT / "typed_versions"
 OPENAPI_ROOT = SDK_ROOT / "reference" / "openapi"
 DATAMODEL_CODE_GENERATOR_VERSION = "0.77.0"
 RUFF_VERSION = "0.15.9"
-BYTE_FAITHFUL_RELEASE_BUNDLE_VERSIONS: frozenset[str] = frozenset({"4.7"})
+BYTE_FAITHFUL_RELEASE_BUNDLE_VERSIONS: frozenset[str] = frozenset({"4.7", "4.8"})
 
 RELEASE_PROVENANCE: dict[str, dict[str, str]] = {
+    "4.8": {
+        "netbox_release": "v4.8.0-beta1",
+        "release_commit": "865309da76e7d5f60611cf7979e19d8258341f06",
+        "source_path": "contrib/openapi.json",
+        "source_blob_sha": "6722456810e891970042c7e39791f37fd1d79afe",
+        "source_sha256": "e780b7d107f38ce19edf6e7b583790376c60b57dafaa5301e8f597d4099797a2",
+        "source_url": "https://github.com/netbox-community/netbox/blob/v4.8.0-beta1/contrib/openapi.json",
+    },
     "4.7": {
         "netbox_release": "v4.7.6",
         "release_commit": "4cfaa8f7b45fc2e8bf95309909880c70e80bef64",
@@ -47,6 +55,7 @@ RELEASE_PROVENANCE: dict[str, dict[str, str]] = {
 }
 
 SCHEMA_SOURCES = {
+    "4.8": Path("/tmp/netbox-v4.8.0-beta1-openapi.json"),
     "4.7": Path("/tmp/netbox-v4.7.6-openapi.json"),
     "4.6": Path("/tmp/netbox-v4.6-openapi.json"),
     "4.5": Path("/tmp/netbox-v4.5.5/contrib/openapi.json"),
@@ -396,7 +405,7 @@ def _build_operation_spec(
     body_spec = request_body_spec(operation, components)
     response_model_expr, raw_response = response_expr(operation)
     accepts_bulk_create = (
-        version == "4.7"
+        version in {"4.7", "4.8"}
         and method_name == "create"
         and body_spec is not None
         and "list[" in body_spec.type_expr

@@ -1,5 +1,7 @@
 # NetBox SDK Integration Certification Readiness
 
+NetBox 4.8 preview support uses the `v4.8.0-beta1` schema. Select it with `--netbox-version 4.8` in the CLI.
+
 `netbox-sdk` is prepared for certification review as a NetBox ecosystem
 integration package / SDK. It is not a NetBox plugin.
 
@@ -37,7 +39,7 @@ live API compatibility tests.
 | --- | --- |
 | Python | `requires-python = ">=3.13,<3.15"`; CI runs Python 3.13 and 3.14 |
 | NetBox typed SDK | Stable versioned generated clients for NetBox `4.7`, `4.6`, `4.5`, `4.4`, and `4.3`; NetBox 4.7 is generated from the official `v4.7.6` schema |
-| NetBox live API | CI live-tests the SDK against NetBox `v4.7.6`, `v4.7.0`, `v4.6.6`, `v4.6.3`, `v4.6.2`, and `v4.5.10` |
+| NetBox live API | CI live-tests the SDK against NetBox `v4.8.0-beta1`, `v4.7.6`, `v4.7.0`, `v4.6.6`, `v4.6.3`, `v4.6.2`, and `v4.5.10` |
 | Pagination | Runtime pagination selection covers NetBox 4.6 cursor pagination and older offset pagination |
 | Plugins/custom objects | Runtime discovery supports public plugin/custom-object REST resources exposed under NetBox APIs |
 | Branching | Optional `branching` extra marks support for NetBox Branching workflows without adding runtime dependencies |

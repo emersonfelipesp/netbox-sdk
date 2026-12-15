@@ -1,5 +1,7 @@
 # Início rápido
 
+O suporte preliminar ao NetBox 4.8 usa o schema de `v4.8.0-beta1`. Use `--netbox-version 4.8` na CLI.
+
 Coloque em funcionamento a interface que você realmente pretende usar.
 
 --8<-- "snippets/documented-release-pt.md"

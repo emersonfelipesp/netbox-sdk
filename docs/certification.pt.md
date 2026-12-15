@@ -1,5 +1,7 @@
 # Prontidão para certificação
 
+O suporte preliminar ao NetBox 4.8 usa o schema de `v4.8.0-beta1`. Use `--netbox-version 4.8` na CLI.
+
 `netbox-sdk` está preparado para revisão como pacote de integração ou SDK do
 ecossistema NetBox. Ele não é um plugin do NetBox.
 
@@ -22,7 +24,7 @@ compatibilidade de API, testes, documentação, suporte e manutenibilidade.
 | Metadados do pacote | `pyproject.toml` declara URLs do projeto, faixa de Python, licença SPDX, arquivos de licença, entry points, extras opcionais e dados de pacote |
 | Suporte Python | Python 3.13 e 3.14 |
 | Compatibilidade NetBox | Linhas estáveis de SDK tipado para NetBox `4.7`, `4.6`, `4.5`, `4.4` e `4.3`; a linha 4.7 padrão usa o schema oficial `v4.7.6` |
-| Validação live NetBox | A CI executa testes live do SDK contra NetBox `v4.7.6`, `v4.7.0`, `v4.6.6`, `v4.6.3`, `v4.6.2` e `v4.5.10`; toda linha integrada, inclusive `4.7`, também executa um job dedicado com o esquema fixado |
+| Validação live NetBox | A CI executa testes live do SDK contra NetBox `v4.8.0-beta1`, `v4.7.6`, `v4.7.0`, `v4.6.6`, `v4.6.3`, `v4.6.2` e `v4.5.10`; toda linha integrada, inclusive `4.7`, também executa um job dedicado com o esquema fixado |
 | Validação offline | API mock do NetBox, testes do cliente tipado, testes de schema, suítes SDK/CLI/TUI/MCP e testes de segurança |
 | Validação de pacote | Build, `twine check` e smoke test de instalação/importação do wheel na CI |
 | Documentação | README e site MkDocs cobrindo instalação, autenticação, requisições, SDK tipado, schema, erros, branching, API mock, CLI, TUI e MCP |
@@ -32,7 +34,7 @@ compatibilidade de API, testes, documentação, suporte e manutenibilidade.
 
 | Release `netbox-sdk` | Python | Linhas de API NetBox tipadas | Alvos live NetBox na CI |
 | --- | --- | --- | --- |
-| candidato de código-fonte `0.0.14` | `>=3.13,<3.15` | `4.7`, `4.6`, `4.5`, `4.4`, `4.3` | `v4.7.6`, `v4.7.0`, `v4.6.6`, `v4.6.3`, `v4.6.2`, `v4.5.10`; um job com schema integrado por linha de release |
+| candidato de código-fonte `0.0.14` | `>=3.13,<3.15` | `4.8`, `4.7`, `4.6`, `4.5`, `4.4`, `4.3` | `v4.8.0-beta1`, `v4.7.6`, `v4.7.0`, `v4.6.6`, `v4.6.3`, `v4.6.2`, `v4.5.10`; um job com schema integrado por linha de release |
 
 Versões patch normalizam para sua linha de release no SDK tipado. Por exemplo,
 `4.6.2` usa o cliente tipado `4.6` versionado no repositório.

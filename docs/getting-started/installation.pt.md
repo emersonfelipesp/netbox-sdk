@@ -1,5 +1,7 @@
 # Instalação
 
+O suporte preliminar ao NetBox 4.8 usa o schema de `v4.8.0-beta1`. Use `--netbox-version 4.8` na CLI.
+
 O `netbox-sdk` requer Python 3.13 ou mais recente e oferece suporte ao Python 3.13 e 3.14.
 
 --8<-- "snippets/documented-release-pt.md"
@@ -75,7 +77,7 @@ uv run nbx --help
 
 O repositório inclui bundles OpenAPI versionados e modelos Pydantic gerados para
 NetBox `4.7`, `4.6`, `4.5`, `4.4` e `4.3`. A linha 4.7 padrão é gerada a partir do schema oficial `v4.7.6`. Não é necessário executar geração de código
-localmente. A CI testa o SDK contra `v4.7.6`, `v4.7.0`, `v4.6.6`, `v4.6.3`, `v4.6.2` e `v4.5.10`.
+localmente. A CI testa o SDK contra `v4.8.0-beta1`, `v4.7.6`, `v4.7.0`, `v4.6.6`, `v4.6.3`, `v4.6.2` e `v4.5.10`.
 
 ## Type hints na IDE
 

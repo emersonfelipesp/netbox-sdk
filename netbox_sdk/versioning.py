@@ -7,7 +7,7 @@ from typing import Literal, cast
 
 from pydantic import BaseModel, ConfigDict
 
-SupportedNetBoxVersion = Literal["4.7", "4.6", "4.5", "4.4", "4.3"]
+SupportedNetBoxVersion = Literal["4.8", "4.7", "4.6", "4.5", "4.4", "4.3"]
 
 
 class ReleaseLine(BaseModel):
@@ -30,7 +30,15 @@ class ReleaseLine(BaseModel):
 
 
 _RELEASE_LINE_REGISTRY: dict[SupportedNetBoxVersion, ReleaseLine] = {
-    # NetBox v4.7.6 is the official release record for the 4.7 release line.
+    "4.8": ReleaseLine(
+        line="4.8",
+        status="preview",
+        openapi_asset="netbox-openapi-4.8.json",
+        models_module="netbox_sdk.models.v4_8",
+        typed_module="netbox_sdk.typed_versions.v4_8",
+        background_bulk_overlay=True,
+        ga_response_shapes=True,
+    ),
     "4.7": ReleaseLine(
         line="4.7",
         status="stable",

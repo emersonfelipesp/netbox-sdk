@@ -55,7 +55,8 @@ def test_integration_certification_packet_is_present() -> None:
     docs_packet = _read("docs/certification.md")
     readme = _read("README.md")
 
-    for text in (root_packet, docs_packet, readme):
+    assert "(CERTIFICATION.md)" in readme
+    for text in (root_packet, docs_packet):
         assert "integration package" in text.lower()
         assert "not a NetBox plugin" in text
         assert "v4.6.6" in text
@@ -94,7 +95,7 @@ def test_ci_contains_certification_package_and_docs_gates() -> None:
     assert "pull_request:" in docs_workflow
     assert (
         'netbox-version: ["v4.5.10", "v4.6.2", "v4.6.3", "v4.6.6", '
-        '"v4.7.0", "v4.7.6"]' in tests_workflow
+        '"v4.7.0", "v4.7.6", "v4.8.0-beta1"]' in tests_workflow
     )
     assert (
         'netbox_image: "ghcr.io/netbox-community/netbox@sha256:'

@@ -113,6 +113,7 @@ nb = typed_api(
 
 Supported release lines:
 
+- `4.8` (preview, `v4.8.0-beta1`)
 - `4.7` (stable, default; official `v4.7.6` schema)
 - `4.6`
 - `4.5`

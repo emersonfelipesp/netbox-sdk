@@ -6,13 +6,14 @@
     "4.4",
     "4.5",
     "4.6",
-    "4.7"
+    "4.7",
+    "4.8"
   ],
-  "generated_at": "2026-12-14T19:22:05Z",
+  "generated_at": "2026-12-15T13:41:42Z",
   "source": {
     "repo": "emersonfelipesp/netbox-sdk",
     "version": "0.0.14",
-    "commit": "2a6697fea166696d0d5d657ef95af3ee6f8480d5",
-    "content_id": "c5a9b6c4e068cfd1e548321fd5e316c896016be1639730c3867843832f3927a3"
+    "commit": "9952c7dc4fb8644e3646fb521525ca41f75f4f17",
+    "content_id": "829e0ebe650ea58b12a07a7f0218911461ec60cbaa515ca1ab0e32f88e2b3550"
   }
 }

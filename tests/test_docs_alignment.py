@@ -444,6 +444,8 @@ def test_all_release_version_surfaces_match_pyproject() -> None:
     readme = _read("README.md")
     readme_lines = readme.splitlines()
     assert f"pip install 'netbox-sdk[all]=={published}'" in readme_lines
+    readme = _read("MAINTAINERS.md")
+    readme_lines = readme.splitlines()
     if is_public_pypi_version(version):
         assert re.search(r"git push gitea v\S+rc\S*", readme)
         assert f"git push gitea v{version}" not in readme_lines

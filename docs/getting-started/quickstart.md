@@ -1,5 +1,7 @@
 # Quick Start
 
+NetBox 4.8 preview support uses the `v4.8.0-beta1` schema. Select it with `--netbox-version 4.8` in the CLI.
+
 Get up and running with the interface you actually plan to use.
 
 --8<-- "snippets/documented-release-en.md"
