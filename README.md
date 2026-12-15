@@ -10,13 +10,12 @@ Use Python 3.13 or 3.14. For Python automation, run `pip install netbox-sdk`.
 For the CLI, terminal browser, and MCP server, install the full package.
 
 ```sh
-pip install 'netbox-sdk[all]==0.0.14'
+pip install 'netbox-sdk[all]==0.0.15'
 ```
 
-This checkout supports NetBox 4.3 through 4.7 and adds **4.8 preview**
+netbox-sdk 0.0.15 supports NetBox 4.3 through 4.7 and adds **4.8 preview**
 support based on [v4.8.0-beta1](https://github.com/netbox-community/netbox/releases/tag/v4.8.0-beta1).
-For the preview, run `pip install '.[all]'` from this checkout instead of
-installing the published package. The default remains 4.7.
+NetBox 4.7 remains the default. Select the preview with `--netbox-version 4.8`.
 
 ## Browse inventory
 
