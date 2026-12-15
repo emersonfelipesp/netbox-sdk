@@ -1,1 +1,1 @@
-uv tool install --force 'netbox-sdk[cli]==0.0.14'
+uv tool install --force 'netbox-sdk[cli]==0.0.15'
