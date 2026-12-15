@@ -1335,7 +1335,7 @@ wheels = [
 
 [[package]]
 name = "netbox-sdk"
-version = "0.0.15rc1"
+version = "0.0.15"
 source = { editable = "." }
 dependencies = [
     { name = "aiohttp" },
