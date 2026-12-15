@@ -831,8 +831,6 @@
       
         
       
-        
-      
     
     
     
@@ -1016,34 +1014,6 @@
     
   
     Schema Indexing
-  
-
-    
-  </span>
-  
-  
-
-      </a>
-    </li>
-  
-
-              
-            
-              
-                
-  
-  
-  
-  
-    <li class="md-nav__item">
-      <a href="../../sdk/rpc/" class="md-nav__link">
-        
-  
-  
-  <span class="md-ellipsis">
-    
-  
-    RPC Plugin
   
 
     
@@ -1405,8 +1375,6 @@
       
         
       
-        
-      
     
     
     
@@ -1534,34 +1502,6 @@
     
   
     Proxbox
-  
-
-    
-  </span>
-  
-  
-
-      </a>
-    </li>
-  
-
-              
-            
-              
-                
-  
-  
-  
-  
-    <li class="md-nav__item">
-      <a href="../../cli/rpc/" class="md-nav__link">
-        
-  
-  
-  <span class="md-ellipsis">
-    
-  
-    RPC
   
 
     
@@ -1727,7 +1667,7 @@
         
           
         
-        <input class="md-nav__toggle md-toggle md-toggle--indeterminate" type="checkbox" id="__nav_5_10" >
+        <input class="md-nav__toggle md-toggle md-toggle--indeterminate" type="checkbox" id="__nav_5_9" >
         
           
           <div class="md-nav__link md-nav__container">
@@ -1749,14 +1689,14 @@
             </a>
             
               
-              <label class="md-nav__link " for="__nav_5_10" id="__nav_5_10_label" tabindex="0">
+              <label class="md-nav__link " for="__nav_5_9" id="__nav_5_9_label" tabindex="0">
                 <span class="md-nav__icon md-icon"></span>
               </label>
             
           </div>
         
-        <nav class="md-nav" data-md-level="2" aria-labelledby="__nav_5_10_label" aria-expanded="false">
-          <label class="md-nav__title" for="__nav_5_10">
+        <nav class="md-nav" data-md-level="2" aria-labelledby="__nav_5_9_label" aria-expanded="false">
+          <label class="md-nav__title" for="__nav_5_9">
             <span class="md-nav__icon md-icon"></span>
             
   
@@ -3559,10 +3499,11 @@
 
 
 <h1 id="installation">Installation<a class="headerlink" href="#installation" title="Permanent link">&para;</a></h1>
+<p>NetBox 4.8 preview support uses the <code>v4.8.0-beta1</code> schema. Select it with <code>--netbox-version 4.8</code> in the CLI.</p>
 <p><code>netbox-sdk</code> requires Python 3.13 or newer and supports Python 3.13 and 3.14.</p>
 <div class="admonition note">
 <p class="admonition-title">Documented release</p>
-<p>This site documents the <strong>netbox-sdk 0.0.14 source candidate</strong>. The latest final release on the default PyPI index is <strong>0.0.14</strong>; use <code>==0.0.14</code> for a reproducible normal-index install.</p>
+<p>This site documents the <strong>netbox-sdk 0.0.15rc1 source candidate</strong>. The latest final release on the default PyPI index is <strong>0.0.14</strong>; use <code>==0.0.14</code> for a reproducible normal-index install.</p>
 </div>
 <h2 id="from-pypi">From PyPI<a class="headerlink" href="#from-pypi" title="Permanent link">&para;</a></h2>
 <p>SDK only:</p>
@@ -3609,7 +3550,7 @@ the versioned typed SDK, including <code>pydantic</code> and <code>email-validat
 <h2 id="typed-sdk-support">Typed SDK support<a class="headerlink" href="#typed-sdk-support" title="Permanent link">&para;</a></h2>
 <p>The repository ships committed OpenAPI bundles and generated Pydantic models for
 NetBox <code>4.7</code>, <code>4.6</code>, <code>4.5</code>, <code>4.4</code>, and <code>4.3</code>. The default 4.7 line is generated from the official <code>v4.7.6</code> schema. Users do not need to run code generation
-locally. CI live-tests the SDK against <code>v4.7.6</code>, <code>v4.7.0</code>, <code>v4.6.6</code>, <code>v4.6.3</code>, <code>v4.6.2</code>, and <code>v4.5.10</code>.</p>
+locally. CI live-tests the SDK against <code>v4.8.0-beta1</code>, <code>v4.7.6</code>, <code>v4.7.0</code>, <code>v4.6.6</code>, <code>v4.6.3</code>, <code>v4.6.2</code>, and <code>v4.5.10</code>.</p>
 <h2 id="ide-type-hints">IDE type hints<a class="headerlink" href="#ide-type-hints" title="Permanent link">&para;</a></h2>
 <p>All four installed packages (<code>netbox_sdk</code>, <code>netbox_cli</code>, <code>netbox_tui</code>,
 <code>netbox_mcp</code>) ship

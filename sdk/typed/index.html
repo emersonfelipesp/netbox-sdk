@@ -695,8 +695,6 @@
       
         
       
-        
-      
     
     
     
@@ -1028,34 +1026,6 @@
     
   
     Schema Indexing
-  
-
-    
-  </span>
-  
-  
-
-      </a>
-    </li>
-  
-
-              
-            
-              
-                
-  
-  
-  
-  
-    <li class="md-nav__item">
-      <a href="../rpc/" class="md-nav__link">
-        
-  
-  
-  <span class="md-ellipsis">
-    
-  
-    RPC Plugin
   
 
     
@@ -1417,8 +1387,6 @@
       
         
       
-        
-      
     
     
     
@@ -1546,34 +1514,6 @@
     
   
     Proxbox
-  
-
-    
-  </span>
-  
-  
-
-      </a>
-    </li>
-  
-
-              
-            
-              
-                
-  
-  
-  
-  
-    <li class="md-nav__item">
-      <a href="../../cli/rpc/" class="md-nav__link">
-        
-  
-  
-  <span class="md-ellipsis">
-    
-  
-    RPC
   
 
     
@@ -1739,7 +1679,7 @@
         
           
         
-        <input class="md-nav__toggle md-toggle md-toggle--indeterminate" type="checkbox" id="__nav_5_10" >
+        <input class="md-nav__toggle md-toggle md-toggle--indeterminate" type="checkbox" id="__nav_5_9" >
         
           
           <div class="md-nav__link md-nav__container">
@@ -1761,14 +1701,14 @@
             </a>
             
               
-              <label class="md-nav__link " for="__nav_5_10" id="__nav_5_10_label" tabindex="0">
+              <label class="md-nav__link " for="__nav_5_9" id="__nav_5_9_label" tabindex="0">
                 <span class="md-nav__icon md-icon"></span>
               </label>
             
           </div>
         
-        <nav class="md-nav" data-md-level="2" aria-labelledby="__nav_5_10_label" aria-expanded="false">
-          <label class="md-nav__title" for="__nav_5_10">
+        <nav class="md-nav" data-md-level="2" aria-labelledby="__nav_5_9_label" aria-expanded="false">
+          <label class="md-nav__title" for="__nav_5_9">
             <span class="md-nav__icon md-icon"></span>
             
   
@@ -3603,6 +3543,7 @@ facade.</p>
 </span></code></pre></div>
 <p>Supported release lines:</p>
 <ul>
+<li><code>4.8</code> (preview, <code>v4.8.0-beta1</code>)</li>
 <li><code>4.7</code> (stable default)</li>
 <li><code>4.6</code></li>
 <li><code>4.5</code></li>
@@ -3612,7 +3553,7 @@ facade.</p>
 <p>Patch versions normalize to their release line, so <code>4.4.10</code> selects the <code>4.4</code>
 typed client.</p>
 <p>Continuous integration exercises the live-NetBox suite against
-<code>v4.7.6</code>, <code>v4.7.0</code>, <code>v4.6.6</code>, <code>v4.6.3</code>, <code>v4.6.2</code>, and <code>v4.5.10</code>.</p>
+<code>v4.8.0-beta1</code>, <code>v4.7.6</code>, <code>v4.7.0</code>, <code>v4.6.6</code>, <code>v4.6.3</code>, <code>v4.6.2</code>, and <code>v4.5.10</code>.</p>
 <h2 id="example">Example<a class="headerlink" href="#example" title="Permanent link">&para;</a></h2>
 <div class="language-python highlight"><pre><span></span><code><span id="__span-1-1"><a id="__codelineno-1-1" name="__codelineno-1-1" href="#__codelineno-1-1"></a><span class="kn">import</span><span class="w"> </span><span class="nn">asyncio</span>
 </span><span id="__span-1-2"><a id="__codelineno-1-2" name="__codelineno-1-2" href="#__codelineno-1-2"></a>
@@ -3684,11 +3625,13 @@ generated typed endpoint bindings for the supported release lines. Users do not
 need to run code generation locally.</p>
 <p>Relevant modules:</p>
 <ul>
+<li><code>netbox_sdk.models.v4_8</code></li>
 <li><code>netbox_sdk.models.v4_7</code></li>
 <li><code>netbox_sdk.models.v4_6</code></li>
 <li><code>netbox_sdk.models.v4_5</code></li>
 <li><code>netbox_sdk.models.v4_4</code></li>
 <li><code>netbox_sdk.models.v4_3</code></li>
+<li><code>netbox_sdk.typed_versions.v4_8</code></li>
 <li><code>netbox_sdk.typed_versions.v4_7</code></li>
 <li><code>netbox_sdk.typed_versions.v4_6</code></li>
 <li><code>netbox_sdk.typed_versions.v4_5</code></li>

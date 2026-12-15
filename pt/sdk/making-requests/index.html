@@ -695,8 +695,6 @@
       
         
       
-        
-      
     
     
     
@@ -1318,34 +1316,6 @@
   
   
     <li class="md-nav__item">
-      <a href="../rpc/" class="md-nav__link">
-        
-  
-  
-  <span class="md-ellipsis">
-    
-  
-    Plugin RPC
-  
-
-    
-  </span>
-  
-  
-
-      </a>
-    </li>
-  
-
-              
-            
-              
-                
-  
-  
-  
-  
-    <li class="md-nav__item">
       <a href="../openbao/" class="md-nav__link">
         
   
@@ -1687,8 +1657,6 @@
       
         
       
-        
-      
     
     
     
@@ -1816,34 +1784,6 @@
     
   
     Proxbox
-  
-
-    
-  </span>
-  
-  
-
-      </a>
-    </li>
-  
-
-              
-            
-              
-                
-  
-  
-  
-  
-    <li class="md-nav__item">
-      <a href="../../cli/rpc/" class="md-nav__link">
-        
-  
-  
-  <span class="md-ellipsis">
-    
-  
-    RPC
   
 
     
@@ -2009,7 +1949,7 @@
         
           
         
-        <input class="md-nav__toggle md-toggle md-toggle--indeterminate" type="checkbox" id="__nav_5_10" >
+        <input class="md-nav__toggle md-toggle md-toggle--indeterminate" type="checkbox" id="__nav_5_9" >
         
           
           <div class="md-nav__link md-nav__container">
@@ -2031,14 +1971,14 @@
             </a>
             
               
-              <label class="md-nav__link " for="__nav_5_10" id="__nav_5_10_label" tabindex="0">
+              <label class="md-nav__link " for="__nav_5_9" id="__nav_5_9_label" tabindex="0">
                 <span class="md-nav__icon md-icon"></span>
               </label>
             
           </div>
         
-        <nav class="md-nav" data-md-level="2" aria-labelledby="__nav_5_10_label" aria-expanded="false">
-          <label class="md-nav__title" for="__nav_5_10">
+        <nav class="md-nav" data-md-level="2" aria-labelledby="__nav_5_9_label" aria-expanded="false">
+          <label class="md-nav__title" for="__nav_5_9">
             <span class="md-nav__icon md-icon"></span>
             
   
@@ -4123,6 +4063,7 @@
 
 
 <h1 id="fazendo-requisicoes">Fazendo requisições<a class="headerlink" href="#fazendo-requisicoes" title="Permanent link">&para;</a></h1>
+<p>O suporte preliminar ao NetBox 4.8 usa o schema de <code>v4.8.0-beta1</code>. Use <code>--netbox-version 4.8</code> na CLI.</p>
 <p>O <code>netbox_sdk</code> suporta dois estilos assíncronos de requisição:</p>
 <ul>
 <li>o <code>NetBoxApiClient</code> de baixo nível para chamadas HTTP diretas</li>
@@ -4225,7 +4166,7 @@ resposta validados e modelos de endpoint específicos da versão.</p>
 </span></code></pre></div>
 <p>O cliente tipado suporta as linhas estáveis do NetBox <code>4.7</code>, <code>4.6</code>, <code>4.5</code>, <code>4.4</code> e <code>4.3</code>. Modelos gerados
 para essas linhas de release estão versionados no repositório e acompanham
-o pacote. A suíte live-NetBox de CI exercita <code>v4.7.6</code>, <code>v4.7.0</code>, <code>v4.6.6</code>, <code>v4.6.3</code>, <code>v4.6.2</code> e <code>v4.5.10</code>.</p>
+o pacote. A suíte live-NetBox de CI exercita <code>v4.8.0-beta1</code>, <code>v4.7.6</code>, <code>v4.7.0</code>, <code>v4.6.6</code>, <code>v4.6.3</code>, <code>v4.6.2</code> e <code>v4.5.10</code>.</p>
 <hr />
 <h2 id="uso-do-cliente-de-baixo-nivel">Uso do cliente de baixo nível<a class="headerlink" href="#uso-do-cliente-de-baixo-nivel" title="Permanent link">&para;</a></h2>
 <p>Chamadas HTTP diretas comuns passam por <code>NetBoxApiClient.request()</code>. Protocolos
