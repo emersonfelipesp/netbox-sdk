@@ -122,6 +122,8 @@ The default `pytest` invocation still means “test everything”. Marker runs a
 
 ## CI Behavior
 
+The local-checkout catalog build test redirects the refresh helper repository root to a pytest temporary directory. It runs the real Git validation and model builder, verifies the archive payload, and requires the temporary scratch parent to contain no residual build children. Preserve this isolation so the test does not create `.tmp` in the source checkout.
+
 - Branch and pull request CI routes to the affected package suites based on changed files.
 - Shared files such as `pyproject.toml`, `uv.lock`, `tests/conftest.py`, and test workflow definitions trigger the full suite instead of package-selective runs.
 - Direct pushes to `main` always run the full `uv run pytest` matrix.

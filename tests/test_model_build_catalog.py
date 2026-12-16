@@ -271,14 +271,24 @@ def _local_netbox_checkout(tmp_path: Path) -> tuple[Path, Path]:
     return checkout, model_file
 
 
-def test_refresh_can_build_from_an_existing_local_checkout(tmp_path: Path) -> None:
+def test_refresh_can_build_from_an_existing_local_checkout(
+    tmp_path: Path, monkeypatch: pytest.MonkeyPatch
+) -> None:
     checkout, _model_file = _local_netbox_checkout(tmp_path)
+    source_scratch = REPO_ROOT / ".tmp"
+    had_source_scratch = source_scratch.exists()
+    build_root = tmp_path / "build-repository"
+    build_root.mkdir()
+    monkeypatch.setattr(refresh_django_model_builds, "REPO_ROOT", build_root)
 
     destination = refresh_django_model_builds.build_local(checkout, "v4.7.1", tmp_path / "archive")
 
     payload = json.loads(destination.read_text(encoding="utf-8"))
     assert payload["meta"]["source_path"] == "netbox"
     assert payload["models"]["dcim.Device"]["file_path"] == ("netbox/dcim/models/devices.py")
+    assert source_scratch.exists() == had_source_scratch
+    assert (build_root / ".tmp").is_dir()
+    assert list((build_root / ".tmp").iterdir()) == []
 
 
 @pytest.mark.parametrize("dirty_kind", ["tracked", "untracked"])
