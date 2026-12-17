@@ -1,6 +1,6 @@
 # Schema Indexing
 
-The SDK ships bundled NetBox OpenAPI schemas under `netbox_sdk/reference/openapi/` for the supported release lines. `build_schema_index()` defaults to the official NetBox 4.7 GA schema, while `version="4.5"` selects the 4.5 schema. `SchemaIndex` parses a schema once and exposes fast query helpers for groups, resources, paths, and filter parameters.
+The SDK ships bundled NetBox OpenAPI schemas under `netbox_sdk/reference/openapi/` for the supported release lines. `build_schema_index()` defaults to the official NetBox 4.7 GA schema, while `version="4.7"` selects the same schema. `SchemaIndex` parses a schema once and exposes fast query helpers for groups, resources, paths, and filter parameters.
 
 ---
 
@@ -13,7 +13,7 @@ from netbox_sdk import build_schema_index
 idx = build_schema_index()
 
 # Use a specific supported release line
-idx_45 = build_schema_index(version="4.5")
+idx_45 = build_schema_index(version="4.7")
 
 # Or supply a custom path (JSON or YAML)
 from pathlib import Path
@@ -38,7 +38,7 @@ raises `SchemaDocumentFrozenError`:
 from netbox_sdk import SchemaDocumentFrozenError
 from netbox_sdk.schema_resolution import bundled_index
 
-index = bundled_index("4.6")
+index = bundled_index("4.7")
 try:
     del index.schema["paths"]["/api/dcim/devices/"]
 except SchemaDocumentFrozenError:

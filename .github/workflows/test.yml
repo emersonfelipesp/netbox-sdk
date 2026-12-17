@@ -302,7 +302,7 @@ jobs:
     strategy:
       fail-fast: false
       matrix:
-        bundled-netbox-version: ["4.3", "4.4", "4.5", "4.6", "4.7", "4.8"]
+        bundled-netbox-version: ["4.7", "4.8"]
     steps:
       - name: Checkout repository
         uses: actions/checkout@v6
@@ -409,28 +409,8 @@ jobs:
     strategy:
       fail-fast: false
       matrix:
-        netbox-version: ["v4.5.10", "v4.6.2", "v4.6.3", "v4.6.6", "v4.7.0", "v4.7.6", "v4.8.0-beta1"]
+        netbox-version: ["v4.7.0", "v4.7.6", "v4.8.0-beta1"]
         include:
-          - netbox-version: "v4.5.10"
-            release_commit: "b78bd713294564e0421c36c936a909e64da04b8d"
-            sdk_release_line: ""
-            netbox_image: ""
-            image_digest: ""
-          - netbox-version: "v4.6.2"
-            release_commit: "742f4b433048e9aa63bf644e0cb4a97737c408b5"
-            sdk_release_line: ""
-            netbox_image: ""
-            image_digest: ""
-          - netbox-version: "v4.6.3"
-            release_commit: "0c26f973ffb56a945391fd93bae8542bbcca8e37"
-            sdk_release_line: ""
-            netbox_image: ""
-            image_digest: ""
-          - netbox-version: "v4.6.6"
-            release_commit: "fb8c455ba61b57119a70670612dfdd05e8438b10"
-            sdk_release_line: "4.6"
-            netbox_image: ""
-            image_digest: ""
           - netbox-version: "v4.7.0"
             release_commit: "5f06007e4c9bacc93ce17c1e645fc1143d60df3d"
             sdk_release_line: ""

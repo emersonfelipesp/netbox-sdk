@@ -22,6 +22,7 @@ from netbox_sdk.exceptions import (
 )
 from netbox_sdk.schema import ResourcePaths, SchemaIndex, build_schema_index, parse_group_resource
 from netbox_sdk.schema_resolution import resolve_index
+from netbox_sdk.versioning import RetiredNetBoxVersionError
 
 if TYPE_CHECKING:
     from netbox_sdk.branching import BranchingClient
@@ -222,7 +223,7 @@ class Api:
 
         The result is cached on the :class:`Api` instance so the version probe
         runs at most once. NetBox ``>= 4.6`` uses cursor pagination (``start=``);
-        older releases fall back to offset. Any error during the probe is logged
+        older releases fall back to offset. A retired server is rejected. Other probe failures are logged
         at debug level and the engine falls back to offset, since offset is
         supported by every NetBox release the SDK targets.
         """
@@ -234,6 +235,8 @@ class Api:
             major = int(parts[0]) if len(parts) >= 1 else 0
             minor = int(parts[1]) if len(parts) >= 2 else 0
             self._resolved_pagination_mode = "cursor" if (major, minor) >= (4, 6) else "offset"
+        except RetiredNetBoxVersionError:
+            raise
         except Exception as exc:
             logger.debug(
                 "pagination mode auto-detect failed; falling back to offset: %s",
@@ -1214,7 +1217,7 @@ def _query_parameter_names(schema: SchemaIndex, list_path: str) -> set[str]:
 
     ``SchemaIndex.filter_params()`` intentionally hides lookup-suffix variants
     from discovery output. Strict validation must still accept those declared
-    variants, such as the NetBox 4.6 ``protocol__ic`` service filter.
+    variants, such as the NetBox 4.7 ``protocol__n`` service filter.
     """
     paths = schema.schema.get("paths", {})
     path_item = paths.get(list_path, {}) if isinstance(paths, dict) else {}

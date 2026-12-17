@@ -334,6 +334,11 @@ class TypedApiBase:
     client: NetBoxApiClient
     netbox_version: SupportedNetBoxVersion
 
+    def __post_init__(self) -> None:
+        from netbox_sdk.versioning import normalize_netbox_version
+
+        normalize_netbox_version(self.netbox_version)
+
 
 class TypedOperationMixin:
     def __init__(self, api: TypedApiBase) -> None:

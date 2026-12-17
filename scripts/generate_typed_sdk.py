@@ -57,10 +57,6 @@ RELEASE_PROVENANCE: dict[str, dict[str, str]] = {
 SCHEMA_SOURCES = {
     "4.8": Path("/tmp/netbox-v4.8.0-beta1-openapi.json"),
     "4.7": Path("/tmp/netbox-v4.7.6-openapi.json"),
-    "4.6": Path("/tmp/netbox-v4.6-openapi.json"),
-    "4.5": Path("/tmp/netbox-v4.5.5/contrib/openapi.json"),
-    "4.4": Path("/tmp/netbox-v4.4.10/contrib/openapi.json"),
-    "4.3": Path("/tmp/go-netbox-v4.3.0/api/openapi.yaml"),
 }
 
 SPECIAL_METHOD_NAMES = {

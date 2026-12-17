@@ -87,6 +87,12 @@ class _FakeClient:
 @pytest.mark.asyncio
 async def test_async_api_enriches_runtime_plugin_resources() -> None:
     class _RuntimeFakeClient(_FakeClient):
+        async def status(self):
+            return {"netbox-version": "4.7.6"}
+
+        async def get_version(self):
+            return "4.7"
+
         async def request(
             self,
             method: str,
@@ -138,9 +144,9 @@ async def test_async_api_enriches_runtime_plugin_resources() -> None:
 @pytest.mark.asyncio
 @pytest.mark.parametrize(
     ("line", "reported_version"),
-    [("4.3", "4.3.8"), ("4.4", "4.4.10"), ("4.5", "4.5.10"), ("4.6", "4.6.6")],
+    [("4.7", "4.7.6"), ("4.8", "4.8.0-beta1")],
 )
-async def test_async_api_detects_every_supported_older_release_line(
+async def test_async_api_detects_every_supported_release_line(
     line: str,
     reported_version: str,
 ) -> None:
@@ -164,33 +170,32 @@ async def test_async_api_detects_every_supported_older_release_line(
 
     assert set(nb.schema.schema["paths"]) == set(expected["paths"])
     assert nb.schema.schema["info"]["version"] == expected["info"]["version"]
-    if line in {"4.5", "4.6"}:
-        parameter_names = {
-            parameter["name"]
-            for parameter in nb.schema.schema["paths"]["/api/ipam/services/"]["get"]["parameters"]
-        }
-        assert "protocol__ic" in parameter_names
+    parameter_names = {
+        parameter["name"]
+        for parameter in nb.schema.schema["paths"]["/api/ipam/services/"]["get"]["parameters"]
+    }
+    assert "protocol__n" in parameter_names
 
 
 @pytest.mark.asyncio
 @pytest.mark.parametrize(
     ("line", "reported_version"),
-    [("4.3", "4.3.8"), ("4.4", "4.4.10"), ("4.5", "4.5.10"), ("4.6", "4.6.6")],
+    [("4.7", "4.7.6"), ("4.8", "4.8.0-beta1")],
 )
-async def test_sync_api_resolves_the_connected_older_release_before_listing(
+async def test_sync_api_resolves_the_connected_release_before_listing(
     line: str,
     reported_version: str,
 ) -> None:
-    class _OlderVersionClient(_FakeClient):
+    class _ConnectedClient(_FakeClient):
         async def status(self):
             return {"netbox-version": reported_version}
 
-    group = "ipam" if line in {"4.5", "4.6"} else "dcim"
+    group = "ipam" if line == "4.7" else "dcim"
     resource = "services" if group == "ipam" else "devices"
     path = f"/api/{group}/{resource}/"
-    filters = {"protocol__ic": "tcp"} if group == "ipam" else {"q": "leaf"}
+    filters = {"protocol__n": "tcp"} if group == "ipam" else {"q": "leaf"}
 
-    client = _OlderVersionClient(
+    client = _ConnectedClient(
         {
             ("GET", path): ApiResponse(
                 status=200,

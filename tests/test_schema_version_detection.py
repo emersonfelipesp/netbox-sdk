@@ -66,7 +66,7 @@ def test_netbox_version_help_uses_the_shared_registry_description() -> None:
     normalized_output = " ".join(plain_output.replace("│", " ").split())
 
     assert result.exit_code == 0
-    assert "4.3, 4.4, 4.5, 4.6, 4.7" in normalized_output
+    assert "4.7, 4.8 (preview)" in normalized_output
 
 
 class _FakeClient:
@@ -101,14 +101,14 @@ async def test_bundled_version_uses_bundled_schema(monkeypatch) -> None:
         return doc
 
     monkeypatch.setattr(schema_mod, "load_openapi_schema", _mock_load)
-    client = _FakeClient(version="4.5.3")
+    client = _FakeClient(version="4.7.3")
 
     result = await fetch_schema_for_client(client)
 
     assert not client.openapi_called
     assert len(loaded) == 1
-    assert loaded[0]["_loaded_version"] == "4.5"
-    assert result["_loaded_version"] == "4.5"
+    assert loaded[0]["_loaded_version"] == "4.7"
+    assert result["_loaded_version"] == "4.7"
 
 
 @pytest.mark.asyncio
@@ -259,11 +259,11 @@ def test_registration_index_honors_cli_netbox_version_override(monkeypatch, mini
         return minimal_schema
 
     monkeypatch.setattr(schema_resolution.schema_module, "load_openapi_schema", _mock_load)
-    monkeypatch.setattr(runtime.sys, "argv", ["nbx", "--netbox-version", "4.5"])
+    monkeypatch.setattr(runtime.sys, "argv", ["nbx", "--netbox-version", "4.7"])
 
     runtime._get_registration_index()
 
-    assert versions == ["4.5"]
+    assert versions == ["4.7"]
 
 
 def test_runtime_index_detects_configured_instance(monkeypatch) -> None:
@@ -325,7 +325,7 @@ def test_runtime_index_override_skips_connected_detection(monkeypatch, minimal_s
         versions.append(version)
         return minimal_schema
 
-    monkeypatch.setattr(runtime.sys, "argv", ["nbx", "--api-version=4.5"])
+    monkeypatch.setattr(runtime.sys, "argv", ["nbx", "--api-version=4.7"])
     monkeypatch.setattr(schema_resolution.schema_module, "load_openapi_schema", _mock_load)
     monkeypatch.setattr(
         runtime,
@@ -335,7 +335,7 @@ def test_runtime_index_override_skips_connected_detection(monkeypatch, minimal_s
 
     runtime._get_runtime_index(profile=runtime.DEFAULT_PROFILE, cfg=Config(base_url="https://n"))
 
-    assert versions == ["4.5"]
+    assert versions == ["4.7"]
 
 
 def test_registered_command_tree_defaults_to_netbox_47(monkeypatch) -> None:
@@ -350,30 +350,26 @@ def test_registered_command_tree_defaults_to_netbox_47(monkeypatch) -> None:
     assert "list dcim/cable-bundles" in result.output
 
 
-def test_registered_command_tree_can_be_pinned_to_netbox_45(monkeypatch) -> None:
+def test_registered_command_tree_refuses_retired_netbox(monkeypatch) -> None:
+    from netbox_sdk.versioning import RetiredNetBoxVersionError
+
     _reset_runtime_schema(monkeypatch)
-    monkeypatch.setattr(runtime.sys, "argv", ["nbx", "--netbox-version", "4.5"])
-    target = typer.Typer(no_args_is_help=True)
-
-    _register_openapi_subcommands(target)
-
-    result = runner.invoke(target, ["dcim", "cable-bundles", "list", "--help"])
-
-    assert result.exit_code != 0
-    assert "No such command" in result.output
+    monkeypatch.setattr(runtime.sys, "argv", ["nbx", "--netbox-version", "4.6"])
+    with pytest.raises(RetiredNetBoxVersionError):
+        _register_openapi_subcommands(typer.Typer(no_args_is_help=True))
 
 
 def test_enriched_index_honors_the_explicit_pin(monkeypatch, minimal_schema) -> None:
     """`--live` enrichment must not discard an explicit --netbox-version pin.
 
     `_get_enriched_index()` previously always started from the *connected*
-    instance's line, so `nbx --netbox-version 4.5 ... --live` could describe a 4.6
-    server while every non-live path stayed on 4.5.
+    instance's line, so `nbx --netbox-version 4.7 ... --live` could describe a 4.8
+    server while every non-live path stayed on 4.7.
     """
     from netbox_sdk.config import Config as _Config
 
     _reset_runtime_schema(monkeypatch)
-    monkeypatch.setattr(runtime.sys, "argv", ["nbx", "--netbox-version", "4.5"])
+    monkeypatch.setattr(runtime.sys, "argv", ["nbx", "--netbox-version", "4.8"])
 
     requested: list[str | None] = []
 
@@ -403,14 +399,14 @@ def test_enriched_index_honors_the_explicit_pin(monkeypatch, minimal_schema) -> 
 
     runtime._get_enriched_index(_Client())  # type: ignore[arg-type]
 
-    assert requested == ["4.5"]
+    assert requested == ["4.8"]
 
 
 def test_tui_launch_passes_the_pin_and_reload_keeps_it(monkeypatch) -> None:
     """The TUI must rebuild against its launch line after an interactive login.
 
-    Without the pin, logging in swaps contracts: a 4.5-pinned TUI connected to a
-    4.6 instance came back describing 4.6 while CLI and MCP stayed on 4.5.
+    Without the pin, logging in swaps contracts: a 4.7-pinned TUI connected to a
+    4.8 instance came back describing 4.8 while CLI and MCP stayed on 4.7.
     """
     import inspect
 

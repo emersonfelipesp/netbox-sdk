@@ -93,8 +93,8 @@ The same surface is reachable through the versioned typed client:
 ```python
 from netbox_sdk import typed_api
 
-nb = typed_api("https://netbox.example.com", token="…", netbox_version="4.6")
+nb = typed_api("https://netbox.example.com", token="…", netbox_version="4.7")
 branches = await nb.plugins.branching.branches.list()
 ```
 
-`PluginsApp.branching` is wired for every bundled release line — 4.3, 4.4, 4.5, 4.6, 4.7, and 4.8 (preview). Only 4.4 ships the fully typed wrapper; the other lines expose the dict-based `RawBranchingApp`.
+`PluginsApp.branching` is wired for every bundled release line — 4.7, and 4.8 (preview). Only 4.4 ships the fully typed wrapper; the other lines expose the dict-based `RawBranchingApp`.

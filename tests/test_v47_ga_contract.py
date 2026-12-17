@@ -52,7 +52,12 @@ def test_cooling_and_module_bay_type_paths_are_indexed() -> None:
     assert index.resource_paths("dcim", "cooling-intakes") is not None
     assert index.resource_paths("dcim", "cooling-outflows") is not None
     assert index.resource_paths("dcim", "module-bay-types") is not None
-    default = SchemaIndex(load_openapi_schema(version="4.6"))
+    from pathlib import Path
+
+    archive = (
+        Path(__file__).resolve().parents[1] / "netbox_sdk/reference/openapi/netbox-openapi-4.6.json"
+    )
+    default = SchemaIndex(json.loads(archive.read_bytes()))
     assert default.resource_paths("dcim", "cooling-sources") is None
 
 

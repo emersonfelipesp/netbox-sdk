@@ -43,7 +43,7 @@ async def test_live_core_status_schema_and_typed_list() -> None:
                 f"live job expected NetBox {want}; /api/status/ reported {version}"
             )
         release_line = ".".join(version.split(".")[:2])
-        assert release_line in {"4.5", "4.6", "4.7", "4.8"}
+        assert release_line in {"4.7", "4.8"}
 
         schema = await live_api.openapi()
         assert str(schema["info"]["version"]).startswith(release_line)
@@ -62,8 +62,8 @@ async def test_live_core_status_schema_and_typed_list() -> None:
             assert isinstance(blocks.results, list)
 
 
-async def test_live_v466_any_tag_filters() -> None:
-    """Verify repeated any-tag filters using disposable v4.6.6 fixtures."""
+async def test_live_any_tag_filters() -> None:
+    """Verify repeated any-tag filters using disposable fixtures on supported lines."""
 
     url, token = _live_connection()
     _require_ephemeral_mutation_opt_in()
@@ -71,10 +71,9 @@ async def test_live_v466_any_tag_filters() -> None:
         live_api = api(url, token=token)
         cleanup.push_async_callback(live_api.client.close)
         version = str((await live_api.status())["netbox-version"])
-        if version != "4.6.6":
-            pytest.skip("tag__any and tag_id__any are a NetBox v4.6.6 regression target")
-
-        typed = typed_api(url, token=token, netbox_version="4.6")
+        line = ".".join(version.split(".")[:2])
+        assert line in {"4.7", "4.8"}
+        typed = typed_api(url, token=token, netbox_version=line)
         cleanup.push_async_callback(typed.client.close)
         fixture = uuid4().hex
         tag_a = await live_api.extras.tags.create(

@@ -73,13 +73,13 @@ In addition to all NetBox API paths, the mock server exposes:
 The mock server defaults to the latest supported NetBox release. Override it with:
 
 ```bash
-NETBOX_MOCK_VERSION=4.3 python your_script.py
+NETBOX_MOCK_VERSION=4.7 python your_script.py
 ```
 
 Or pass the version directly:
 
 ```python
-app = create_mock_app(version="4.3")
+app = create_mock_app(version="4.7")
 ```
 
-Supported values: `4.3`, `4.4`, `4.5`, `4.6`, `4.7`, `4.8` (preview). The default is `4.7`.
+Supported values: `4.7`, `4.8` (preview). The default is `4.7`.

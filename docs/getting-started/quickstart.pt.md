@@ -156,7 +156,7 @@ async def main() -> None:
     nb = typed_api(
         "https://netbox.example.com",
         token="your-token",
-        netbox_version="4.5",
+        netbox_version="4.7",
     )
     device = await nb.dcim.devices.get(42)
     if device is not None:
@@ -167,7 +167,7 @@ asyncio.run(main())
 ```
 
 O cliente tipado valida requisições e respostas com modelos Pydantic versionados
-para as linhas de release estáveis do NetBox `4.7`, `4.6`, `4.5`, `4.4` e `4.3`.
+para as linhas de release estáveis do NetBox `4.7`.
 
 ---
 

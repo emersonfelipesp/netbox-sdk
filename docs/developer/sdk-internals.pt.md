@@ -143,7 +143,7 @@ save_config(config, profile="default")
 
 ```mermaid
 flowchart LR
-    JSON["netbox-openapi-4.5.json\n(embutido)"]
+    JSON["netbox-openapi-4.7.json\n(embutido)"]
     BUILD["SchemaIndex._build()\nanalisar todos os caminhos"]
     OPS["_operations\nlist[Operation]"]
     RPATHS["_resource_paths\ndict[grupo+recurso → ResourcePaths]"]
@@ -193,10 +193,6 @@ Esquemas OpenAPI versionados são fornecidos com o pacote em `netbox_sdk/referen
 |---|---|
 | `netbox-openapi.json` | Alias legado de compatibilidade |
 | `netbox-openapi-4.7.json` | NetBox 4.7 GA (padrão) |
-| `netbox-openapi-4.6.json` | NetBox 4.6 |
-| `netbox-openapi-4.5.json` | NetBox 4.5 |
-| `netbox-openapi-4.4.json` | NetBox 4.4 |
-| `netbox-openapi-4.3.json` | NetBox 4.3 |
 
 ### Registro de releases e resolução compartilhada
 
@@ -290,7 +286,7 @@ await device.save()                 # PATCH {status, comments} apenas
 ```python title="Uso"
 from netbox_sdk import typed_api
 
-nb = typed_api("https://netbox.example.com", token="...", netbox_version="4.5")
+nb = typed_api("https://netbox.example.com", token="...", netbox_version="4.7")
 
 # Validação Pydantic completa em request e response
 device = await nb.dcim.devices.retrieve(42)

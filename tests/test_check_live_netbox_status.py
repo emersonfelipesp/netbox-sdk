@@ -23,8 +23,8 @@ pytestmark = pytest.mark.suite_sdk
 
 
 def test_stable_pins_require_an_exact_status_match() -> None:
-    assert allowed_live_status_versions("v4.6.6") == frozenset({"4.6.6"})
-    assert live_status_matches("v4.6.6", "4.6.6")
+    assert allowed_live_status_versions("v4.6.6") == frozenset()
+    assert not live_status_matches("v4.6.6", "4.6.6")
     assert not live_status_matches("v4.6.6", "4.6.3")
 
 

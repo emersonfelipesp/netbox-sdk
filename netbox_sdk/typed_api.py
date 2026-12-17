@@ -12,16 +12,10 @@ from netbox_sdk.versioning import (
 )
 
 if TYPE_CHECKING:
-    from netbox_sdk.typed_versions.v4_3 import TypedApiV4_3
-    from netbox_sdk.typed_versions.v4_4 import TypedApiV4_4
-    from netbox_sdk.typed_versions.v4_5 import TypedApiV4_5
-    from netbox_sdk.typed_versions.v4_6 import TypedApiV4_6
     from netbox_sdk.typed_versions.v4_7 import TypedApiV4_7
     from netbox_sdk.typed_versions.v4_8 import TypedApiV4_8
 
-    type TypedApiClient = (
-        TypedApiV4_3 | TypedApiV4_4 | TypedApiV4_5 | TypedApiV4_6 | TypedApiV4_7 | TypedApiV4_8
-    )
+    type TypedApiClient = TypedApiV4_7 | TypedApiV4_8
 else:
     TypedApiClient = object
 
@@ -38,30 +32,6 @@ def typed_api(
 ) -> TypedApiV4_7: ...
 
 
-@overload
-def typed_api(
-    url: str, token: str | None = None, *, netbox_version: Literal["4.6"]
-) -> TypedApiV4_6: ...
-
-
-@overload
-def typed_api(
-    url: str, token: str | None = None, *, netbox_version: Literal["4.5"]
-) -> TypedApiV4_5: ...
-
-
-@overload
-def typed_api(
-    url: str, token: str | None = None, *, netbox_version: Literal["4.4"]
-) -> TypedApiV4_4: ...
-
-
-@overload
-def typed_api(
-    url: str, token: str | None = None, *, netbox_version: Literal["4.3"]
-) -> TypedApiV4_3: ...
-
-
 def typed_api(
     url: str,
     token: str | None = None,
@@ -73,7 +43,7 @@ def typed_api(
     Args:
         url: NetBox base URL.
         token: API token (same rules as :func:`netbox_sdk.facade.api`).
-        netbox_version: Supported release line, e.g. ``"4.5"`` or ``"v4.4"``.
+        netbox_version: Supported release line, e.g. ``"4.7"`` or ``"v4.7"``.
 
     Returns:
         Generated typed API for the requested NetBox line.

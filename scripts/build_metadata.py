@@ -3,7 +3,7 @@
 Reads pyproject.toml and netbox_sdk/typed_versions/ to derive:
 - release: project.version
 - python:  lower bound of project.requires-python, suffixed with "+"
-- netbox:  ascending list parsed from typed_versions/v*.py filenames
+- netbox:  active release lines parsed from typed_versions/v*.py filenames
 - source:  repository, project version, informational commit, and content identity
 
 The content identity is the SHA-256 hex digest of the UTF-8 bytes of sorted
@@ -66,7 +66,7 @@ def discover_netbox_versions(directory: Path) -> list[str]:
     versions: list[tuple[int, int]] = []
     for entry in directory.iterdir():
         match = VERSION_FILE_RE.match(entry.name)
-        if match:
+        if match and (int(match.group(1)), int(match.group(2))) >= (4, 7):
             versions.append((int(match.group(1)), int(match.group(2))))
     if not versions:
         raise RuntimeError(f"No vMAJOR_MINOR.py files found under {directory}")

@@ -63,24 +63,7 @@ class LiveCiExemption(NamedTuple):
 #
 # Either way, a line that gains a live job fails its own exemption below, so no
 # entry can outlive its reason unnoticed.
-LINES_WITHOUT_LIVE_CI: dict[str, LiveCiExemption] = {
-    "4.3": LiveCiExemption(
-        cause="ci-cost",
-        reason=(
-            "an image exists (ghcr.io/netbox-community/netbox:v4.3.7) but the "
-            "live matrix is deliberately limited to the newest stable lines. "
-            "Unlike 4.7 this gap is a choice, not a limit."
-        ),
-    ),
-    "4.4": LiveCiExemption(
-        cause="ci-cost",
-        reason=(
-            "an image exists (ghcr.io/netbox-community/netbox:v4.4.0) but the "
-            "live matrix is deliberately limited to the newest stable lines. "
-            "Note v4.4.10 is NOT published — pick a tag that exists when adding it."
-        ),
-    ),
-}
+LINES_WITHOUT_LIVE_CI: dict[str, LiveCiExemption] = {}
 
 
 def _assert_status_reports_line(app: object, line: str) -> None:

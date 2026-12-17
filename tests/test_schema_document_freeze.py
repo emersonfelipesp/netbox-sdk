@@ -105,13 +105,13 @@ def test_one_caller_cannot_corrupt_a_later_bundled_index_caller() -> None:
     caller *and* leave already-created clones referencing paths the document no
     longer contained.
     """
-    first = bundled_index("4.6")
+    first = bundled_index("4.7")
     victim_path = next(iter(first.schema["paths"]))
 
     with pytest.raises(SchemaDocumentFrozenError):
         first.schema["paths"].pop(victim_path)
 
-    second = bundled_index("4.6")
+    second = bundled_index("4.7")
 
     assert victim_path in second.schema["paths"]
     # ...and the index is still internally consistent: every operation the
@@ -121,7 +121,7 @@ def test_one_caller_cannot_corrupt_a_later_bundled_index_caller() -> None:
 
 def test_nested_mutation_deep_inside_the_document_is_blocked() -> None:
     """Shallow freezing would leave the interesting corruption paths wide open."""
-    index = bundled_index("4.6")
+    index = bundled_index("4.7")
     path_item = index.schema["paths"][next(iter(index.schema["paths"]))]
 
     with pytest.raises(SchemaDocumentFrozenError):
@@ -130,8 +130,8 @@ def test_nested_mutation_deep_inside_the_document_is_blocked() -> None:
 
 def test_derived_maps_stay_mutable_per_clone() -> None:
     """Freezing the document must not freeze the parts clones are meant to edit."""
-    first = bundled_index("4.6")
-    second = bundled_index("4.6")
+    first = bundled_index("4.7")
+    second = bundled_index("4.7")
 
     assert first.add_discovered_resource(
         group="plugins",
@@ -152,12 +152,12 @@ def test_repeated_bundled_index_calls_do_not_pay_the_freeze_cost() -> None:
     loaded CI runner.
     """
     start = time.perf_counter()
-    bundled_index("4.6")
+    bundled_index("4.7")
     cold = time.perf_counter() - start
 
     start = time.perf_counter()
     for _ in range(5):
-        bundled_index("4.6")
+        bundled_index("4.7")
     warm = (time.perf_counter() - start) / 5
 
     assert warm < cold / 10, f"cached call {warm * 1000:.1f}ms vs cold {cold * 1000:.1f}ms"

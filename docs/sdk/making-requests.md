@@ -115,7 +115,7 @@ from netbox_sdk import typed_api
 nb = typed_api(
     "https://netbox.example.com",
     token="mytoken",
-    netbox_version="4.5",
+    netbox_version="4.7",
 )
 ```
 
@@ -141,14 +141,13 @@ except TypedRequestValidationError as exc:
 ### Version selection
 
 ```python
-typed_api("https://netbox.example.com", token="tok", netbox_version="4.5")
-typed_api("https://netbox.example.com", token="tok", netbox_version="4.5.5")
+typed_api("https://netbox.example.com", token="tok", netbox_version="4.7")
+typed_api("https://netbox.example.com", token="tok", netbox_version="4.7")
 ```
 
-The typed client supports the stable NetBox release lines `4.7`, `4.6`, `4.5`, `4.4`, and `4.3`. Generated
+The typed client supports the stable NetBox release lines `4.7`. Generated
 models for those release lines are committed in the repository and shipped
-with the package. The CI live-NetBox suite exercises `v4.8.0-beta1`, `v4.7.6`, `v4.7.0`, `v4.6.6`,
-`v4.6.3`, `v4.6.2`, and `v4.5.10`.
+with the package. The CI live-NetBox suite exercises `v4.8.0-beta1`, `v4.7.6`, `v4.7.0`.
 
 ---
 

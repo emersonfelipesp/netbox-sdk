@@ -52,6 +52,7 @@ from netbox_sdk.openbao_paths import (
     refuse_generic_openbao_material_path,
 )
 from netbox_sdk.telemetry import client_request_span, server_address_from_url
+from netbox_sdk.versioning import require_netbox_floor
 
 if TYPE_CHECKING:
     import aiohttp
@@ -1583,7 +1584,7 @@ class NetBoxApiClient:
             raise RequestError(ApiResponse(status=probe.status, text=probe.error or "", headers={}))
         version = _api_release_line(probe.version)
         if version is not None and (200 <= probe.status < 300 or probe.status == 403):
-            return version
+            return require_netbox_floor(version)
 
         response = await self.request_bounded("GET", "/api/status/", max_response_bytes=1_048_576)
         if not 200 <= response.status < 300:
@@ -1596,7 +1597,7 @@ class NetBoxApiClient:
         version = _api_release_line(reported)
         if version is None:
             raise ValueError("NetBox status does not report a valid API version")
-        return version
+        return require_netbox_floor(version)
 
     async def status(self) -> dict[str, JSONValue]:
         response = await self.request("GET", "/api/status/")

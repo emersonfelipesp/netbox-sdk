@@ -105,7 +105,7 @@ class SimulationClient:
         )
 
     async def probe_connection(self) -> ConnectionProbe:
-        return ConnectionProbe(status=200, version="4.6", ok=True, error=None)
+        return ConnectionProbe(status=200, version="4.7", ok=True, error=None)
 
     async def close(self) -> None:
         return None

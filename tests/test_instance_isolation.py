@@ -78,7 +78,7 @@ def test_tui_consumes_the_cli_resolved_pinned_index(
     tmp_path,
 ) -> None:
     monkeypatch.setenv("XDG_CONFIG_HOME", str(tmp_path))
-    monkeypatch.setenv("NETBOX_SDK_NETBOX_VERSION", "4.5")
+    monkeypatch.setenv("NETBOX_SDK_NETBOX_VERSION", "4.8")
     monkeypatch.setattr(runtime.sys, "argv", ["nbx"])
     _reset_runtime_schema(monkeypatch)
 
@@ -89,7 +89,7 @@ def test_tui_consumes_the_cli_resolved_pinned_index(
     )
 
     assert app.index is cli_index
-    assert app.index.schema["info"]["version"].startswith("4.5")
+    assert app.index.schema["info"]["version"].startswith("4.8")
     assert set(app.index.schema["paths"]) == set(cli_index.schema["paths"])
 
 

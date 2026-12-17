@@ -13,7 +13,7 @@ For the CLI, terminal browser, and MCP server, install the full package.
 pip install 'netbox-sdk[all]==0.0.15'
 ```
 
-netbox-sdk 0.0.15 supports NetBox 4.3 through 4.7 and adds **4.8 preview**
+Current source requires NetBox 4.7 or later and includes **4.8 preview**
 support based on [v4.8.0-beta1](https://github.com/netbox-community/netbox/releases/tag/v4.8.0-beta1).
 NetBox 4.7 remains the default. Select the preview with `--netbox-version 4.8`.
 

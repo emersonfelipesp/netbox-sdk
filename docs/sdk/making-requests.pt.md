@@ -114,7 +114,7 @@ from netbox_sdk import typed_api
 nb = typed_api(
     "https://netbox.example.com",
     token="mytoken",
-    netbox_version="4.5",
+    netbox_version="4.7",
 )
 ```
 
@@ -140,13 +140,13 @@ except TypedRequestValidationError as exc:
 ### Seleção de versão
 
 ```python
-typed_api("https://netbox.example.com", token="tok", netbox_version="4.5")
-typed_api("https://netbox.example.com", token="tok", netbox_version="4.5.5")
+typed_api("https://netbox.example.com", token="tok", netbox_version="4.7")
+typed_api("https://netbox.example.com", token="tok", netbox_version="4.7")
 ```
 
-O cliente tipado suporta as linhas estáveis do NetBox `4.7`, `4.6`, `4.5`, `4.4` e `4.3`. Modelos gerados
+O cliente tipado suporta as linhas estáveis do NetBox `4.7`. Modelos gerados
 para essas linhas de release estão versionados no repositório e acompanham
-o pacote. A suíte live-NetBox de CI exercita `v4.8.0-beta1`, `v4.7.6`, `v4.7.0`, `v4.6.6`, `v4.6.3`, `v4.6.2` e `v4.5.10`.
+o pacote. A suíte live-NetBox de CI exercita `v4.8.0-beta1`, `v4.7.6`, `v4.7.0`.
 
 ---
 

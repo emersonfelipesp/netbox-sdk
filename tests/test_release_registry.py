@@ -34,7 +34,7 @@ from scripts.prepare_testpypi_upload import (
 pytestmark = pytest.mark.suite_sdk
 PACKAGE = "netbox-sdk"
 VERSION = "0.0.11"
-EXPECTED_NETBOX_RELEASE_LINES = ("4.8", "4.7", "4.6", "4.5", "4.4", "4.3")
+EXPECTED_NETBOX_RELEASE_LINES = ("4.8", "4.7")
 EXPECTED_RELEASE_RECORDS = {
     "4.8": {
         "line": "4.8",
@@ -54,42 +54,6 @@ EXPECTED_RELEASE_RECORDS = {
         "background_bulk_overlay": True,
         "ga_response_shapes": True,
     },
-    "4.6": {
-        "line": "4.6",
-        "status": "stable",
-        "openapi_asset": "netbox-openapi-4.6.json",
-        "models_module": "netbox_sdk.models.v4_6",
-        "typed_module": "netbox_sdk.typed_versions.v4_6",
-        "background_bulk_overlay": False,
-        "ga_response_shapes": False,
-    },
-    "4.5": {
-        "line": "4.5",
-        "status": "stable",
-        "openapi_asset": "netbox-openapi-4.5.json",
-        "models_module": "netbox_sdk.models.v4_5",
-        "typed_module": "netbox_sdk.typed_versions.v4_5",
-        "background_bulk_overlay": False,
-        "ga_response_shapes": False,
-    },
-    "4.4": {
-        "line": "4.4",
-        "status": "stable",
-        "openapi_asset": "netbox-openapi-4.4.json",
-        "models_module": "netbox_sdk.models.v4_4",
-        "typed_module": "netbox_sdk.typed_versions.v4_4",
-        "background_bulk_overlay": False,
-        "ga_response_shapes": False,
-    },
-    "4.3": {
-        "line": "4.3",
-        "status": "stable",
-        "openapi_asset": "netbox-openapi-4.3.json",
-        "models_module": "netbox_sdk.models.v4_3",
-        "typed_module": "netbox_sdk.typed_versions.v4_3",
-        "background_bulk_overlay": False,
-        "ga_response_shapes": False,
-    },
 }
 
 
@@ -105,10 +69,10 @@ def test_netbox_release_registry_preserves_public_contract() -> None:
         setattr(records[0], "line", "9.9")
     assert DEFAULT_NETBOX_VERSION == "4.7"
     assert latest_stable_line() == "4.7"
-    assert describe_supported_versions() == "4.3, 4.4, 4.5, 4.6, 4.7, 4.8 (preview)"
+    assert describe_supported_versions() == "4.7, 4.8 (preview)"
     assert normalize_netbox_version(None) == "4.7"
-    assert release_line("v4.5.10").line == "4.5"
-    assert normalize_netbox_version("v4.5.10") == "4.5"
+    assert release_line("v4.7.6").line == "4.7"
+    assert normalize_netbox_version("v4.7.6") == "4.7"
     with pytest.raises(UnsupportedNetBoxVersionError, match="Supported release lines"):
         normalize_netbox_version("3.9")
 
@@ -224,6 +188,10 @@ def test_netbox_release_registry_and_artifacts_are_bidirectionally_complete() ->
         path.stem.removeprefix("v").replace("_", ".") for path in typed_root.glob("v*_*.py")
     }
 
+    # Older bundles remain intact for historical comparisons only.
+    archived = {"4.3", "4.4", "4.5", "4.6"}
+    assert archived.isdisjoint(records)
+    expected_lines |= archived
     assert openapi_lines == expected_lines
     assert models_lines == expected_lines
     assert typed_lines == expected_lines

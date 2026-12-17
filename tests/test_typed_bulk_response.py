@@ -74,7 +74,7 @@ async def test_bulk_create_returns_a_list_and_issues_exactly_one_request() -> No
             return self._body
 
     class _Client:
-        netbox_version = "4.6"
+        netbox_version = "4.7"
 
         async def request(self, method: str, path: str, **kwargs: Any) -> Any:
             payload = kwargs.get("payload")
@@ -105,7 +105,7 @@ async def test_bulk_create_returns_a_list_and_issues_exactly_one_request() -> No
     class _Api(TypedApiBase):
         pass
 
-    api = _Api(client=_Client(), netbox_version="4.6")  # type: ignore[arg-type]
+    api = _Api(client=_Client(), netbox_version="4.7")  # type: ignore[arg-type]
     app = TypedAppBase(api)
 
     result = await app._typed_json_request(
@@ -143,7 +143,7 @@ def _bulk_harness() -> tuple[Any, list[dict[str, Any]]]:
             return self._body
 
     class _Client:
-        netbox_version = "4.6"
+        netbox_version = "4.7"
 
         async def request(self, method: str, path: str, **kwargs: Any) -> Any:
             payload = kwargs.get("payload")
@@ -176,7 +176,7 @@ def _bulk_harness() -> tuple[Any, list[dict[str, Any]]]:
     class _Api(TypedApiBase):
         pass
 
-    api = _Api(client=_Client(), netbox_version="4.6")  # type: ignore[arg-type]
+    api = _Api(client=_Client(), netbox_version="4.7")  # type: ignore[arg-type]
     return TypedAppBase(api), calls
 
 

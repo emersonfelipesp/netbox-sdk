@@ -96,8 +96,8 @@ A mesma superfície está disponível pelo cliente tipado por versão:
 ```python
 from netbox_sdk import typed_api
 
-nb = typed_api("https://netbox.example.com", token="…", netbox_version="4.6")
+nb = typed_api("https://netbox.example.com", token="…", netbox_version="4.7")
 branches = await nb.plugins.branching.branches.list()
 ```
 
-`PluginsApp.branching` está conectado para todas as linhas integradas — 4.3, 4.4, 4.5, 4.6, 4.7 e 4.8 (preview). Somente a 4.4 traz o wrapper totalmente tipado; as demais expõem o `RawBranchingApp` baseado em dicionário.
+`PluginsApp.branching` está conectado para todas as linhas integradas — 4.7 e 4.8 (preview). Somente a 4.4 traz o wrapper totalmente tipado; as demais expõem o `RawBranchingApp` baseado em dicionário.

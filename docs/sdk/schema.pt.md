@@ -1,6 +1,6 @@
 # Indexação de esquema
 
-O SDK inclui esquemas OpenAPI integrados do NetBox em `netbox_sdk/reference/openapi/` para as linhas de release suportadas. `build_schema_index()` usa por padrão o schema oficial GA do NetBox 4.7, enquanto `version="4.5"` seleciona o esquema 4.5. `SchemaIndex` analisa um esquema uma vez e expõe auxiliares rápidos de consulta para grupos, recursos, caminhos e parâmetros de filtro.
+O SDK inclui esquemas OpenAPI integrados do NetBox em `netbox_sdk/reference/openapi/` para as linhas de release suportadas. `build_schema_index()` usa por padrão o schema oficial GA do NetBox 4.7, enquanto `version="4.7"` seleciona o mesmo esquema. `SchemaIndex` analisa um esquema uma vez e expõe auxiliares rápidos de consulta para grupos, recursos, caminhos e parâmetros de filtro.
 
 ---
 
@@ -13,7 +13,7 @@ from netbox_sdk import build_schema_index
 idx = build_schema_index()
 
 # Usa uma linha de release suportada específica
-idx_45 = build_schema_index(version="4.5")
+idx_45 = build_schema_index(version="4.7")
 
 # Ou forneça um caminho personalizado (JSON ou YAML)
 from pathlib import Path
@@ -38,7 +38,7 @@ profundidade, levanta `SchemaDocumentFrozenError`:
 from netbox_sdk import SchemaDocumentFrozenError
 from netbox_sdk.schema_resolution import bundled_index
 
-index = bundled_index("4.6")
+index = bundled_index("4.7")
 try:
     del index.schema["paths"]["/api/dcim/devices/"]
 except SchemaDocumentFrozenError:

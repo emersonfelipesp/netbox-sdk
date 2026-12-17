@@ -67,7 +67,7 @@ Not every resource supports all actions — availability depends on the OpenAPI 
 
 | Flag | Description |
 |------|-------------|
-| `--netbox-version` / `--api-version` | Global option to force a supported bundled schema release line (`4.3`, `4.4`, `4.5`, `4.6`, `4.7`, `4.8` (preview)) |
+| `--netbox-version` / `--api-version` | Global option to force a supported bundled schema release line (`4.7`, `4.8` (preview)) |
 | `--id INTEGER` | Object ID for detail operations (`get`, `update`, `patch`, `delete`) |
 | `-q` / `--query KEY=VALUE` | Query string filter (repeatable) |
 | `-H` / `--header HEADER=VALUE` | HTTP header for the request; `Header: Value` is also accepted (repeatable) |
@@ -91,7 +91,7 @@ Not every resource supports all actions — availability depends on the OpenAPI 
 
 ## NetBox version selection
 
-`nbx` supports every bundled NetBox command surface in parallel (`4.3`, `4.4`, `4.5`, `4.6`, `4.7`, and `4.8` (preview)):
+`nbx` supports every bundled NetBox command surface in parallel (`4.7`, and `4.8` (preview)):
 
 - By default, the static command tree uses the official bundled NetBox 4.7 GA schema.
 - During command execution, discovery helpers, and TUI launch, `nbx` checks the configured instance version and uses the matching bundled schema for supported release lines.
@@ -103,12 +103,12 @@ Not every resource supports all actions — availability depends on the OpenAPI 
 # Default 4.7 command discovery
 nbx dcim cable-bundles list --help
 
-# Pin command discovery and execution to NetBox 4.5
-nbx --netbox-version 4.5 dcim devices list
-NETBOX_SDK_NETBOX_VERSION=4.5 nbx resources dcim
+# Pin command discovery and execution to NetBox 4.7
+nbx --netbox-version 4.7 dcim devices list
+NETBOX_SDK_NETBOX_VERSION=4.7 nbx resources dcim
 ```
 
-Patch versions normalize to their release line: `4.5.10` uses `4.5`, and `4.6.2` uses `4.6`.
+Patch versions normalize to their release line: `4.7.6` uses `4.7`.
 
 ---
 

@@ -18,7 +18,7 @@ from netbox_sdk import typed_api
 nb = typed_api(
     "https://netbox.example.com",
     token="your-token",
-    netbox_version="4.5",
+    netbox_version="4.7",
 )
 ```
 
@@ -26,15 +26,11 @@ Linhas de release suportadas:
 
 - `4.8` (preview, `v4.8.0-beta1`)
 - `4.7` (padrão estável)
-- `4.6`
-- `4.5`
-- `4.4`
-- `4.3`
 
-Versões de patch normalizam para sua linha de release, então `4.4.10` seleciona o
-cliente tipado `4.4`.
+Versões de patch normalizam para sua linha de release, então `4.7.6` seleciona o
+cliente tipado `4.7`.
 
-A integração contínua exercita a suíte live-NetBox contra `v4.8.0-beta1`, `v4.7.6`, `v4.7.0`, `v4.6.6`, `v4.6.3`, `v4.6.2` e `v4.5.10`.
+A integração contínua exercita a suíte live-NetBox contra `v4.8.0-beta1`, `v4.7.6`, `v4.7.0`.
 
 ## Exemplo
 
@@ -48,7 +44,7 @@ async def main() -> None:
     nb = typed_api(
         "https://netbox.example.com",
         token="your-token",
-        netbox_version="4.5",
+        netbox_version="4.7",
     )
     device = await nb.dcim.devices.get(42)
     if device is not None:
@@ -126,16 +122,8 @@ Módulos relevantes:
 
 - `netbox_sdk.models.v4_8`
 - `netbox_sdk.models.v4_7`
-- `netbox_sdk.models.v4_6`
-- `netbox_sdk.models.v4_5`
-- `netbox_sdk.models.v4_4`
-- `netbox_sdk.models.v4_3`
 - `netbox_sdk.typed_versions.v4_8`
 - `netbox_sdk.typed_versions.v4_7`
-- `netbox_sdk.typed_versions.v4_6`
-- `netbox_sdk.typed_versions.v4_5`
-- `netbox_sdk.typed_versions.v4_4`
-- `netbox_sdk.typed_versions.v4_3`
 
 ## Escolhendo entre camadas do SDK
 

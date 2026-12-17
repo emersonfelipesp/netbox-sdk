@@ -30,7 +30,7 @@ O servidor inicia em `http://0.0.0.0:8001` por padrão e registra todas as requi
 Exemplo:
 
 ```bash
-NETBOX_MOCK_VERSION=4.3 NETBOX_MOCK_PORT=9000 nbx-mock
+NETBOX_MOCK_VERSION=4.7 NETBOX_MOCK_PORT=9000 nbx-mock
 ```
 
 ## Explorando a API

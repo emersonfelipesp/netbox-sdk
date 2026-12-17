@@ -13,6 +13,13 @@ def allowed_live_status_versions(expected: str) -> frozenset[str]:
     """Return the sole status string accepted for a matrix pin."""
 
     pin = expected.removeprefix("v")
+    parts = pin.split(".")
+    if (
+        len(parts) < 2
+        or not all(part.isdigit() for part in parts[:2])
+        or (int(parts[0]), int(parts[1])) < (4, 7)
+    ):
+        return frozenset()
     return frozenset({"4.8.0" if pin == "4.8.0-beta1" else pin})
 
 

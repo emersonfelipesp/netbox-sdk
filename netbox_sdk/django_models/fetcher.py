@@ -21,6 +21,7 @@ from typing import Any
 
 from netbox_sdk.django_models import catalog
 from netbox_sdk.django_models.store import DjangoModelStore
+from netbox_sdk.versioning import require_netbox_floor
 
 _RELEASES_URL = "https://api.github.com/repos/netbox-community/netbox/releases"
 _NETBOX_REPO_URL = "https://github.com/netbox-community/netbox.git"
@@ -59,6 +60,7 @@ def find_github_release_tag(api_version: str) -> str | None:
     Returns:
         ``"v4.2.1"`` (exact tag) or ``None`` if no matching release exists.
     """
+    require_netbox_floor(api_version)
     _print(f"  Looking up NetBox release for API version {api_version} ...")
     _print(f"  GET {_RELEASES_URL}")
 
@@ -83,7 +85,7 @@ def find_github_release_tag(api_version: str) -> str | None:
     for tag, _ in candidates:
         if tag.startswith(prefix):
             _print(f"  Found release: {tag}")
-            return tag
+            return require_netbox_floor(tag)
 
     # Fallback: major-only match (v4. matches v4.0.0)
     major = api_version.split(".")[0]
@@ -91,7 +93,7 @@ def find_github_release_tag(api_version: str) -> str | None:
     for tag, _ in candidates:
         if tag.startswith(major_prefix):
             _print(f"  Found release (major match): {tag}")
-            return tag
+            return require_netbox_floor(tag)
 
     _print(f"  No release found matching API version {api_version}.")
     return None
@@ -147,6 +149,7 @@ def clone_and_build(
     Returns:
         The built graph dict.
     """
+    require_netbox_floor(tag)
     if output_path is None:
         output_path = catalog.user_builds_dir() / f"{tag}-django-models-build.json"
 

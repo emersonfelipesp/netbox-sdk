@@ -89,7 +89,7 @@ def _cached_netbox_api(
     )
     return Api(
         client=NetBoxApiClient(cfg),
-        schema=build_schema_index(version="4.5"),
+        schema=build_schema_index(version="4.7"),
     )
 ```
 

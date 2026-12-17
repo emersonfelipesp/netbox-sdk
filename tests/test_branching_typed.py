@@ -41,9 +41,8 @@ def test_typed_branching_is_raw_for_non_v44(version: str) -> None:
     assert isinstance(api.plugins.branching, RawBranchingApp)
 
 
-def test_typed_branching_for_v44_exposes_branches_endpoint() -> None:
-    api = typed_api("http://example", token="t", netbox_version=TYPED_BRANCHING_LINE)
-    branching = api.plugins.branching
-    # v4.4 ships the fully typed wrapper — it should have a typed
-    # ``branches`` accessor rather than the dict-based methods.
-    assert hasattr(branching, "branches")
+def test_archived_branching_client_is_rejected() -> None:
+    from netbox_sdk.versioning import UnsupportedNetBoxVersionError
+
+    with pytest.raises(UnsupportedNetBoxVersionError):
+        typed_api("http://example", token="t", netbox_version=TYPED_BRANCHING_LINE)

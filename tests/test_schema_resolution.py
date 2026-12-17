@@ -30,7 +30,7 @@ _VERSION_ENV_VARS = (
 # A release line this SDK will never bundle. A plausible future line could turn
 # this negative test into a positive one while proving nothing about unsupported
 # version handling.
-UNSUPPORTED_LINE = "3.9"
+UNSUPPORTED_LINE = "9.9"
 
 
 class _RecordCollector(logging.Handler):
@@ -172,17 +172,17 @@ class _FakeClient:
 def test_requested_version_cli_precedes_environment() -> None:
     assert (
         schema_resolution.requested_netbox_version(
-            ["--netbox-version", "4.5"],
-            {"NETBOX_SDK_NETBOX_VERSION": "4.4"},
+            ["--netbox-version", "4.7"],
+            {"NETBOX_SDK_NETBOX_VERSION": "4.8"},
         )
-        == "4.5"
+        == "4.7"
     )
     assert (
         schema_resolution.requested_netbox_version(
-            ["--api-version=v4.4"],
-            {"NETBOX_SDK_NETBOX_VERSION": "4.3"},
+            ["--api-version=v4.8"],
+            {"NETBOX_SDK_NETBOX_VERSION": "4.7"},
         )
-        == "4.4"
+        == "4.8"
     )
 
 
@@ -216,79 +216,79 @@ def test_requested_version_strict_and_lenient_invalid_handling() -> None:
 
 
 def test_bundled_index_is_process_cached_and_clone_isolated(bundled_loader: list[str]) -> None:
-    first = schema_resolution.bundled_index("4.5")
+    first = schema_resolution.bundled_index("4.7")
     changed = first.add_discovered_resource(
         group="plugins",
         resource="example/widgets",
         list_path="/api/plugins/example/widgets/",
     )
-    second = schema_resolution.bundled_index("4.5")
+    second = schema_resolution.bundled_index("4.7")
 
     assert changed is True
     assert first is not second
     assert first.schema is second.schema
     assert first.resource_paths("plugins", "example/widgets") is not None
     assert second.resource_paths("plugins", "example/widgets") is None
-    assert bundled_loader == ["4.5"]
+    assert bundled_loader == ["4.7"]
 
 
 async def test_explicit_line_precedes_connected_detection(bundled_loader: list[str]) -> None:
-    client = _FakeClient("4.5.9")
+    client = _FakeClient("4.7.9")
 
-    index = await schema_resolution.resolve_index(client, line="4.4")
+    index = await schema_resolution.resolve_index(client, line="4.8")
 
-    assert index.schema["_release_line"] == "4.4"
+    assert index.schema["_release_line"] == "4.8"
     assert client.version_calls == 0
     assert client.openapi_calls == 0
-    assert bundled_loader == ["4.4"]
+    assert bundled_loader == ["4.8"]
 
 
 async def test_environment_pin_precedes_connected_detection(
     monkeypatch: pytest.MonkeyPatch,
     bundled_loader: list[str],
 ) -> None:
-    monkeypatch.setenv("NETBOX_API_VERSION", "4.3")
-    client = _FakeClient("4.6.6")
+    monkeypatch.setenv("NETBOX_API_VERSION", "4.8")
+    client = _FakeClient("4.7.6")
 
     index = await schema_resolution.resolve_index(client, use_ambient_pin=True)
 
-    assert index.schema["_release_line"] == "4.3"
+    assert index.schema["_release_line"] == "4.8"
     assert client.version_calls == 0
     assert client.openapi_calls == 0
-    assert bundled_loader == ["4.3"]
+    assert bundled_loader == ["4.8"]
 
 
 async def test_explicit_line_beats_process_pin(
     monkeypatch: pytest.MonkeyPatch,
     bundled_loader: list[str],
 ) -> None:
-    monkeypatch.setenv("NETBOX_API_VERSION", "4.3")
-    client = _FakeClient("4.6.6")
+    monkeypatch.setenv("NETBOX_API_VERSION", "4.7")
+    client = _FakeClient("4.7.6")
 
-    index = await schema_resolution.resolve_index(client, line="4.4", use_ambient_pin=True)
+    index = await schema_resolution.resolve_index(client, line="4.8", use_ambient_pin=True)
 
-    assert index.schema["_release_line"] == "4.4"
-    assert bundled_loader == ["4.4"]
+    assert index.schema["_release_line"] == "4.8"
+    assert bundled_loader == ["4.8"]
 
 
 async def test_detected_supported_line_uses_matching_bundle(bundled_loader: list[str]) -> None:
-    client = _FakeClient("4.5.10")
+    client = _FakeClient("4.7.10")
 
     with capture_sdk_logs("netbox_sdk.schema_resolution") as records:
         index = await schema_resolution.resolve_index(client)
 
-    assert index.schema["_release_line"] == "4.5"
+    assert index.schema["_release_line"] == "4.7"
     assert client.version_calls == 1
     assert client.openapi_calls == 0
-    assert bundled_loader == ["4.5"]
+    assert bundled_loader == ["4.7"]
     bundled_events = [
         record
         for record in records
         if getattr(record, "nbx_event", None) == "schema_version_bundled"
     ]
     assert len(bundled_events) == 1
-    assert bundled_events[0].getMessage() == "loading bundled schema for NetBox 4.5"
-    assert bundled_events[0].version == "4.5"
+    assert bundled_events[0].getMessage() == "loading bundled schema for NetBox 4.7"
+    assert bundled_events[0].version == "4.7"
 
 
 async def test_unsupported_connected_line_uses_live_schema(bundled_loader: list[str]) -> None:
@@ -385,15 +385,15 @@ async def test_ambient_pin_is_ignored_unless_opted_in(
     ``nbx`` opts in; ``fetch_schema_for_client`` and the MCP server do not, so an
     unrelated host-application flag can never silently repoint their schema.
     """
-    monkeypatch.setenv("NETBOX_API_VERSION", "4.3")
-    monkeypatch.setattr(schema_resolution.sys, "argv", ["host-app", "--api-version", "4.4"])
-    client = _FakeClient("4.5.10")
+    monkeypatch.setenv("NETBOX_API_VERSION", "4.8")
+    monkeypatch.setattr(schema_resolution.sys, "argv", ["host-app", "--api-version", "4.8"])
+    client = _FakeClient("4.7.10")
 
     index = await schema_resolution.resolve_index(client)
 
-    assert index.schema["_release_line"] == "4.5"
+    assert index.schema["_release_line"] == "4.7"
     assert client.version_calls == 1
-    assert bundled_loader == ["4.5"]
+    assert bundled_loader == ["4.7"]
 
 
 @pytest.mark.parametrize(
@@ -442,14 +442,14 @@ async def test_status_probe_is_best_effort_and_falls_back_to_get_version(
     endpoint either fails resolution outright or is silently handed the default
     bundled contract while actually running another line.
     """
-    client = _FakeClient("4.5.10", status_document=status_document, status_error=status_error)
+    client = _FakeClient("4.7.10", status_document=status_document, status_error=status_error)
 
     index = await schema_resolution.resolve_index(client)
 
-    assert index.schema["_release_line"] == "4.5"
+    assert index.schema["_release_line"] == "4.7"
     assert client.status_calls == 1
     assert client.version_calls == 1
-    assert bundled_loader == ["4.5"]
+    assert bundled_loader == ["4.7"]
 
 
 async def test_status_probe_does_not_swallow_cancellation(bundled_loader: list[str]) -> None:
@@ -461,7 +461,7 @@ async def test_status_probe_does_not_swallow_cancellation(bundled_loader: list[s
     cancelled request into a silently completed one that resolves an index
     nobody is waiting for.
     """
-    client = _FakeClient("4.5.10", status_error=asyncio.CancelledError())
+    client = _FakeClient("4.7.10", status_error=asyncio.CancelledError())
 
     with pytest.raises(asyncio.CancelledError):
         await schema_resolution.resolve_index(client)
@@ -473,16 +473,16 @@ async def test_status_probe_does_not_swallow_cancellation(bundled_loader: list[s
 
 async def test_status_document_is_preferred_when_usable(bundled_loader: list[str]) -> None:
     client = _FakeClient(
-        "4.6.6",  # the header would say 4.6; the status document is authoritative
-        status_document={"netbox-version": "4.4.12"},
+        "4.7.6",  # the header would say 4.7; the status document is authoritative
+        status_document={"netbox-version": "4.8.12"},
     )
 
     index = await schema_resolution.resolve_index(client)
 
-    assert index.schema["_release_line"] == "4.4"
+    assert index.schema["_release_line"] == "4.8"
     assert client.status_calls == 1
     assert client.version_calls == 0
-    assert bundled_loader == ["4.4"]
+    assert bundled_loader == ["4.8"]
 
 
 async def test_partial_pin_sources_do_not_leak_the_other_process_global(
@@ -495,21 +495,21 @@ async def test_partial_pin_sources_do_not_leak_the_other_process_global(
     symmetric env-only call still read sys.argv, so a caller that explicitly
     passed an empty source could be repointed by the other one anyway.
     """
-    monkeypatch.setenv("NETBOX_API_VERSION", "4.3")
-    monkeypatch.setattr(schema_resolution.sys, "argv", ["host-app", "--api-version", "4.4"])
-    detected = "4.5"
+    monkeypatch.setenv("NETBOX_API_VERSION", "4.8")
+    monkeypatch.setattr(schema_resolution.sys, "argv", ["host-app", "--api-version", "4.8"])
+    detected = "4.7"
 
-    argv_only = await schema_resolution.resolve_index(_FakeClient("4.5.10"), argv=[])
+    argv_only = await schema_resolution.resolve_index(_FakeClient("4.7.10"), argv=[])
     assert argv_only.schema["_release_line"] == detected
 
-    env_only = await schema_resolution.resolve_index(_FakeClient("4.5.10"), env={})
+    env_only = await schema_resolution.resolve_index(_FakeClient("4.7.10"), env={})
     assert env_only.schema["_release_line"] == detected
 
     # ...while an explicitly supplied source is still honoured.
     explicit = await schema_resolution.resolve_index(
-        _FakeClient("4.5.10"), argv=["--netbox-version", "4.3"], env={}
+        _FakeClient("4.7.10"), argv=["--netbox-version", "4.8"], env={}
     )
-    assert explicit.schema["_release_line"] == "4.3"
+    assert explicit.schema["_release_line"] == "4.8"
 
 
 def test_public_version_helpers_stay_permissive_for_unregistered_strings() -> None:
@@ -530,9 +530,9 @@ def test_public_version_helpers_stay_permissive_for_unregistered_strings() -> No
     )
 
     # Registered lines still resolve through their registry record.
-    assert version_module_suffix("4.5") == "4_5"
-    assert bundled_openapi_path("4.5").name == "netbox-openapi-4.5.json"
-    assert bundled_openapi_path("4.5").is_file()
+    assert version_module_suffix("4.7") == "4_7"
+    assert bundled_openapi_path("4.7").name == "netbox-openapi-4.7.json"
+    assert bundled_openapi_path("4.7").is_file()
 
 
 async def test_invalid_live_document_raises_by_default(bundled_loader: list[str]) -> None:
@@ -564,7 +564,7 @@ async def test_invalid_live_document_falls_back_only_when_requested(
 
 
 async def test_prefer_live_false_uses_default_without_detection(bundled_loader: list[str]) -> None:
-    client = _FakeClient("4.5.10")
+    client = _FakeClient("4.7.10")
 
     index = await schema_resolution.resolve_index(client, prefer_live=False)
 
@@ -575,7 +575,7 @@ async def test_prefer_live_false_uses_default_without_detection(bundled_loader: 
 
 
 async def test_detect_release_line_maps_supported_and_unsupported_versions() -> None:
-    assert await schema_resolution.detect_release_line(_FakeClient("4.4.12")) == "4.4"
+    assert await schema_resolution.detect_release_line(_FakeClient("4.8.12")) == "4.8"
     assert await schema_resolution.detect_release_line(_FakeClient("5.0.0")) is None
 
 
@@ -586,14 +586,14 @@ async def test_detect_release_line_prefers_the_status_document() -> None:
 
         async def status(self) -> dict[str, str]:
             self.status_calls += 1
-            return {"netbox-version": "4.5.10"}
+            return {"netbox-version": "4.7.10"}
 
         async def get_version(self) -> str:
             pytest.fail("a valid status document must avoid the legacy version probe")
 
     client = _StatusClient()
 
-    assert await schema_resolution.detect_release_line(client) == "4.5"
+    assert await schema_resolution.detect_release_line(client) == "4.7"
     assert client.status_calls == 1
 
 
@@ -601,7 +601,7 @@ async def test_resolution_preserves_bundled_and_dynamic_log_messages(
     bundled_loader: list[str],
 ) -> None:
     with capture_sdk_logs("netbox_sdk.schema_resolution") as records:
-        await schema_resolution.resolve_index(_FakeClient("4.5.10"))
+        await schema_resolution.resolve_index(_FakeClient("4.7.10"))
         await schema_resolution.resolve_index(
             _FakeClient(UNSUPPORTED_LINE, openapi_schema={"paths": {}})
         )
@@ -612,13 +612,13 @@ async def test_resolution_preserves_bundled_and_dynamic_log_messages(
         if getattr(record, "nbx_event", None) is not None
     ]
     assert observed == [
-        ("schema_version_bundled", "loading bundled schema for NetBox 4.5"),
+        ("schema_version_bundled", "loading bundled schema for NetBox 4.7"),
         (
             "schema_version_dynamic_fetch",
             f"NetBox {UNSUPPORTED_LINE} is not a bundled release line; fetching schema dynamically",
         ),
     ]
-    assert bundled_loader == ["4.5"]
+    assert bundled_loader == ["4.7"]
 
 
 def test_bundled_index_returns_schema_index(bundled_loader: list[str]) -> None:

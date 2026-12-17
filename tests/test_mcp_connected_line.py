@@ -2,7 +2,7 @@
 
 The server used to store the *default* bundled index at construction and use it
 for every tool call except those explicitly asking for ``live=true``. A server
-talking to a 4.5 or 4.6 instance while the default is 4.7 would therefore
+talking to a preview instance while the default is 4.7 would therefore
 dispatch default reads *and any enabled mutations* against the wrong contract.
 
 Every other surface already resolved the connected line: the CLI does it through
@@ -28,7 +28,7 @@ class _Client:
     """A client that reports a NetBox version and counts detection calls."""
 
     def __init__(
-        self, version: str = "4.5.0", *, responses: list[ApiResponse] | None = None
+        self, version: str = "4.8.0", *, responses: list[ApiResponse] | None = None
     ) -> None:
         self.version = version
         self.responses = responses or [ApiResponse(status=200, text='{"ok": true}', headers={})]
@@ -73,12 +73,12 @@ def test_construction_performs_no_detection() -> None:
 @pytest.mark.parametrize(
     "reported",
     [
-        pytest.param("4.5.10", id="4.5-below-default"),
-        pytest.param("4.6.6", id="4.6-below-default"),
+        pytest.param("4.8.0", id="preview-line"),
+        pytest.param("4.8.0-beta1", id="preview-tag"),
     ],
 )
 async def test_unpinned_reads_dispatch_against_the_connected_line(reported: str) -> None:
-    """Covers both supported release lines immediately below the 4.7 default."""
+    """The preview must stay distinct from the 4.7 default."""
     client = _Client(reported)
     service = _service(client)
 
@@ -97,7 +97,7 @@ async def test_unpinned_reads_dispatch_against_the_connected_line(reported: str)
 
 async def test_unpinned_mutations_dispatch_against_the_connected_line() -> None:
     """The dangerous half: a write against a mis-detected contract."""
-    client = _Client("4.5.10")
+    client = _Client("4.8.10")
     service = _service(client, allow_mutations=True)
 
     await service.create(group="dcim", resource="devices", payload={"name": "d1"})
@@ -108,7 +108,7 @@ async def test_unpinned_mutations_dispatch_against_the_connected_line() -> None:
 
 async def test_connected_resolution_happens_at_most_once_per_service() -> None:
     client = _Client(
-        "4.5.10",
+        "4.8.10",
         responses=[ApiResponse(status=200, text="[]", headers={}) for _ in range(3)],
     )
     service = _service(client)
@@ -158,7 +158,7 @@ async def test_a_failed_detection_is_not_cached_as_a_contract() -> None:
 
     class _Flaky(_Client):
         def __init__(self) -> None:
-            super().__init__("4.5.10", responses=[recovered])
+            super().__init__("4.8.10", responses=[recovered])
             self.fail_next = True
 
         async def get_version(self) -> str:
@@ -222,12 +222,12 @@ async def test_explicit_pin_still_skips_detection_entirely() -> None:
             pytest.fail("an explicit pin must skip connected version detection")
 
     client = _NoDetect()
-    service = _service(client, pinned_line="4.5")
+    service = _service(client, pinned_line="4.8")
 
     resolved = await service._dispatch_index(None)
 
     assert resolved is service.index
-    assert resolved.schema is bundled_index("4.5").schema
+    assert resolved.schema is bundled_index("4.8").schema
 
 
 async def test_injected_index_is_authoritative_and_skips_detection() -> None:
@@ -235,7 +235,7 @@ async def test_injected_index_is_authoritative_and_skips_detection() -> None:
         async def get_version(self) -> str:
             pytest.fail("an injected index must skip connected version detection")
 
-    injected = bundled_index("4.3")
+    injected = bundled_index("4.8")
     client = _NoDetect()
     service = _service(client, index=injected)
 

@@ -59,10 +59,9 @@ def test_integration_certification_packet_is_present() -> None:
     for text in (root_packet, docs_packet):
         assert "integration package" in text.lower()
         assert "not a NetBox plugin" in text
-        assert "v4.6.6" in text
-        assert "v4.6.3" in text
-        assert "v4.6.2" in text
-        assert "v4.5.10" in text
+        assert "v4.7.0" in text
+        assert "v4.7.6" in text
+        assert "v4.8.0-beta1" in text
 
     assert (ROOT / "docs/certification.pt.md").is_file()
     assert "Certification Readiness: certification.md" in _read("mkdocs.yml")
@@ -93,10 +92,7 @@ def test_ci_contains_certification_package_and_docs_gates() -> None:
     assert "tests/test_certification_readiness.py" in certification_workflow
     assert "mkdocs build --strict" in docs_workflow
     assert "pull_request:" in docs_workflow
-    assert (
-        'netbox-version: ["v4.5.10", "v4.6.2", "v4.6.3", "v4.6.6", '
-        '"v4.7.0", "v4.7.6", "v4.8.0-beta1"]' in tests_workflow
-    )
+    assert 'netbox-version: ["v4.7.0", "v4.7.6", "v4.8.0-beta1"]' in tests_workflow
     assert (
         'netbox_image: "ghcr.io/netbox-community/netbox@sha256:'
         'a2cdf00fab61d2ae37e4f987adaa403fad5c4049a63bc960768b7bbf804e2cb6"' in tests_workflow

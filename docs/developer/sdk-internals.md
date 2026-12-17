@@ -147,7 +147,7 @@ Environment variables take precedence over the profile config file.
 
 ```mermaid
 flowchart LR
-    JSON["netbox-openapi-4.5.json\n(bundled)"]
+    JSON["netbox-openapi-4.7.json\n(bundled)"]
     BUILD["SchemaIndex._build()\nparse all paths"]
     OPS["_operations\nlist[Operation]"]
     RPATHS["_resource_paths\ndict[group+resource → ResourcePaths]"]
@@ -205,10 +205,6 @@ Versioned OpenAPI schemas ship with the package under `netbox_sdk/reference/open
 |---|---|
 | `netbox-openapi.json` | Legacy compatibility alias |
 | `netbox-openapi-4.7.json` | NetBox 4.7 GA (default) |
-| `netbox-openapi-4.6.json` | NetBox 4.6 |
-| `netbox-openapi-4.5.json` | NetBox 4.5 |
-| `netbox-openapi-4.4.json` | NetBox 4.4 |
-| `netbox-openapi-4.3.json` | NetBox 4.3 |
 
 ### Release Registry and Shared Resolution
 
@@ -313,7 +309,7 @@ await device.save()                 # PATCH {status, comments} only
 ```python title="Usage"
 from netbox_sdk import typed_api
 
-nb = typed_api("https://netbox.example.com", token="...", netbox_version="4.5")
+nb = typed_api("https://netbox.example.com", token="...", netbox_version="4.7")
 
 # Full Pydantic validation on request and response
 device = await nb.dcim.devices.retrieve(42)
@@ -335,14 +331,7 @@ def typed_api(url, token, *, netbox_version):
 Overloaded return types provide IDE completion per version:
 
 ```python title="netbox_sdk/typed_api.py"
-@overload
-def typed_api(url: str, token: str | None = None, *, netbox_version: Literal["4.6"]) -> TypedApiV4_6: ...
-@overload
-def typed_api(url: str, token: str | None = None, *, netbox_version: Literal["4.5"]) -> TypedApiV4_5: ...
-@overload
-def typed_api(url: str, token: str | None = None, *, netbox_version: Literal["4.4"]) -> TypedApiV4_4: ...
-@overload
-def typed_api(url: str, token: str | None = None, *, netbox_version: Literal["4.3"]) -> TypedApiV4_3: ...
+client = typed_api("https://netbox.example.com", token="...", netbox_version="4.7")
 ```
 
 ---

@@ -249,7 +249,7 @@ model for the selected NetBox release line.
 ```python
 from netbox_sdk import TypedRequestValidationError, typed_api
 
-nb = typed_api("https://netbox.example.com", token="tok", netbox_version="4.5")
+nb = typed_api("https://netbox.example.com", token="tok", netbox_version="4.7")
 
 try:
     await nb.ipam.prefixes.available_ips.create(7, body=[{"prefix_length": "invalid"}])

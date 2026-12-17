@@ -68,7 +68,7 @@ from netbox_sdk import api, build_schema_index
 nb = api(
     "https://netbox.example.com",
     token="your-token",
-    schema=build_schema_index(version="4.6"),
+    schema=build_schema_index(version="4.7"),
 )
 ```
 
@@ -107,7 +107,7 @@ from netbox_sdk import typed_api
 nb = typed_api(
     "https://netbox.example.com",
     token="your-token",
-    netbox_version="4.5",
+    netbox_version="4.7",
 )
 ```
 
@@ -115,10 +115,6 @@ Supported release lines:
 
 - `4.8` (preview, `v4.8.0-beta1`)
 - `4.7` (stable, default; official `v4.7.6` schema)
-- `4.6`
-- `4.5`
-- `4.4`
-- `4.3`
 
-Patch versions normalize to the matching release line, for example `4.5.5` maps
-to `4.5`.
+Patch versions normalize to the matching release line, for example `4.7.6` maps
+to `4.7`.

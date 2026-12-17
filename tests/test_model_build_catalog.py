@@ -179,7 +179,7 @@ def test_catalog_generation_retains_prior_exact_builds(
     target_dir = tmp_path / "target"
     source_dir.mkdir()
     target_dir.mkdir()
-    current = source_dir / "v4.6.10-django-models-build.json"
+    current = source_dir / "v4.7.6-django-models-build.json"
     retained = target_dir / "v4.6.3-django-models-build.json"
     payload = json.dumps({"meta": {"source_path": "netbox"}, "models": {}})
     current.write_text(payload, encoding="utf-8")
@@ -192,8 +192,8 @@ def test_catalog_generation_retains_prior_exact_builds(
 
     manifest = json.loads((target_dir / "manifest.json").read_text(encoding="utf-8"))
     assert retained.is_file()
-    assert manifest["builds"]["4.6"] == "v4.6.10"
-    assert manifest["exact_builds"] == ["v4.6.10", "v4.6.3"]
+    assert manifest["builds"]["4.7"] == "v4.7.6"
+    assert manifest["exact_builds"] == ["v4.7.6", "v4.6.3"]
 
 
 def test_catalog_prune_requires_the_explicit_flag(
@@ -204,7 +204,7 @@ def test_catalog_prune_requires_the_explicit_flag(
     source_dir.mkdir()
     target_dir.mkdir()
     payload = json.dumps({"meta": {"source_path": "netbox"}, "models": {}})
-    (source_dir / "v4.6.10-django-models-build.json").write_text(payload, encoding="utf-8")
+    (source_dir / "v4.7.6-django-models-build.json").write_text(payload, encoding="utf-8")
     retained = target_dir / "v4.6.3-django-models-build.json"
     retained.write_text(payload, encoding="utf-8")
     monkeypatch.setattr(build_model_catalog, "SOURCE_DIR", source_dir)
@@ -416,19 +416,20 @@ def test_built_wheel_exposes_the_catalog_outside_the_checkout(tmp_path: Path) ->
     assert packaged, "the wheel carries no model_builds artifacts"
 
     probe = (
-        "import json;"
+        "import json, sys, pathlib;"
+        "sys.path.insert(0, sys.argv[1]);"
         "from netbox_sdk.django_models import catalog;"
+        "assert pathlib.Path(catalog.__file__).resolve().is_relative_to(sys.argv[1]);"
         "print(json.dumps({'tags': catalog.bundled_tags(),"
         " 'manifest': catalog.supported_manifest()}))"
     )
     run = subprocess.run(
-        [sys.executable, "-I", "-c", probe],
+        [sys.executable, "-I", "-c", probe, str(target.resolve())],
         capture_output=True,
         text=True,
         cwd=str(tmp_path),
         env={
             "PATH": "/usr/bin:/bin",
-            "PYTHONPATH": str(target),
             "HOME": str(tmp_path),
             # Point the writable store at an empty dir so downloaded builds on
             # this machine cannot be mistaken for packaged ones.

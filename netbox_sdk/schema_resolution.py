@@ -12,6 +12,7 @@ import netbox_sdk.schema as schema_module
 from netbox_sdk.schema import SchemaIndex
 from netbox_sdk.versioning import (
     DEFAULT_NETBOX_VERSION,
+    RetiredNetBoxVersionError,
     SupportedNetBoxVersion,
     UnsupportedNetBoxVersionError,
     normalize_netbox_version,
@@ -61,6 +62,8 @@ def requested_netbox_version(
         return None
     try:
         return normalize_netbox_version(raw)
+    except RetiredNetBoxVersionError:
+        raise
     except UnsupportedNetBoxVersionError:
         if strict:
             raise
@@ -164,6 +167,8 @@ async def _detected_release_line(
     detected_version = version if version is not None else cast(str, await client.get_version())
     try:
         return detected_version, normalize_netbox_version(detected_version)
+    except RetiredNetBoxVersionError:
+        raise
     except UnsupportedNetBoxVersionError:
         return detected_version, None
 
@@ -179,6 +184,7 @@ async def _resolve_connected_index(client: Any) -> SchemaIndex:
 
     Raises:
         InvalidLiveSchemaError: If the live document is not an OpenAPI document.
+        RetiredNetBoxVersionError: Versions below 4.7 never fall back to a bundled schema.
     """
     version, detected = await _detected_release_line(client)
     if detected is not None:
@@ -220,7 +226,7 @@ async def resolve_index(
 
     Precedence: an explicit ``line`` wins; then, when pin lookup is enabled, a
     CLI/environment pin; then a connected supported instance's bundled line;
-    then an unsupported instance's live OpenAPI document; then the default
+    then a newer unregistered instance’s live OpenAPI document; then the default
     bundled line.
 
     Args:
@@ -242,6 +248,7 @@ async def resolve_index(
 
     Raises:
         InvalidLiveSchemaError: If the live document is not an OpenAPI document.
+        RetiredNetBoxVersionError: Versions below 4.7 never fall back to a bundled schema.
         Exception: Whatever ``client`` raises during detection or the live
             OpenAPI fetch. Both are suppressed only when ``fall_back_on_error``
             is set.
@@ -268,6 +275,8 @@ async def resolve_index(
 
     try:
         return await _resolve_connected_index(client)
+    except RetiredNetBoxVersionError:
+        raise
     except Exception as exc:  # noqa: BLE001
         logger.debug(
             "schema version detection failed (%s); using default bundled schema",

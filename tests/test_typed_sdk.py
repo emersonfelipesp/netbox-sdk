@@ -30,42 +30,28 @@ def _require_email_validator() -> None:
 
 
 def test_versioned_openapi_bundles_are_available() -> None:
-    schema_46 = load_openapi_schema(version="4.6")
-    schema_45 = load_openapi_schema(version="4.5")
-    schema_44 = load_openapi_schema(version="4.4")
-    schema_43 = load_openapi_schema(version="4.3")
-
-    assert str(schema_46["info"]["version"]).startswith("4.6")
-    assert str(schema_45["info"]["version"]).startswith("4.5")
-    assert str(schema_44["info"]["version"]).startswith("4.4")
-    assert "(4.3)" in str(schema_43["info"]["version"])
+    schema = load_openapi_schema(version="4.7")
+    assert str(schema["info"]["version"]).startswith("4.7")
 
 
-def test_typed_api_rejects_unsupported_versions() -> None:
+@pytest.mark.parametrize("version", ["4.2", "4.3", "4.4", "4.5", "4.6.99"])
+def test_typed_api_rejects_unsupported_versions(version: str) -> None:
     with pytest.raises(UnsupportedNetBoxVersionError):
-        typed_api("https://netbox.example.com", token="tok", netbox_version="4.2")
+        typed_api("https://netbox.example.com", token="tok", netbox_version=version)
 
 
 def test_typed_api_selects_versioned_client() -> None:
     _require_email_validator()
-    api_46 = typed_api("https://netbox.example.com", token="tok", netbox_version="4.6.0")
-    api_45 = typed_api("https://netbox.example.com", token="tok", netbox_version="4.5.5")
-    api_44 = typed_api("https://netbox.example.com", token="tok", netbox_version="4.4.10")
-    api_43 = typed_api("https://netbox.example.com", token="tok", netbox_version="4.3.7")
-
-    assert api_46.netbox_version == "4.6"
-    assert api_45.netbox_version == "4.5"
-    assert api_44.netbox_version == "4.4"
-    assert api_43.netbox_version == "4.3"
-    assert hasattr(api_46.dcim.devices, "create")
-    assert hasattr(api_45.dcim.devices, "create")
-    assert hasattr(api_45.ipam.prefixes.available_ips, "create")
+    api = typed_api("https://netbox.example.com", token="tok", netbox_version="4.7.6")
+    assert api.netbox_version == "4.7"
+    assert hasattr(api.dcim.devices, "create")
+    assert hasattr(api.ipam.prefixes.available_ips, "create")
 
 
 @pytest.mark.asyncio
 async def test_typed_endpoint_validates_request_before_http_call(monkeypatch) -> None:
     _require_email_validator()
-    api = typed_api("https://netbox.example.com", token="tok", netbox_version="4.5")
+    api = typed_api("https://netbox.example.com", token="tok", netbox_version="4.7")
 
     async def unexpected_request(*args, **kwargs):
         raise AssertionError("request() should not be called when request validation fails")
@@ -79,7 +65,7 @@ async def test_typed_endpoint_validates_request_before_http_call(monkeypatch) ->
 @pytest.mark.asyncio
 async def test_typed_endpoint_validates_response_payload(monkeypatch) -> None:
     _require_email_validator()
-    api = typed_api("https://netbox.example.com", token="tok", netbox_version="4.5")
+    api = typed_api("https://netbox.example.com", token="tok", netbox_version="4.7")
 
     async def fake_request(method, path, **kwargs):
         assert method == "GET"
@@ -95,7 +81,7 @@ async def test_typed_endpoint_validates_response_payload(monkeypatch) -> None:
 @pytest.mark.asyncio
 async def test_typed_get_returns_none_on_404(monkeypatch) -> None:
     _require_email_validator()
-    api = typed_api("https://netbox.example.com", token="tok", netbox_version="4.4")
+    api = typed_api("https://netbox.example.com", token="tok", netbox_version="4.7")
 
     async def fake_request(method, path, **kwargs):
         return ApiResponse(status=404, text='{"detail":"Not found."}')
@@ -108,7 +94,7 @@ async def test_typed_get_returns_none_on_404(monkeypatch) -> None:
 @pytest.mark.asyncio
 async def test_typed_non_get_endpoint_raises_on_404(monkeypatch) -> None:
     _require_email_validator()
-    api = typed_api("https://netbox.example.com", token="tok", netbox_version="4.4")
+    api = typed_api("https://netbox.example.com", token="tok", netbox_version="4.7")
 
     async def fake_request(method, path, **kwargs):
         assert method == "GET"
@@ -132,7 +118,7 @@ def test_validate_query_preserves_array_parameters() -> None:
         },
         method="GET",
         path="/api/dcim/devices/",
-        version="4.5",
+        version="4.7",
     )
 
     assert query == {
@@ -153,7 +139,7 @@ def test_validate_multipart_payload_preserves_non_utf8_binary() -> None:
         binary_field_names=("file",),
         method="POST",
         path="/api/extras/scripts/upload/",
-        version="4.6",
+        version="4.7",
     )
 
     assert isinstance(payload["file"], io.BytesIO)
@@ -170,7 +156,7 @@ def test_validate_multipart_payload_preserves_named_file_tuple() -> None:
         binary_field_names=("file",),
         method="POST",
         path="/api/extras/scripts/upload/",
-        version="4.6",
+        version="4.7",
     )
 
     assert payload["file"] is value
@@ -192,9 +178,9 @@ def test_v46_generated_device_query_models_keep_list_filters() -> None:
 
 
 @pytest.mark.asyncio
-async def test_v46_typed_script_uploads_reach_client_as_multipart(monkeypatch) -> None:
+async def test_v47_typed_script_uploads_reach_client_as_multipart(monkeypatch) -> None:
     _require_email_validator()
-    api = typed_api("https://netbox.example.com", token="tok", netbox_version="4.6.6")
+    api = typed_api("https://netbox.example.com", token="tok", netbox_version="4.7.6")
     captured: list[tuple[str, str, dict[str, object]]] = []
 
     async def fake_response(
@@ -233,12 +219,15 @@ async def test_v46_typed_script_uploads_reach_client_as_multipart(monkeypatch) -
 @pytest.mark.asyncio
 async def test_typed_action_endpoint_supports_other_versions(monkeypatch) -> None:
     _require_email_validator()
-    api = typed_api("https://netbox.example.com", token="tok", netbox_version="4.3")
+    api = typed_api("https://netbox.example.com", token="tok", netbox_version="4.7")
 
     async def fake_request(method, path, **kwargs):
         assert method == "GET"
         assert path == "/api/ipam/prefixes/5/available-ips/"
-        return ApiResponse(status=200, text='[{"address":"10.0.0.1/24","family":4}]')
+        return ApiResponse(
+            status=200,
+            text='[{"address":"10.0.0.1/24","family":4,"vrf":{"id":1,"url":"https://netbox.example.com/api/ipam/vrfs/1/","display":"lab","name":"lab"}}]',
+        )
 
     monkeypatch.setattr(api.client, "request", fake_request)
 

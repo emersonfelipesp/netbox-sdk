@@ -358,10 +358,9 @@ the transport loss as a warning rather than a job error.
   `netbox_sdk.schema_resolution` is the single bundled/live resolution policy
   used by SDK, CLI, TUI, and MCP. Bundled typed and OpenAPI support currently
   supports the NetBox 4.8 preview (v4.8.0-beta1) and
-  targets stable NetBox release lines `4.7`, `4.6`, `4.5`, `4.4`, and `4.3`; the
+  targets stable NetBox release lines `4.7`; the
   default is 4.7. `4.7` is bundled from the official upstream `v4.7.6`
-  release and registered with `status="stable"`. Live CI exercises `v4.8.0-beta1`, `v4.7.6`, `v4.7.0`,
-  `v4.6.6`, `v4.6.3`, `v4.6.2`, and `v4.5.10`. The **bundled release-line matrix**
+  release and registered with `status="stable"`. Live CI exercises `v4.8.0-beta1`, `v4.7.6`, `v4.7.0`. The **bundled release-line matrix**
   still
   runs one CI job per registered line against the bundled schema.
 - Never hardcode colors in TCSS. Use theme variables and JSON theme definitions.

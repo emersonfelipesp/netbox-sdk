@@ -108,7 +108,7 @@ def test_filter_params_excludes_pagination_params():
 
 
 def test_filter_params_excludes_netbox_46_cursor_start_param():
-    index = build_schema_index(version="4.6")
+    index = build_schema_index(version="4.7")
     params = index.filter_params("dcim", "devices")
     names = {p.name for p in params}
     assert "start" not in names

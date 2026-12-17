@@ -52,7 +52,7 @@ runner = CliRunner()
 def test_cli_and_mcp_use_the_same_pinned_release_index(
     monkeypatch: pytest.MonkeyPatch,
 ) -> None:
-    monkeypatch.setenv("NETBOX_SDK_NETBOX_VERSION", "4.5")
+    monkeypatch.setenv("NETBOX_SDK_NETBOX_VERSION", "4.7")
     monkeypatch.setattr(runtime.sys, "argv", ["nbx"])
     _clear_bundled_index_cache()
     monkeypatch.setattr(runtime, "_SCHEMA_DOCUMENT", None)
@@ -64,8 +64,8 @@ def test_cli_and_mcp_use_the_same_pinned_release_index(
     # place that reads the documented pin sources, and it injects the result.
     mcp_service = NetBoxMCPService(allow_mutations=False, pinned_line=requested_netbox_version())
 
-    assert cli_index.schema["info"]["version"].startswith("4.5")
-    assert mcp_service.index.schema["info"]["version"].startswith("4.5")
+    assert cli_index.schema["info"]["version"].startswith("4.7")
+    assert mcp_service.index.schema["info"]["version"].startswith("4.7")
     assert set(cli_index.schema["paths"]) == set(mcp_service.index.schema["paths"])
     assert cli_index is not mcp_service.index
 
@@ -80,8 +80,8 @@ def test_bare_mcp_service_does_not_absorb_an_embedded_host_pin(
     define ``--api-version`` or ``NETBOX_VERSION`` for its own purposes would
     silently change which NetBox contract the MCP server serves.
     """
-    monkeypatch.setenv("NETBOX_SDK_NETBOX_VERSION", "4.5")
-    monkeypatch.setattr(runtime.sys, "argv", ["embedding-host", "--api-version", "4.4"])
+    monkeypatch.setenv("NETBOX_SDK_NETBOX_VERSION", "4.7")
+    monkeypatch.setattr(runtime.sys, "argv", ["embedding-host", "--api-version", "4.7"])
     _clear_bundled_index_cache()
 
     service = NetBoxMCPService(allow_mutations=False)
@@ -185,7 +185,7 @@ async def test_mcp_live_index_honors_the_shared_version_pin(
     async def _no_discovery(_index: SchemaIndex, _client: Any) -> bool:
         return False
 
-    monkeypatch.setenv("NETBOX_SDK_NETBOX_VERSION", "4.5")
+    monkeypatch.setenv("NETBOX_SDK_NETBOX_VERSION", "4.7")
     monkeypatch.setattr(
         mcp_service_module,
         "enrich_schema_index_with_runtime_resources",
@@ -202,7 +202,7 @@ async def test_mcp_live_index_honors_the_shared_version_pin(
 
     index = await service._live_index(None)
 
-    assert index.schema["info"]["version"].startswith("4.5")
+    assert index.schema["info"]["version"].startswith("4.7")
     assert client.closed is True
 
 
@@ -1667,17 +1667,17 @@ def test_mcp_entrypoint_accepts_both_documented_pin_flags(
     """Both documented aliases must actually be registered on the parser.
 
     The docs advertise ``--netbox-version``/``--api-version``; if argparse does
-    not register them, ``nbx-mcp --netbox-version 4.5`` exits with a usage error
+    not register them, ``nbx-mcp --netbox-version 4.7`` exits with a usage error
     instead of pinning anything.
     """
     _clear_bundled_index_cache()
     for name in ("NETBOX_SDK_NETBOX_VERSION", "NETBOX_API_VERSION", "NETBOX_VERSION"):
         monkeypatch.delenv(name, raising=False)
 
-    captured = _run_capturing_service(monkeypatch, [flag, "4.5"])
+    captured = _run_capturing_service(monkeypatch, [flag, "4.7"])
 
-    assert captured["kwargs"]["pinned_line"] == "4.5"
-    assert captured["service"]._pinned_line == "4.5"
+    assert captured["kwargs"]["pinned_line"] == "4.7"
+    assert captured["service"]._pinned_line == "4.7"
 
 
 def test_mcp_entrypoint_ignores_ambient_argv_when_argv_is_supplied(
@@ -1687,7 +1687,7 @@ def test_mcp_entrypoint_ignores_ambient_argv_when_argv_is_supplied(
     _clear_bundled_index_cache()
     for name in ("NETBOX_SDK_NETBOX_VERSION", "NETBOX_API_VERSION", "NETBOX_VERSION"):
         monkeypatch.delenv(name, raising=False)
-    monkeypatch.setattr(sys, "argv", ["embedding-host", "--api-version", "4.4"])
+    monkeypatch.setattr(sys, "argv", ["embedding-host", "--api-version", "4.7"])
 
     captured = _run_capturing_service(monkeypatch, [])
 
@@ -1747,8 +1747,8 @@ def test_generic_version_aliases_still_pin_when_usable(
     _clear_bundled_index_cache()
     for name in ("NETBOX_SDK_NETBOX_VERSION", "NETBOX_API_VERSION", "NETBOX_VERSION"):
         monkeypatch.delenv(name, raising=False)
-    monkeypatch.setenv(alias, "4.4")
+    monkeypatch.setenv(alias, "4.7")
 
     captured = _run_capturing_service(monkeypatch, [])
 
-    assert captured["kwargs"]["pinned_line"] == "4.4"
+    assert captured["kwargs"]["pinned_line"] == "4.7"

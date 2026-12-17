@@ -343,7 +343,10 @@ async def test_client_probe_connection_ok(monkeypatch, tmp_path, header_name: st
     assert probe.status == 200
     assert probe.version == "4.2"
     assert probe.error is None
-    assert await client.get_version() == "4.2"
+    from netbox_sdk.versioning import RetiredNetBoxVersionError
+
+    with pytest.raises(RetiredNetBoxVersionError):
+        await client.get_version()
 
 
 @pytest.mark.asyncio
@@ -385,7 +388,7 @@ async def test_client_probe_connection_network_error(monkeypatch, tmp_path) -> N
 @pytest.mark.asyncio
 @pytest.mark.parametrize(
     ("reported", "expected"),
-    [("3.7", "3.7"), ("4.7.0", "4.7")],
+    [("4.7", "4.7"), ("4.7.0", "4.7")],
 )
 async def test_client_get_version_ok(monkeypatch, tmp_path, reported: str, expected: str) -> None:
     monkeypatch.setenv("XDG_CONFIG_HOME", str(tmp_path))
