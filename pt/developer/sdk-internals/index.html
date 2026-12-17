@@ -4210,7 +4210,7 @@
 <h2 id="schemaindex-parsing-de-openapi">SchemaIndex (Parsing de OpenAPI)<a class="headerlink" href="#schemaindex-parsing-de-openapi" title="Permanent link">&para;</a></h2>
 <p><code>SchemaIndex</code> em <code>netbox_sdk/schema.py</code> analisa o JSON OpenAPI fornecido em um índice em memória otimizado para consultas rápidas de grupo/recurso/operação.</p>
 <div class="language-text highlight"><pre><span></span><code><span id="__span-5-1"><a id="__codelineno-5-1" name="__codelineno-5-1" href="#__codelineno-5-1"></a>flowchart LR
-</span><span id="__span-5-2"><a id="__codelineno-5-2" name="__codelineno-5-2" href="#__codelineno-5-2"></a>    JSON[&quot;netbox-openapi-4.5.json\n(embutido)&quot;]
+</span><span id="__span-5-2"><a id="__codelineno-5-2" name="__codelineno-5-2" href="#__codelineno-5-2"></a>    JSON[&quot;netbox-openapi-4.7.json\n(embutido)&quot;]
 </span><span id="__span-5-3"><a id="__codelineno-5-3" name="__codelineno-5-3" href="#__codelineno-5-3"></a>    BUILD[&quot;SchemaIndex._build()\nanalisar todos os caminhos&quot;]
 </span><span id="__span-5-4"><a id="__codelineno-5-4" name="__codelineno-5-4" href="#__codelineno-5-4"></a>    OPS[&quot;_operations\nlist[Operation]&quot;]
 </span><span id="__span-5-5"><a id="__codelineno-5-5" name="__codelineno-5-5" href="#__codelineno-5-5"></a>    RPATHS[&quot;_resource_paths\ndict[grupo+recurso → ResourcePaths]&quot;]
@@ -4261,22 +4261,6 @@
 <tr>
 <td><code>netbox-openapi-4.7.json</code></td>
 <td>NetBox 4.7 GA (padrão)</td>
-</tr>
-<tr>
-<td><code>netbox-openapi-4.6.json</code></td>
-<td>NetBox 4.6</td>
-</tr>
-<tr>
-<td><code>netbox-openapi-4.5.json</code></td>
-<td>NetBox 4.5</td>
-</tr>
-<tr>
-<td><code>netbox-openapi-4.4.json</code></td>
-<td>NetBox 4.4</td>
-</tr>
-<tr>
-<td><code>netbox-openapi-4.3.json</code></td>
-<td>NetBox 4.3</td>
 </tr>
 </tbody>
 </table>
@@ -4353,7 +4337,7 @@ permanecem, assim, locais a uma sessão de CLI, TUI, fachada ou MCP.</p>
 <p><code>typed_api()</code> em <code>netbox_sdk/typed_api.py</code> retorna um cliente tipado por versão, respaldado por modelos Pydantic gerados para completação completa em IDE e validação em runtime.</p>
 <div class="language-python highlight"><span class="filename">Uso</span><pre><span></span><code><span id="__span-11-1"><a id="__codelineno-11-1" name="__codelineno-11-1" href="#__codelineno-11-1"></a><span class="kn">from</span><span class="w"> </span><span class="nn">netbox_sdk</span><span class="w"> </span><span class="kn">import</span> <span class="n">typed_api</span>
 </span><span id="__span-11-2"><a id="__codelineno-11-2" name="__codelineno-11-2" href="#__codelineno-11-2"></a>
-</span><span id="__span-11-3"><a id="__codelineno-11-3" name="__codelineno-11-3" href="#__codelineno-11-3"></a><span class="n">nb</span> <span class="o">=</span> <span class="n">typed_api</span><span class="p">(</span><span class="s2">&quot;https://netbox.example.com&quot;</span><span class="p">,</span> <span class="n">token</span><span class="o">=</span><span class="s2">&quot;...&quot;</span><span class="p">,</span> <span class="n">netbox_version</span><span class="o">=</span><span class="s2">&quot;4.5&quot;</span><span class="p">)</span>
+</span><span id="__span-11-3"><a id="__codelineno-11-3" name="__codelineno-11-3" href="#__codelineno-11-3"></a><span class="n">nb</span> <span class="o">=</span> <span class="n">typed_api</span><span class="p">(</span><span class="s2">&quot;https://netbox.example.com&quot;</span><span class="p">,</span> <span class="n">token</span><span class="o">=</span><span class="s2">&quot;...&quot;</span><span class="p">,</span> <span class="n">netbox_version</span><span class="o">=</span><span class="s2">&quot;4.7&quot;</span><span class="p">)</span>
 </span><span id="__span-11-4"><a id="__codelineno-11-4" name="__codelineno-11-4" href="#__codelineno-11-4"></a>
 </span><span id="__span-11-5"><a id="__codelineno-11-5" name="__codelineno-11-5" href="#__codelineno-11-5"></a><span class="c1"># Validação Pydantic completa em request e response</span>
 </span><span id="__span-11-6"><a id="__codelineno-11-6" name="__codelineno-11-6" href="#__codelineno-11-6"></a><span class="n">device</span> <span class="o">=</span> <span class="k">await</span> <span class="n">nb</span><span class="o">.</span><span class="n">dcim</span><span class="o">.</span><span class="n">devices</span><span class="o">.</span><span class="n">retrieve</span><span class="p">(</span><span class="mi">42</span><span class="p">)</span>

@@ -3463,15 +3463,15 @@ compatibilidade de API, testes, documentação, suporte e manutenibilidade.</p>
 </tr>
 <tr>
 <td>Suporte Python</td>
-<td>Python 3.13 e 3.14</td>
+<td>Python 3.14</td>
 </tr>
 <tr>
 <td>Compatibilidade NetBox</td>
-<td>Linhas estáveis de SDK tipado para NetBox <code>4.7</code>, <code>4.6</code>, <code>4.5</code>, <code>4.4</code> e <code>4.3</code>; a linha 4.7 padrão usa o schema oficial <code>v4.7.6</code></td>
+<td>Linhas estáveis de SDK tipado para NetBox <code>4.7</code>; a linha 4.7 padrão usa o schema oficial <code>v4.7.6</code></td>
 </tr>
 <tr>
 <td>Validação live NetBox</td>
-<td>A CI executa testes live do SDK contra NetBox <code>v4.8.0-beta1</code>, <code>v4.7.6</code>, <code>v4.7.0</code>, <code>v4.6.6</code>, <code>v4.6.3</code>, <code>v4.6.2</code> e <code>v4.5.10</code>; toda linha integrada, inclusive <code>4.7</code>, também executa um job dedicado com o esquema fixado</td>
+<td>A CI executa testes live do SDK contra NetBox <code>v4.8.0-beta1</code>, <code>v4.7.6</code>, <code>v4.7.0</code>; toda linha integrada, inclusive <code>4.7</code>, também executa um job dedicado com o esquema fixado</td>
 </tr>
 <tr>
 <td>Validação offline</td>
@@ -3503,15 +3503,15 @@ compatibilidade de API, testes, documentação, suporte e manutenibilidade.</p>
 </thead>
 <tbody>
 <tr>
-<td>candidato de código-fonte <code>0.0.15</code></td>
-<td><code>&gt;=3.13,&lt;3.15</code></td>
-<td><code>4.8</code>, <code>4.7</code>, <code>4.6</code>, <code>4.5</code>, <code>4.4</code>, <code>4.3</code></td>
-<td><code>v4.8.0-beta1</code>, <code>v4.7.6</code>, <code>v4.7.0</code>, <code>v4.6.6</code>, <code>v4.6.3</code>, <code>v4.6.2</code>, <code>v4.5.10</code>; um job com schema integrado por linha de release</td>
+<td>candidato de código-fonte <code>0.0.16rc1</code></td>
+<td><code>&gt;=3.14,&lt;3.15</code></td>
+<td><code>4.8</code>, <code>4.7</code></td>
+<td><code>v4.8.0-beta1</code>, <code>v4.7.6</code>, <code>v4.7.0</code>; um job com schema integrado por linha de release</td>
 </tr>
 </tbody>
 </table>
 <p>Versões patch normalizam para sua linha de release no SDK tipado. Por exemplo,
-<code>4.6.2</code> usa o cliente tipado <code>4.6</code> versionado no repositório.</p>
+<code>4.7.6</code> usa o cliente tipado <code>4.7</code> versionado no repositório.</p>
 <h2 id="dependencias">Dependências<a class="headerlink" href="#dependencias" title="Permanent link">&para;</a></h2>
 <p>Dependências base do SDK declaradas em <code>pyproject.toml</code>:</p>
 <ul>

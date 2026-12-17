@@ -3538,22 +3538,18 @@ facade.</p>
 </span><span id="__span-0-3"><a id="__codelineno-0-3" name="__codelineno-0-3" href="#__codelineno-0-3"></a><span class="n">nb</span> <span class="o">=</span> <span class="n">typed_api</span><span class="p">(</span>
 </span><span id="__span-0-4"><a id="__codelineno-0-4" name="__codelineno-0-4" href="#__codelineno-0-4"></a>    <span class="s2">&quot;https://netbox.example.com&quot;</span><span class="p">,</span>
 </span><span id="__span-0-5"><a id="__codelineno-0-5" name="__codelineno-0-5" href="#__codelineno-0-5"></a>    <span class="n">token</span><span class="o">=</span><span class="s2">&quot;your-token&quot;</span><span class="p">,</span>
-</span><span id="__span-0-6"><a id="__codelineno-0-6" name="__codelineno-0-6" href="#__codelineno-0-6"></a>    <span class="n">netbox_version</span><span class="o">=</span><span class="s2">&quot;4.5&quot;</span><span class="p">,</span>
+</span><span id="__span-0-6"><a id="__codelineno-0-6" name="__codelineno-0-6" href="#__codelineno-0-6"></a>    <span class="n">netbox_version</span><span class="o">=</span><span class="s2">&quot;4.7&quot;</span><span class="p">,</span>
 </span><span id="__span-0-7"><a id="__codelineno-0-7" name="__codelineno-0-7" href="#__codelineno-0-7"></a><span class="p">)</span>
 </span></code></pre></div>
 <p>Supported release lines:</p>
 <ul>
 <li><code>4.8</code> (preview, <code>v4.8.0-beta1</code>)</li>
 <li><code>4.7</code> (stable default)</li>
-<li><code>4.6</code></li>
-<li><code>4.5</code></li>
-<li><code>4.4</code></li>
-<li><code>4.3</code></li>
 </ul>
-<p>Patch versions normalize to their release line, so <code>4.4.10</code> selects the <code>4.4</code>
+<p>Patch versions normalize to their release line, so <code>4.7.6</code> selects the <code>4.7</code>
 typed client.</p>
 <p>Continuous integration exercises the live-NetBox suite against
-<code>v4.8.0-beta1</code>, <code>v4.7.6</code>, <code>v4.7.0</code>, <code>v4.6.6</code>, <code>v4.6.3</code>, <code>v4.6.2</code>, and <code>v4.5.10</code>.</p>
+<code>v4.8.0-beta1</code>, <code>v4.7.6</code>, <code>v4.7.0</code>.</p>
 <h2 id="example">Example<a class="headerlink" href="#example" title="Permanent link">&para;</a></h2>
 <div class="language-python highlight"><pre><span></span><code><span id="__span-1-1"><a id="__codelineno-1-1" name="__codelineno-1-1" href="#__codelineno-1-1"></a><span class="kn">import</span><span class="w"> </span><span class="nn">asyncio</span>
 </span><span id="__span-1-2"><a id="__codelineno-1-2" name="__codelineno-1-2" href="#__codelineno-1-2"></a>
@@ -3564,7 +3560,7 @@ typed client.</p>
 </span><span id="__span-1-7"><a id="__codelineno-1-7" name="__codelineno-1-7" href="#__codelineno-1-7"></a>    <span class="n">nb</span> <span class="o">=</span> <span class="n">typed_api</span><span class="p">(</span>
 </span><span id="__span-1-8"><a id="__codelineno-1-8" name="__codelineno-1-8" href="#__codelineno-1-8"></a>        <span class="s2">&quot;https://netbox.example.com&quot;</span><span class="p">,</span>
 </span><span id="__span-1-9"><a id="__codelineno-1-9" name="__codelineno-1-9" href="#__codelineno-1-9"></a>        <span class="n">token</span><span class="o">=</span><span class="s2">&quot;your-token&quot;</span><span class="p">,</span>
-</span><span id="__span-1-10"><a id="__codelineno-1-10" name="__codelineno-1-10" href="#__codelineno-1-10"></a>        <span class="n">netbox_version</span><span class="o">=</span><span class="s2">&quot;4.5&quot;</span><span class="p">,</span>
+</span><span id="__span-1-10"><a id="__codelineno-1-10" name="__codelineno-1-10" href="#__codelineno-1-10"></a>        <span class="n">netbox_version</span><span class="o">=</span><span class="s2">&quot;4.7&quot;</span><span class="p">,</span>
 </span><span id="__span-1-11"><a id="__codelineno-1-11" name="__codelineno-1-11" href="#__codelineno-1-11"></a>    <span class="p">)</span>
 </span><span id="__span-1-12"><a id="__codelineno-1-12" name="__codelineno-1-12" href="#__codelineno-1-12"></a>    <span class="n">device</span> <span class="o">=</span> <span class="k">await</span> <span class="n">nb</span><span class="o">.</span><span class="n">dcim</span><span class="o">.</span><span class="n">devices</span><span class="o">.</span><span class="n">get</span><span class="p">(</span><span class="mi">42</span><span class="p">)</span>
 </span><span id="__span-1-13"><a id="__codelineno-1-13" name="__codelineno-1-13" href="#__codelineno-1-13"></a>    <span class="k">if</span> <span class="n">device</span> <span class="ow">is</span> <span class="ow">not</span> <span class="kc">None</span><span class="p">:</span>
@@ -3627,16 +3623,8 @@ need to run code generation locally.</p>
 <ul>
 <li><code>netbox_sdk.models.v4_8</code></li>
 <li><code>netbox_sdk.models.v4_7</code></li>
-<li><code>netbox_sdk.models.v4_6</code></li>
-<li><code>netbox_sdk.models.v4_5</code></li>
-<li><code>netbox_sdk.models.v4_4</code></li>
-<li><code>netbox_sdk.models.v4_3</code></li>
 <li><code>netbox_sdk.typed_versions.v4_8</code></li>
 <li><code>netbox_sdk.typed_versions.v4_7</code></li>
-<li><code>netbox_sdk.typed_versions.v4_6</code></li>
-<li><code>netbox_sdk.typed_versions.v4_5</code></li>
-<li><code>netbox_sdk.typed_versions.v4_4</code></li>
-<li><code>netbox_sdk.typed_versions.v4_3</code></li>
 </ul>
 <h2 id="choosing-between-sdk-layers">Choosing between SDK layers<a class="headerlink" href="#choosing-between-sdk-layers" title="Permanent link">&para;</a></h2>
 <ul>

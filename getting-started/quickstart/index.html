@@ -3547,7 +3547,7 @@
 <p>Get up and running with the interface you actually plan to use.</p>
 <div class="admonition note">
 <p class="admonition-title">Documented release</p>
-<p>This site documents the <strong>netbox-sdk 0.0.15 source candidate</strong>. The latest final release on the default PyPI index is <strong>0.0.15</strong>; use <code>==0.0.15</code> for a reproducible normal-index install.</p>
+<p>This site documents the <strong>netbox-sdk 0.0.16rc1 source candidate</strong>. The latest final release on the default PyPI index is <strong>0.0.15</strong>; use <code>==0.0.15</code> for a reproducible normal-index install.</p>
 </div>
 <hr />
 <h2 id="1-install-and-configure-the-shared-runtime">1. Install and configure the shared runtime<a class="headerlink" href="#1-install-and-configure-the-shared-runtime" title="Permanent link">&para;</a></h2>
@@ -3659,7 +3659,7 @@ playground and exposes the same CLI and TUI surfaces under <code>nbx demo ...</c
 </span><span id="__span-9-7"><a id="__codelineno-9-7" name="__codelineno-9-7" href="#__codelineno-9-7"></a>    <span class="n">nb</span> <span class="o">=</span> <span class="n">typed_api</span><span class="p">(</span>
 </span><span id="__span-9-8"><a id="__codelineno-9-8" name="__codelineno-9-8" href="#__codelineno-9-8"></a>        <span class="s2">&quot;https://netbox.example.com&quot;</span><span class="p">,</span>
 </span><span id="__span-9-9"><a id="__codelineno-9-9" name="__codelineno-9-9" href="#__codelineno-9-9"></a>        <span class="n">token</span><span class="o">=</span><span class="s2">&quot;your-token&quot;</span><span class="p">,</span>
-</span><span id="__span-9-10"><a id="__codelineno-9-10" name="__codelineno-9-10" href="#__codelineno-9-10"></a>        <span class="n">netbox_version</span><span class="o">=</span><span class="s2">&quot;4.5&quot;</span><span class="p">,</span>
+</span><span id="__span-9-10"><a id="__codelineno-9-10" name="__codelineno-9-10" href="#__codelineno-9-10"></a>        <span class="n">netbox_version</span><span class="o">=</span><span class="s2">&quot;4.7&quot;</span><span class="p">,</span>
 </span><span id="__span-9-11"><a id="__codelineno-9-11" name="__codelineno-9-11" href="#__codelineno-9-11"></a>    <span class="p">)</span>
 </span><span id="__span-9-12"><a id="__codelineno-9-12" name="__codelineno-9-12" href="#__codelineno-9-12"></a>    <span class="n">device</span> <span class="o">=</span> <span class="k">await</span> <span class="n">nb</span><span class="o">.</span><span class="n">dcim</span><span class="o">.</span><span class="n">devices</span><span class="o">.</span><span class="n">get</span><span class="p">(</span><span class="mi">42</span><span class="p">)</span>
 </span><span id="__span-9-13"><a id="__codelineno-9-13" name="__codelineno-9-13" href="#__codelineno-9-13"></a>    <span class="k">if</span> <span class="n">device</span> <span class="ow">is</span> <span class="ow">not</span> <span class="kc">None</span><span class="p">:</span>
@@ -3669,7 +3669,7 @@ playground and exposes the same CLI and TUI surfaces under <code>nbx demo ...</c
 </span><span id="__span-9-17"><a id="__codelineno-9-17" name="__codelineno-9-17" href="#__codelineno-9-17"></a><span class="n">asyncio</span><span class="o">.</span><span class="n">run</span><span class="p">(</span><span class="n">main</span><span class="p">())</span>
 </span></code></pre></div>
 <p>The typed client validates request and response payloads with committed Pydantic
-models for the stable NetBox release lines <code>4.7</code>, <code>4.6</code>, <code>4.5</code>, <code>4.4</code>, and <code>4.3</code>.</p>
+models for the stable NetBox release lines <code>4.7</code>.</p>
 <hr />
 <h2 id="next-steps">Next steps<a class="headerlink" href="#next-steps" title="Permanent link">&para;</a></h2>
 <ul>
