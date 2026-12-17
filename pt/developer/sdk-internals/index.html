@@ -4346,6 +4346,7 @@ permanecem, assim, locais a uma sessão de CLI, TUI, fachada ou MCP.</p>
 </span></code></pre></div>
 <hr />
 <h2 id="cache-http">Cache HTTP<a class="headerlink" href="#cache-http" title="Permanent link">&para;</a></h2>
+<p>Pare todos os processos que compartilham o cache antes da atualização. A primeira instância move os marcadores antigos para o diretório privado <code>markers/</code> sob bloqueio. Se a migração falhar, a próxima inicialização tenta novamente. Não misture versões do SDK no mesmo cache. Use um cache vazio se voltar à versão anterior. As solicitações normais examinam apenas o diretório de marcadores. Cada timeout cria um arquivo exclusivo para que uma invalidação não apague um marcador posterior. A recuperação de índices corrompidos ainda examina a raiz do cache.</p>
 <p><code>HttpCacheStore</code> em <code>netbox_sdk/http_cache.py</code> fornece um cache JSON baseado em disco armazenado em <code>~/.config/netbox-sdk/http-cache/</code>.</p>
 <div class="language-text highlight"><pre><span></span><code><span id="__span-12-1"><a id="__codelineno-12-1" name="__codelineno-12-1" href="#__codelineno-12-1"></a>flowchart TD
 </span><span id="__span-12-2"><a id="__codelineno-12-2" name="__codelineno-12-2" href="#__codelineno-12-2"></a>    REQ[&quot;Requisição GET entrante&quot;]

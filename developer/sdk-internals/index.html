@@ -4495,6 +4495,7 @@ local to one CLI, TUI, facade, or MCP session.</p>
 </span></code></pre></div>
 <hr />
 <h2 id="http-cache">HTTP Cache<a class="headerlink" href="#http-cache" title="Permanent link">&para;</a></h2>
+<p>Stop all workers that share a cache before you upgrade. The first store moves legacy timeout markers into the private <code>markers/</code> directory under a lock. If migration fails, the next startup retries it. Do not mix SDK versions on one cache. Start with an empty cache if you downgrade. Normal requests scan only marker files and never enumerate cached responses. Each timeout has a unique file, so invalidation cannot clear a later timeout. Corrupt index recovery still scans the cache root.</p>
 <p><code>HttpCacheStore</code> in <code>netbox_sdk/http_cache.py</code> provides a filesystem-backed JSON cache stored under <code>~/.config/netbox-sdk/http-cache/</code>.</p>
 <div class="language-text highlight"><pre><span></span><code><span id="__span-14-1"><a id="__codelineno-14-1" name="__codelineno-14-1" href="#__codelineno-14-1"></a>flowchart TD
 </span><span id="__span-14-2"><a id="__codelineno-14-2" name="__codelineno-14-2" href="#__codelineno-14-2"></a>    REQ[&quot;Incoming GET request&quot;]
