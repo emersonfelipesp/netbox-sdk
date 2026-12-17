@@ -34,7 +34,7 @@ tests, documentation, supportability, and maintainability.
 
 | `netbox-sdk` release | Python | Typed NetBox API lines | Live CI NetBox targets |
 | --- | --- | --- | --- |
-| `0.0.15` source candidate | `>=3.14,<3.15` | `4.8`, `4.7` | `v4.8.0-beta1`, `v4.7.6`, `v4.7.0`; one bundled-schema job per release line |
+| `0.0.16rc1` source candidate | `>=3.14,<3.15` | `4.8`, `4.7` | `v4.8.0-beta1`, `v4.7.6`, `v4.7.0`; one bundled-schema job per release line |
 
 Patch releases normalize to their release line for the typed SDK. For example,
 `4.7.6` uses the committed `4.7` typed client.

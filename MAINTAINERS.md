@@ -87,13 +87,13 @@ self-verify the protection that authorized its own trigger.
 ### Release-candidate procedure
 
 A direct annotated tag push to GitHub belongs only to a release candidate. The
-last candidate for this release was **`0.0.15rc1`**. RC publication is
-direct-tag/TestPyPI-only. These commands document the validated candidate.
-Do not repeat them or reuse this tag.
+current source candidate is **`0.0.16rc1`**, an RC for NetBox 4.7 and Python 3.14.
+RC publication is direct-tag/TestPyPI-only. Run these commands after the
+required reviews and tag protection checks pass.
 
 ```bash
-git tag -a v0.0.15rc1 -m "Release v0.0.15rc1"
-git push gitea v0.0.15rc1
+git tag -a v0.0.16rc1 -m "Release v0.0.16rc1"
+git push gitea v0.0.16rc1
 ```
 
 Do not create a GitHub Release for this RC because that event authorizes
@@ -106,7 +106,7 @@ still declares the version cannot publish a stale tree; alpha, beta,
 development, local, noncanonical,
 and leading-zero versions fail before any build.
 
-### Final-release procedure
+### Future final-release procedure (not for the current RC)
 
 Use this procedure only after the RC is validated and a separate final-version
 tree has been prepared and reviewed. Confirm that the intended final tag is absent,
@@ -120,20 +120,6 @@ git ls-remote origin refs/tags/vX.Y.Z > /tmp/netbox-sdk-vX.Y.Z-tag-refs && \
 test ! -s /tmp/netbox-sdk-vX.Y.Z-tag-refs && \
 gh release create vX.Y.Z \
   --title "netbox-sdk vX.Y.Z" \
-  --target <canonical-main-sha>
-```
-
-#### Final-release procedure for the current tree
-
-The current source candidate is the final **`0.0.15`** tree, prepared after
-`0.0.15rc1` was validated. Do not authorize this final with a direct tag push
-to GitHub. The public final is created by the GitHub Release event.
-
-```bash
-git ls-remote origin refs/tags/v0.0.15 > /tmp/netbox-sdk-v0.0.15-tag-refs && \
-test ! -s /tmp/netbox-sdk-v0.0.15-tag-refs && \
-gh release create v0.0.15 \
-  --title "netbox-sdk v0.0.15" \
   --target <canonical-main-sha>
 ```
 

@@ -142,7 +142,7 @@ __all__ = [
     "validate_plugin_tool_response_document",
 ]
 
-__version__ = "0.0.15"
+__version__ = "0.0.16rc1"
 
 from netbox_sdk.branching import (
     BranchConflictError,
