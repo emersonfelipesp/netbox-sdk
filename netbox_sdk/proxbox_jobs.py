@@ -413,13 +413,13 @@ def _as_optional_float(value: Any) -> float | None:
     if isinstance(value, int | float):
         try:
             result = float(value)
-        except (OverflowError, ValueError):
+        except OverflowError, ValueError:
             return None
         return result if isfinite(result) else None
     if isinstance(value, str):
         try:
             result = float(value.strip())
-        except (OverflowError, ValueError):
+        except OverflowError, ValueError:
             return None
         return result if isfinite(result) else None
     return None

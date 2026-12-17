@@ -7,7 +7,7 @@ on:
 
 jobs:
   validate-main:
-    name: install, demo tui, and tests / Python 3.13
+    name: install, demo tui, and tests / Python 3.14
     runs-on: ubuntu-latest
 
     steps:
@@ -16,10 +16,10 @@ jobs:
         with:
           fetch-depth: 0
 
-      - name: Set up Python 3.13
+      - name: Set up Python 3.14
         uses: actions/setup-python@v6
         with:
-          python-version: "3.13"
+          python-version: "3.14"
 
       - name: Set up uv
         uses: astral-sh/setup-uv@v7

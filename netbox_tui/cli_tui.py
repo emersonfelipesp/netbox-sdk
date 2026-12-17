@@ -1078,7 +1078,7 @@ def _nbx_cli_execute(argv: list[str]) -> tuple[int, str]:
         sig = inspect.signature(CliRunner.__init__)
         if "mix_stderr" in sig.parameters:
             runner_kwargs["mix_stderr"] = False
-    except (TypeError, ValueError):
+    except TypeError, ValueError:
         pass
 
     runner = CliRunner(**runner_kwargs)

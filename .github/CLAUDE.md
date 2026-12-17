@@ -3,7 +3,7 @@
 ## Public quality compatibility
 
 Keep the portable quality graph compatible with the public main protection:
-`pre-commit / Python 3.13`, `evidence, package metadata, and wheel smoke`,
+`pre-commit / Python 3.14`, `evidence, package metadata, and wheel smoke`,
 `Build MkDocs and deploy to GitHub Pages`, `security quality`, and `test quality`.
 The security and test summaries must require successful scope selection, every
 selected original matrix and only deliberate unselected skips. Test-tree changes

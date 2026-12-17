@@ -960,7 +960,7 @@ class NetBoxTuiApp(FilterOverlayMixin, App[None]):
         try:
             self.query_one("#results_loading_overlay", Vertical).add_class("hidden")
             self.query_one("#results_status", Static).remove_class("-loading")
-        except (NoMatches, ScreenStackError):
+        except NoMatches, ScreenStackError:
             pass
 
     def _clear_results_table(self) -> None:

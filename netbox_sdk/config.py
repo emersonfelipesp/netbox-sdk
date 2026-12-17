@@ -108,7 +108,7 @@ class Config(BaseModel):
             if v is None or v == "":
                 return DEFAULT_TIMEOUT
             value = float(v)
-        except (TypeError, ValueError):
+        except TypeError, ValueError:
             return DEFAULT_TIMEOUT
         if not math.isfinite(value) or value <= 0:
             logger.warning(
@@ -131,7 +131,7 @@ class Config(BaseModel):
             if v is None or v == "":
                 return default
             value = int(v)
-        except (TypeError, ValueError):
+        except TypeError, ValueError:
             return default
         if isinstance(v, bool) or value <= 0:
             logger.warning(

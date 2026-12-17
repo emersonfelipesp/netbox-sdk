@@ -2,7 +2,7 @@
 
 NetBox 4.8 preview support uses the `v4.8.0-beta1` schema. Select it with `--netbox-version 4.8` in the CLI.
 
-`netbox-sdk` requires Python 3.13 or newer and supports Python 3.13 and 3.14.
+`netbox-sdk` requires Python 3.14.
 
 --8<-- "snippets/documented-release-en.md"
 

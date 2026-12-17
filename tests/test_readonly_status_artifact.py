@@ -93,7 +93,7 @@ class SyntheticStatusHandler(BaseHTTPRequestHandler):
         body = json.dumps(
             {
                 "netbox-version": "4.7.0",
-                "python-version": "3.13.0",
+                "python-version": "3.14.0",
                 "plugins": {"example_plugin": "1.2.3"},
                 "ignored-secret": CANARY,
             }
@@ -277,7 +277,7 @@ def assert_result(result, error):
         assert payload["error"] == error
     else:
         assert payload["netbox_version"] == "4.7.0"
-        assert payload["python_version"] == "3.13.0"
+        assert payload["python_version"] == "3.14.0"
         assert payload["plugins"] == {"example_plugin": "1.2.3"}
 
 

@@ -210,5 +210,5 @@ def load_readonly_profile(profile: str = "default") -> ReadOnlyProfile:
         raise ReadOnlyProfileError("profile_missing") from None
     except OSError:
         raise ReadOnlyProfileError("profile_unsafe") from None
-    except (ValueError, TypeError, RecursionError, ValidationError):
+    except ValueError, TypeError, RecursionError, ValidationError:
         raise ReadOnlyProfileError("profile_invalid") from None

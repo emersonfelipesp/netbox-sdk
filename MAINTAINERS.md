@@ -14,7 +14,7 @@ Gitea pull requests targeting `main` also run a secret-free quality gate on the
 isolated `ci-untrusted-python312` runner. It covers workflow policy, both type
 checkers, pre-commit, the complete offline mocked suite, SDK/CLI/TUI/MCP security
 regressions, strict MkDocs, and wheel/sdist metadata plus an installed-wheel
-smoke. GitHub retains the Python 3.13–3.14 and live-NetBox matrices. Do not merge
+smoke. GitHub retains the Python 3.14 and live-NetBox matrices. Do not merge
 on queued or missing Gitea evidence; `runner_id: 0` means no eligible runner has
 accepted the job.
 
@@ -303,7 +303,7 @@ are inert while `OTEL_SDK_DISABLED` is true, including after provider constructi
 
 The public mock dependency floor remains `fastapi[standard]>=0.142.2` in all four declarations. The locked development verification targets FastAPI 0.143.0. The complete generated UV lock resolves FastAPI 0.143.0. Never edit the lock by hand or describe an unrun suite as passing.
 
-The normal full suite includes the real mock factory's normal and exceptional excluded nested-request context restoration checks. Native export remains opt-in, with no collector endpoint or service identity injected by the Apache-2.0 SDK. Existing operator settings, client/server provider separation, privacy and lifespan ownership remain authoritative. CPython 3.13 and 3.14 remain separate qualification obligations.
+The normal full suite includes the real mock factory's normal and exceptional excluded nested-request context restoration checks. Native export remains opt-in, with no collector endpoint or service identity injected by the Apache-2.0 SDK. Existing operator settings, client/server provider separation, privacy and lifespan ownership remain authoritative. CPython 3.14 remain separate qualification obligations.
 
 
 The public mock application does not set a collector endpoint, service name, or

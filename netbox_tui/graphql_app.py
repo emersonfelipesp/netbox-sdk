@@ -1005,7 +1005,7 @@ class NetBoxGraphqlTuiApp(App[None]):
                 errors = parsed.get("errors")
                 if isinstance(errors, list) and errors:
                     errors_summary = self._graphql_error_summary(errors)
-        except (TypeError, ValueError, json.JSONDecodeError):
+        except TypeError, ValueError, json.JSONDecodeError:
             logger.debug(
                 "graphql tui could not parse response as json object",
                 extra={

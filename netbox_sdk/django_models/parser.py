@@ -140,7 +140,7 @@ def parse_python_file(file_path: Path, app: str) -> list[ParsedModel]:
     """Parse a single Python file for Django model classes."""
     try:
         content = file_path.read_text(encoding="utf-8")
-    except (OSError, UnicodeDecodeError):
+    except OSError, UnicodeDecodeError:
         return []
 
     models: list[ParsedModel] = []

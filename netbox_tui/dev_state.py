@@ -97,7 +97,7 @@ def load_dev_tui_state(base_url: str | None = None) -> DevTuiState:
         return DevTuiState()
     try:
         return DevTuiState.model_validate_json(path.read_text(encoding="utf-8"))
-    except (OSError, ValidationError):
+    except OSError, ValidationError:
         return DevTuiState()
 
 

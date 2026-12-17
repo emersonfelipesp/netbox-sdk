@@ -576,7 +576,7 @@ def _background_job_response(request: _GeneratedRequest) -> JSONResponse:
         if isinstance(result, Response) and result.status_code >= 400:
             try:
                 return False, json.loads(bytes(result.body))
-            except (AttributeError, json.JSONDecodeError, UnicodeDecodeError):
+            except AttributeError, json.JSONDecodeError, UnicodeDecodeError:
                 return False, f"HTTP {result.status_code}"
         return True, None
 
@@ -964,7 +964,7 @@ def _parse_pagination(query_values: dict[str, Any]) -> tuple[int, int, int | Non
     offset = int(offset_raw) if offset_raw is not None else 0
     try:
         start = int(start_raw) if start_raw is not None else None
-    except (TypeError, ValueError):
+    except TypeError, ValueError:
         raise HTTPException(
             status_code=400,
             detail="Invalid 'start' parameter: must be a non-negative integer.",

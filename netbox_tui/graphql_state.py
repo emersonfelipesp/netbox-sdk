@@ -66,7 +66,7 @@ def load_graphql_tui_state(base_url: str | None = None) -> GraphqlTuiState:
         return GraphqlTuiState()
     try:
         return GraphqlTuiState.model_validate_json(path.read_text(encoding="utf-8"))
-    except (OSError, ValidationError):
+    except OSError, ValidationError:
         return GraphqlTuiState()
 
 

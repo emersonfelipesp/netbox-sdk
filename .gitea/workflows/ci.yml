@@ -15,6 +15,9 @@ concurrency:
   group: gitea-ci-${{ github.ref }}
   cancel-in-progress: true
 
+env:
+  UV_PYTHON_DOWNLOADS: never
+
 jobs:
   static:
     name: Static analysis and workflow policy
@@ -38,7 +41,23 @@ jobs:
           version: "0.11.28"
           enable-cache: true
           cache-local-path: ${{ runner.temp }}/netbox-sdk-uv-${{ github.run_id }}-${{ github.run_attempt }}-${{ github.job }}
-          python-version: "3.13.14"
+
+      - name: Verify and install CPython 3.14.7
+        shell: bash
+        run: |
+          set -euo pipefail
+          manifest=ci/python-downloads.json
+          echo "1f6f161e587ce4fe0338f96feb75dff770e8a8daeecdb0f884e29e1841c4e700  $manifest" | sha256sum -c -
+          UV_PYTHON_INSTALL_DIR="$(mktemp -d "$RUNNER_TEMP/python314.XXXXXX")"
+          export UV_PYTHON_INSTALL_DIR
+          UV_PYTHON_DOWNLOADS=manual uv python install --no-bin --python-downloads-json-url "$manifest" 3.14.7
+          python_bin="$(uv python find --managed-python --resolve-links --python-downloads-json-url "$manifest" 3.14.7)"
+          echo "4f43b25b39a5db0144b949fef5587aac333be2f4ae5f793a479ccb424cf7c22f  $python_bin" | sha256sum -c -
+          {
+            echo "UV_PYTHON_INSTALL_DIR=$UV_PYTHON_INSTALL_DIR"
+            echo "UV_PYTHON=$python_bin"
+            echo "UV_PYTHON_DOWNLOADS=never"
+          } >> "$GITHUB_ENV"
 
       - name: Sync the complete locked development environment
         run: |
@@ -113,7 +132,23 @@ jobs:
           version: "0.11.28"
           enable-cache: true
           cache-local-path: ${{ runner.temp }}/netbox-sdk-uv-${{ github.run_id }}-${{ github.run_attempt }}-${{ github.job }}
-          python-version: "3.13.14"
+
+      - name: Verify and install CPython 3.14.7
+        shell: bash
+        run: |
+          set -euo pipefail
+          manifest=ci/python-downloads.json
+          echo "1f6f161e587ce4fe0338f96feb75dff770e8a8daeecdb0f884e29e1841c4e700  $manifest" | sha256sum -c -
+          UV_PYTHON_INSTALL_DIR="$(mktemp -d "$RUNNER_TEMP/python314.XXXXXX")"
+          export UV_PYTHON_INSTALL_DIR
+          UV_PYTHON_DOWNLOADS=manual uv python install --no-bin --python-downloads-json-url "$manifest" 3.14.7
+          python_bin="$(uv python find --managed-python --resolve-links --python-downloads-json-url "$manifest" 3.14.7)"
+          echo "4f43b25b39a5db0144b949fef5587aac333be2f4ae5f793a479ccb424cf7c22f  $python_bin" | sha256sum -c -
+          {
+            echo "UV_PYTHON_INSTALL_DIR=$UV_PYTHON_INSTALL_DIR"
+            echo "UV_PYTHON=$python_bin"
+            echo "UV_PYTHON_DOWNLOADS=never"
+          } >> "$GITHUB_ENV"
 
       - name: Sync the complete locked test environment
         run: |
@@ -143,7 +178,23 @@ jobs:
           version: "0.11.28"
           enable-cache: true
           cache-local-path: ${{ runner.temp }}/netbox-sdk-uv-${{ github.run_id }}-${{ github.run_attempt }}-${{ github.job }}
-          python-version: "3.13.14"
+
+      - name: Verify and install CPython 3.14.7
+        shell: bash
+        run: |
+          set -euo pipefail
+          manifest=ci/python-downloads.json
+          echo "1f6f161e587ce4fe0338f96feb75dff770e8a8daeecdb0f884e29e1841c4e700  $manifest" | sha256sum -c -
+          UV_PYTHON_INSTALL_DIR="$(mktemp -d "$RUNNER_TEMP/python314.XXXXXX")"
+          export UV_PYTHON_INSTALL_DIR
+          UV_PYTHON_DOWNLOADS=manual uv python install --no-bin --python-downloads-json-url "$manifest" 3.14.7
+          python_bin="$(uv python find --managed-python --resolve-links --python-downloads-json-url "$manifest" 3.14.7)"
+          echo "4f43b25b39a5db0144b949fef5587aac333be2f4ae5f793a479ccb424cf7c22f  $python_bin" | sha256sum -c -
+          {
+            echo "UV_PYTHON_INSTALL_DIR=$UV_PYTHON_INSTALL_DIR"
+            echo "UV_PYTHON=$python_bin"
+            echo "UV_PYTHON_DOWNLOADS=never"
+          } >> "$GITHUB_ENV"
 
       - name: Sync the complete locked security environment
         run: |
@@ -172,7 +223,23 @@ jobs:
           version: "0.11.28"
           enable-cache: true
           cache-local-path: ${{ runner.temp }}/netbox-sdk-uv-${{ github.run_id }}-${{ github.run_attempt }}-${{ github.job }}
-          python-version: "3.13.14"
+
+      - name: Verify and install CPython 3.14.7
+        shell: bash
+        run: |
+          set -euo pipefail
+          manifest=ci/python-downloads.json
+          echo "1f6f161e587ce4fe0338f96feb75dff770e8a8daeecdb0f884e29e1841c4e700  $manifest" | sha256sum -c -
+          UV_PYTHON_INSTALL_DIR="$(mktemp -d "$RUNNER_TEMP/python314.XXXXXX")"
+          export UV_PYTHON_INSTALL_DIR
+          UV_PYTHON_DOWNLOADS=manual uv python install --no-bin --python-downloads-json-url "$manifest" 3.14.7
+          python_bin="$(uv python find --managed-python --resolve-links --python-downloads-json-url "$manifest" 3.14.7)"
+          echo "4f43b25b39a5db0144b949fef5587aac333be2f4ae5f793a479ccb424cf7c22f  $python_bin" | sha256sum -c -
+          {
+            echo "UV_PYTHON_INSTALL_DIR=$UV_PYTHON_INSTALL_DIR"
+            echo "UV_PYTHON=$python_bin"
+            echo "UV_PYTHON_DOWNLOADS=never"
+          } >> "$GITHUB_ENV"
 
       - name: Sync locked docs and package dependencies
         run: |

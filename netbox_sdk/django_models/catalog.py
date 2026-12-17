@@ -67,11 +67,11 @@ def user_builds_dir() -> Path:
 def _bundled_files() -> Iterator[Any]:
     try:
         root = resources.files(CATALOG_PACKAGE)
-    except (ModuleNotFoundError, FileNotFoundError):
+    except ModuleNotFoundError, FileNotFoundError:
         return
     try:
         entries = list(root.iterdir())
-    except (FileNotFoundError, NotADirectoryError, OSError):
+    except FileNotFoundError, NotADirectoryError, OSError:
         return
     for entry in entries:
         if entry.name.endswith(BUILD_SUFFIX):
@@ -124,7 +124,7 @@ def build_path(tag: str) -> Path | None:
         if entry.name == f"{tag}{BUILD_SUFFIX}":
             try:
                 return Path(str(entry))
-            except (TypeError, ValueError):  # pragma: no cover - exotic loaders
+            except TypeError, ValueError:  # pragma: no cover - exotic loaders
                 return None
     return None
 
@@ -144,7 +144,7 @@ def supported_manifest() -> dict[str, str]:
     """The declared ``{release line: tag}`` map shipped with the bundled catalog."""
     try:
         raw = (resources.files(CATALOG_PACKAGE) / MANIFEST_NAME).read_text(encoding="utf-8")
-    except (ModuleNotFoundError, FileNotFoundError, OSError):
+    except ModuleNotFoundError, FileNotFoundError, OSError:
         return {}
     try:
         payload = json.loads(raw)

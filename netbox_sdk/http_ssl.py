@@ -58,7 +58,7 @@ def is_certificate_verify_failure(exc: BaseException) -> bool:
             if isinstance(cur, aiohttp.ClientSSLError):
                 if _text_suggests_cert_verify_failure(str(cur)):
                     return True
-        except (ImportError, ModuleNotFoundError):
+        except ImportError, ModuleNotFoundError:
             logger.debug(
                 "aiohttp not available while classifying TLS error chain",
                 extra={"nbx_event": "http_ssl_skip_aiohttp_types"},

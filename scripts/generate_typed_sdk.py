@@ -893,8 +893,11 @@ def generate_models(version: str, input_path: Path, output_path: Path) -> None:
             str(output_path),
             "--output-model-type",
             "pydantic_v2.BaseModel",
+            # Sort imports here. The pinned Ruff pass formats the completed modules.
+            "--formatters",
+            "isort",
             "--target-python-version",
-            "3.13",
+            "3.14",
             "--use-title-as-name",
             "--reuse-model",
             "--enum-field-as-literal",

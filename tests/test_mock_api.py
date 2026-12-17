@@ -83,7 +83,7 @@ class _AsgiTestClient:
     """Small sync wrapper around ASGITransport.
 
     Starlette's threaded TestClient can deadlock against the generated mock
-    route table on Python 3.13; ASGITransport exercises the same app without
+    route table on Python 3.14; ASGITransport exercises the same app without
     the blocking portal thread.
     """
 

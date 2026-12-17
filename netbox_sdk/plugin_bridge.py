@@ -804,7 +804,7 @@ def _is_rfc3339_date_time(value: object) -> bool:
                 parsed.day == 1 and parsed.hour == 0 and parsed.minute == 0 and parsed.second == 0
             ):
                 return False
-    except (OverflowError, ValueError):
+    except OverflowError, ValueError:
         return False
     return True
 

@@ -91,7 +91,7 @@ def create_mock_app(
             "installed-apps": {},
             "netbox-version": netbox_api_version,
             "plugins": {},
-            "python-version": "3.13",
+            "python-version": "3.14",
             "rq-workers-running": 1,
         }
 

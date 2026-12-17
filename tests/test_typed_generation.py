@@ -83,6 +83,8 @@ def test_model_generation_invokes_locked_datamodel_codegen(monkeypatch, tmp_path
     assert calls[0][0] == locked
     assert "uvx" not in calls[0]
     assert "--disable-timestamp" in calls[0]
+    assert calls[0][calls[0].index("--target-python-version") + 1] == "3.14"
+    assert calls[0][calls[0].index("--formatters") + 1] == "isort"
 
 
 def test_model_generation_fails_closed_without_locked_generator(monkeypatch, tmp_path) -> None:
@@ -283,7 +285,7 @@ def test_provenance_guard_fails_when_the_object_pack_is_unusable(
         test_every_recorded_source_digest_matches_its_upstream_blob(upstream)
     except pytest.skip.Exception:
         pytest.fail("the provenance guard skipped instead of failing on an unusable pack")
-    except (AssertionError, OSError, subprocess.CalledProcessError, RuntimeError):
+    except AssertionError, OSError, subprocess.CalledProcessError, RuntimeError:
         return
     pytest.fail("the provenance guard passed against an unusable object pack")
 

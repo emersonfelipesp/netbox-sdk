@@ -169,7 +169,7 @@ def test_base_url_null_byte_rejected_or_normalized() -> None:
     result_or_error: str | None = None
     try:
         result_or_error = normalize_base_url("https://netbox.example.com\x00evil")
-    except (ValueError, Exception):
+    except ValueError, Exception:
         return  # rejection is the correct outcome
     # If it didn't raise, the null byte must not appear in the result
     assert "\x00" not in (result_or_error or "")

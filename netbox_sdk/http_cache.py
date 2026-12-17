@@ -761,7 +761,7 @@ class HttpCacheStore:
             if separator and not token:
                 return None
             pid = int(pid_text)
-        except (OSError, UnicodeDecodeError, ValueError):
+        except OSError, UnicodeDecodeError, ValueError:
             return None
         return pid, content
 
@@ -827,7 +827,7 @@ class HttpCacheStore:
             return 0, []
         try:
             data = json.loads(index_path.read_text(encoding="utf-8"))
-        except (OSError, json.JSONDecodeError):
+        except OSError, json.JSONDecodeError:
             return None
         if isinstance(data, dict):
             generation = data.get("generation")

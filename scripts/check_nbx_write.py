@@ -11,6 +11,8 @@ import sys
 from pathlib import PurePosixPath
 from typing import Any
 
+# The host invokes this guard before the project environment exists.
+_HOOK_INPUT_ERRORS = (json.JSONDecodeError, OSError)
 CONFIRMATION = "NETBOX_SDK_CONFIRM_WRITE=1"
 CONFIRM_FLAG = "--confirm"
 DRY_RUN_FLAG = "--dry-run"
@@ -570,7 +572,7 @@ def _hook_command(payload: dict[str, Any]) -> str | None:
 def main() -> int:
     try:
         payload = json.load(sys.stdin)
-    except (json.JSONDecodeError, OSError):
+    except _HOOK_INPUT_ERRORS:
         return 0
     if not isinstance(payload, dict):
         return 0

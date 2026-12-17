@@ -31,7 +31,7 @@ def load_django_model_tui_state() -> DjangoModelTuiState:
         return DjangoModelTuiState()
     try:
         return DjangoModelTuiState.model_validate_json(path.read_text(encoding="utf-8"))
-    except (OSError, ValidationError):
+    except OSError, ValidationError:
         return DjangoModelTuiState()
 
 

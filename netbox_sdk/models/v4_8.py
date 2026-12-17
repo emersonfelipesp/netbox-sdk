@@ -7,8 +7,6 @@ Pydantic models generated from NetBox 4.8 OpenAPI.
 Do not edit by hand. Regenerate with scripts/generate_typed_sdk.py.
 """
 
-from __future__ import annotations
-
 from datetime import date
 from typing import Any, Literal
 from uuid import UUID
@@ -869,8 +867,7 @@ class BriefRackRequest(BriefCableBundleRequest):
 
 class Status1(BaseModel):
     value: Literal["pending", "active", "stale"] | None = Field(
-        None,
-        description="* `pending` - Pending\n* `active` - Active\n* `stale` - Stale",
+        None, description="* `pending` - Pending\n* `active` - Active\n* `stale` - Stale"
     )
     label: Literal["Pending", "Active", "Stale"] | None = None
 
@@ -1034,15 +1031,13 @@ class BriefUser(BaseModel):
     url: AnyUrl
     display: str
     username: constr(pattern=r"^[\w.@+-]+$", max_length=150) = Field(
-        ...,
-        description="Required. 150 characters or fewer. Letters, digits and @/./+/-/_ only.",
+        ..., description="Required. 150 characters or fewer. Letters, digits and @/./+/-/_ only."
     )
 
 
 class BriefUserRequest(BaseModel):
     username: constr(pattern=r"^[\w.@+-]+$", min_length=1, max_length=150) = Field(
-        ...,
-        description="Required. 150 characters or fewer. Letters, digits and @/./+/-/_ only.",
+        ..., description="Required. 150 characters or fewer. Letters, digits and @/./+/-/_ only."
     )
 
 
@@ -1279,9 +1274,7 @@ class CrossConnectID(RootModel[constr(max_length=50)]):
 
 class PatchPanelPortS(RootModel[constr(max_length=100)]):
     root: constr(max_length=100) = Field(
-        ...,
-        description="Patch panel ID and port number(s)",
-        title="Patch panel/port(s)",
+        ..., description="Patch panel ID and port number(s)", title="Patch panel/port(s)"
     )
 
 
@@ -1372,17 +1365,13 @@ class DisplayWeight(RootModel[conint(ge=0, le=32767)]):
 
 class MinimumValue(RootModel[confloat(lt=1000000000000.0, gt=-1000000000000.0) | None]):
     root: confloat(lt=1000000000000.0, gt=-1000000000000.0) | None = Field(
-        None,
-        description="Minimum allowed value (for numeric fields)",
-        title="Minimum value",
+        None, description="Minimum allowed value (for numeric fields)", title="Minimum value"
     )
 
 
 class MaximumValue(RootModel[confloat(lt=1000000000000.0, gt=-1000000000000.0) | None]):
     root: confloat(lt=1000000000000.0, gt=-1000000000000.0) | None = Field(
-        None,
-        description="Maximum allowed value (for numeric fields)",
-        title="Maximum value",
+        None, description="Maximum allowed value (for numeric fields)", title="Maximum value"
     )
 
 
@@ -1416,8 +1405,7 @@ class BulkCustomFieldRequest(BaseModel):
         description="Name of the field as displayed to users (if not provided, 'the field's name will be used)",
     )
     group_name: constr(max_length=50) | None = Field(
-        None,
-        description="Custom fields within the same group will be displayed together",
+        None, description="Custom fields within the same group will be displayed together"
     )
     description: constr(max_length=200) | None = None
     required: bool | None = Field(
@@ -1434,20 +1422,17 @@ class BulkCustomFieldRequest(BaseModel):
         description="Weighting for search. Lower values are considered more important. Fields with a search weight of zero will be ignored.",
     )
     filter_logic: Literal["disabled", "loose", "exact"] | None = Field(
-        None,
-        description="* `disabled` - Disabled\n* `loose` - Loose\n* `exact` - Exact",
+        None, description="* `disabled` - Disabled\n* `loose` - Loose\n* `exact` - Exact"
     )
     ui_visible: Literal["always", "if-set", "hidden"] | None = Field(
-        None,
-        description="* `always` - Always\n* `if-set` - If set\n* `hidden` - Hidden",
+        None, description="* `always` - Always\n* `if-set` - If set\n* `hidden` - Hidden"
     )
     ui_editable: Literal["yes", "no", "hidden"] | None = Field(
         None, description="* `yes` - Yes\n* `no` - No\n* `hidden` - Hidden"
     )
     is_cloneable: bool | None = Field(None, description="Replicate this value when cloning objects")
     nulls_first: bool | None = Field(
-        None,
-        description="Sort null values before non-null values when ordering by this field",
+        None, description="Sort null values before non-null values when ordering by this field"
     )
     default: Any | None = Field(
         None,
@@ -1463,22 +1448,17 @@ class BulkCustomFieldRequest(BaseModel):
         title="Display weight",
     )
     validation_minimum: MinimumValue | None = Field(
-        None,
-        description="Minimum allowed value (for numeric fields)",
-        title="Minimum value",
+        None, description="Minimum allowed value (for numeric fields)", title="Minimum value"
     )
     validation_maximum: MaximumValue | None = Field(
-        None,
-        description="Maximum allowed value (for numeric fields)",
-        title="Maximum value",
+        None, description="Maximum allowed value (for numeric fields)", title="Maximum value"
     )
     validation_regex: constr(max_length=500) | None = Field(
         None,
         description="Regular expression to enforce on text field values. Use ^ and $ to force matching of entire string. For example, <code>^[A-Z]{3}$</code> will limit values to exactly three uppercase letters.",
     )
     validation_schema: Any | None = Field(
-        None,
-        description="A JSON schema definition for validating the custom field value",
+        None, description="A JSON schema definition for validating the custom field value"
     )
     choice_set: int | BriefCustomFieldChoiceSetRequest | None = None
     owner: int | BriefOwnerRequest | None = None
@@ -1576,8 +1556,7 @@ class BulkExportTemplateRequest(BaseModel):
     )
     data_source: int | BriefDataSourceRequest | None = None
     auto_sync_enabled: bool | None = Field(
-        None,
-        description="Enable automatic synchronization of data when the data file is updated",
+        None, description="Enable automatic synchronization of data when the data file is updated"
     )
     owner: int | BriefOwnerRequest | None = None
 
@@ -1592,9 +1571,7 @@ class BulkFHRPGroupAssignmentRequest(BaseModel):
 
 class AuthenticationType(RootModel[Literal["plaintext", "md5", ""] | None]):
     root: Literal["plaintext", "md5", ""] | None = Field(
-        None,
-        description="* `plaintext` - Plaintext\n* `md5` - MD5",
-        title="Authentication type",
+        None, description="* `plaintext` - Plaintext\n* `md5` - MD5", title="Authentication type"
     )
 
 
@@ -1615,17 +1592,13 @@ class PreSharedKey(RootModel[str]):
 
 class SALifetimeSeconds(RootModel[conint(ge=0, le=2147483647) | None]):
     root: conint(ge=0, le=2147483647) | None = Field(
-        None,
-        description="Security association lifetime (seconds)",
-        title="SA lifetime (seconds)",
+        None, description="Security association lifetime (seconds)", title="SA lifetime (seconds)"
     )
 
 
 class SALifetimeKB(RootModel[conint(ge=0, le=2147483647) | None]):
     root: conint(ge=0, le=2147483647) | None = Field(
-        None,
-        description="Security association lifetime (in kilobytes)",
-        title="SA lifetime (KB)",
+        None, description="Security association lifetime (in kilobytes)", title="SA lifetime (KB)"
     )
 
 
@@ -1652,17 +1625,13 @@ class ManagementOnly(RootModel[bool]):
 
 class ChannelFrequencyMHz(RootModel[confloat(lt=100000.0, gt=-100000.0) | None]):
     root: confloat(lt=100000.0, gt=-100000.0) | None = Field(
-        None,
-        description="Populated by selected channel (if set)",
-        title="Channel frequency (MHz)",
+        None, description="Populated by selected channel (if set)", title="Channel frequency (MHz)"
     )
 
 
 class ChannelWidthMHz(RootModel[confloat(lt=10000.0, gt=-10000.0) | None]):
     root: confloat(lt=10000.0, gt=-10000.0) | None = Field(
-        None,
-        description="Populated by selected channel (if set)",
-        title="Channel width (MHz)",
+        None, description="Populated by selected channel (if set)", title="Channel width (MHz)"
     )
 
 
@@ -1737,8 +1706,7 @@ class BulkObjectPermissionRequest(BaseModel):
         ..., description="The list of actions granted by this permission"
     )
     constraints: Any | None = Field(
-        None,
-        description="Queryset filter matching the applicable objects of the selected type(s)",
+        None, description="Queryset filter matching the applicable objects of the selected type(s)"
     )
     groups: list[int] | None = None
     users: list[int] | None = None
@@ -1761,8 +1729,7 @@ class BulkOperationEntryError(BaseModel):
 
 class BulkOperationError(BaseModel):
     detail: str = Field(
-        ...,
-        description='A summary of the failure, e.g. "1 of 3 objects could not be updated."',
+        ..., description='A summary of the failure, e.g. "1 of 3 objects could not be updated."'
     )
     errors: list[BulkOperationEntryError] | None = Field(
         None,
@@ -1795,9 +1762,7 @@ class IsAPool(RootModel[bool]):
 
 class Private(RootModel[bool]):
     root: bool = Field(
-        ...,
-        description="IP space managed by this RIR is considered private",
-        title="Private",
+        ..., description="IP space managed by this RIR is considered private", title="Private"
     )
 
 
@@ -1861,15 +1826,13 @@ class BulkTokenRequest(BaseModel):
     expires: AwareDatetime | None = None
     last_used: AwareDatetime | None = None
     enabled: bool | None = Field(
-        None,
-        description="Disable to temporarily revoke this token without deleting it.",
+        None, description="Disable to temporarily revoke this token without deleting it."
     )
     write_enabled: bool | None = Field(
         None, description="Permit create/update/delete operations using this token"
     )
     pepper_id: conint(ge=0, le=32767) | None = Field(
-        None,
-        description="ID of the cryptographic pepper used to hash the token (v2 only)",
+        None, description="ID of the cryptographic pepper used to hash the token (v2 only)"
     )
 
 
@@ -1888,8 +1851,7 @@ class Active(RootModel[bool]):
 class BulkUserRequest(BaseModel):
     id: conint(le=9223372036854775807)
     username: constr(pattern=r"^[\w.@+-]+$", min_length=1, max_length=150) = Field(
-        ...,
-        description="Required. 150 characters or fewer. Letters, digits and @/./+/-/_ only.",
+        ..., description="Required. 150 characters or fewer. Letters, digits and @/./+/-/_ only."
     )
     password: constr(min_length=1, max_length=128)
     first_name: constr(max_length=150) | None = None
@@ -2043,8 +2005,7 @@ class CableTermination(BaseModel):
 
 class CatalogImportRequestRequest(BaseModel):
     ndx_ids: list[constr(min_length=1)] = Field(
-        ...,
-        description='Catalog entries to import, identified as "<vendor_slug>/<slug>"',
+        ..., description='Catalog entries to import, identified as "<vendor_slug>/<slug>"'
     )
 
 
@@ -2071,36 +2032,21 @@ class CircuitID6(CircuitID):
 
 class Status3(BaseModel):
     value: (
-        Literal[
-            "planned",
-            "provisioning",
-            "active",
-            "offline",
-            "deprovisioning",
-            "decommissioned",
-        ]
+        Literal["planned", "provisioning", "active", "offline", "deprovisioning", "decommissioned"]
         | None
     ) = Field(
         None,
         description="* `planned` - Planned\n* `provisioning` - Provisioning\n* `active` - Active\n* `offline` - Offline\n* `deprovisioning` - Deprovisioning\n* `decommissioned` - Decommissioned",
     )
     label: (
-        Literal[
-            "Planned",
-            "Provisioning",
-            "Active",
-            "Offline",
-            "Deprovisioning",
-            "Decommissioned",
-        ]
+        Literal["Planned", "Provisioning", "Active", "Offline", "Deprovisioning", "Decommissioned"]
         | None
     ) = None
 
 
 class DistanceUnit(BaseModel):
     value: Literal["km", "m", "mi", "ft", ""] | None = Field(
-        None,
-        description="* `km` - Kilometers\n* `m` - Meters\n* `mi` - Miles\n* `ft` - Feet",
+        None, description="* `km` - Kilometers\n* `m` - Meters\n* `mi` - Miles\n* `ft` - Feet"
     )
     label: Literal["Kilometers", "Meters", "Miles", "Feet"] | None = None
 
@@ -2266,9 +2212,7 @@ class MaxFlowUnit(BaseModel):
     )
     label: (
         Literal[
-            "Liters per minute (L/min)",
-            "Cubic meters per hour (m³/h)",
-            "Gallons per minute (GPM)",
+            "Liters per minute (L/min)", "Cubic meters per hour (m³/h)", "Gallons per minute (GPM)"
         ]
         | None
     ) = None
@@ -2360,16 +2304,14 @@ class Type10(BaseModel):
 
 class FilterLogic(BaseModel):
     value: Literal["disabled", "loose", "exact"] | None = Field(
-        None,
-        description="* `disabled` - Disabled\n* `loose` - Loose\n* `exact` - Exact",
+        None, description="* `disabled` - Disabled\n* `loose` - Loose\n* `exact` - Exact"
     )
     label: Literal["Disabled", "Loose", "Exact"] | None = None
 
 
 class UiVisible(BaseModel):
     value: Literal["always", "if-set", "hidden"] | None = Field(
-        None,
-        description="* `always` - Always\n* `if-set` - If set\n* `hidden` - Hidden",
+        None, description="* `always` - Always\n* `if-set` - If set\n* `hidden` - Hidden"
     )
     label: Literal["Always", "If set", "Hidden"] | None = None
 
@@ -2406,8 +2348,7 @@ class CustomField(BaseModel):
         description="Name of the field as displayed to users (if not provided, 'the field's name will be used)",
     )
     group_name: constr(max_length=50) | None = Field(
-        None,
-        description="Custom fields within the same group will be displayed together",
+        None, description="Custom fields within the same group will be displayed together"
     )
     description: constr(max_length=200) | None = None
     required: bool | None = Field(
@@ -2428,8 +2369,7 @@ class CustomField(BaseModel):
     ui_editable: UiEditable | None = None
     is_cloneable: bool | None = Field(None, description="Replicate this value when cloning objects")
     nulls_first: bool | None = Field(
-        None,
-        description="Sort null values before non-null values when ordering by this field",
+        None, description="Sort null values before non-null values when ordering by this field"
     )
     default: Any | None = Field(
         None,
@@ -2445,22 +2385,17 @@ class CustomField(BaseModel):
         title="Display weight",
     )
     validation_minimum: MinimumValue | None = Field(
-        None,
-        description="Minimum allowed value (for numeric fields)",
-        title="Minimum value",
+        None, description="Minimum allowed value (for numeric fields)", title="Minimum value"
     )
     validation_maximum: MaximumValue | None = Field(
-        None,
-        description="Maximum allowed value (for numeric fields)",
-        title="Maximum value",
+        None, description="Maximum allowed value (for numeric fields)", title="Maximum value"
     )
     validation_regex: constr(max_length=500) | None = Field(
         None,
         description="Regular expression to enforce on text field values. Use ^ and $ to force matching of entire string. For example, <code>^[A-Z]{3}$</code> will limit values to exactly three uppercase letters.",
     )
     validation_schema: Any | None = Field(
-        None,
-        description="A JSON schema definition for validating the custom field value",
+        None, description="A JSON schema definition for validating the custom field value"
     )
     choice_set: BriefCustomFieldChoiceSet | None = None
     status: Status7
@@ -2476,11 +2411,7 @@ class BaseChoices(BaseModel):
         description="* `IATA` - IATA (Airport codes)\n* `ISO_3166` - ISO 3166 (Country codes)\n* `UN_LOCODE` - UN/LOCODE (Location codes)",
     )
     label: (
-        Literal[
-            "IATA (Airport codes)",
-            "ISO 3166 (Country codes)",
-            "UN/LOCODE (Location codes)",
-        ]
+        Literal["IATA (Airport codes)", "ISO 3166 (Country codes)", "UN/LOCODE (Location codes)"]
         | None
     ) = None
 
@@ -2588,8 +2519,7 @@ class CustomFieldRequest(BaseModel):
         description="Name of the field as displayed to users (if not provided, 'the field's name will be used)",
     )
     group_name: constr(max_length=50) | None = Field(
-        None,
-        description="Custom fields within the same group will be displayed together",
+        None, description="Custom fields within the same group will be displayed together"
     )
     description: constr(max_length=200) | None = None
     required: bool | None = Field(
@@ -2606,20 +2536,17 @@ class CustomFieldRequest(BaseModel):
         description="Weighting for search. Lower values are considered more important. Fields with a search weight of zero will be ignored.",
     )
     filter_logic: Literal["disabled", "loose", "exact"] | None = Field(
-        None,
-        description="* `disabled` - Disabled\n* `loose` - Loose\n* `exact` - Exact",
+        None, description="* `disabled` - Disabled\n* `loose` - Loose\n* `exact` - Exact"
     )
     ui_visible: Literal["always", "if-set", "hidden"] | None = Field(
-        None,
-        description="* `always` - Always\n* `if-set` - If set\n* `hidden` - Hidden",
+        None, description="* `always` - Always\n* `if-set` - If set\n* `hidden` - Hidden"
     )
     ui_editable: Literal["yes", "no", "hidden"] | None = Field(
         None, description="* `yes` - Yes\n* `no` - No\n* `hidden` - Hidden"
     )
     is_cloneable: bool | None = Field(None, description="Replicate this value when cloning objects")
     nulls_first: bool | None = Field(
-        None,
-        description="Sort null values before non-null values when ordering by this field",
+        None, description="Sort null values before non-null values when ordering by this field"
     )
     default: Any | None = Field(
         None,
@@ -2635,22 +2562,17 @@ class CustomFieldRequest(BaseModel):
         title="Display weight",
     )
     validation_minimum: MinimumValue | None = Field(
-        None,
-        description="Minimum allowed value (for numeric fields)",
-        title="Minimum value",
+        None, description="Minimum allowed value (for numeric fields)", title="Minimum value"
     )
     validation_maximum: MaximumValue | None = Field(
-        None,
-        description="Maximum allowed value (for numeric fields)",
-        title="Maximum value",
+        None, description="Maximum allowed value (for numeric fields)", title="Maximum value"
     )
     validation_regex: constr(max_length=500) | None = Field(
         None,
         description="Regular expression to enforce on text field values. Use ^ and $ to force matching of entire string. For example, <code>^[A-Z]{3}$</code> will limit values to exactly three uppercase letters.",
     )
     validation_schema: Any | None = Field(
-        None,
-        description="A JSON schema definition for validating the custom field value",
+        None, description="A JSON schema definition for validating the custom field value"
     )
     choice_set: int | BriefCustomFieldChoiceSetRequest | None = None
     owner: int | BriefOwnerRequest | None = None
@@ -2809,30 +2731,14 @@ class Face(BaseModel):
 
 class Status9(BaseModel):
     value: (
-        Literal[
-            "offline",
-            "active",
-            "planned",
-            "staged",
-            "failed",
-            "inventory",
-            "decommissioning",
-        ]
+        Literal["offline", "active", "planned", "staged", "failed", "inventory", "decommissioning"]
         | None
     ) = Field(
         None,
         description="* `offline` - Offline\n* `active` - Active\n* `planned` - Planned\n* `staged` - Staged\n* `failed` - Failed\n* `inventory` - Inventory\n* `decommissioning` - Decommissioning",
     )
     label: (
-        Literal[
-            "Offline",
-            "Active",
-            "Planned",
-            "Staged",
-            "Failed",
-            "Inventory",
-            "Decommissioning",
-        ]
+        Literal["Offline", "Active", "Planned", "Staged", "Failed", "Inventory", "Decommissioning"]
         | None
     ) = None
 
@@ -2895,8 +2801,7 @@ class SubdeviceRole(BaseModel):
 
 class WeightUnit(BaseModel):
     value: Literal["kg", "g", "lb", "oz", ""] | None = Field(
-        None,
-        description="* `kg` - Kilograms\n* `g` - Grams\n* `lb` - Pounds\n* `oz` - Ounces",
+        None, description="* `kg` - Kilograms\n* `g` - Grams\n* `lb` - Pounds\n* `oz` - Ounces"
     )
     label: Literal["Kilograms", "Grams", "Pounds", "Ounces"] | None = None
 
@@ -2971,9 +2876,7 @@ class NoiseLevelDBA(RootModel[float | None]):
 
 class PowerCapacityW(RootModel[int | None]):
     root: int | None = Field(
-        None,
-        description="Rated capacity of a power distribution unit",
-        title="Power capacity (W)",
+        None, description="Rated capacity of a power distribution unit", title="Power capacity (W)"
     )
 
 
@@ -3048,9 +2951,7 @@ class Enrichment(BaseModel):
     max_power_draw_watts: MaximumPowerDrawW = Field(..., title="Maximum power draw (W)")
     noise_level_dba: NoiseLevelDBA = Field(..., title="Noise level (dBA)")
     power_capacity_watts: PowerCapacityW = Field(
-        ...,
-        description="Rated capacity of a power distribution unit",
-        title="Power capacity (W)",
+        ..., description="Rated capacity of a power distribution unit", title="Power capacity (W)"
     )
     nos: NetworkOS = Field(..., title="Network OS")
     nos_family: NetworkOSFamily = Field(..., title="Network OS family")
@@ -3110,8 +3011,7 @@ class ExportTemplate(BaseModel):
     data_path: str = Field(..., description="Path to remote file (relative to data source root)")
     data_file: BriefDataFile | None = None
     auto_sync_enabled: bool | None = Field(
-        None,
-        description="Enable automatic synchronization of data when the data file is updated",
+        None, description="Enable automatic synchronization of data when the data file is updated"
     )
     data_synced: DateSynced = Field(..., title="Date synced")
     owner: BriefOwner | None = None
@@ -3146,8 +3046,7 @@ class ExportTemplateRequest(BaseModel):
     )
     data_source: int | BriefDataSourceRequest | None = None
     auto_sync_enabled: bool | None = Field(
-        None,
-        description="Enable automatic synchronization of data when the data file is updated",
+        None, description="Enable automatic synchronization of data when the data file is updated"
     )
     owner: int | BriefOwnerRequest | None = None
 
@@ -3506,17 +3405,7 @@ class Status10(BaseModel):
 
 class Role(BaseModel):
     value: (
-        Literal[
-            "loopback",
-            "secondary",
-            "anycast",
-            "vip",
-            "vrrp",
-            "hsrp",
-            "glbp",
-            "carp",
-            "",
-        ]
+        Literal["loopback", "secondary", "anycast", "vip", "vrrp", "hsrp", "glbp", "carp", ""]
         | None
     ) = Field(
         None,
@@ -4651,16 +4540,14 @@ class Status14(Status):
 
 class Notifications(BaseModel):
     value: Literal["always", "on_failure", "never"] | None = Field(
-        None,
-        description="* `always` - Always\n* `on_failure` - On failure\n* `never` - Never",
+        None, description="* `always` - Always\n* `on_failure` - On failure\n* `never` - Never"
     )
     label: Literal["Always", "On failure", "Never"] | None = None
 
 
 class Access(BaseModel):
     value: Literal["requester", "object", "shared"] | None = Field(
-        None,
-        description="* `requester` - Requester\n* `object` - Object\n* `shared` - Shared",
+        None, description="* `requester` - Requester\n* `object` - Object\n* `shared` - Shared"
     )
     label: Literal["Requester", "Object", "Shared"] | None = None
 
@@ -4925,8 +4812,7 @@ class NestedUser(BaseModel):
     display_url: AnyUrl
     display: str
     username: constr(pattern=r"^[\w.@+-]+$", max_length=150) = Field(
-        ...,
-        description="Required. 150 characters or fewer. Letters, digits and @/./+/-/_ only.",
+        ..., description="Required. 150 characters or fewer. Letters, digits and @/./+/-/_ only."
     )
 
 
@@ -5019,8 +4905,7 @@ class NotificationRequest(BaseModel):
 
 class Action(BaseModel):
     value: Literal["create", "update", "delete"] | None = Field(
-        None,
-        description="* `create` - Created\n* `update` - Updated\n* `delete` - Deleted",
+        None, description="* `create` - Created\n* `update` - Updated\n* `delete` - Deleted"
     )
     label: Literal["Created", "Updated", "Deleted"] | None = None
 
@@ -5057,8 +4942,7 @@ class ObjectPermission(BaseModel):
         ..., description="The list of actions granted by this permission"
     )
     constraints: Any | None = Field(
-        None,
-        description="Queryset filter matching the applicable objects of the selected type(s)",
+        None, description="Queryset filter matching the applicable objects of the selected type(s)"
     )
     groups: list[NestedGroup] | None = None
     users: list[NestedUser] | None = None
@@ -5073,8 +4957,7 @@ class ObjectPermissionRequest(BaseModel):
         ..., description="The list of actions granted by this permission"
     )
     constraints: Any | None = Field(
-        None,
-        description="Queryset filter matching the applicable objects of the selected type(s)",
+        None, description="Queryset filter matching the applicable objects of the selected type(s)"
     )
     groups: list[int] | None = None
     users: list[int] | None = None
@@ -5566,14 +5449,7 @@ class PatchedBulkCircuitRequest(BaseModel):
     provider_account: int | BriefProviderAccountRequest | None = None
     type: int | BriefCircuitTypeRequest | None = None
     status: (
-        Literal[
-            "planned",
-            "provisioning",
-            "active",
-            "offline",
-            "deprovisioning",
-            "decommissioned",
-        ]
+        Literal["planned", "provisioning", "active", "offline", "deprovisioning", "decommissioned"]
         | None
     ) = Field(
         None,
@@ -5588,8 +5464,7 @@ class PatchedBulkCircuitRequest(BaseModel):
     description: constr(max_length=200) | None = None
     distance: confloat(ge=0.0, lt=1000000.0) | None = None
     distance_unit: Literal["km", "m", "mi", "ft", ""] | None = Field(
-        None,
-        description="* `km` - Kilometers\n* `m` - Meters\n* `mi` - Miles\n* `ft` - Feet",
+        None, description="* `km` - Kilometers\n* `m` - Meters\n* `mi` - Miles\n* `ft` - Feet"
     )
     owner: int | BriefOwnerRequest | None = None
     comments: str | None = None
@@ -5714,8 +5589,7 @@ class PatchedBulkConfigTemplateRequest(BaseModel):
     )
     data_source: int | BriefDataSourceRequest | None = None
     auto_sync_enabled: bool | None = Field(
-        None,
-        description="Enable automatic synchronization of data when the data file is updated",
+        None, description="Enable automatic synchronization of data when the data file is updated"
     )
     owner: int | BriefOwnerRequest | None = None
     tags: list[NestedTagRequest] | None = None
@@ -5888,8 +5762,7 @@ class PatchedBulkCustomFieldRequest(BaseModel):
         description="Name of the field as displayed to users (if not provided, 'the field's name will be used)",
     )
     group_name: constr(max_length=50) | None = Field(
-        None,
-        description="Custom fields within the same group will be displayed together",
+        None, description="Custom fields within the same group will be displayed together"
     )
     description: constr(max_length=200) | None = None
     required: bool | None = Field(
@@ -5906,20 +5779,17 @@ class PatchedBulkCustomFieldRequest(BaseModel):
         description="Weighting for search. Lower values are considered more important. Fields with a search weight of zero will be ignored.",
     )
     filter_logic: Literal["disabled", "loose", "exact"] | None = Field(
-        None,
-        description="* `disabled` - Disabled\n* `loose` - Loose\n* `exact` - Exact",
+        None, description="* `disabled` - Disabled\n* `loose` - Loose\n* `exact` - Exact"
     )
     ui_visible: Literal["always", "if-set", "hidden"] | None = Field(
-        None,
-        description="* `always` - Always\n* `if-set` - If set\n* `hidden` - Hidden",
+        None, description="* `always` - Always\n* `if-set` - If set\n* `hidden` - Hidden"
     )
     ui_editable: Literal["yes", "no", "hidden"] | None = Field(
         None, description="* `yes` - Yes\n* `no` - No\n* `hidden` - Hidden"
     )
     is_cloneable: bool | None = Field(None, description="Replicate this value when cloning objects")
     nulls_first: bool | None = Field(
-        None,
-        description="Sort null values before non-null values when ordering by this field",
+        None, description="Sort null values before non-null values when ordering by this field"
     )
     default: Any | None = Field(
         None,
@@ -5935,22 +5805,17 @@ class PatchedBulkCustomFieldRequest(BaseModel):
         title="Display weight",
     )
     validation_minimum: MinimumValue | None = Field(
-        None,
-        description="Minimum allowed value (for numeric fields)",
-        title="Minimum value",
+        None, description="Minimum allowed value (for numeric fields)", title="Minimum value"
     )
     validation_maximum: MaximumValue | None = Field(
-        None,
-        description="Maximum allowed value (for numeric fields)",
-        title="Maximum value",
+        None, description="Maximum allowed value (for numeric fields)", title="Maximum value"
     )
     validation_regex: constr(max_length=500) | None = Field(
         None,
         description="Regular expression to enforce on text field values. Use ^ and $ to force matching of entire string. For example, <code>^[A-Z]{3}$</code> will limit values to exactly three uppercase letters.",
     )
     validation_schema: Any | None = Field(
-        None,
-        description="A JSON schema definition for validating the custom field value",
+        None, description="A JSON schema definition for validating the custom field value"
     )
     choice_set: int | BriefCustomFieldChoiceSetRequest | None = None
     owner: int | BriefOwnerRequest | None = None
@@ -6020,8 +5885,7 @@ class PatchedBulkDataSourceRequest(BaseModel):
     )
     parameters: Any | None = None
     ignore_rules: str | None = Field(
-        None,
-        description="Patterns (one per line) matching files or paths to ignore when syncing",
+        None, description="Patterns (one per line) matching files or paths to ignore when syncing"
     )
     owner: int | BriefOwnerRequest | None = None
     comments: str | None = None
@@ -6080,8 +5944,7 @@ class PatchedBulkDeviceTypeRequest(BaseModel):
     )
     u_height: PositionU7 | None = Field(1.0, title="Position (U)", validate_default=True)
     exclude_from_utilization: bool | None = Field(
-        None,
-        description="Devices of this type are excluded when calculating rack utilization.",
+        None, description="Devices of this type are excluded when calculating rack utilization."
     )
     is_full_depth: bool | None = Field(
         None, description="Device consumes both front and rear rack faces."
@@ -6114,8 +5977,7 @@ class PatchedBulkDeviceTypeRequest(BaseModel):
     )
     weight: confloat(ge=0.0, lt=1000000.0) | None = None
     weight_unit: Literal["kg", "g", "lb", "oz", ""] | None = Field(
-        None,
-        description="* `kg` - Kilograms\n* `g` - Grams\n* `lb` - Pounds\n* `oz` - Ounces",
+        None, description="* `kg` - Kilograms\n* `g` - Grams\n* `lb` - Pounds\n* `oz` - Ounces"
     )
     end_of_life: date | None = Field(
         None,
@@ -6150,8 +6012,7 @@ class PatchedBulkEventRuleRequest(BaseModel):
         | None
     ) = Field(None, description="The types of event which will trigger this rule.")
     conditions: Any | None = Field(
-        None,
-        description="A set of conditions which determine whether the event will be generated.",
+        None, description="A set of conditions which determine whether the event will be generated."
     )
     action_type: Literal["webhook", "script", "notification"] | None = Field(
         None,
@@ -6193,8 +6054,7 @@ class PatchedBulkExportTemplateRequest(BaseModel):
     )
     data_source: int | BriefDataSourceRequest | None = None
     auto_sync_enabled: bool | None = Field(
-        None,
-        description="Enable automatic synchronization of data when the data file is updated",
+        None, description="Enable automatic synchronization of data when the data file is updated"
     )
     owner: int | BriefOwnerRequest | None = None
 
@@ -6218,9 +6078,7 @@ class PatchedBulkFHRPGroupRequest(BaseModel):
     )
     group_id: conint(ge=0, le=32767) | None = None
     auth_type: AuthenticationType | None = Field(
-        None,
-        description="* `plaintext` - Plaintext\n* `md5` - MD5",
-        title="Authentication type",
+        None, description="* `plaintext` - Plaintext\n* `md5` - MD5", title="Authentication type"
     )
     auth_key: AuthenticationKey | None = Field(None, title="Authentication key")
     description: constr(max_length=200) | None = None
@@ -6336,17 +6194,7 @@ class PatchedBulkIPAddressRequest(BaseModel):
         description="* `active` - Active\n* `reserved` - Reserved\n* `deprecated` - Deprecated\n* `dhcp` - DHCP\n* `slaac` - SLAAC",
     )
     role: (
-        Literal[
-            "loopback",
-            "secondary",
-            "anycast",
-            "vip",
-            "vrrp",
-            "hsrp",
-            "glbp",
-            "carp",
-            "",
-        ]
+        Literal["loopback", "secondary", "anycast", "vip", "vrrp", "hsrp", "glbp", "carp", ""]
         | None
     ) = Field(
         None,
@@ -6472,14 +6320,10 @@ class PatchedBulkIPSecProposalRequest(BaseModel):
         description="* `hmac-sha1` - SHA-1 HMAC\n* `hmac-sha256` - SHA-256 HMAC\n* `hmac-sha384` - SHA-384 HMAC\n* `hmac-sha512` - SHA-512 HMAC\n* `hmac-md5` - MD5 HMAC",
     )
     sa_lifetime_seconds: SALifetimeSeconds | None = Field(
-        None,
-        description="Security association lifetime (seconds)",
-        title="SA lifetime (seconds)",
+        None, description="Security association lifetime (seconds)", title="SA lifetime (seconds)"
     )
     sa_lifetime_data: SALifetimeKB | None = Field(
-        None,
-        description="Security association lifetime (in kilobytes)",
-        title="SA lifetime (KB)",
+        None, description="Security association lifetime (in kilobytes)", title="SA lifetime (KB)"
     )
     owner: int | BriefOwnerRequest | None = None
     comments: str | None = None
@@ -6753,8 +6597,7 @@ class PatchedBulkModuleTypeRequest(BaseModel):
     )
     weight: confloat(ge=0.0, lt=1000000.0) | None = None
     weight_unit: Literal["kg", "g", "lb", "oz", ""] | None = Field(
-        None,
-        description="* `kg` - Kilograms\n* `g` - Grams\n* `lb` - Pounds\n* `oz` - Ounces",
+        None, description="* `kg` - Kilograms\n* `g` - Grams\n* `lb` - Pounds\n* `oz` - Ounces"
     )
     end_of_life: date | None = Field(
         None,
@@ -6802,8 +6645,7 @@ class PatchedBulkObjectPermissionRequest(BaseModel):
         None, description="The list of actions granted by this permission"
     )
     constraints: Any | None = Field(
-        None,
-        description="Queryset filter matching the applicable objects of the selected type(s)",
+        None, description="Queryset filter matching the applicable objects of the selected type(s)"
     )
     groups: list[int] | None = None
     users: list[int] | None = None
@@ -6852,8 +6694,7 @@ class PatchedBulkPowerFeedRequest(BaseModel):
     )
     supply: Literal["ac", "dc"] | None = Field(None, description="* `ac` - AC\n* `dc` - DC")
     phase: Literal["single-phase", "three-phase"] | None = Field(
-        None,
-        description="* `single-phase` - Single phase\n* `three-phase` - Three-phase",
+        None, description="* `single-phase` - Single phase\n* `three-phase` - Three-phase"
     )
     voltage: conint(ge=-32768, le=32767) | None = None
     amperage: conint(ge=1, le=32767) | None = None
@@ -6955,9 +6796,7 @@ class PatchedBulkRIRRequest(BaseModel):
     name: constr(min_length=1, max_length=100) | None = None
     slug: constr(pattern=r"^[-a-zA-Z0-9_]+$", min_length=1, max_length=100) | None = None
     is_private: Private | None = Field(
-        None,
-        description="IP space managed by this RIR is considered private",
-        title="Private",
+        None, description="IP space managed by this RIR is considered private", title="Private"
     )
     description: constr(max_length=200) | None = None
     owner: int | BriefOwnerRequest | None = None
@@ -7015,8 +6854,7 @@ class PatchedBulkRackRequest(BaseModel):
         None, description="Maximum load capacity for the rack"
     )
     weight_unit: Literal["kg", "g", "lb", "oz", ""] | None = Field(
-        None,
-        description="* `kg` - Kilograms\n* `g` - Grams\n* `lb` - Pounds\n* `oz` - Ounces",
+        None, description="* `kg` - Kilograms\n* `g` - Grams\n* `lb` - Pounds\n* `oz` - Ounces"
     )
     desc_units: DescendingUnits | None = Field(
         None, description="Units are numbered top-to-bottom", title="Descending units"
@@ -7038,8 +6876,7 @@ class PatchedBulkRackRequest(BaseModel):
         description="Maximum depth of a mounted device, in millimeters. For four-post racks, this is the distance between the front and rear rails.",
     )
     airflow: Literal["front-to-rear", "rear-to-front", ""] | None = Field(
-        None,
-        description="* `front-to-rear` - Front to rear\n* `rear-to-front` - Rear to front",
+        None, description="* `front-to-rear` - Front to rear\n* `rear-to-front` - Rear to front"
     )
     cooling_capability: Literal["air-only", "hybrid", "liquid-only", ""] | None = Field(
         None,
@@ -7060,8 +6897,7 @@ class PatchedBulkRackReservationRequest(BaseModel):
     rack: int | BriefRackRequest | None = None
     units: list[conint(ge=0, le=32767)] | None = None
     status: Literal["pending", "active", "stale"] | None = Field(
-        None,
-        description="* `pending` - Pending\n* `active` - Active\n* `stale` - Stale",
+        None, description="* `pending` - Pending\n* `active` - Active\n* `stale` - Stale"
     )
     user: int | BriefUserRequest | None = None
     tenant: int | BriefTenantRequest | None = None
@@ -7123,8 +6959,7 @@ class PatchedBulkRackTypeRequest(BaseModel):
         None, description="Maximum load capacity for the rack"
     )
     weight_unit: Literal["kg", "g", "lb", "oz", ""] | None = Field(
-        None,
-        description="* `kg` - Kilograms\n* `g` - Grams\n* `lb` - Pounds\n* `oz` - Ounces",
+        None, description="* `kg` - Kilograms\n* `g` - Grams\n* `lb` - Pounds\n* `oz` - Ounces"
     )
     mounting_depth: conint(ge=0, le=32767) | None = Field(
         None,
@@ -7344,15 +7179,13 @@ class PatchedBulkTokenRequest(BaseModel):
     expires: AwareDatetime | None = None
     last_used: AwareDatetime | None = None
     enabled: bool | None = Field(
-        None,
-        description="Disable to temporarily revoke this token without deleting it.",
+        None, description="Disable to temporarily revoke this token without deleting it."
     )
     write_enabled: bool | None = Field(
         None, description="Permit create/update/delete operations using this token"
     )
     pepper_id: conint(ge=0, le=32767) | None = Field(
-        None,
-        description="ID of the cryptographic pepper used to hash the token (v2 only)",
+        None, description="ID of the cryptographic pepper used to hash the token (v2 only)"
     )
 
 
@@ -7364,8 +7197,7 @@ class PatchedBulkTunnelRequest(BaseModel):
     id: conint(le=9223372036854775807)
     name: constr(min_length=1, max_length=100) | None = None
     status: Literal["planned", "active", "disabled"] | None = Field(
-        None,
-        description="* `planned` - Planned\n* `active` - Active\n* `disabled` - Disabled",
+        None, description="* `planned` - Planned\n* `active` - Active\n* `disabled` - Disabled"
     )
     group: int | BriefTunnelGroupRequest | None = None
     encapsulation: (
@@ -7397,8 +7229,7 @@ class PatchedBulkTunnelRequest(BaseModel):
 class PatchedBulkUserRequest(BaseModel):
     id: conint(le=9223372036854775807)
     username: constr(pattern=r"^[\w.@+-]+$", min_length=1, max_length=150) | None = Field(
-        None,
-        description="Required. 150 characters or fewer. Letters, digits and @/./+/-/_ only.",
+        None, description="Required. 150 characters or fewer. Letters, digits and @/./+/-/_ only."
     )
     password: constr(min_length=1, max_length=128) | None = None
     first_name: constr(max_length=150) | None = None
@@ -7538,14 +7369,7 @@ class PatchedBulkVirtualCircuitRequest(BaseModel):
     provider_account: int | BriefProviderAccountRequest | None = None
     type: int | BriefVirtualCircuitTypeRequest | None = None
     status: (
-        Literal[
-            "planned",
-            "provisioning",
-            "active",
-            "offline",
-            "deprovisioning",
-            "decommissioned",
-        ]
+        Literal["planned", "provisioning", "active", "offline", "deprovisioning", "decommissioned"]
         | None
     ) = Field(
         None,
@@ -7717,8 +7541,7 @@ class PatchedBulkWirelessLinkRequest(BaseModel):
     auth_psk: PreSharedKey6 | None = Field(None, title="Pre-shared key")
     distance: confloat(ge=0.0, lt=1000000.0) | None = None
     distance_unit: Literal["km", "m", "mi", "ft", ""] | None = Field(
-        None,
-        description="* `km` - Kilometers\n* `m` - Meters\n* `mi` - Miles\n* `ft` - Feet",
+        None, description="* `km` - Kilometers\n* `m` - Meters\n* `mi` - Miles\n* `ft` - Feet"
     )
     description: constr(max_length=200) | None = None
     owner: int | BriefOwnerRequest | None = None
@@ -7840,8 +7663,7 @@ class PatchedConfigTemplateRequest(BaseModel):
     )
     data_source: int | BriefDataSourceRequest | None = None
     auto_sync_enabled: bool | None = Field(
-        None,
-        description="Enable automatic synchronization of data when the data file is updated",
+        None, description="Enable automatic synchronization of data when the data file is updated"
     )
     owner: int | BriefOwnerRequest | None = None
     tags: list[NestedTagRequest] | None = None
@@ -7955,8 +7777,7 @@ class PatchedExportTemplateRequest(BaseModel):
     )
     data_source: int | BriefDataSourceRequest | None = None
     auto_sync_enabled: bool | None = Field(
-        None,
-        description="Enable automatic synchronization of data when the data file is updated",
+        None, description="Enable automatic synchronization of data when the data file is updated"
     )
     owner: int | BriefOwnerRequest | None = None
 
@@ -7978,9 +7799,7 @@ class PatchedFHRPGroupRequest(BaseModel):
     )
     group_id: conint(ge=0, le=32767) | None = None
     auth_type: AuthenticationType | None = Field(
-        None,
-        description="* `plaintext` - Plaintext\n* `md5` - MD5",
-        title="Authentication type",
+        None, description="* `plaintext` - Plaintext\n* `md5` - MD5", title="Authentication type"
     )
     auth_key: AuthenticationKey | None = Field(None, title="Authentication key")
     description: constr(max_length=200) | None = None
@@ -8109,8 +7928,7 @@ class PatchedObjectPermissionRequest(BaseModel):
         None, description="The list of actions granted by this permission"
     )
     constraints: Any | None = Field(
-        None,
-        description="Queryset filter matching the applicable objects of the selected type(s)",
+        None, description="Queryset filter matching the applicable objects of the selected type(s)"
     )
     groups: list[int] | None = None
     users: list[int] | None = None
@@ -8180,9 +7998,7 @@ class PatchedRIRRequest(BaseModel):
     name: constr(min_length=1, max_length=100) | None = None
     slug: constr(pattern=r"^[-a-zA-Z0-9_]+$", min_length=1, max_length=100) | None = None
     is_private: Private | None = Field(
-        None,
-        description="IP space managed by this RIR is considered private",
-        title="Private",
+        None, description="IP space managed by this RIR is considered private", title="Private"
     )
     description: constr(max_length=200) | None = None
     owner: int | BriefOwnerRequest | None = None
@@ -8283,15 +8099,13 @@ class PatchedTokenRequest(BaseModel):
     expires: AwareDatetime | None = None
     last_used: AwareDatetime | None = None
     enabled: bool | None = Field(
-        None,
-        description="Disable to temporarily revoke this token without deleting it.",
+        None, description="Disable to temporarily revoke this token without deleting it."
     )
     write_enabled: bool | None = Field(
         None, description="Permit create/update/delete operations using this token"
     )
     pepper_id: conint(ge=0, le=32767) | None = Field(
-        None,
-        description="ID of the cryptographic pepper used to hash the token (v2 only)",
+        None, description="ID of the cryptographic pepper used to hash the token (v2 only)"
     )
 
 
@@ -8301,8 +8115,7 @@ class PatchedTunnelGroupRequest(PatchedClusterGroupRequest):
 
 class PatchedUserRequest(BaseModel):
     username: constr(pattern=r"^[\w.@+-]+$", min_length=1, max_length=150) | None = Field(
-        None,
-        description="Required. 150 characters or fewer. Letters, digits and @/./+/-/_ only.",
+        None, description="Required. 150 characters or fewer. Letters, digits and @/./+/-/_ only."
     )
     password: constr(min_length=1, max_length=128) | None = None
     first_name: constr(max_length=150) | None = None
@@ -8584,14 +8397,7 @@ class PatchedWritableCircuitRequest(BaseModel):
     provider_account: int | BriefProviderAccountRequest | None = None
     type: int | BriefCircuitTypeRequest | None = None
     status: (
-        Literal[
-            "planned",
-            "provisioning",
-            "active",
-            "offline",
-            "deprovisioning",
-            "decommissioned",
-        ]
+        Literal["planned", "provisioning", "active", "offline", "deprovisioning", "decommissioned"]
         | None
     ) = Field(
         None,
@@ -8606,8 +8412,7 @@ class PatchedWritableCircuitRequest(BaseModel):
     description: constr(max_length=200) | None = None
     distance: confloat(ge=0.0, lt=1000000.0) | None = None
     distance_unit: Literal["km", "m", "mi", "ft", ""] | None = Field(
-        None,
-        description="* `km` - Kilometers\n* `m` - Meters\n* `mi` - Miles\n* `ft` - Feet",
+        None, description="* `km` - Kilometers\n* `m` - Meters\n* `mi` - Miles\n* `ft` - Feet"
     )
     owner: int | BriefOwnerRequest | None = None
     comments: str | None = None
@@ -8774,8 +8579,7 @@ class PatchedWritableCustomFieldRequest(BaseModel):
         description="Name of the field as displayed to users (if not provided, 'the field's name will be used)",
     )
     group_name: constr(max_length=50) | None = Field(
-        None,
-        description="Custom fields within the same group will be displayed together",
+        None, description="Custom fields within the same group will be displayed together"
     )
     description: constr(max_length=200) | None = None
     required: bool | None = Field(
@@ -8805,8 +8609,7 @@ class PatchedWritableCustomFieldRequest(BaseModel):
     )
     is_cloneable: bool | None = Field(None, description="Replicate this value when cloning objects")
     nulls_first: bool | None = Field(
-        None,
-        description="Sort null values before non-null values when ordering by this field",
+        None, description="Sort null values before non-null values when ordering by this field"
     )
     default: Any | None = Field(
         None,
@@ -8822,22 +8625,17 @@ class PatchedWritableCustomFieldRequest(BaseModel):
         title="Display weight",
     )
     validation_minimum: MinimumValue | None = Field(
-        None,
-        description="Minimum allowed value (for numeric fields)",
-        title="Minimum value",
+        None, description="Minimum allowed value (for numeric fields)", title="Minimum value"
     )
     validation_maximum: MaximumValue | None = Field(
-        None,
-        description="Maximum allowed value (for numeric fields)",
-        title="Maximum value",
+        None, description="Maximum allowed value (for numeric fields)", title="Maximum value"
     )
     validation_regex: constr(max_length=500) | None = Field(
         None,
         description="Regular expression to enforce on text field values. Use ^ and $ to force matching of entire string. For example, <code>^[A-Z]{3}$</code> will limit values to exactly three uppercase letters.",
     )
     validation_schema: Any | None = Field(
-        None,
-        description="A JSON schema definition for validating the custom field value",
+        None, description="A JSON schema definition for validating the custom field value"
     )
     choice_set: int | BriefCustomFieldChoiceSetRequest | None = None
     owner: int | BriefOwnerRequest | None = None
@@ -8860,8 +8658,7 @@ class PatchedWritableDataSourceRequest(BaseModel):
     )
     parameters: Any | None = None
     ignore_rules: str | None = Field(
-        None,
-        description="Patterns (one per line) matching files or paths to ignore when syncing",
+        None, description="Patterns (one per line) matching files or paths to ignore when syncing"
     )
     owner: int | BriefOwnerRequest | None = None
     comments: str | None = None
@@ -8919,8 +8716,7 @@ class PatchedWritableDeviceTypeRequest(BaseModel):
     )
     u_height: PositionU9 | None = Field(1.0, title="Position (U)", validate_default=True)
     exclude_from_utilization: bool | None = Field(
-        None,
-        description="Devices of this type are excluded when calculating rack utilization.",
+        None, description="Devices of this type are excluded when calculating rack utilization."
     )
     is_full_depth: bool | None = Field(
         None, description="Device consumes both front and rear rack faces."
@@ -8955,8 +8751,7 @@ class PatchedWritableDeviceTypeRequest(BaseModel):
     )
     weight: confloat(ge=0.0, lt=1000000.0) | None = None
     weight_unit: Literal["kg", "g", "lb", "oz", ""] | None = Field(
-        None,
-        description="* `kg` - Kilograms\n* `g` - Grams\n* `lb` - Pounds\n* `oz` - Ounces",
+        None, description="* `kg` - Kilograms\n* `g` - Grams\n* `lb` - Pounds\n* `oz` - Ounces"
     )
     end_of_life: date | None = Field(
         None,
@@ -8990,8 +8785,7 @@ class PatchedWritableEventRuleRequest(BaseModel):
         | None
     ) = Field(None, description="The types of event which will trigger this rule.")
     conditions: Any | None = Field(
-        None,
-        description="A set of conditions which determine whether the event will be generated.",
+        None, description="A set of conditions which determine whether the event will be generated."
     )
     action_type: Literal["webhook", "script", "notification"] | None = Field(
         None,
@@ -9098,9 +8892,7 @@ class PatchedWritableIKEProposalRequest(BaseModel):
 
 class NATInside(RootModel[int | None]):
     root: int | None = Field(
-        None,
-        description='The IP for which this address is the "outside" IP',
-        title="NAT (inside)",
+        None, description='The IP for which this address is the "outside" IP', title="NAT (inside)"
     )
 
 
@@ -9113,17 +8905,7 @@ class PatchedWritableIPAddressRequest(BaseModel):
         description="The operational status of this IP\n\n* `active` - Active\n* `reserved` - Reserved\n* `deprecated` - Deprecated\n* `dhcp` - DHCP\n* `slaac` - SLAAC",
     )
     role: (
-        Literal[
-            "loopback",
-            "secondary",
-            "anycast",
-            "vip",
-            "vrrp",
-            "hsrp",
-            "glbp",
-            "carp",
-            "",
-        ]
+        Literal["loopback", "secondary", "anycast", "vip", "vrrp", "hsrp", "glbp", "carp", ""]
         | None
     ) = Field(
         None,
@@ -9132,9 +8914,7 @@ class PatchedWritableIPAddressRequest(BaseModel):
     assigned_object_type: str | None = None
     assigned_object_id: conint(ge=0, le=9223372036854775807) | None = None
     nat_inside: NATInside | None = Field(
-        None,
-        description='The IP for which this address is the "outside" IP',
-        title="NAT (inside)",
+        None, description='The IP for which this address is the "outside" IP', title="NAT (inside)"
     )
     dns_name: (
         constr(pattern=r"^([0-9A-Za-z_-]+|\*)(\.[0-9A-Za-z_-]+)*\.?$", max_length=255)
@@ -9287,14 +9067,10 @@ class PatchedWritableIPSecProposalRequest(BaseModel):
         title="Authentication",
     )
     sa_lifetime_seconds: SALifetimeSeconds | None = Field(
-        None,
-        description="Security association lifetime (seconds)",
-        title="SA lifetime (seconds)",
+        None, description="Security association lifetime (seconds)", title="SA lifetime (seconds)"
     )
     sa_lifetime_data: SALifetimeKB | None = Field(
-        None,
-        description="Security association lifetime (in kilobytes)",
-        title="SA lifetime (KB)",
+        None, description="Security association lifetime (in kilobytes)", title="SA lifetime (KB)"
     )
     owner: int | BriefOwnerRequest | None = None
     comments: str | None = None
@@ -9320,9 +9096,7 @@ class ManagementOnly8(ManagementOnly):
 
 class WirelessRole(RootModel[Literal["ap", "station", ""] | None]):
     root: Literal["ap", "station", ""] | None = Field(
-        None,
-        description="* `ap` - Access point\n* `station` - Station",
-        title="Wireless role",
+        None, description="* `ap` - Access point\n* `station` - Station", title="Wireless role"
     )
 
 
@@ -9904,8 +9678,7 @@ class PatchedWritableModuleTypeRequest(BaseModel):
     )
     weight: confloat(ge=0.0, lt=1000000.0) | None = None
     weight_unit: Literal["kg", "g", "lb", "oz", ""] | None = Field(
-        None,
-        description="* `kg` - Kilograms\n* `g` - Grams\n* `lb` - Pounds\n* `oz` - Ounces",
+        None, description="* `kg` - Kilograms\n* `g` - Grams\n* `lb` - Pounds\n* `oz` - Ounces"
     )
     end_of_life: date | None = Field(
         None,
@@ -9948,8 +9721,7 @@ class PatchedWritablePowerFeedRequest(BaseModel):
     )
     supply: Literal["ac", "dc"] | None = Field(None, description="* `ac` - AC\n* `dc` - DC")
     phase: Literal["single-phase", "three-phase"] | None = Field(
-        None,
-        description="* `single-phase` - Single phase\n* `three-phase` - Three-phase",
+        None, description="* `single-phase` - Single phase\n* `three-phase` - Three-phase"
     )
     voltage: conint(ge=-32768, le=32767) | None = None
     amperage: conint(ge=1, le=32767) | None = None
@@ -10034,8 +9806,7 @@ class PatchedWritableRackRequest(BaseModel):
         None, description="Maximum load capacity for the rack"
     )
     weight_unit: Literal["kg", "g", "lb", "oz", ""] | None = Field(
-        None,
-        description="* `kg` - Kilograms\n* `g` - Grams\n* `lb` - Pounds\n* `oz` - Ounces",
+        None, description="* `kg` - Kilograms\n* `g` - Grams\n* `lb` - Pounds\n* `oz` - Ounces"
     )
     desc_units: DescendingUnits | None = Field(
         None, description="Units are numbered top-to-bottom", title="Descending units"
@@ -10057,8 +9828,7 @@ class PatchedWritableRackRequest(BaseModel):
         description="Maximum depth of a mounted device, in millimeters. For four-post racks, this is the distance between the front and rear rails.",
     )
     airflow: Literal["front-to-rear", "rear-to-front", ""] | None = Field(
-        None,
-        description="* `front-to-rear` - Front to rear\n* `rear-to-front` - Rear to front",
+        None, description="* `front-to-rear` - Front to rear\n* `rear-to-front` - Rear to front"
     )
     cooling_capability: Literal["air-only", "hybrid", "liquid-only", ""] | None = Field(
         None,
@@ -10078,8 +9848,7 @@ class PatchedWritableRackReservationRequest(BaseModel):
     rack: int | BriefRackRequest | None = None
     units: list[conint(ge=0, le=32767)] | None = None
     status: Literal["pending", "active", "stale"] | None = Field(
-        None,
-        description="* `pending` - Pending\n* `active` - Active\n* `stale` - Stale",
+        None, description="* `pending` - Pending\n* `active` - Active\n* `stale` - Stale"
     )
     user: int | BriefUserRequest | None = None
     tenant: int | BriefTenantRequest | None = None
@@ -10136,8 +9905,7 @@ class PatchedWritableRackTypeRequest(BaseModel):
         None, description="Maximum load capacity for the rack"
     )
     weight_unit: Literal["kg", "g", "lb", "oz", ""] | None = Field(
-        None,
-        description="* `kg` - Kilograms\n* `g` - Grams\n* `lb` - Pounds\n* `oz` - Ounces",
+        None, description="* `kg` - Kilograms\n* `g` - Grams\n* `lb` - Pounds\n* `oz` - Ounces"
     )
     mounting_depth: conint(ge=0, le=32767) | None = Field(
         None,
@@ -10246,8 +10014,7 @@ class PatchedWritableTenantGroupRequest(PatchedWritableContactGroupRequest):
 class PatchedWritableTunnelRequest(BaseModel):
     name: constr(min_length=1, max_length=100) | None = None
     status: Literal["planned", "active", "disabled"] | None = Field(
-        None,
-        description="* `planned` - Planned\n* `active` - Active\n* `disabled` - Disabled",
+        None, description="* `planned` - Planned\n* `active` - Active\n* `disabled` - Disabled"
     )
     group: int | BriefTunnelGroupRequest | None = None
     encapsulation: (
@@ -10349,14 +10116,7 @@ class PatchedWritableVirtualCircuitRequest(BaseModel):
     provider_account: int | BriefProviderAccountRequest | None = None
     type: int | BriefVirtualCircuitTypeRequest | None = None
     status: (
-        Literal[
-            "planned",
-            "provisioning",
-            "active",
-            "offline",
-            "deprovisioning",
-            "decommissioned",
-        ]
+        Literal["planned", "provisioning", "active", "offline", "deprovisioning", "decommissioned"]
         | None
     ) = Field(
         None,
@@ -10458,8 +10218,7 @@ class PatchedWritableWirelessLinkRequest(BaseModel):
     auth_psk: PreSharedKey9 | None = Field(None, title="Pre-shared key")
     distance: confloat(ge=0.0, lt=1000000.0) | None = None
     distance_unit: Literal["km", "m", "mi", "ft", ""] | None = Field(
-        None,
-        description="* `km` - Kilometers\n* `m` - Meters\n* `mi` - Miles\n* `ft` - Feet",
+        None, description="* `km` - Kilometers\n* `m` - Meters\n* `mi` - Miles\n* `ft` - Feet"
     )
     description: constr(max_length=200) | None = None
     owner: int | BriefOwnerRequest | None = None
@@ -10521,8 +10280,7 @@ class Supply(BaseModel):
 
 class Phase(BaseModel):
     value: Literal["single-phase", "three-phase"] | None = Field(
-        None,
-        description="* `single-phase` - Single phase\n* `three-phase` - Three-phase",
+        None, description="* `single-phase` - Single phase\n* `three-phase` - Three-phase"
     )
     label: Literal["Single phase", "Three-phase"] | None = None
 
@@ -10578,8 +10336,7 @@ class PowerFeedRequest(BaseModel):
     )
     supply: Literal["ac", "dc"] | None = Field(None, description="* `ac` - AC\n* `dc` - DC")
     phase: Literal["single-phase", "three-phase"] | None = Field(
-        None,
-        description="* `single-phase` - Single phase\n* `three-phase` - Three-phase",
+        None, description="* `single-phase` - Single phase\n* `three-phase` - Three-phase"
     )
     voltage: conint(ge=-32768, le=32767) | None = None
     amperage: conint(ge=1, le=32767) | None = None
@@ -10814,8 +10571,7 @@ class Type18(BaseModel):
 
 class Status20(BaseModel):
     value: Literal["enabled", "disabled", "faulty"] | None = Field(
-        None,
-        description="* `enabled` - Enabled\n* `disabled` - Disabled\n* `faulty` - Faulty",
+        None, description="* `enabled` - Enabled\n* `disabled` - Disabled\n* `faulty` - Faulty"
     )
     label: Literal["Enabled", "Disabled", "Faulty"] | None = None
 
@@ -11337,9 +11093,7 @@ class RIR(BaseModel):
     name: constr(max_length=100)
     slug: constr(pattern=r"^[-a-zA-Z0-9_]+$", max_length=100)
     is_private: Private | None = Field(
-        None,
-        description="IP space managed by this RIR is considered private",
-        title="Private",
+        None, description="IP space managed by this RIR is considered private", title="Private"
     )
     description: constr(max_length=200) | None = None
     owner: BriefOwner | None = None
@@ -11355,9 +11109,7 @@ class RIRRequest(BaseModel):
     name: constr(min_length=1, max_length=100)
     slug: constr(pattern=r"^[-a-zA-Z0-9_]+$", min_length=1, max_length=100)
     is_private: Private | None = Field(
-        None,
-        description="IP space managed by this RIR is considered private",
-        title="Private",
+        None, description="IP space managed by this RIR is considered private", title="Private"
     )
     description: constr(max_length=200) | None = None
     owner: int | BriefOwnerRequest | None = None
@@ -11422,8 +11174,7 @@ class OuterUnit(BaseModel):
 
 class Airflow3(BaseModel):
     value: Literal["front-to-rear", "rear-to-front", ""] | None = Field(
-        None,
-        description="* `front-to-rear` - Front to rear\n* `rear-to-front` - Rear to front",
+        None, description="* `front-to-rear` - Front to rear\n* `rear-to-front` - Rear to front"
     )
     label: Literal["Front to rear", "Rear to front"] | None = None
 
@@ -11507,8 +11258,7 @@ class RackRequest(BaseModel):
         None, description="Maximum load capacity for the rack"
     )
     weight_unit: Literal["kg", "g", "lb", "oz", ""] | None = Field(
-        None,
-        description="* `kg` - Kilograms\n* `g` - Grams\n* `lb` - Pounds\n* `oz` - Ounces",
+        None, description="* `kg` - Kilograms\n* `g` - Grams\n* `lb` - Pounds\n* `oz` - Ounces"
     )
     desc_units: DescendingUnits | None = Field(
         None, description="Units are numbered top-to-bottom", title="Descending units"
@@ -11530,8 +11280,7 @@ class RackRequest(BaseModel):
         description="Maximum depth of a mounted device, in millimeters. For four-post racks, this is the distance between the front and rear rails.",
     )
     airflow: Literal["front-to-rear", "rear-to-front", ""] | None = Field(
-        None,
-        description="* `front-to-rear` - Front to rear\n* `rear-to-front` - Rear to front",
+        None, description="* `front-to-rear` - Front to rear\n* `rear-to-front` - Rear to front"
     )
     cooling_capability: Literal["air-only", "hybrid", "liquid-only", ""] | None = Field(
         None,
@@ -11575,8 +11324,7 @@ class RackReservationRequest(BaseModel):
     rack: int | BriefRackRequest
     units: list[conint(ge=0, le=32767)]
     status: Literal["pending", "active", "stale"] | None = Field(
-        None,
-        description="* `pending` - Pending\n* `active` - Active\n* `stale` - Stale",
+        None, description="* `pending` - Pending\n* `active` - Active\n* `stale` - Stale"
     )
     user: int | BriefUserRequest
     tenant: int | BriefTenantRequest | None = None
@@ -11737,8 +11485,7 @@ class RackTypeRequest(BaseModel):
         None, description="Maximum load capacity for the rack"
     )
     weight_unit: Literal["kg", "g", "lb", "oz", ""] | None = Field(
-        None,
-        description="* `kg` - Kilograms\n* `g` - Grams\n* `lb` - Pounds\n* `oz` - Ounces",
+        None, description="* `kg` - Kilograms\n* `g` - Grams\n* `lb` - Pounds\n* `oz` - Ounces"
     )
     mounting_depth: conint(ge=0, le=32767) | None = Field(
         None,
@@ -11941,8 +11688,7 @@ class ScriptInputRequest(BaseModel):
     schedule_at: AwareDatetime | None = None
     interval: int | None = None
     notifications: Literal["always", "on_failure", "never"] | None = Field(
-        "always",
-        description="* `always` - Always\n* `on_failure` - On failure\n* `never` - Never",
+        "always", description="* `always` - Always\n* `on_failure` - On failure\n* `never` - Never"
     )
 
 
@@ -12310,15 +12056,13 @@ class Token(BaseModel):
     expires: AwareDatetime | None = None
     last_used: AwareDatetime | None = None
     enabled: bool | None = Field(
-        None,
-        description="Disable to temporarily revoke this token without deleting it.",
+        None, description="Disable to temporarily revoke this token without deleting it."
     )
     write_enabled: bool | None = Field(
         None, description="Permit create/update/delete operations using this token"
     )
     pepper_id: conint(ge=0, le=32767) | None = Field(
-        None,
-        description="ID of the cryptographic pepper used to hash the token (v2 only)",
+        None, description="ID of the cryptographic pepper used to hash the token (v2 only)"
     )
     token: str
 
@@ -12335,8 +12079,7 @@ class TokenProvision(BaseModel):
     expires: AwareDatetime | None = None
     last_used: AwareDatetime
     enabled: bool | None = Field(
-        None,
-        description="Disable to temporarily revoke this token without deleting it.",
+        None, description="Disable to temporarily revoke this token without deleting it."
     )
     write_enabled: bool | None = Field(
         None, description="Permit create/update/delete operations using this token"
@@ -12349,8 +12092,7 @@ class TokenProvisionRequest(BaseModel):
     version: Literal[1, 2] | None = Field(None, description="* `1` - v1\n* `2` - v2")
     expires: AwareDatetime | None = None
     enabled: bool | None = Field(
-        None,
-        description="Disable to temporarily revoke this token without deleting it.",
+        None, description="Disable to temporarily revoke this token without deleting it."
     )
     write_enabled: bool | None = Field(
         None, description="Permit create/update/delete operations using this token"
@@ -12367,22 +12109,19 @@ class TokenRequest(BaseModel):
     expires: AwareDatetime | None = None
     last_used: AwareDatetime | None = None
     enabled: bool | None = Field(
-        None,
-        description="Disable to temporarily revoke this token without deleting it.",
+        None, description="Disable to temporarily revoke this token without deleting it."
     )
     write_enabled: bool | None = Field(
         None, description="Permit create/update/delete operations using this token"
     )
     pepper_id: conint(ge=0, le=32767) | None = Field(
-        None,
-        description="ID of the cryptographic pepper used to hash the token (v2 only)",
+        None, description="ID of the cryptographic pepper used to hash the token (v2 only)"
     )
 
 
 class Status25(BaseModel):
     value: Literal["planned", "active", "disabled"] | None = Field(
-        None,
-        description="* `planned` - Planned\n* `active` - Active\n* `disabled` - Disabled",
+        None, description="* `planned` - Planned\n* `active` - Active\n* `disabled` - Disabled"
     )
     label: Literal["Planned", "Active", "Disabled"] | None = None
 
@@ -12466,19 +12205,11 @@ class TunnelGroupRequest(RackGroupRequest):
 class TunnelRequest(BaseModel):
     name: constr(min_length=1, max_length=100)
     status: Literal["planned", "active", "disabled"] = Field(
-        ...,
-        description="* `planned` - Planned\n* `active` - Active\n* `disabled` - Disabled",
+        ..., description="* `planned` - Planned\n* `active` - Active\n* `disabled` - Disabled"
     )
     group: int | BriefTunnelGroupRequest | None = None
     encapsulation: Literal[
-        "ipsec-transport",
-        "ipsec-tunnel",
-        "ip-ip",
-        "gre",
-        "wireguard",
-        "openvpn",
-        "l2tp",
-        "pptp",
+        "ipsec-transport", "ipsec-tunnel", "ip-ip", "gre", "wireguard", "openvpn", "l2tp", "pptp"
     ] = Field(
         ...,
         description="* `ipsec-transport` - IPsec - Transport\n* `ipsec-tunnel` - IPsec - Tunnel\n* `ip-ip` - IP-in-IP\n* `gre` - GRE\n* `wireguard` - WireGuard\n* `openvpn` - OpenVPN\n* `l2tp` - L2TP\n* `pptp` - PPTP",
@@ -12506,8 +12237,7 @@ class User(BaseModel):
     display_url: AnyUrl
     display: str
     username: constr(pattern=r"^[\w.@+-]+$", max_length=150) = Field(
-        ...,
-        description="Required. 150 characters or fewer. Letters, digits and @/./+/-/_ only.",
+        ..., description="Required. 150 characters or fewer. Letters, digits and @/./+/-/_ only."
     )
     first_name: constr(max_length=150) | None = None
     last_name: constr(max_length=150) | None = None
@@ -12525,8 +12255,7 @@ class User(BaseModel):
 
 class UserRequest(BaseModel):
     username: constr(pattern=r"^[\w.@+-]+$", min_length=1, max_length=150) = Field(
-        ...,
-        description="Required. 150 characters or fewer. Letters, digits and @/./+/-/_ only.",
+        ..., description="Required. 150 characters or fewer. Letters, digits and @/./+/-/_ only."
     )
     password: constr(min_length=1, max_length=128)
     first_name: constr(max_length=150) | None = None
@@ -12840,14 +12569,7 @@ class VirtualCircuitRequest(BaseModel):
     provider_account: int | BriefProviderAccountRequest | None = None
     type: int | BriefVirtualCircuitTypeRequest
     status: (
-        Literal[
-            "planned",
-            "provisioning",
-            "active",
-            "offline",
-            "deprovisioning",
-            "decommissioned",
-        ]
+        Literal["planned", "provisioning", "active", "offline", "deprovisioning", "decommissioned"]
         | None
     ) = Field(
         None,
@@ -12918,8 +12640,7 @@ class VirtualCircuitTypeRequest(BaseModel):
 
 class Status28(BaseModel):
     value: Literal["active", "planned", "offline"] | None = Field(
-        None,
-        description="* `active` - Active\n* `planned` - Planned\n* `offline` - Offline",
+        None, description="* `active` - Active\n* `planned` - Planned\n* `offline` - Offline"
     )
     label: Literal["Active", "Planned", "Offline"] | None = None
 
@@ -12952,30 +12673,14 @@ class VirtualDiskRequest(BaseModel):
 
 class Status29(BaseModel):
     value: (
-        Literal[
-            "offline",
-            "active",
-            "planned",
-            "staged",
-            "failed",
-            "decommissioning",
-            "paused",
-        ]
+        Literal["offline", "active", "planned", "staged", "failed", "decommissioning", "paused"]
         | None
     ) = Field(
         None,
         description="* `offline` - Offline\n* `active` - Active\n* `planned` - Planned\n* `staged` - Staged\n* `failed` - Failed\n* `decommissioning` - Decommissioning\n* `paused` - Paused",
     )
     label: (
-        Literal[
-            "Offline",
-            "Active",
-            "Planned",
-            "Staged",
-            "Failed",
-            "Decommissioning",
-            "Paused",
-        ]
+        Literal["Offline", "Active", "Planned", "Staged", "Failed", "Decommissioning", "Paused"]
         | None
     ) = None
 
@@ -13287,8 +12992,7 @@ class WirelessLinkRequest(BaseModel):
     auth_psk: PreSharedKey9 | None = Field(None, title="Pre-shared key")
     distance: confloat(ge=0.0, lt=1000000.0) | None = None
     distance_unit: Literal["km", "m", "mi", "ft", ""] | None = Field(
-        None,
-        description="* `km` - Kilometers\n* `m` - Meters\n* `mi` - Miles\n* `ft` - Feet",
+        None, description="* `km` - Kilometers\n* `m` - Meters\n* `mi` - Miles\n* `ft` - Feet"
     )
     description: constr(max_length=200) | None = None
     owner: int | BriefOwnerRequest | None = None
@@ -13331,14 +13035,7 @@ class WritableCircuitRequest(BaseModel):
     provider_account: int | BriefProviderAccountRequest | None = None
     type: int | BriefCircuitTypeRequest
     status: (
-        Literal[
-            "planned",
-            "provisioning",
-            "active",
-            "offline",
-            "deprovisioning",
-            "decommissioned",
-        ]
+        Literal["planned", "provisioning", "active", "offline", "deprovisioning", "decommissioned"]
         | None
     ) = Field(
         None,
@@ -13353,8 +13050,7 @@ class WritableCircuitRequest(BaseModel):
     description: constr(max_length=200) | None = None
     distance: confloat(ge=0.0, lt=1000000.0) | None = None
     distance_unit: Literal["km", "m", "mi", "ft", ""] | None = Field(
-        None,
-        description="* `km` - Kilometers\n* `m` - Meters\n* `mi` - Miles\n* `ft` - Feet",
+        None, description="* `km` - Kilometers\n* `m` - Meters\n* `mi` - Miles\n* `ft` - Feet"
     )
     owner: int | BriefOwnerRequest | None = None
     comments: str | None = None
@@ -13521,8 +13217,7 @@ class WritableCustomFieldRequest(BaseModel):
         description="Name of the field as displayed to users (if not provided, 'the field's name will be used)",
     )
     group_name: constr(max_length=50) | None = Field(
-        None,
-        description="Custom fields within the same group will be displayed together",
+        None, description="Custom fields within the same group will be displayed together"
     )
     description: constr(max_length=200) | None = None
     required: bool | None = Field(
@@ -13552,8 +13247,7 @@ class WritableCustomFieldRequest(BaseModel):
     )
     is_cloneable: bool | None = Field(None, description="Replicate this value when cloning objects")
     nulls_first: bool | None = Field(
-        None,
-        description="Sort null values before non-null values when ordering by this field",
+        None, description="Sort null values before non-null values when ordering by this field"
     )
     default: Any | None = Field(
         None,
@@ -13569,22 +13263,17 @@ class WritableCustomFieldRequest(BaseModel):
         title="Display weight",
     )
     validation_minimum: MinimumValue | None = Field(
-        None,
-        description="Minimum allowed value (for numeric fields)",
-        title="Minimum value",
+        None, description="Minimum allowed value (for numeric fields)", title="Minimum value"
     )
     validation_maximum: MaximumValue | None = Field(
-        None,
-        description="Maximum allowed value (for numeric fields)",
-        title="Maximum value",
+        None, description="Maximum allowed value (for numeric fields)", title="Maximum value"
     )
     validation_regex: constr(max_length=500) | None = Field(
         None,
         description="Regular expression to enforce on text field values. Use ^ and $ to force matching of entire string. For example, <code>^[A-Z]{3}$</code> will limit values to exactly three uppercase letters.",
     )
     validation_schema: Any | None = Field(
-        None,
-        description="A JSON schema definition for validating the custom field value",
+        None, description="A JSON schema definition for validating the custom field value"
     )
     choice_set: int | BriefCustomFieldChoiceSetRequest | None = None
     owner: int | BriefOwnerRequest | None = None
@@ -13607,8 +13296,7 @@ class WritableDataSourceRequest(BaseModel):
     )
     parameters: Any | None = None
     ignore_rules: str | None = Field(
-        None,
-        description="Patterns (one per line) matching files or paths to ignore when syncing",
+        None, description="Patterns (one per line) matching files or paths to ignore when syncing"
     )
     owner: int | BriefOwnerRequest | None = None
     comments: str | None = None
@@ -13652,8 +13340,7 @@ class WritableDeviceTypeRequest(BaseModel):
     )
     u_height: PositionU11 | None = Field(1.0, title="Position (U)", validate_default=True)
     exclude_from_utilization: bool | None = Field(
-        None,
-        description="Devices of this type are excluded when calculating rack utilization.",
+        None, description="Devices of this type are excluded when calculating rack utilization."
     )
     is_full_depth: bool | None = Field(
         None, description="Device consumes both front and rear rack faces."
@@ -13688,8 +13375,7 @@ class WritableDeviceTypeRequest(BaseModel):
     )
     weight: confloat(ge=0.0, lt=1000000.0) | None = None
     weight_unit: Literal["kg", "g", "lb", "oz", ""] | None = Field(
-        None,
-        description="* `kg` - Kilograms\n* `g` - Grams\n* `lb` - Pounds\n* `oz` - Ounces",
+        None, description="* `kg` - Kilograms\n* `g` - Grams\n* `lb` - Pounds\n* `oz` - Ounces"
     )
     end_of_life: date | None = Field(
         None,
@@ -13720,8 +13406,7 @@ class WritableEventRuleRequest(BaseModel):
         ]
     ] = Field(..., description="The types of event which will trigger this rule.")
     conditions: Any | None = Field(
-        None,
-        description="A set of conditions which determine whether the event will be generated.",
+        None, description="A set of conditions which determine whether the event will be generated."
     )
     action_type: Literal["webhook", "script", "notification"] = Field(
         ...,
@@ -13783,30 +13468,7 @@ class WritableIKEProposalRequest(BaseModel):
         description="* `hmac-sha1` - SHA-1 HMAC\n* `hmac-sha256` - SHA-256 HMAC\n* `hmac-sha384` - SHA-384 HMAC\n* `hmac-sha512` - SHA-512 HMAC\n* `hmac-md5` - MD5 HMAC",
     )
     group: Literal[
-        1,
-        2,
-        5,
-        14,
-        15,
-        16,
-        17,
-        18,
-        19,
-        20,
-        21,
-        22,
-        23,
-        24,
-        25,
-        26,
-        27,
-        28,
-        29,
-        30,
-        31,
-        32,
-        33,
-        34,
+        1, 2, 5, 14, 15, 16, 17, 18, 19, 20, 21, 22, 23, 24, 25, 26, 27, 28, 29, 30, 31, 32, 33, 34
     ] = Field(
         ...,
         description="Diffie-Hellman group ID\n\n* `1` - Group 1\n* `2` - Group 2\n* `5` - Group 5\n* `14` - Group 14\n* `15` - Group 15\n* `16` - Group 16\n* `17` - Group 17\n* `18` - Group 18\n* `19` - Group 19\n* `20` - Group 20\n* `21` - Group 21\n* `22` - Group 22\n* `23` - Group 23\n* `24` - Group 24\n* `25` - Group 25\n* `26` - Group 26\n* `27` - Group 27\n* `28` - Group 28\n* `29` - Group 29\n* `30` - Group 30\n* `31` - Group 31\n* `32` - Group 32\n* `33` - Group 33\n* `34` - Group 34",
@@ -13829,17 +13491,7 @@ class WritableIPAddressRequest(BaseModel):
         description="The operational status of this IP\n\n* `active` - Active\n* `reserved` - Reserved\n* `deprecated` - Deprecated\n* `dhcp` - DHCP\n* `slaac` - SLAAC",
     )
     role: (
-        Literal[
-            "loopback",
-            "secondary",
-            "anycast",
-            "vip",
-            "vrrp",
-            "hsrp",
-            "glbp",
-            "carp",
-            "",
-        ]
+        Literal["loopback", "secondary", "anycast", "vip", "vrrp", "hsrp", "glbp", "carp", ""]
         | None
     ) = Field(
         None,
@@ -13848,9 +13500,7 @@ class WritableIPAddressRequest(BaseModel):
     assigned_object_type: str | None = None
     assigned_object_id: conint(ge=0, le=9223372036854775807) | None = None
     nat_inside: NATInside | None = Field(
-        None,
-        description='The IP for which this address is the "outside" IP',
-        title="NAT (inside)",
+        None, description='The IP for which this address is the "outside" IP', title="NAT (inside)"
     )
     dns_name: (
         constr(pattern=r"^([0-9A-Za-z_-]+|\*)(\.[0-9A-Za-z_-]+)*\.?$", max_length=255)
@@ -13953,14 +13603,10 @@ class WritableIPSecProposalRequest(BaseModel):
         title="Authentication",
     )
     sa_lifetime_seconds: SALifetimeSeconds | None = Field(
-        None,
-        description="Security association lifetime (seconds)",
-        title="SA lifetime (seconds)",
+        None, description="Security association lifetime (seconds)", title="SA lifetime (seconds)"
     )
     sa_lifetime_data: SALifetimeKB | None = Field(
-        None,
-        description="Security association lifetime (in kilobytes)",
-        title="SA lifetime (KB)",
+        None, description="Security association lifetime (in kilobytes)", title="SA lifetime (KB)"
     )
     owner: int | BriefOwnerRequest | None = None
     comments: str | None = None
@@ -14133,8 +13779,7 @@ class WritableModuleTypeRequest(BaseModel):
     )
     weight: confloat(ge=0.0, lt=1000000.0) | None = None
     weight_unit: Literal["kg", "g", "lb", "oz", ""] | None = Field(
-        None,
-        description="* `kg` - Kilograms\n* `g` - Grams\n* `lb` - Pounds\n* `oz` - Ounces",
+        None, description="* `kg` - Kilograms\n* `g` - Grams\n* `lb` - Pounds\n* `oz` - Ounces"
     )
     end_of_life: date | None = Field(
         None,
@@ -14237,8 +13882,7 @@ class WritableRackRequest(BaseModel):
         None, description="Maximum load capacity for the rack"
     )
     weight_unit: Literal["kg", "g", "lb", "oz", ""] | None = Field(
-        None,
-        description="* `kg` - Kilograms\n* `g` - Grams\n* `lb` - Pounds\n* `oz` - Ounces",
+        None, description="* `kg` - Kilograms\n* `g` - Grams\n* `lb` - Pounds\n* `oz` - Ounces"
     )
     desc_units: DescendingUnits | None = Field(
         None, description="Units are numbered top-to-bottom", title="Descending units"
@@ -14260,8 +13904,7 @@ class WritableRackRequest(BaseModel):
         description="Maximum depth of a mounted device, in millimeters. For four-post racks, this is the distance between the front and rear rails.",
     )
     airflow: Literal["front-to-rear", "rear-to-front", ""] | None = Field(
-        None,
-        description="* `front-to-rear` - Front to rear\n* `rear-to-front` - Rear to front",
+        None, description="* `front-to-rear` - Front to rear\n* `rear-to-front` - Rear to front"
     )
     cooling_capability: Literal["air-only", "hybrid", "liquid-only", ""] | None = Field(
         None,
@@ -14324,8 +13967,7 @@ class WritableRackTypeRequest(BaseModel):
         None, description="Maximum load capacity for the rack"
     )
     weight_unit: Literal["kg", "g", "lb", "oz", ""] | None = Field(
-        None,
-        description="* `kg` - Kilograms\n* `g` - Grams\n* `lb` - Pounds\n* `oz` - Ounces",
+        None, description="* `kg` - Kilograms\n* `g` - Grams\n* `lb` - Pounds\n* `oz` - Ounces"
     )
     mounting_depth: conint(ge=0, le=32767) | None = Field(
         None,
@@ -14371,19 +14013,11 @@ class WritableTenantGroupRequest(WritableContactGroupRequest):
 class WritableTunnelRequest(BaseModel):
     name: constr(min_length=1, max_length=100)
     status: Literal["planned", "active", "disabled"] | None = Field(
-        None,
-        description="* `planned` - Planned\n* `active` - Active\n* `disabled` - Disabled",
+        None, description="* `planned` - Planned\n* `active` - Active\n* `disabled` - Disabled"
     )
     group: int | BriefTunnelGroupRequest | None = None
     encapsulation: Literal[
-        "ipsec-transport",
-        "ipsec-tunnel",
-        "ip-ip",
-        "gre",
-        "wireguard",
-        "openvpn",
-        "l2tp",
-        "pptp",
+        "ipsec-transport", "ipsec-tunnel", "ip-ip", "gre", "wireguard", "openvpn", "l2tp", "pptp"
     ] = Field(
         ...,
         description="* `ipsec-transport` - IPsec - Transport\n* `ipsec-tunnel` - IPsec - Tunnel\n* `ip-ip` - IP-in-IP\n* `gre` - GRE\n* `wireguard` - WireGuard\n* `openvpn` - OpenVPN\n* `l2tp` - L2TP\n* `pptp` - PPTP",
@@ -14524,8 +14158,7 @@ class WritableWirelessLinkRequest(BaseModel):
     auth_psk: PreSharedKey16 | None = Field(None, title="Pre-shared key")
     distance: confloat(ge=0.0, lt=1000000.0) | None = None
     distance_unit: Literal["km", "m", "mi", "ft", ""] | None = Field(
-        None,
-        description="* `km` - Kilometers\n* `m` - Meters\n* `mi` - Miles\n* `ft` - Feet",
+        None, description="* `km` - Kilometers\n* `m` - Meters\n* `mi` - Miles\n* `ft` - Feet"
     )
     description: constr(max_length=200) | None = None
     owner: int | BriefOwnerRequest | None = None
@@ -14921,14 +14554,7 @@ class BulkCircuitRequest(BaseModel):
     provider_account: int | BriefProviderAccountRequest | None = None
     type: int | BriefCircuitTypeRequest
     status: (
-        Literal[
-            "planned",
-            "provisioning",
-            "active",
-            "offline",
-            "deprovisioning",
-            "decommissioned",
-        ]
+        Literal["planned", "provisioning", "active", "offline", "deprovisioning", "decommissioned"]
         | None
     ) = Field(
         None,
@@ -14943,8 +14569,7 @@ class BulkCircuitRequest(BaseModel):
     description: constr(max_length=200) | None = None
     distance: confloat(ge=0.0, lt=1000000.0) | None = None
     distance_unit: Literal["km", "m", "mi", "ft", ""] | None = Field(
-        None,
-        description="* `km` - Kilometers\n* `m` - Meters\n* `mi` - Miles\n* `ft` - Feet",
+        None, description="* `km` - Kilometers\n* `m` - Meters\n* `mi` - Miles\n* `ft` - Feet"
     )
     owner: int | BriefOwnerRequest | None = None
     comments: str | None = None
@@ -14972,9 +14597,7 @@ class BulkCircuitTerminationRequest(BaseModel):
         None, description="ID of the local cross-connect", title="Cross-connect ID"
     )
     pp_info: PatchPanelPortS | None = Field(
-        None,
-        description="Patch panel ID and port number(s)",
-        title="Patch panel/port(s)",
+        None, description="Patch panel ID and port number(s)", title="Patch panel/port(s)"
     )
     description: constr(max_length=200) | None = None
     mark_connected: bool | None = Field(None, description="Treat as if a cable is connected")
@@ -15074,8 +14697,7 @@ class BulkConfigTemplateRequest(BaseModel):
     )
     data_source: int | BriefDataSourceRequest | None = None
     auto_sync_enabled: bool | None = Field(
-        None,
-        description="Enable automatic synchronization of data when the data file is updated",
+        None, description="Enable automatic synchronization of data when the data file is updated"
     )
     owner: int | BriefOwnerRequest | None = None
     tags: list[NestedTagRequest] | None = None
@@ -15373,8 +14995,7 @@ class BulkDataSourceRequest(BaseModel):
     )
     parameters: Any | None = None
     ignore_rules: str | None = Field(
-        None,
-        description="Patterns (one per line) matching files or paths to ignore when syncing",
+        None, description="Patterns (one per line) matching files or paths to ignore when syncing"
     )
     owner: int | BriefOwnerRequest | None = None
     comments: str | None = None
@@ -15436,15 +15057,7 @@ class BulkDeviceRequest(BaseModel):
         None, description="GPS coordinate in decimal format (xx.yyyyyy)"
     )
     status: (
-        Literal[
-            "offline",
-            "active",
-            "planned",
-            "staged",
-            "failed",
-            "inventory",
-            "decommissioning",
-        ]
+        Literal["offline", "active", "planned", "staged", "failed", "inventory", "decommissioning"]
         | None
     ) = Field(
         None,
@@ -15524,8 +15137,7 @@ class BulkDeviceTypeRequest(BaseModel):
     )
     u_height: PositionU1 | None = Field(1.0, title="Position (U)", validate_default=True)
     exclude_from_utilization: bool | None = Field(
-        None,
-        description="Devices of this type are excluded when calculating rack utilization.",
+        None, description="Devices of this type are excluded when calculating rack utilization."
     )
     is_full_depth: bool | None = Field(
         None, description="Device consumes both front and rear rack faces."
@@ -15558,8 +15170,7 @@ class BulkDeviceTypeRequest(BaseModel):
     )
     weight: confloat(ge=0.0, lt=1000000.0) | None = None
     weight_unit: Literal["kg", "g", "lb", "oz", ""] | None = Field(
-        None,
-        description="* `kg` - Kilograms\n* `g` - Grams\n* `lb` - Pounds\n* `oz` - Ounces",
+        None, description="* `kg` - Kilograms\n* `g` - Grams\n* `lb` - Pounds\n* `oz` - Ounces"
     )
     end_of_life: date | None = Field(
         None,
@@ -15591,8 +15202,7 @@ class BulkEventRuleRequest(BaseModel):
         ]
     ] = Field(..., description="The types of event which will trigger this rule.")
     conditions: Any | None = Field(
-        None,
-        description="A set of conditions which determine whether the event will be generated.",
+        None, description="A set of conditions which determine whether the event will be generated."
     )
     action_type: Literal["webhook", "script", "notification"] = Field(
         ...,
@@ -15615,9 +15225,7 @@ class BulkFHRPGroupRequest(BaseModel):
     )
     group_id: conint(ge=0, le=32767)
     auth_type: AuthenticationType | None = Field(
-        None,
-        description="* `plaintext` - Plaintext\n* `md5` - MD5",
-        title="Authentication type",
+        None, description="* `plaintext` - Plaintext\n* `md5` - MD5", title="Authentication type"
     )
     auth_key: AuthenticationKey | None = Field(None, title="Authentication key")
     description: constr(max_length=200) | None = None
@@ -15840,30 +15448,7 @@ class BulkIKEProposalRequest(BaseModel):
         description="* `hmac-sha1` - SHA-1 HMAC\n* `hmac-sha256` - SHA-256 HMAC\n* `hmac-sha384` - SHA-384 HMAC\n* `hmac-sha512` - SHA-512 HMAC\n* `hmac-md5` - MD5 HMAC",
     )
     group: Literal[
-        1,
-        2,
-        5,
-        14,
-        15,
-        16,
-        17,
-        18,
-        19,
-        20,
-        21,
-        22,
-        23,
-        24,
-        25,
-        26,
-        27,
-        28,
-        29,
-        30,
-        31,
-        32,
-        33,
-        34,
+        1, 2, 5, 14, 15, 16, 17, 18, 19, 20, 21, 22, 23, 24, 25, 26, 27, 28, 29, 30, 31, 32, 33, 34
     ] = Field(
         ...,
         description="* `1` - Group 1\n* `2` - Group 2\n* `5` - Group 5\n* `14` - Group 14\n* `15` - Group 15\n* `16` - Group 16\n* `17` - Group 17\n* `18` - Group 18\n* `19` - Group 19\n* `20` - Group 20\n* `21` - Group 21\n* `22` - Group 22\n* `23` - Group 23\n* `24` - Group 24\n* `25` - Group 25\n* `26` - Group 26\n* `27` - Group 27\n* `28` - Group 28\n* `29` - Group 29\n* `30` - Group 30\n* `31` - Group 31\n* `32` - Group 32\n* `33` - Group 33\n* `34` - Group 34",
@@ -15887,17 +15472,7 @@ class BulkIPAddressRequest(BaseModel):
         description="* `active` - Active\n* `reserved` - Reserved\n* `deprecated` - Deprecated\n* `dhcp` - DHCP\n* `slaac` - SLAAC",
     )
     role: (
-        Literal[
-            "loopback",
-            "secondary",
-            "anycast",
-            "vip",
-            "vrrp",
-            "hsrp",
-            "glbp",
-            "carp",
-            "",
-        ]
+        Literal["loopback", "secondary", "anycast", "vip", "vrrp", "hsrp", "glbp", "carp", ""]
         | None
     ) = Field(
         None,
@@ -16023,14 +15598,10 @@ class BulkIPSecProposalRequest(BaseModel):
         description="* `hmac-sha1` - SHA-1 HMAC\n* `hmac-sha256` - SHA-256 HMAC\n* `hmac-sha384` - SHA-384 HMAC\n* `hmac-sha512` - SHA-512 HMAC\n* `hmac-md5` - MD5 HMAC",
     )
     sa_lifetime_seconds: SALifetimeSeconds | None = Field(
-        None,
-        description="Security association lifetime (seconds)",
-        title="SA lifetime (seconds)",
+        None, description="Security association lifetime (seconds)", title="SA lifetime (seconds)"
     )
     sa_lifetime_data: SALifetimeKB | None = Field(
-        None,
-        description="Security association lifetime (in kilobytes)",
-        title="SA lifetime (KB)",
+        None, description="Security association lifetime (in kilobytes)", title="SA lifetime (KB)"
     )
     owner: int | BriefOwnerRequest | None = None
     comments: str | None = None
@@ -16282,12 +15853,10 @@ class BulkInterfaceRequest(BaseModel):
         description="* `virtual` - Virtual\n* `bridge` - Bridge\n* `lag` - Link Aggregation Group (LAG)\n* `channel` - Channel\n* `100base-fx` - 100BASE-FX (10/100ME)\n* `100base-lfx` - 100BASE-LFX (10/100ME)\n* `100base-tx` - 100BASE-TX (10/100ME)\n* `100base-t1` - 100BASE-T1 (10/100ME)\n* `1000base-bx10-d` - 1000BASE-BX10-D (1GE BiDi Down)\n* `1000base-bx10-u` - 1000BASE-BX10-U (1GE BiDi Up)\n* `1000base-cwdm` - 1000BASE-CWDM (1GE)\n* `1000base-cx` - 1000BASE-CX (1GE DAC)\n* `1000base-dwdm` - 1000BASE-DWDM (1GE)\n* `1000base-ex` - 1000BASE-EX (1GE)\n* `1000base-lsx` - 1000BASE-LSX (1GE)\n* `1000base-lx` - 1000BASE-LX (1GE)\n* `1000base-lx10` - 1000BASE-LX10/LH (1GE)\n* `1000base-sx` - 1000BASE-SX (1GE)\n* `1000base-t` - 1000BASE-T (1GE)\n* `1000base-tx` - 1000BASE-TX (1GE)\n* `1000base-zx` - 1000BASE-ZX (1GE)\n* `2.5gbase-t` - 2.5GBASE-T (2.5GE)\n* `5gbase-t` - 5GBASE-T (5GE)\n* `10gbase-br-d` - 10GBASE-BR-D (10GE BiDi Down)\n* `10gbase-br-u` - 10GBASE-BR-U (10GE BiDi Up)\n* `10gbase-cu` - 10GBASE-CU (10GE DAC Passive Twinax)\n* `10gbase-cx4` - 10GBASE-CX4 (10GE DAC)\n* `10gbase-er` - 10GBASE-ER (10GE)\n* `10gbase-lr` - 10GBASE-LR (10GE)\n* `10gbase-lrm` - 10GBASE-LRM (10GE)\n* `10gbase-lx4` - 10GBASE-LX4 (10GE)\n* `10gbase-sr` - 10GBASE-SR (10GE)\n* `10gbase-t` - 10GBASE-T (10GE)\n* `10gbase-zr` - 10GBASE-ZR (10GE)\n* `25gbase-cr` - 25GBASE-CR (25GE DAC)\n* `25gbase-er` - 25GBASE-ER (25GE)\n* `25gbase-lr` - 25GBASE-LR (25GE)\n* `25gbase-sr` - 25GBASE-SR (25GE)\n* `25gbase-t` - 25GBASE-T (25GE)\n* `40gbase-cr4` - 40GBASE-CR4 (40GE DAC)\n* `40gbase-er4` - 40GBASE-ER4 (40GE)\n* `40gbase-fr4` - 40GBASE-FR4 (40GE)\n* `40gbase-lr4` - 40GBASE-LR4 (40GE)\n* `40gbase-sr4` - 40GBASE-SR4 (40GE)\n* `40gbase-sr4-bd` - 40GBASE-SR4 (40GE BiDi)\n* `50gbase-cr` - 50GBASE-CR (50GE DAC)\n* `50gbase-er` - 50GBASE-ER (50GE)\n* `50gbase-fr` - 50GBASE-FR (50GE)\n* `50gbase-lr` - 50GBASE-LR (50GE)\n* `50gbase-sr` - 50GBASE-SR (50GE)\n* `100gbase-cr1` - 100GBASE-CR1 (100GE DAC)\n* `100gbase-cr2` - 100GBASE-CR2 (100GE DAC)\n* `100gbase-cr4` - 100GBASE-CR4 (100GE DAC)\n* `100gbase-cr10` - 100GBASE-CR10 (100GE DAC)\n* `100gbase-cwdm4` - 100GBASE-CWDM4 (100GE)\n* `100gbase-dr` - 100GBASE-DR (100GE)\n* `100gbase-er4` - 100GBASE-ER4 (100GE)\n* `100gbase-fr1` - 100GBASE-FR1 (100GE)\n* `100gbase-lr1` - 100GBASE-LR1 (100GE)\n* `100gbase-lr4` - 100GBASE-LR4 (100GE)\n* `100gbase-sr1` - 100GBASE-SR1 (100GE)\n* `100gbase-sr1.2` - 100GBASE-SR1.2 (100GE BiDi)\n* `100gbase-sr2` - 100GBASE-SR2 (100GE)\n* `100gbase-sr4` - 100GBASE-SR4 (100GE)\n* `100gbase-sr10` - 100GBASE-SR10 (100GE)\n* `100gbase-zr` - 100GBASE-ZR (100GE)\n* `200gbase-cr2` - 200GBASE-CR2 (200GE)\n* `200gbase-cr4` - 200GBASE-CR4 (200GE)\n* `200gbase-dr4` - 200GBASE-DR4 (200GE)\n* `200gbase-er4` - 200GBASE-ER4 (200GE)\n* `200gbase-fr4` - 200GBASE-FR4 (200GE)\n* `200gbase-lr4` - 200GBASE-LR4 (200GE)\n* `200gbase-sr2` - 200GBASE-SR2 (200GE)\n* `200gbase-sr4` - 200GBASE-SR4 (200GE)\n* `200gbase-vr2` - 200GBASE-VR2 (200GE)\n* `400gbase-cr4` - 400GBASE-CR4 (400GE)\n* `400gbase-dr4` - 400GBASE-DR4 (400GE)\n* `400gbase-er8` - 400GBASE-ER8 (400GE)\n* `400gbase-fr4` - 400GBASE-FR4 (400GE)\n* `400gbase-fr8` - 400GBASE-FR8 (400GE)\n* `400gbase-lr4` - 400GBASE-LR4 (400GE)\n* `400gbase-lr8` - 400GBASE-LR8 (400GE)\n* `400gbase-sr4` - 400GBASE-SR4 (400GE)\n* `400gbase-sr4_2` - 400GBASE-SR4.2 (400GE BiDi)\n* `400gbase-sr8` - 400GBASE-SR8 (400GE)\n* `400gbase-sr16` - 400GBASE-SR16 (400GE)\n* `400gbase-vr4` - 400GBASE-VR4 (400GE)\n* `400gbase-zr` - 400GBASE-ZR (400GE)\n* `800gbase-cr8` - 800GBASE-CR8 (800GE)\n* `800gbase-dr8` - 800GBASE-DR8 (800GE)\n* `800gbase-sr8` - 800GBASE-SR8 (800GE)\n* `800gbase-vr8` - 800GBASE-VR8 (800GE)\n* `1.6tbase-cr8` - 1.6TBASE-CR8 (1.6TE)\n* `1.6tbase-dr8` - 1.6TBASE-DR8 (1.6TE)\n* `1.6tbase-dr8-2` - 1.6TBASE-DR8-2 (1.6TE)\n* `100base-x-sfp` - SFP (100ME)\n* `1000base-x-gbic` - GBIC (1GE)\n* `1000base-x-sfp` - SFP (1GE)\n* `2.5gbase-x-sfp` - SFP (2.5GE)\n* `10gbase-x-sfpp` - SFP+ (10GE)\n* `10gbase-x-xenpak` - XENPAK (10GE)\n* `10gbase-x-xfp` - XFP (10GE)\n* `10gbase-x-x2` - X2 (10GE)\n* `25gbase-x-sfp28` - SFP28 (25GE)\n* `40gbase-x-qsfpp` - QSFP+ (40GE)\n* `50gbase-x-sfp28` - QSFP28 (50GE)\n* `50gbase-x-sfp56` - SFP56 (50GE)\n* `100gbase-x-cfp` - CFP (100GE)\n* `100gbase-x-cfp2` - CFP2 (100GE)\n* `100gbase-x-cfp4` - CFP4 (100GE)\n* `100gbase-x-cxp` - CXP (100GE)\n* `100gbase-x-cpak` - Cisco CPAK (100GE)\n* `100gbase-x-dsfp` - DSFP (100GE)\n* `100gbase-x-qsfp28` - QSFP28 (100GE)\n* `100gbase-x-qsfpdd` - QSFP-DD (100GE)\n* `100gbase-x-sfp112` - SFP112 (100GE)\n* `100gbase-x-sfpdd` - SFP-DD (100GE)\n* `200gbase-x-cfp2` - CFP2 (200GE)\n* `200gbase-x-qsfp56` - QSFP56 (200GE)\n* `200gbase-x-qsfpdd` - QSFP-DD (200GE)\n* `400gbase-x-qsfp112` - QSFP112 (400GE)\n* `400gbase-x-qsfpdd` - QSFP-DD (400GE)\n* `400gbase-x-cdfp` - CDFP (400GE)\n* `400gbase-x-cfp2` - CFP2 (400GE)\n* `400gbase-x-cfp8` - CPF8 (400GE)\n* `400gbase-x-osfp` - OSFP (400GE)\n* `400gbase-x-osfp-rhs` - OSFP-RHS (400GE)\n* `800gbase-x-osfp` - OSFP (800GE)\n* `800gbase-x-qsfpdd` - QSFP-DD (800GE)\n* `1.6tbase-x-osfp1600` - OSFP1600 (1.6TE)\n* `1.6tbase-x-osfp1600-rhs` - OSFP1600-RHS (1.6TE)\n* `1.6tbase-x-qsfpdd1600` - QSFP-DD1600 (1.6TE)\n* `1000base-kx` - 1000BASE-KX (1GE)\n* `2.5gbase-kx` - 2.5GBASE-KX (2.5GE)\n* `5gbase-kr` - 5GBASE-KR (5GE)\n* `10gbase-kr` - 10GBASE-KR (10GE)\n* `10gbase-kx4` - 10GBASE-KX4 (10GE)\n* `25gbase-kr` - 25GBASE-KR (25GE)\n* `40gbase-kr4` - 40GBASE-KR4 (40GE)\n* `50gbase-kr` - 50GBASE-KR (50GE)\n* `100gbase-kp4` - 100GBASE-KP4 (100GE)\n* `100gbase-kr2` - 100GBASE-KR2 (100GE)\n* `100gbase-kr4` - 100GBASE-KR4 (100GE)\n* `1.6tbase-kr8` - 1.6TBASE-KR8 (1.6TE)\n* `ieee802.11a` - IEEE 802.11a\n* `ieee802.11g` - IEEE 802.11b/g\n* `ieee802.11n` - IEEE 802.11n (Wi-Fi 4)\n* `ieee802.11ac` - IEEE 802.11ac (Wi-Fi 5)\n* `ieee802.11ad` - IEEE 802.11ad (WiGig)\n* `ieee802.11ax` - IEEE 802.11ax (Wi-Fi 6)\n* `ieee802.11ay` - IEEE 802.11ay (WiGig)\n* `ieee802.11be` - IEEE 802.11be (Wi-Fi 7)\n* `ieee802.15.1` - IEEE 802.15.1 (Bluetooth)\n* `ieee802.15.4` - IEEE 802.15.4 (LR-WPAN)\n* `other-wireless` - Other (Wireless)\n* `gsm` - GSM\n* `cdma` - CDMA\n* `lte` - LTE\n* `4g` - 4G\n* `5g` - 5G\n* `sonet-oc3` - OC-3/STM-1\n* `sonet-oc12` - OC-12/STM-4\n* `sonet-oc48` - OC-48/STM-16\n* `sonet-oc192` - OC-192/STM-64\n* `sonet-oc768` - OC-768/STM-256\n* `sonet-oc1920` - OC-1920/STM-640\n* `sonet-oc3840` - OC-3840/STM-1234\n* `1gfc-sfp` - SFP (1GFC)\n* `2gfc-sfp` - SFP (2GFC)\n* `4gfc-sfp` - SFP (4GFC)\n* `8gfc-sfpp` - SFP+ (8GFC)\n* `16gfc-sfpp` - SFP+ (16GFC)\n* `32gfc-sfp28` - SFP28 (32GFC)\n* `32gfc-sfpp` - SFP+ (32GFC)\n* `64gfc-qsfpp` - QSFP+ (64GFC)\n* `64gfc-sfpdd` - SFP-DD (64GFC)\n* `64gfc-sfpp` - SFP+ (64GFC)\n* `128gfc-qsfp28` - QSFP28 (128GFC)\n* `infiniband-sdr` - SDR (2 Gbps)\n* `infiniband-ddr` - DDR (4 Gbps)\n* `infiniband-qdr` - QDR (8 Gbps)\n* `infiniband-fdr10` - FDR10 (10 Gbps)\n* `infiniband-fdr` - FDR (13.5 Gbps)\n* `infiniband-edr` - EDR (25 Gbps)\n* `infiniband-hdr` - HDR (50 Gbps)\n* `infiniband-ndr` - NDR (100 Gbps)\n* `infiniband-xdr` - XDR (200 Gbps)\n* `infiniband-hdr-2x` - HDR 2X (100 Gbps)\n* `infiniband-ndr-2x` - NDR 2X (200 Gbps)\n* `infiniband-xdr-2x` - XDR 2X (400 Gbps)\n* `infiniband-sdr-4x` - SDR 4X (8 Gbps)\n* `infiniband-ddr-4x` - DDR 4X (16 Gbps)\n* `infiniband-qdr-4x` - QDR 4X (32 Gbps)\n* `infiniband-fdr10-4x` - FDR10 4X (40 Gbps)\n* `infiniband-fdr-4x` - FDR 4X (56 Gbps)\n* `infiniband-edr-4x` - EDR 4X (100 Gbps)\n* `infiniband-hdr-4x` - HDR 4X (200 Gbps)\n* `infiniband-ndr-4x` - NDR 4X (400 Gbps)\n* `infiniband-xdr-4x` - XDR 4X (800 Gbps)\n* `t1` - T1 (1.544 Mbps)\n* `e1` - E1 (2.048 Mbps)\n* `t3` - T3 (45 Mbps)\n* `e3` - E3 (34 Mbps)\n* `xdsl` - xDSL\n* `docsis` - DOCSIS\n* `moca` - MoCA\n* `bpon` - BPON (622 Mbps / 155 Mbps)\n* `epon` - EPON (1 Gbps)\n* `10g-epon` - 10G-EPON (10 Gbps)\n* `gpon` - GPON (2.5 Gbps / 1.25 Gbps)\n* `xg-pon` - XG-PON (10 Gbps / 2.5 Gbps)\n* `xgs-pon` - XGS-PON (10 Gbps)\n* `ng-pon2` - NG-PON2 (TWDM-PON) (4x10 Gbps)\n* `25g-pon` - 25G-PON (25 Gbps)\n* `50g-pon` - 50G-PON (50 Gbps)\n* `cisco-stackwise` - Cisco StackWise\n* `cisco-stackwise-plus` - Cisco StackWise Plus\n* `cisco-flexstack` - Cisco FlexStack\n* `cisco-flexstack-plus` - Cisco FlexStack Plus\n* `cisco-stackwise-80` - Cisco StackWise-80\n* `cisco-stackwise-160` - Cisco StackWise-160\n* `cisco-stackwise-320` - Cisco StackWise-320\n* `cisco-stackwise-480` - Cisco StackWise-480\n* `cisco-stackwise-1t` - Cisco StackWise-1T\n* `juniper-vcp` - Juniper VCP\n* `extreme-summitstack` - Extreme SummitStack\n* `extreme-summitstack-128` - Extreme SummitStack-128\n* `extreme-summitstack-256` - Extreme SummitStack-256\n* `extreme-summitstack-512` - Extreme SummitStack-512\n* `hpe-synergy-interconnect-link` - HPE Synergy Interconnect Link\n* `other` - Other",
     )
     channels: conint(ge=1, le=1024) | None = Field(
-        None,
-        description="The number of channels into which this interface is channelized",
+        None, description="The number of channels into which this interface is channelized"
     )
     channel_id: conint(ge=1, le=1024) | None = Field(
-        None,
-        description="The channel on the parent interface to which this subinterface is bound",
+        None, description="The channel on the parent interface to which this subinterface is bound"
     )
     enabled: bool | None = None
     parent: NestedInterfaceRequest | None = None
@@ -16563,14 +16132,10 @@ class BulkInterfaceRequest(BaseModel):
         description="* `layer2` - Layer 2\n* `layer2+3` - Layer 2+3\n* `layer3+4` - Layer 3+4\n* `encap2+3` - Encapsulated Layer 2+3\n* `encap3+4` - Encapsulated Layer 3+4\n* `vlan+srcmac` - VLAN + Source MAC",
     )
     rf_channel_frequency: ChannelFrequencyMHz | None = Field(
-        None,
-        description="Populated by selected channel (if set)",
-        title="Channel frequency (MHz)",
+        None, description="Populated by selected channel (if set)", title="Channel frequency (MHz)"
     )
     rf_channel_width: ChannelWidthMHz | None = Field(
-        None,
-        description="Populated by selected channel (if set)",
-        title="Channel width (MHz)",
+        None, description="Populated by selected channel (if set)", title="Channel width (MHz)"
     )
     tx_power: TransmitPowerDBm | None = Field(None, title="Transmit power (dBm)")
     untagged_vlan: int | BriefVLANRequest | None = None
@@ -16831,12 +16396,10 @@ class BulkInterfaceTemplateRequest(BaseModel):
         description="* `virtual` - Virtual\n* `bridge` - Bridge\n* `lag` - Link Aggregation Group (LAG)\n* `channel` - Channel\n* `100base-fx` - 100BASE-FX (10/100ME)\n* `100base-lfx` - 100BASE-LFX (10/100ME)\n* `100base-tx` - 100BASE-TX (10/100ME)\n* `100base-t1` - 100BASE-T1 (10/100ME)\n* `1000base-bx10-d` - 1000BASE-BX10-D (1GE BiDi Down)\n* `1000base-bx10-u` - 1000BASE-BX10-U (1GE BiDi Up)\n* `1000base-cwdm` - 1000BASE-CWDM (1GE)\n* `1000base-cx` - 1000BASE-CX (1GE DAC)\n* `1000base-dwdm` - 1000BASE-DWDM (1GE)\n* `1000base-ex` - 1000BASE-EX (1GE)\n* `1000base-lsx` - 1000BASE-LSX (1GE)\n* `1000base-lx` - 1000BASE-LX (1GE)\n* `1000base-lx10` - 1000BASE-LX10/LH (1GE)\n* `1000base-sx` - 1000BASE-SX (1GE)\n* `1000base-t` - 1000BASE-T (1GE)\n* `1000base-tx` - 1000BASE-TX (1GE)\n* `1000base-zx` - 1000BASE-ZX (1GE)\n* `2.5gbase-t` - 2.5GBASE-T (2.5GE)\n* `5gbase-t` - 5GBASE-T (5GE)\n* `10gbase-br-d` - 10GBASE-BR-D (10GE BiDi Down)\n* `10gbase-br-u` - 10GBASE-BR-U (10GE BiDi Up)\n* `10gbase-cu` - 10GBASE-CU (10GE DAC Passive Twinax)\n* `10gbase-cx4` - 10GBASE-CX4 (10GE DAC)\n* `10gbase-er` - 10GBASE-ER (10GE)\n* `10gbase-lr` - 10GBASE-LR (10GE)\n* `10gbase-lrm` - 10GBASE-LRM (10GE)\n* `10gbase-lx4` - 10GBASE-LX4 (10GE)\n* `10gbase-sr` - 10GBASE-SR (10GE)\n* `10gbase-t` - 10GBASE-T (10GE)\n* `10gbase-zr` - 10GBASE-ZR (10GE)\n* `25gbase-cr` - 25GBASE-CR (25GE DAC)\n* `25gbase-er` - 25GBASE-ER (25GE)\n* `25gbase-lr` - 25GBASE-LR (25GE)\n* `25gbase-sr` - 25GBASE-SR (25GE)\n* `25gbase-t` - 25GBASE-T (25GE)\n* `40gbase-cr4` - 40GBASE-CR4 (40GE DAC)\n* `40gbase-er4` - 40GBASE-ER4 (40GE)\n* `40gbase-fr4` - 40GBASE-FR4 (40GE)\n* `40gbase-lr4` - 40GBASE-LR4 (40GE)\n* `40gbase-sr4` - 40GBASE-SR4 (40GE)\n* `40gbase-sr4-bd` - 40GBASE-SR4 (40GE BiDi)\n* `50gbase-cr` - 50GBASE-CR (50GE DAC)\n* `50gbase-er` - 50GBASE-ER (50GE)\n* `50gbase-fr` - 50GBASE-FR (50GE)\n* `50gbase-lr` - 50GBASE-LR (50GE)\n* `50gbase-sr` - 50GBASE-SR (50GE)\n* `100gbase-cr1` - 100GBASE-CR1 (100GE DAC)\n* `100gbase-cr2` - 100GBASE-CR2 (100GE DAC)\n* `100gbase-cr4` - 100GBASE-CR4 (100GE DAC)\n* `100gbase-cr10` - 100GBASE-CR10 (100GE DAC)\n* `100gbase-cwdm4` - 100GBASE-CWDM4 (100GE)\n* `100gbase-dr` - 100GBASE-DR (100GE)\n* `100gbase-er4` - 100GBASE-ER4 (100GE)\n* `100gbase-fr1` - 100GBASE-FR1 (100GE)\n* `100gbase-lr1` - 100GBASE-LR1 (100GE)\n* `100gbase-lr4` - 100GBASE-LR4 (100GE)\n* `100gbase-sr1` - 100GBASE-SR1 (100GE)\n* `100gbase-sr1.2` - 100GBASE-SR1.2 (100GE BiDi)\n* `100gbase-sr2` - 100GBASE-SR2 (100GE)\n* `100gbase-sr4` - 100GBASE-SR4 (100GE)\n* `100gbase-sr10` - 100GBASE-SR10 (100GE)\n* `100gbase-zr` - 100GBASE-ZR (100GE)\n* `200gbase-cr2` - 200GBASE-CR2 (200GE)\n* `200gbase-cr4` - 200GBASE-CR4 (200GE)\n* `200gbase-dr4` - 200GBASE-DR4 (200GE)\n* `200gbase-er4` - 200GBASE-ER4 (200GE)\n* `200gbase-fr4` - 200GBASE-FR4 (200GE)\n* `200gbase-lr4` - 200GBASE-LR4 (200GE)\n* `200gbase-sr2` - 200GBASE-SR2 (200GE)\n* `200gbase-sr4` - 200GBASE-SR4 (200GE)\n* `200gbase-vr2` - 200GBASE-VR2 (200GE)\n* `400gbase-cr4` - 400GBASE-CR4 (400GE)\n* `400gbase-dr4` - 400GBASE-DR4 (400GE)\n* `400gbase-er8` - 400GBASE-ER8 (400GE)\n* `400gbase-fr4` - 400GBASE-FR4 (400GE)\n* `400gbase-fr8` - 400GBASE-FR8 (400GE)\n* `400gbase-lr4` - 400GBASE-LR4 (400GE)\n* `400gbase-lr8` - 400GBASE-LR8 (400GE)\n* `400gbase-sr4` - 400GBASE-SR4 (400GE)\n* `400gbase-sr4_2` - 400GBASE-SR4.2 (400GE BiDi)\n* `400gbase-sr8` - 400GBASE-SR8 (400GE)\n* `400gbase-sr16` - 400GBASE-SR16 (400GE)\n* `400gbase-vr4` - 400GBASE-VR4 (400GE)\n* `400gbase-zr` - 400GBASE-ZR (400GE)\n* `800gbase-cr8` - 800GBASE-CR8 (800GE)\n* `800gbase-dr8` - 800GBASE-DR8 (800GE)\n* `800gbase-sr8` - 800GBASE-SR8 (800GE)\n* `800gbase-vr8` - 800GBASE-VR8 (800GE)\n* `1.6tbase-cr8` - 1.6TBASE-CR8 (1.6TE)\n* `1.6tbase-dr8` - 1.6TBASE-DR8 (1.6TE)\n* `1.6tbase-dr8-2` - 1.6TBASE-DR8-2 (1.6TE)\n* `100base-x-sfp` - SFP (100ME)\n* `1000base-x-gbic` - GBIC (1GE)\n* `1000base-x-sfp` - SFP (1GE)\n* `2.5gbase-x-sfp` - SFP (2.5GE)\n* `10gbase-x-sfpp` - SFP+ (10GE)\n* `10gbase-x-xenpak` - XENPAK (10GE)\n* `10gbase-x-xfp` - XFP (10GE)\n* `10gbase-x-x2` - X2 (10GE)\n* `25gbase-x-sfp28` - SFP28 (25GE)\n* `40gbase-x-qsfpp` - QSFP+ (40GE)\n* `50gbase-x-sfp28` - QSFP28 (50GE)\n* `50gbase-x-sfp56` - SFP56 (50GE)\n* `100gbase-x-cfp` - CFP (100GE)\n* `100gbase-x-cfp2` - CFP2 (100GE)\n* `100gbase-x-cfp4` - CFP4 (100GE)\n* `100gbase-x-cxp` - CXP (100GE)\n* `100gbase-x-cpak` - Cisco CPAK (100GE)\n* `100gbase-x-dsfp` - DSFP (100GE)\n* `100gbase-x-qsfp28` - QSFP28 (100GE)\n* `100gbase-x-qsfpdd` - QSFP-DD (100GE)\n* `100gbase-x-sfp112` - SFP112 (100GE)\n* `100gbase-x-sfpdd` - SFP-DD (100GE)\n* `200gbase-x-cfp2` - CFP2 (200GE)\n* `200gbase-x-qsfp56` - QSFP56 (200GE)\n* `200gbase-x-qsfpdd` - QSFP-DD (200GE)\n* `400gbase-x-qsfp112` - QSFP112 (400GE)\n* `400gbase-x-qsfpdd` - QSFP-DD (400GE)\n* `400gbase-x-cdfp` - CDFP (400GE)\n* `400gbase-x-cfp2` - CFP2 (400GE)\n* `400gbase-x-cfp8` - CPF8 (400GE)\n* `400gbase-x-osfp` - OSFP (400GE)\n* `400gbase-x-osfp-rhs` - OSFP-RHS (400GE)\n* `800gbase-x-osfp` - OSFP (800GE)\n* `800gbase-x-qsfpdd` - QSFP-DD (800GE)\n* `1.6tbase-x-osfp1600` - OSFP1600 (1.6TE)\n* `1.6tbase-x-osfp1600-rhs` - OSFP1600-RHS (1.6TE)\n* `1.6tbase-x-qsfpdd1600` - QSFP-DD1600 (1.6TE)\n* `1000base-kx` - 1000BASE-KX (1GE)\n* `2.5gbase-kx` - 2.5GBASE-KX (2.5GE)\n* `5gbase-kr` - 5GBASE-KR (5GE)\n* `10gbase-kr` - 10GBASE-KR (10GE)\n* `10gbase-kx4` - 10GBASE-KX4 (10GE)\n* `25gbase-kr` - 25GBASE-KR (25GE)\n* `40gbase-kr4` - 40GBASE-KR4 (40GE)\n* `50gbase-kr` - 50GBASE-KR (50GE)\n* `100gbase-kp4` - 100GBASE-KP4 (100GE)\n* `100gbase-kr2` - 100GBASE-KR2 (100GE)\n* `100gbase-kr4` - 100GBASE-KR4 (100GE)\n* `1.6tbase-kr8` - 1.6TBASE-KR8 (1.6TE)\n* `ieee802.11a` - IEEE 802.11a\n* `ieee802.11g` - IEEE 802.11b/g\n* `ieee802.11n` - IEEE 802.11n (Wi-Fi 4)\n* `ieee802.11ac` - IEEE 802.11ac (Wi-Fi 5)\n* `ieee802.11ad` - IEEE 802.11ad (WiGig)\n* `ieee802.11ax` - IEEE 802.11ax (Wi-Fi 6)\n* `ieee802.11ay` - IEEE 802.11ay (WiGig)\n* `ieee802.11be` - IEEE 802.11be (Wi-Fi 7)\n* `ieee802.15.1` - IEEE 802.15.1 (Bluetooth)\n* `ieee802.15.4` - IEEE 802.15.4 (LR-WPAN)\n* `other-wireless` - Other (Wireless)\n* `gsm` - GSM\n* `cdma` - CDMA\n* `lte` - LTE\n* `4g` - 4G\n* `5g` - 5G\n* `sonet-oc3` - OC-3/STM-1\n* `sonet-oc12` - OC-12/STM-4\n* `sonet-oc48` - OC-48/STM-16\n* `sonet-oc192` - OC-192/STM-64\n* `sonet-oc768` - OC-768/STM-256\n* `sonet-oc1920` - OC-1920/STM-640\n* `sonet-oc3840` - OC-3840/STM-1234\n* `1gfc-sfp` - SFP (1GFC)\n* `2gfc-sfp` - SFP (2GFC)\n* `4gfc-sfp` - SFP (4GFC)\n* `8gfc-sfpp` - SFP+ (8GFC)\n* `16gfc-sfpp` - SFP+ (16GFC)\n* `32gfc-sfp28` - SFP28 (32GFC)\n* `32gfc-sfpp` - SFP+ (32GFC)\n* `64gfc-qsfpp` - QSFP+ (64GFC)\n* `64gfc-sfpdd` - SFP-DD (64GFC)\n* `64gfc-sfpp` - SFP+ (64GFC)\n* `128gfc-qsfp28` - QSFP28 (128GFC)\n* `infiniband-sdr` - SDR (2 Gbps)\n* `infiniband-ddr` - DDR (4 Gbps)\n* `infiniband-qdr` - QDR (8 Gbps)\n* `infiniband-fdr10` - FDR10 (10 Gbps)\n* `infiniband-fdr` - FDR (13.5 Gbps)\n* `infiniband-edr` - EDR (25 Gbps)\n* `infiniband-hdr` - HDR (50 Gbps)\n* `infiniband-ndr` - NDR (100 Gbps)\n* `infiniband-xdr` - XDR (200 Gbps)\n* `infiniband-hdr-2x` - HDR 2X (100 Gbps)\n* `infiniband-ndr-2x` - NDR 2X (200 Gbps)\n* `infiniband-xdr-2x` - XDR 2X (400 Gbps)\n* `infiniband-sdr-4x` - SDR 4X (8 Gbps)\n* `infiniband-ddr-4x` - DDR 4X (16 Gbps)\n* `infiniband-qdr-4x` - QDR 4X (32 Gbps)\n* `infiniband-fdr10-4x` - FDR10 4X (40 Gbps)\n* `infiniband-fdr-4x` - FDR 4X (56 Gbps)\n* `infiniband-edr-4x` - EDR 4X (100 Gbps)\n* `infiniband-hdr-4x` - HDR 4X (200 Gbps)\n* `infiniband-ndr-4x` - NDR 4X (400 Gbps)\n* `infiniband-xdr-4x` - XDR 4X (800 Gbps)\n* `t1` - T1 (1.544 Mbps)\n* `e1` - E1 (2.048 Mbps)\n* `t3` - T3 (45 Mbps)\n* `e3` - E3 (34 Mbps)\n* `xdsl` - xDSL\n* `docsis` - DOCSIS\n* `moca` - MoCA\n* `bpon` - BPON (622 Mbps / 155 Mbps)\n* `epon` - EPON (1 Gbps)\n* `10g-epon` - 10G-EPON (10 Gbps)\n* `gpon` - GPON (2.5 Gbps / 1.25 Gbps)\n* `xg-pon` - XG-PON (10 Gbps / 2.5 Gbps)\n* `xgs-pon` - XGS-PON (10 Gbps)\n* `ng-pon2` - NG-PON2 (TWDM-PON) (4x10 Gbps)\n* `25g-pon` - 25G-PON (25 Gbps)\n* `50g-pon` - 50G-PON (50 Gbps)\n* `cisco-stackwise` - Cisco StackWise\n* `cisco-stackwise-plus` - Cisco StackWise Plus\n* `cisco-flexstack` - Cisco FlexStack\n* `cisco-flexstack-plus` - Cisco FlexStack Plus\n* `cisco-stackwise-80` - Cisco StackWise-80\n* `cisco-stackwise-160` - Cisco StackWise-160\n* `cisco-stackwise-320` - Cisco StackWise-320\n* `cisco-stackwise-480` - Cisco StackWise-480\n* `cisco-stackwise-1t` - Cisco StackWise-1T\n* `juniper-vcp` - Juniper VCP\n* `extreme-summitstack` - Extreme SummitStack\n* `extreme-summitstack-128` - Extreme SummitStack-128\n* `extreme-summitstack-256` - Extreme SummitStack-256\n* `extreme-summitstack-512` - Extreme SummitStack-512\n* `hpe-synergy-interconnect-link` - HPE Synergy Interconnect Link\n* `other` - Other",
     )
     channels: conint(ge=1, le=1024) | None = Field(
-        None,
-        description="The number of channels into which this interface is channelized",
+        None, description="The number of channels into which this interface is channelized"
     )
     channel_id: conint(ge=1, le=1024) | None = Field(
-        None,
-        description="The channel on the parent interface to which this subinterface is bound",
+        None, description="The channel on the parent interface to which this subinterface is bound"
     )
     enabled: bool | None = None
     mgmt_only: ManagementOnly1 | None = Field(None, title="Management only")
@@ -17161,8 +16724,7 @@ class BulkModuleTypeRequest(BaseModel):
     )
     weight: confloat(ge=0.0, lt=1000000.0) | None = None
     weight_unit: Literal["kg", "g", "lb", "oz", ""] | None = Field(
-        None,
-        description="* `kg` - Kilograms\n* `g` - Grams\n* `lb` - Pounds\n* `oz` - Ounces",
+        None, description="* `kg` - Kilograms\n* `g` - Grams\n* `lb` - Pounds\n* `oz` - Ounces"
     )
     end_of_life: date | None = Field(
         None,
@@ -17207,8 +16769,7 @@ class BulkPowerFeedRequest(BaseModel):
     )
     supply: Literal["ac", "dc"] | None = Field(None, description="* `ac` - AC\n* `dc` - DC")
     phase: Literal["single-phase", "three-phase"] | None = Field(
-        None,
-        description="* `single-phase` - Single phase\n* `three-phase` - Three-phase",
+        None, description="* `single-phase` - Single phase\n* `three-phase` - Three-phase"
     )
     voltage: conint(ge=-32768, le=32767) | None = None
     amperage: conint(ge=1, le=32767) | None = None
@@ -17340,8 +16901,7 @@ class BulkPowerOutletRequest(BaseModel):
         description="* `iec-60320-c5` - C5\n* `iec-60320-c7` - C7\n* `iec-60320-c13` - C13\n* `iec-60320-c15` - C15\n* `iec-60320-c17` - C17\n* `iec-60320-c19` - C19\n* `iec-60320-c21` - C21\n* `iec-60309-p-n-e-4h` - P+N+E 4H\n* `iec-60309-p-n-e-6h` - P+N+E 6H\n* `iec-60309-p-n-e-9h` - P+N+E 9H\n* `iec-60309-2p-e-4h` - 2P+E 4H\n* `iec-60309-2p-e-6h` - 2P+E 6H\n* `iec-60309-2p-e-9h` - 2P+E 9H\n* `iec-60309-3p-e-4h` - 3P+E 4H\n* `iec-60309-3p-e-6h` - 3P+E 6H\n* `iec-60309-3p-e-9h` - 3P+E 9H\n* `iec-60309-3p-n-e-4h` - 3P+N+E 4H\n* `iec-60309-3p-n-e-6h` - 3P+N+E 6H\n* `iec-60309-3p-n-e-9h` - 3P+N+E 9H\n* `iec-60906-1` - IEC 60906-1\n* `nbr-14136-10a` - 2P+T 10A (NBR 14136)\n* `nbr-14136-20a` - 2P+T 20A (NBR 14136)\n* `nema-1-15r` - NEMA 1-15R\n* `nema-5-15r` - NEMA 5-15R\n* `nema-5-20r` - NEMA 5-20R\n* `nema-5-30r` - NEMA 5-30R\n* `nema-5-50r` - NEMA 5-50R\n* `nema-6-15r` - NEMA 6-15R\n* `nema-6-20r` - NEMA 6-20R\n* `nema-6-30r` - NEMA 6-30R\n* `nema-6-50r` - NEMA 6-50R\n* `nema-10-30r` - NEMA 10-30R\n* `nema-10-50r` - NEMA 10-50R\n* `nema-14-20r` - NEMA 14-20R\n* `nema-14-30r` - NEMA 14-30R\n* `nema-14-50r` - NEMA 14-50R\n* `nema-14-60r` - NEMA 14-60R\n* `nema-15-15r` - NEMA 15-15R\n* `nema-15-20r` - NEMA 15-20R\n* `nema-15-30r` - NEMA 15-30R\n* `nema-15-50r` - NEMA 15-50R\n* `nema-15-60r` - NEMA 15-60R\n* `nema-l1-15r` - NEMA L1-15R\n* `nema-l5-15r` - NEMA L5-15R\n* `nema-l5-20r` - NEMA L5-20R\n* `nema-l5-30r` - NEMA L5-30R\n* `nema-l5-50r` - NEMA L5-50R\n* `nema-l6-15r` - NEMA L6-15R\n* `nema-l6-20r` - NEMA L6-20R\n* `nema-l6-30r` - NEMA L6-30R\n* `nema-l6-50r` - NEMA L6-50R\n* `nema-l10-30r` - NEMA L10-30R\n* `nema-l14-20r` - NEMA L14-20R\n* `nema-l14-30r` - NEMA L14-30R\n* `nema-l14-50r` - NEMA L14-50R\n* `nema-l14-60r` - NEMA L14-60R\n* `nema-l15-20r` - NEMA L15-20R\n* `nema-l15-30r` - NEMA L15-30R\n* `nema-l15-50r` - NEMA L15-50R\n* `nema-l15-60r` - NEMA L15-60R\n* `nema-l21-20r` - NEMA L21-20R\n* `nema-l21-30r` - NEMA L21-30R\n* `nema-l22-20r` - NEMA L22-20R\n* `nema-l22-30r` - NEMA L22-30R\n* `CS6360C` - CS6360C\n* `CS6364C` - CS6364C\n* `CS8164C` - CS8164C\n* `CS8264C` - CS8264C\n* `CS8364C` - CS8364C\n* `CS8464C` - CS8464C\n* `ita-e` - ITA Type E (CEE 7/5)\n* `ita-f` - ITA Type F (CEE 7/3)\n* `ita-g` - ITA Type G (BS 1363)\n* `ita-h` - ITA Type H\n* `ita-i` - ITA Type I\n* `ita-j` - ITA Type J\n* `ita-k` - ITA Type K\n* `ita-l` - ITA Type L (CEI 23-50)\n* `ita-m` - ITA Type M (BS 546)\n* `ita-n` - ITA Type N\n* `ita-o` - ITA Type O\n* `ita-multistandard` - ITA Multistandard\n* `usb-a` - USB Type A\n* `usb-micro-b` - USB Micro B\n* `usb-c` - USB Type C\n* `molex-micro-fit-1x2` - Molex Micro-Fit 1x2\n* `molex-micro-fit-2x2` - Molex Micro-Fit 2x2\n* `molex-micro-fit-2x3` - Molex Micro-Fit 2x3\n* `molex-micro-fit-2x4` - Molex Micro-Fit 2x4\n* `dc-terminal` - DC Terminal\n* `eaton-c39` - Eaton C39\n* `hdot-cx` - HDOT Cx\n* `saf-d-grid` - Saf-D-Grid\n* `neutrik-powercon-20a` - Neutrik powerCON (20A)\n* `neutrik-powercon-32a` - Neutrik powerCON (32A)\n* `neutrik-powercon-true1` - Neutrik powerCON TRUE1\n* `neutrik-powercon-true1-top` - Neutrik powerCON TRUE1 TOP\n* `ubiquiti-smartpower` - Ubiquiti SmartPower\n* `hardwired` - Hardwired\n* `other` - Other",
     )
     status: Literal["enabled", "disabled", "faulty"] | None = Field(
-        None,
-        description="* `enabled` - Enabled\n* `disabled` - Disabled\n* `faulty` - Faulty",
+        None, description="* `enabled` - Enabled\n* `disabled` - Disabled\n* `faulty` - Faulty"
     )
     color: constr(pattern=r"^[0-9a-f]{6}$", max_length=6) | constr(max_length=0) | None = None
     power_port: int | BriefPowerPortRequest | None = None
@@ -17828,9 +17388,7 @@ class BulkRIRRequest(BaseModel):
     name: constr(min_length=1, max_length=100)
     slug: constr(pattern=r"^[-a-zA-Z0-9_]+$", min_length=1, max_length=100)
     is_private: Private | None = Field(
-        None,
-        description="IP space managed by this RIR is considered private",
-        title="Private",
+        None, description="IP space managed by this RIR is considered private", title="Private"
     )
     description: constr(max_length=200) | None = None
     owner: int | BriefOwnerRequest | None = None
@@ -17888,8 +17446,7 @@ class BulkRackRequest(BaseModel):
         None, description="Maximum load capacity for the rack"
     )
     weight_unit: Literal["kg", "g", "lb", "oz", ""] | None = Field(
-        None,
-        description="* `kg` - Kilograms\n* `g` - Grams\n* `lb` - Pounds\n* `oz` - Ounces",
+        None, description="* `kg` - Kilograms\n* `g` - Grams\n* `lb` - Pounds\n* `oz` - Ounces"
     )
     desc_units: DescendingUnits | None = Field(
         None, description="Units are numbered top-to-bottom", title="Descending units"
@@ -17911,8 +17468,7 @@ class BulkRackRequest(BaseModel):
         description="Maximum depth of a mounted device, in millimeters. For four-post racks, this is the distance between the front and rear rails.",
     )
     airflow: Literal["front-to-rear", "rear-to-front", ""] | None = Field(
-        None,
-        description="* `front-to-rear` - Front to rear\n* `rear-to-front` - Rear to front",
+        None, description="* `front-to-rear` - Front to rear\n* `rear-to-front` - Rear to front"
     )
     cooling_capability: Literal["air-only", "hybrid", "liquid-only", ""] | None = Field(
         None,
@@ -17933,8 +17489,7 @@ class BulkRackReservationRequest(BaseModel):
     rack: int | BriefRackRequest
     units: list[conint(ge=0, le=32767)]
     status: Literal["pending", "active", "stale"] | None = Field(
-        None,
-        description="* `pending` - Pending\n* `active` - Active\n* `stale` - Stale",
+        None, description="* `pending` - Pending\n* `active` - Active\n* `stale` - Stale"
     )
     user: int | BriefUserRequest
     tenant: int | BriefTenantRequest | None = None
@@ -17993,8 +17548,7 @@ class BulkRackTypeRequest(BaseModel):
         None, description="Maximum load capacity for the rack"
     )
     weight_unit: Literal["kg", "g", "lb", "oz", ""] | None = Field(
-        None,
-        description="* `kg` - Kilograms\n* `g` - Grams\n* `lb` - Pounds\n* `oz` - Ounces",
+        None, description="* `kg` - Kilograms\n* `g` - Grams\n* `lb` - Pounds\n* `oz` - Ounces"
     )
     mounting_depth: conint(ge=0, le=32767) | None = Field(
         None,
@@ -18337,19 +17891,11 @@ class BulkTunnelRequest(BaseModel):
     id: conint(le=9223372036854775807)
     name: constr(min_length=1, max_length=100)
     status: Literal["planned", "active", "disabled"] = Field(
-        ...,
-        description="* `planned` - Planned\n* `active` - Active\n* `disabled` - Disabled",
+        ..., description="* `planned` - Planned\n* `active` - Active\n* `disabled` - Disabled"
     )
     group: int | BriefTunnelGroupRequest | None = None
     encapsulation: Literal[
-        "ipsec-transport",
-        "ipsec-tunnel",
-        "ip-ip",
-        "gre",
-        "wireguard",
-        "openvpn",
-        "l2tp",
-        "pptp",
+        "ipsec-transport", "ipsec-tunnel", "ip-ip", "gre", "wireguard", "openvpn", "l2tp", "pptp"
     ] = Field(
         ...,
         description="* `ipsec-transport` - IPsec - Transport\n* `ipsec-tunnel` - IPsec - Tunnel\n* `ip-ip` - IP-in-IP\n* `gre` - GRE\n* `wireguard` - WireGuard\n* `openvpn` - OpenVPN\n* `l2tp` - L2TP\n* `pptp` - PPTP",
@@ -18500,14 +18046,7 @@ class BulkVirtualCircuitRequest(BaseModel):
     provider_account: int | BriefProviderAccountRequest | None = None
     type: int | BriefVirtualCircuitTypeRequest
     status: (
-        Literal[
-            "planned",
-            "provisioning",
-            "active",
-            "offline",
-            "deprovisioning",
-            "decommissioned",
-        ]
+        Literal["planned", "provisioning", "active", "offline", "deprovisioning", "decommissioned"]
         | None
     ) = Field(
         None,
@@ -18546,8 +18085,7 @@ class BulkVirtualDeviceContextRequest(BaseModel):
     primary_ip4: int | BriefIPAddressRequest | None = None
     primary_ip6: int | BriefIPAddressRequest | None = None
     status: Literal["active", "planned", "offline"] = Field(
-        ...,
-        description="* `active` - Active\n* `planned` - Planned\n* `offline` - Offline",
+        ..., description="* `active` - Active\n* `planned` - Planned\n* `offline` - Offline"
     )
     description: constr(max_length=200) | None = None
     owner: int | BriefOwnerRequest | None = None
@@ -18573,15 +18111,7 @@ class BulkVirtualMachineRequest(BaseModel):
     virtual_machine_type: int | BriefVirtualMachineTypeRequest | None = None
     role: int | BriefDeviceRoleRequest | None = None
     status: (
-        Literal[
-            "offline",
-            "active",
-            "planned",
-            "staged",
-            "failed",
-            "decommissioning",
-            "paused",
-        ]
+        Literal["offline", "active", "planned", "staged", "failed", "decommissioning", "paused"]
         | None
     ) = Field(
         None,
@@ -18736,8 +18266,7 @@ class BulkWirelessLinkRequest(BaseModel):
     auth_psk: PreSharedKey1 | None = Field(None, title="Pre-shared key")
     distance: confloat(ge=0.0, lt=1000000.0) | None = None
     distance_unit: Literal["km", "m", "mi", "ft", ""] | None = Field(
-        None,
-        description="* `km` - Kilometers\n* `m` - Meters\n* `mi` - Miles\n* `ft` - Feet",
+        None, description="* `km` - Kilometers\n* `m` - Meters\n* `mi` - Miles\n* `ft` - Feet"
     )
     description: constr(max_length=200) | None = None
     owner: int | BriefOwnerRequest | None = None
@@ -19023,14 +18552,7 @@ class CircuitRequest(BaseModel):
     provider_account: int | BriefProviderAccountRequest | None = None
     type: int | BriefCircuitTypeRequest
     status: (
-        Literal[
-            "planned",
-            "provisioning",
-            "active",
-            "offline",
-            "deprovisioning",
-            "decommissioned",
-        ]
+        Literal["planned", "provisioning", "active", "offline", "deprovisioning", "decommissioned"]
         | None
     ) = Field(
         None,
@@ -19045,8 +18567,7 @@ class CircuitRequest(BaseModel):
     description: constr(max_length=200) | None = None
     distance: confloat(ge=0.0, lt=1000000.0) | None = None
     distance_unit: Literal["km", "m", "mi", "ft", ""] | None = Field(
-        None,
-        description="* `km` - Kilometers\n* `m` - Meters\n* `mi` - Miles\n* `ft` - Feet",
+        None, description="* `km` - Kilometers\n* `m` - Meters\n* `mi` - Miles\n* `ft` - Feet"
     )
     owner: int | BriefOwnerRequest | None = None
     comments: str | None = None
@@ -19078,9 +18599,7 @@ class CircuitTermination(BaseModel):
         None, description="ID of the local cross-connect", title="Cross-connect ID"
     )
     pp_info: PatchPanelPortS | None = Field(
-        None,
-        description="Patch panel ID and port number(s)",
-        title="Patch panel/port(s)",
+        None, description="Patch panel ID and port number(s)", title="Patch panel/port(s)"
     )
     description: constr(max_length=200) | None = None
     mark_connected: bool | None = Field(None, description="Treat as if a cable is connected")
@@ -19116,9 +18635,7 @@ class CircuitTerminationRequest(BaseModel):
         None, description="ID of the local cross-connect", title="Cross-connect ID"
     )
     pp_info: PatchPanelPortS | None = Field(
-        None,
-        description="Patch panel ID and port number(s)",
-        title="Patch panel/port(s)",
+        None, description="Patch panel ID and port number(s)", title="Patch panel/port(s)"
     )
     description: constr(max_length=200) | None = None
     mark_connected: bool | None = Field(None, description="Treat as if a cable is connected")
@@ -19316,8 +18833,7 @@ class ConfigTemplate(BaseModel):
     data_path: str = Field(..., description="Path to remote file (relative to data source root)")
     data_file: BriefDataFile | None = None
     auto_sync_enabled: bool | None = Field(
-        None,
-        description="Enable automatic synchronization of data when the data file is updated",
+        None, description="Enable automatic synchronization of data when the data file is updated"
     )
     data_synced: DateSynced = Field(..., title="Date synced")
     owner: BriefOwner | None = None
@@ -19356,8 +18872,7 @@ class ConfigTemplateRequest(BaseModel):
     )
     data_source: int | BriefDataSourceRequest | None = None
     auto_sync_enabled: bool | None = Field(
-        None,
-        description="Enable automatic synchronization of data when the data file is updated",
+        None, description="Enable automatic synchronization of data when the data file is updated"
     )
     owner: int | BriefOwnerRequest | None = None
     tags: list[NestedTagRequest] | None = None
@@ -19869,8 +19384,7 @@ class DataSource(BaseModel):
     )
     parameters: Any | None = None
     ignore_rules: str | None = Field(
-        None,
-        description="Patterns (one per line) matching files or paths to ignore when syncing",
+        None, description="Patterns (one per line) matching files or paths to ignore when syncing"
     )
     owner: BriefOwner | None = None
     comments: str | None = None
@@ -19904,8 +19418,7 @@ class DataSourceRequest(BaseModel):
     )
     parameters: Any | None = None
     ignore_rules: str | None = Field(
-        None,
-        description="Patterns (one per line) matching files or paths to ignore when syncing",
+        None, description="Patterns (one per line) matching files or paths to ignore when syncing"
     )
     owner: int | BriefOwnerRequest | None = None
     comments: str | None = None
@@ -20086,15 +19599,7 @@ class DeviceRequest(BaseModel):
         None, description="GPS coordinate in decimal format (xx.yyyyyy)"
     )
     status: (
-        Literal[
-            "offline",
-            "active",
-            "planned",
-            "staged",
-            "failed",
-            "inventory",
-            "decommissioning",
-        ]
+        Literal["offline", "active", "planned", "staged", "failed", "inventory", "decommissioning"]
         | None
     ) = Field(
         None,
@@ -20199,8 +19704,7 @@ class DeviceType(BaseModel):
     )
     u_height: PositionU4 | None = Field(1.0, title="Position (U)", validate_default=True)
     exclude_from_utilization: bool | None = Field(
-        None,
-        description="Devices of this type are excluded when calculating rack utilization.",
+        None, description="Devices of this type are excluded when calculating rack utilization."
     )
     is_full_depth: bool | None = Field(
         None, description="Device consumes both front and rear rack faces."
@@ -20260,8 +19764,7 @@ class DeviceTypeRequest(BaseModel):
     )
     u_height: PositionU4 | None = Field(1.0, title="Position (U)", validate_default=True)
     exclude_from_utilization: bool | None = Field(
-        None,
-        description="Devices of this type are excluded when calculating rack utilization.",
+        None, description="Devices of this type are excluded when calculating rack utilization."
     )
     is_full_depth: bool | None = Field(
         None, description="Device consumes both front and rear rack faces."
@@ -20294,8 +19797,7 @@ class DeviceTypeRequest(BaseModel):
     )
     weight: confloat(ge=0.0, lt=1000000.0) | None = None
     weight_unit: Literal["kg", "g", "lb", "oz", ""] | None = Field(
-        None,
-        description="* `kg` - Kilograms\n* `g` - Grams\n* `lb` - Pounds\n* `oz` - Ounces",
+        None, description="* `kg` - Kilograms\n* `g` - Grams\n* `lb` - Pounds\n* `oz` - Ounces"
     )
     end_of_life: date | None = Field(
         None,
@@ -20330,8 +19832,7 @@ class EventRule(BaseModel):
         ]
     ] = Field(..., description="The types of event which will trigger this rule.")
     conditions: Any | None = Field(
-        None,
-        description="A set of conditions which determine whether the event will be generated.",
+        None, description="A set of conditions which determine whether the event will be generated."
     )
     action_type: ActionType
     action_object_type: str | None = None
@@ -20362,9 +19863,7 @@ class FHRPGroup(BaseModel):
     )
     group_id: conint(ge=0, le=32767)
     auth_type: AuthenticationType | None = Field(
-        None,
-        description="* `plaintext` - Plaintext\n* `md5` - MD5",
-        title="Authentication type",
+        None, description="* `plaintext` - Plaintext\n* `md5` - MD5", title="Authentication type"
     )
     auth_key: AuthenticationKey | None = Field(None, title="Authentication key")
     description: constr(max_length=200) | None = None
@@ -20385,9 +19884,7 @@ class FHRPGroupRequest(BaseModel):
     )
     group_id: conint(ge=0, le=32767)
     auth_type: AuthenticationType | None = Field(
-        None,
-        description="* `plaintext` - Plaintext\n* `md5` - MD5",
-        title="Authentication type",
+        None, description="* `plaintext` - Plaintext\n* `md5` - MD5", title="Authentication type"
     )
     auth_key: AuthenticationKey | None = Field(None, title="Authentication key")
     description: constr(max_length=200) | None = None
@@ -20696,30 +20193,7 @@ class IKEProposalRequest(BaseModel):
         description="* `hmac-sha1` - SHA-1 HMAC\n* `hmac-sha256` - SHA-256 HMAC\n* `hmac-sha384` - SHA-384 HMAC\n* `hmac-sha512` - SHA-512 HMAC\n* `hmac-md5` - MD5 HMAC",
     )
     group: Literal[
-        1,
-        2,
-        5,
-        14,
-        15,
-        16,
-        17,
-        18,
-        19,
-        20,
-        21,
-        22,
-        23,
-        24,
-        25,
-        26,
-        27,
-        28,
-        29,
-        30,
-        31,
-        32,
-        33,
-        34,
+        1, 2, 5, 14, 15, 16, 17, 18, 19, 20, 21, 22, 23, 24, 25, 26, 27, 28, 29, 30, 31, 32, 33, 34
     ] = Field(
         ...,
         description="* `1` - Group 1\n* `2` - Group 2\n* `5` - Group 5\n* `14` - Group 14\n* `15` - Group 15\n* `16` - Group 16\n* `17` - Group 17\n* `18` - Group 18\n* `19` - Group 19\n* `20` - Group 20\n* `21` - Group 21\n* `22` - Group 22\n* `23` - Group 23\n* `24` - Group 24\n* `25` - Group 25\n* `26` - Group 26\n* `27` - Group 27\n* `28` - Group 28\n* `29` - Group 29\n* `30` - Group 30\n* `31` - Group 31\n* `32` - Group 32\n* `33` - Group 33\n* `34` - Group 34",
@@ -20772,17 +20246,7 @@ class IPAddressRequest(BaseModel):
         description="* `active` - Active\n* `reserved` - Reserved\n* `deprecated` - Deprecated\n* `dhcp` - DHCP\n* `slaac` - SLAAC",
     )
     role: (
-        Literal[
-            "loopback",
-            "secondary",
-            "anycast",
-            "vip",
-            "vrrp",
-            "hsrp",
-            "glbp",
-            "carp",
-            "",
-        ]
+        Literal["loopback", "secondary", "anycast", "vip", "vrrp", "hsrp", "glbp", "carp", ""]
         | None
     ) = Field(
         None,
@@ -20941,14 +20405,10 @@ class IPSecProposal(BaseModel):
     encryption_algorithm: EncryptionAlgorithm | None = None
     authentication_algorithm: AuthenticationAlgorithm | None = None
     sa_lifetime_seconds: SALifetimeSeconds | None = Field(
-        None,
-        description="Security association lifetime (seconds)",
-        title="SA lifetime (seconds)",
+        None, description="Security association lifetime (seconds)", title="SA lifetime (seconds)"
     )
     sa_lifetime_data: SALifetimeKB | None = Field(
-        None,
-        description="Security association lifetime (in kilobytes)",
-        title="SA lifetime (KB)",
+        None, description="Security association lifetime (in kilobytes)", title="SA lifetime (KB)"
     )
     owner: BriefOwner | None = None
     comments: str | None = None
@@ -20984,14 +20444,10 @@ class IPSecProposalRequest(BaseModel):
         description="* `hmac-sha1` - SHA-1 HMAC\n* `hmac-sha256` - SHA-256 HMAC\n* `hmac-sha384` - SHA-384 HMAC\n* `hmac-sha512` - SHA-512 HMAC\n* `hmac-md5` - MD5 HMAC",
     )
     sa_lifetime_seconds: SALifetimeSeconds | None = Field(
-        None,
-        description="Security association lifetime (seconds)",
-        title="SA lifetime (seconds)",
+        None, description="Security association lifetime (seconds)", title="SA lifetime (seconds)"
     )
     sa_lifetime_data: SALifetimeKB | None = Field(
-        None,
-        description="Security association lifetime (in kilobytes)",
-        title="SA lifetime (KB)",
+        None, description="Security association lifetime (in kilobytes)", title="SA lifetime (KB)"
     )
     owner: int | BriefOwnerRequest | None = None
     comments: str | None = None
@@ -21011,12 +20467,10 @@ class Interface(BaseModel):
     label: constr(max_length=64) | None = Field(None, description="Physical label")
     type: Type14
     channels: conint(ge=1, le=1024) | None = Field(
-        None,
-        description="The number of channels into which this interface is channelized",
+        None, description="The number of channels into which this interface is channelized"
     )
     channel_id: conint(ge=1, le=1024) | None = Field(
-        None,
-        description="The channel on the parent interface to which this subinterface is bound",
+        None, description="The channel on the parent interface to which this subinterface is bound"
     )
     enabled: bool | None = None
     parent: NestedInterface | None = None
@@ -21044,14 +20498,10 @@ class Interface(BaseModel):
     lag_mode: LagMode | None = None
     lag_hash_policy: LagHashPolicy | None = None
     rf_channel_frequency: ChannelFrequencyMHz | None = Field(
-        None,
-        description="Populated by selected channel (if set)",
-        title="Channel frequency (MHz)",
+        None, description="Populated by selected channel (if set)", title="Channel frequency (MHz)"
     )
     rf_channel_width: ChannelWidthMHz | None = Field(
-        None,
-        description="Populated by selected channel (if set)",
-        title="Channel width (MHz)",
+        None, description="Populated by selected channel (if set)", title="Channel width (MHz)"
     )
     tx_power: TransmitPowerDBm | None = Field(None, title="Transmit power (dBm)")
     untagged_vlan: BriefVLAN | None = None
@@ -21328,12 +20778,10 @@ class InterfaceRequest(BaseModel):
         description="* `virtual` - Virtual\n* `bridge` - Bridge\n* `lag` - Link Aggregation Group (LAG)\n* `channel` - Channel\n* `100base-fx` - 100BASE-FX (10/100ME)\n* `100base-lfx` - 100BASE-LFX (10/100ME)\n* `100base-tx` - 100BASE-TX (10/100ME)\n* `100base-t1` - 100BASE-T1 (10/100ME)\n* `1000base-bx10-d` - 1000BASE-BX10-D (1GE BiDi Down)\n* `1000base-bx10-u` - 1000BASE-BX10-U (1GE BiDi Up)\n* `1000base-cwdm` - 1000BASE-CWDM (1GE)\n* `1000base-cx` - 1000BASE-CX (1GE DAC)\n* `1000base-dwdm` - 1000BASE-DWDM (1GE)\n* `1000base-ex` - 1000BASE-EX (1GE)\n* `1000base-lsx` - 1000BASE-LSX (1GE)\n* `1000base-lx` - 1000BASE-LX (1GE)\n* `1000base-lx10` - 1000BASE-LX10/LH (1GE)\n* `1000base-sx` - 1000BASE-SX (1GE)\n* `1000base-t` - 1000BASE-T (1GE)\n* `1000base-tx` - 1000BASE-TX (1GE)\n* `1000base-zx` - 1000BASE-ZX (1GE)\n* `2.5gbase-t` - 2.5GBASE-T (2.5GE)\n* `5gbase-t` - 5GBASE-T (5GE)\n* `10gbase-br-d` - 10GBASE-BR-D (10GE BiDi Down)\n* `10gbase-br-u` - 10GBASE-BR-U (10GE BiDi Up)\n* `10gbase-cu` - 10GBASE-CU (10GE DAC Passive Twinax)\n* `10gbase-cx4` - 10GBASE-CX4 (10GE DAC)\n* `10gbase-er` - 10GBASE-ER (10GE)\n* `10gbase-lr` - 10GBASE-LR (10GE)\n* `10gbase-lrm` - 10GBASE-LRM (10GE)\n* `10gbase-lx4` - 10GBASE-LX4 (10GE)\n* `10gbase-sr` - 10GBASE-SR (10GE)\n* `10gbase-t` - 10GBASE-T (10GE)\n* `10gbase-zr` - 10GBASE-ZR (10GE)\n* `25gbase-cr` - 25GBASE-CR (25GE DAC)\n* `25gbase-er` - 25GBASE-ER (25GE)\n* `25gbase-lr` - 25GBASE-LR (25GE)\n* `25gbase-sr` - 25GBASE-SR (25GE)\n* `25gbase-t` - 25GBASE-T (25GE)\n* `40gbase-cr4` - 40GBASE-CR4 (40GE DAC)\n* `40gbase-er4` - 40GBASE-ER4 (40GE)\n* `40gbase-fr4` - 40GBASE-FR4 (40GE)\n* `40gbase-lr4` - 40GBASE-LR4 (40GE)\n* `40gbase-sr4` - 40GBASE-SR4 (40GE)\n* `40gbase-sr4-bd` - 40GBASE-SR4 (40GE BiDi)\n* `50gbase-cr` - 50GBASE-CR (50GE DAC)\n* `50gbase-er` - 50GBASE-ER (50GE)\n* `50gbase-fr` - 50GBASE-FR (50GE)\n* `50gbase-lr` - 50GBASE-LR (50GE)\n* `50gbase-sr` - 50GBASE-SR (50GE)\n* `100gbase-cr1` - 100GBASE-CR1 (100GE DAC)\n* `100gbase-cr2` - 100GBASE-CR2 (100GE DAC)\n* `100gbase-cr4` - 100GBASE-CR4 (100GE DAC)\n* `100gbase-cr10` - 100GBASE-CR10 (100GE DAC)\n* `100gbase-cwdm4` - 100GBASE-CWDM4 (100GE)\n* `100gbase-dr` - 100GBASE-DR (100GE)\n* `100gbase-er4` - 100GBASE-ER4 (100GE)\n* `100gbase-fr1` - 100GBASE-FR1 (100GE)\n* `100gbase-lr1` - 100GBASE-LR1 (100GE)\n* `100gbase-lr4` - 100GBASE-LR4 (100GE)\n* `100gbase-sr1` - 100GBASE-SR1 (100GE)\n* `100gbase-sr1.2` - 100GBASE-SR1.2 (100GE BiDi)\n* `100gbase-sr2` - 100GBASE-SR2 (100GE)\n* `100gbase-sr4` - 100GBASE-SR4 (100GE)\n* `100gbase-sr10` - 100GBASE-SR10 (100GE)\n* `100gbase-zr` - 100GBASE-ZR (100GE)\n* `200gbase-cr2` - 200GBASE-CR2 (200GE)\n* `200gbase-cr4` - 200GBASE-CR4 (200GE)\n* `200gbase-dr4` - 200GBASE-DR4 (200GE)\n* `200gbase-er4` - 200GBASE-ER4 (200GE)\n* `200gbase-fr4` - 200GBASE-FR4 (200GE)\n* `200gbase-lr4` - 200GBASE-LR4 (200GE)\n* `200gbase-sr2` - 200GBASE-SR2 (200GE)\n* `200gbase-sr4` - 200GBASE-SR4 (200GE)\n* `200gbase-vr2` - 200GBASE-VR2 (200GE)\n* `400gbase-cr4` - 400GBASE-CR4 (400GE)\n* `400gbase-dr4` - 400GBASE-DR4 (400GE)\n* `400gbase-er8` - 400GBASE-ER8 (400GE)\n* `400gbase-fr4` - 400GBASE-FR4 (400GE)\n* `400gbase-fr8` - 400GBASE-FR8 (400GE)\n* `400gbase-lr4` - 400GBASE-LR4 (400GE)\n* `400gbase-lr8` - 400GBASE-LR8 (400GE)\n* `400gbase-sr4` - 400GBASE-SR4 (400GE)\n* `400gbase-sr4_2` - 400GBASE-SR4.2 (400GE BiDi)\n* `400gbase-sr8` - 400GBASE-SR8 (400GE)\n* `400gbase-sr16` - 400GBASE-SR16 (400GE)\n* `400gbase-vr4` - 400GBASE-VR4 (400GE)\n* `400gbase-zr` - 400GBASE-ZR (400GE)\n* `800gbase-cr8` - 800GBASE-CR8 (800GE)\n* `800gbase-dr8` - 800GBASE-DR8 (800GE)\n* `800gbase-sr8` - 800GBASE-SR8 (800GE)\n* `800gbase-vr8` - 800GBASE-VR8 (800GE)\n* `1.6tbase-cr8` - 1.6TBASE-CR8 (1.6TE)\n* `1.6tbase-dr8` - 1.6TBASE-DR8 (1.6TE)\n* `1.6tbase-dr8-2` - 1.6TBASE-DR8-2 (1.6TE)\n* `100base-x-sfp` - SFP (100ME)\n* `1000base-x-gbic` - GBIC (1GE)\n* `1000base-x-sfp` - SFP (1GE)\n* `2.5gbase-x-sfp` - SFP (2.5GE)\n* `10gbase-x-sfpp` - SFP+ (10GE)\n* `10gbase-x-xenpak` - XENPAK (10GE)\n* `10gbase-x-xfp` - XFP (10GE)\n* `10gbase-x-x2` - X2 (10GE)\n* `25gbase-x-sfp28` - SFP28 (25GE)\n* `40gbase-x-qsfpp` - QSFP+ (40GE)\n* `50gbase-x-sfp28` - QSFP28 (50GE)\n* `50gbase-x-sfp56` - SFP56 (50GE)\n* `100gbase-x-cfp` - CFP (100GE)\n* `100gbase-x-cfp2` - CFP2 (100GE)\n* `100gbase-x-cfp4` - CFP4 (100GE)\n* `100gbase-x-cxp` - CXP (100GE)\n* `100gbase-x-cpak` - Cisco CPAK (100GE)\n* `100gbase-x-dsfp` - DSFP (100GE)\n* `100gbase-x-qsfp28` - QSFP28 (100GE)\n* `100gbase-x-qsfpdd` - QSFP-DD (100GE)\n* `100gbase-x-sfp112` - SFP112 (100GE)\n* `100gbase-x-sfpdd` - SFP-DD (100GE)\n* `200gbase-x-cfp2` - CFP2 (200GE)\n* `200gbase-x-qsfp56` - QSFP56 (200GE)\n* `200gbase-x-qsfpdd` - QSFP-DD (200GE)\n* `400gbase-x-qsfp112` - QSFP112 (400GE)\n* `400gbase-x-qsfpdd` - QSFP-DD (400GE)\n* `400gbase-x-cdfp` - CDFP (400GE)\n* `400gbase-x-cfp2` - CFP2 (400GE)\n* `400gbase-x-cfp8` - CPF8 (400GE)\n* `400gbase-x-osfp` - OSFP (400GE)\n* `400gbase-x-osfp-rhs` - OSFP-RHS (400GE)\n* `800gbase-x-osfp` - OSFP (800GE)\n* `800gbase-x-qsfpdd` - QSFP-DD (800GE)\n* `1.6tbase-x-osfp1600` - OSFP1600 (1.6TE)\n* `1.6tbase-x-osfp1600-rhs` - OSFP1600-RHS (1.6TE)\n* `1.6tbase-x-qsfpdd1600` - QSFP-DD1600 (1.6TE)\n* `1000base-kx` - 1000BASE-KX (1GE)\n* `2.5gbase-kx` - 2.5GBASE-KX (2.5GE)\n* `5gbase-kr` - 5GBASE-KR (5GE)\n* `10gbase-kr` - 10GBASE-KR (10GE)\n* `10gbase-kx4` - 10GBASE-KX4 (10GE)\n* `25gbase-kr` - 25GBASE-KR (25GE)\n* `40gbase-kr4` - 40GBASE-KR4 (40GE)\n* `50gbase-kr` - 50GBASE-KR (50GE)\n* `100gbase-kp4` - 100GBASE-KP4 (100GE)\n* `100gbase-kr2` - 100GBASE-KR2 (100GE)\n* `100gbase-kr4` - 100GBASE-KR4 (100GE)\n* `1.6tbase-kr8` - 1.6TBASE-KR8 (1.6TE)\n* `ieee802.11a` - IEEE 802.11a\n* `ieee802.11g` - IEEE 802.11b/g\n* `ieee802.11n` - IEEE 802.11n (Wi-Fi 4)\n* `ieee802.11ac` - IEEE 802.11ac (Wi-Fi 5)\n* `ieee802.11ad` - IEEE 802.11ad (WiGig)\n* `ieee802.11ax` - IEEE 802.11ax (Wi-Fi 6)\n* `ieee802.11ay` - IEEE 802.11ay (WiGig)\n* `ieee802.11be` - IEEE 802.11be (Wi-Fi 7)\n* `ieee802.15.1` - IEEE 802.15.1 (Bluetooth)\n* `ieee802.15.4` - IEEE 802.15.4 (LR-WPAN)\n* `other-wireless` - Other (Wireless)\n* `gsm` - GSM\n* `cdma` - CDMA\n* `lte` - LTE\n* `4g` - 4G\n* `5g` - 5G\n* `sonet-oc3` - OC-3/STM-1\n* `sonet-oc12` - OC-12/STM-4\n* `sonet-oc48` - OC-48/STM-16\n* `sonet-oc192` - OC-192/STM-64\n* `sonet-oc768` - OC-768/STM-256\n* `sonet-oc1920` - OC-1920/STM-640\n* `sonet-oc3840` - OC-3840/STM-1234\n* `1gfc-sfp` - SFP (1GFC)\n* `2gfc-sfp` - SFP (2GFC)\n* `4gfc-sfp` - SFP (4GFC)\n* `8gfc-sfpp` - SFP+ (8GFC)\n* `16gfc-sfpp` - SFP+ (16GFC)\n* `32gfc-sfp28` - SFP28 (32GFC)\n* `32gfc-sfpp` - SFP+ (32GFC)\n* `64gfc-qsfpp` - QSFP+ (64GFC)\n* `64gfc-sfpdd` - SFP-DD (64GFC)\n* `64gfc-sfpp` - SFP+ (64GFC)\n* `128gfc-qsfp28` - QSFP28 (128GFC)\n* `infiniband-sdr` - SDR (2 Gbps)\n* `infiniband-ddr` - DDR (4 Gbps)\n* `infiniband-qdr` - QDR (8 Gbps)\n* `infiniband-fdr10` - FDR10 (10 Gbps)\n* `infiniband-fdr` - FDR (13.5 Gbps)\n* `infiniband-edr` - EDR (25 Gbps)\n* `infiniband-hdr` - HDR (50 Gbps)\n* `infiniband-ndr` - NDR (100 Gbps)\n* `infiniband-xdr` - XDR (200 Gbps)\n* `infiniband-hdr-2x` - HDR 2X (100 Gbps)\n* `infiniband-ndr-2x` - NDR 2X (200 Gbps)\n* `infiniband-xdr-2x` - XDR 2X (400 Gbps)\n* `infiniband-sdr-4x` - SDR 4X (8 Gbps)\n* `infiniband-ddr-4x` - DDR 4X (16 Gbps)\n* `infiniband-qdr-4x` - QDR 4X (32 Gbps)\n* `infiniband-fdr10-4x` - FDR10 4X (40 Gbps)\n* `infiniband-fdr-4x` - FDR 4X (56 Gbps)\n* `infiniband-edr-4x` - EDR 4X (100 Gbps)\n* `infiniband-hdr-4x` - HDR 4X (200 Gbps)\n* `infiniband-ndr-4x` - NDR 4X (400 Gbps)\n* `infiniband-xdr-4x` - XDR 4X (800 Gbps)\n* `t1` - T1 (1.544 Mbps)\n* `e1` - E1 (2.048 Mbps)\n* `t3` - T3 (45 Mbps)\n* `e3` - E3 (34 Mbps)\n* `xdsl` - xDSL\n* `docsis` - DOCSIS\n* `moca` - MoCA\n* `bpon` - BPON (622 Mbps / 155 Mbps)\n* `epon` - EPON (1 Gbps)\n* `10g-epon` - 10G-EPON (10 Gbps)\n* `gpon` - GPON (2.5 Gbps / 1.25 Gbps)\n* `xg-pon` - XG-PON (10 Gbps / 2.5 Gbps)\n* `xgs-pon` - XGS-PON (10 Gbps)\n* `ng-pon2` - NG-PON2 (TWDM-PON) (4x10 Gbps)\n* `25g-pon` - 25G-PON (25 Gbps)\n* `50g-pon` - 50G-PON (50 Gbps)\n* `cisco-stackwise` - Cisco StackWise\n* `cisco-stackwise-plus` - Cisco StackWise Plus\n* `cisco-flexstack` - Cisco FlexStack\n* `cisco-flexstack-plus` - Cisco FlexStack Plus\n* `cisco-stackwise-80` - Cisco StackWise-80\n* `cisco-stackwise-160` - Cisco StackWise-160\n* `cisco-stackwise-320` - Cisco StackWise-320\n* `cisco-stackwise-480` - Cisco StackWise-480\n* `cisco-stackwise-1t` - Cisco StackWise-1T\n* `juniper-vcp` - Juniper VCP\n* `extreme-summitstack` - Extreme SummitStack\n* `extreme-summitstack-128` - Extreme SummitStack-128\n* `extreme-summitstack-256` - Extreme SummitStack-256\n* `extreme-summitstack-512` - Extreme SummitStack-512\n* `hpe-synergy-interconnect-link` - HPE Synergy Interconnect Link\n* `other` - Other",
     )
     channels: conint(ge=1, le=1024) | None = Field(
-        None,
-        description="The number of channels into which this interface is channelized",
+        None, description="The number of channels into which this interface is channelized"
     )
     channel_id: conint(ge=1, le=1024) | None = Field(
-        None,
-        description="The channel on the parent interface to which this subinterface is bound",
+        None, description="The channel on the parent interface to which this subinterface is bound"
     )
     enabled: bool | None = None
     parent: NestedInterfaceRequest | None = None
@@ -21609,14 +21057,10 @@ class InterfaceRequest(BaseModel):
         description="* `layer2` - Layer 2\n* `layer2+3` - Layer 2+3\n* `layer3+4` - Layer 3+4\n* `encap2+3` - Encapsulated Layer 2+3\n* `encap3+4` - Encapsulated Layer 3+4\n* `vlan+srcmac` - VLAN + Source MAC",
     )
     rf_channel_frequency: ChannelFrequencyMHz | None = Field(
-        None,
-        description="Populated by selected channel (if set)",
-        title="Channel frequency (MHz)",
+        None, description="Populated by selected channel (if set)", title="Channel frequency (MHz)"
     )
     rf_channel_width: ChannelWidthMHz | None = Field(
-        None,
-        description="Populated by selected channel (if set)",
-        title="Channel width (MHz)",
+        None, description="Populated by selected channel (if set)", title="Channel width (MHz)"
     )
     tx_power: TransmitPowerDBm | None = Field(None, title="Transmit power (dBm)")
     untagged_vlan: int | BriefVLANRequest | None = None
@@ -21644,12 +21088,10 @@ class InterfaceTemplate(BaseModel):
     label: constr(max_length=64) | None = Field(None, description="Physical label")
     type: Type14
     channels: conint(ge=1, le=1024) | None = Field(
-        None,
-        description="The number of channels into which this interface is channelized",
+        None, description="The number of channels into which this interface is channelized"
     )
     channel_id: conint(ge=1, le=1024) | None = Field(
-        None,
-        description="The channel on the parent interface to which this subinterface is bound",
+        None, description="The channel on the parent interface to which this subinterface is bound"
     )
     enabled: bool | None = None
     mgmt_only: ManagementOnly4 | None = Field(None, title="Management only")
@@ -21908,12 +21350,10 @@ class InterfaceTemplateRequest(BaseModel):
         description="* `virtual` - Virtual\n* `bridge` - Bridge\n* `lag` - Link Aggregation Group (LAG)\n* `channel` - Channel\n* `100base-fx` - 100BASE-FX (10/100ME)\n* `100base-lfx` - 100BASE-LFX (10/100ME)\n* `100base-tx` - 100BASE-TX (10/100ME)\n* `100base-t1` - 100BASE-T1 (10/100ME)\n* `1000base-bx10-d` - 1000BASE-BX10-D (1GE BiDi Down)\n* `1000base-bx10-u` - 1000BASE-BX10-U (1GE BiDi Up)\n* `1000base-cwdm` - 1000BASE-CWDM (1GE)\n* `1000base-cx` - 1000BASE-CX (1GE DAC)\n* `1000base-dwdm` - 1000BASE-DWDM (1GE)\n* `1000base-ex` - 1000BASE-EX (1GE)\n* `1000base-lsx` - 1000BASE-LSX (1GE)\n* `1000base-lx` - 1000BASE-LX (1GE)\n* `1000base-lx10` - 1000BASE-LX10/LH (1GE)\n* `1000base-sx` - 1000BASE-SX (1GE)\n* `1000base-t` - 1000BASE-T (1GE)\n* `1000base-tx` - 1000BASE-TX (1GE)\n* `1000base-zx` - 1000BASE-ZX (1GE)\n* `2.5gbase-t` - 2.5GBASE-T (2.5GE)\n* `5gbase-t` - 5GBASE-T (5GE)\n* `10gbase-br-d` - 10GBASE-BR-D (10GE BiDi Down)\n* `10gbase-br-u` - 10GBASE-BR-U (10GE BiDi Up)\n* `10gbase-cu` - 10GBASE-CU (10GE DAC Passive Twinax)\n* `10gbase-cx4` - 10GBASE-CX4 (10GE DAC)\n* `10gbase-er` - 10GBASE-ER (10GE)\n* `10gbase-lr` - 10GBASE-LR (10GE)\n* `10gbase-lrm` - 10GBASE-LRM (10GE)\n* `10gbase-lx4` - 10GBASE-LX4 (10GE)\n* `10gbase-sr` - 10GBASE-SR (10GE)\n* `10gbase-t` - 10GBASE-T (10GE)\n* `10gbase-zr` - 10GBASE-ZR (10GE)\n* `25gbase-cr` - 25GBASE-CR (25GE DAC)\n* `25gbase-er` - 25GBASE-ER (25GE)\n* `25gbase-lr` - 25GBASE-LR (25GE)\n* `25gbase-sr` - 25GBASE-SR (25GE)\n* `25gbase-t` - 25GBASE-T (25GE)\n* `40gbase-cr4` - 40GBASE-CR4 (40GE DAC)\n* `40gbase-er4` - 40GBASE-ER4 (40GE)\n* `40gbase-fr4` - 40GBASE-FR4 (40GE)\n* `40gbase-lr4` - 40GBASE-LR4 (40GE)\n* `40gbase-sr4` - 40GBASE-SR4 (40GE)\n* `40gbase-sr4-bd` - 40GBASE-SR4 (40GE BiDi)\n* `50gbase-cr` - 50GBASE-CR (50GE DAC)\n* `50gbase-er` - 50GBASE-ER (50GE)\n* `50gbase-fr` - 50GBASE-FR (50GE)\n* `50gbase-lr` - 50GBASE-LR (50GE)\n* `50gbase-sr` - 50GBASE-SR (50GE)\n* `100gbase-cr1` - 100GBASE-CR1 (100GE DAC)\n* `100gbase-cr2` - 100GBASE-CR2 (100GE DAC)\n* `100gbase-cr4` - 100GBASE-CR4 (100GE DAC)\n* `100gbase-cr10` - 100GBASE-CR10 (100GE DAC)\n* `100gbase-cwdm4` - 100GBASE-CWDM4 (100GE)\n* `100gbase-dr` - 100GBASE-DR (100GE)\n* `100gbase-er4` - 100GBASE-ER4 (100GE)\n* `100gbase-fr1` - 100GBASE-FR1 (100GE)\n* `100gbase-lr1` - 100GBASE-LR1 (100GE)\n* `100gbase-lr4` - 100GBASE-LR4 (100GE)\n* `100gbase-sr1` - 100GBASE-SR1 (100GE)\n* `100gbase-sr1.2` - 100GBASE-SR1.2 (100GE BiDi)\n* `100gbase-sr2` - 100GBASE-SR2 (100GE)\n* `100gbase-sr4` - 100GBASE-SR4 (100GE)\n* `100gbase-sr10` - 100GBASE-SR10 (100GE)\n* `100gbase-zr` - 100GBASE-ZR (100GE)\n* `200gbase-cr2` - 200GBASE-CR2 (200GE)\n* `200gbase-cr4` - 200GBASE-CR4 (200GE)\n* `200gbase-dr4` - 200GBASE-DR4 (200GE)\n* `200gbase-er4` - 200GBASE-ER4 (200GE)\n* `200gbase-fr4` - 200GBASE-FR4 (200GE)\n* `200gbase-lr4` - 200GBASE-LR4 (200GE)\n* `200gbase-sr2` - 200GBASE-SR2 (200GE)\n* `200gbase-sr4` - 200GBASE-SR4 (200GE)\n* `200gbase-vr2` - 200GBASE-VR2 (200GE)\n* `400gbase-cr4` - 400GBASE-CR4 (400GE)\n* `400gbase-dr4` - 400GBASE-DR4 (400GE)\n* `400gbase-er8` - 400GBASE-ER8 (400GE)\n* `400gbase-fr4` - 400GBASE-FR4 (400GE)\n* `400gbase-fr8` - 400GBASE-FR8 (400GE)\n* `400gbase-lr4` - 400GBASE-LR4 (400GE)\n* `400gbase-lr8` - 400GBASE-LR8 (400GE)\n* `400gbase-sr4` - 400GBASE-SR4 (400GE)\n* `400gbase-sr4_2` - 400GBASE-SR4.2 (400GE BiDi)\n* `400gbase-sr8` - 400GBASE-SR8 (400GE)\n* `400gbase-sr16` - 400GBASE-SR16 (400GE)\n* `400gbase-vr4` - 400GBASE-VR4 (400GE)\n* `400gbase-zr` - 400GBASE-ZR (400GE)\n* `800gbase-cr8` - 800GBASE-CR8 (800GE)\n* `800gbase-dr8` - 800GBASE-DR8 (800GE)\n* `800gbase-sr8` - 800GBASE-SR8 (800GE)\n* `800gbase-vr8` - 800GBASE-VR8 (800GE)\n* `1.6tbase-cr8` - 1.6TBASE-CR8 (1.6TE)\n* `1.6tbase-dr8` - 1.6TBASE-DR8 (1.6TE)\n* `1.6tbase-dr8-2` - 1.6TBASE-DR8-2 (1.6TE)\n* `100base-x-sfp` - SFP (100ME)\n* `1000base-x-gbic` - GBIC (1GE)\n* `1000base-x-sfp` - SFP (1GE)\n* `2.5gbase-x-sfp` - SFP (2.5GE)\n* `10gbase-x-sfpp` - SFP+ (10GE)\n* `10gbase-x-xenpak` - XENPAK (10GE)\n* `10gbase-x-xfp` - XFP (10GE)\n* `10gbase-x-x2` - X2 (10GE)\n* `25gbase-x-sfp28` - SFP28 (25GE)\n* `40gbase-x-qsfpp` - QSFP+ (40GE)\n* `50gbase-x-sfp28` - QSFP28 (50GE)\n* `50gbase-x-sfp56` - SFP56 (50GE)\n* `100gbase-x-cfp` - CFP (100GE)\n* `100gbase-x-cfp2` - CFP2 (100GE)\n* `100gbase-x-cfp4` - CFP4 (100GE)\n* `100gbase-x-cxp` - CXP (100GE)\n* `100gbase-x-cpak` - Cisco CPAK (100GE)\n* `100gbase-x-dsfp` - DSFP (100GE)\n* `100gbase-x-qsfp28` - QSFP28 (100GE)\n* `100gbase-x-qsfpdd` - QSFP-DD (100GE)\n* `100gbase-x-sfp112` - SFP112 (100GE)\n* `100gbase-x-sfpdd` - SFP-DD (100GE)\n* `200gbase-x-cfp2` - CFP2 (200GE)\n* `200gbase-x-qsfp56` - QSFP56 (200GE)\n* `200gbase-x-qsfpdd` - QSFP-DD (200GE)\n* `400gbase-x-qsfp112` - QSFP112 (400GE)\n* `400gbase-x-qsfpdd` - QSFP-DD (400GE)\n* `400gbase-x-cdfp` - CDFP (400GE)\n* `400gbase-x-cfp2` - CFP2 (400GE)\n* `400gbase-x-cfp8` - CPF8 (400GE)\n* `400gbase-x-osfp` - OSFP (400GE)\n* `400gbase-x-osfp-rhs` - OSFP-RHS (400GE)\n* `800gbase-x-osfp` - OSFP (800GE)\n* `800gbase-x-qsfpdd` - QSFP-DD (800GE)\n* `1.6tbase-x-osfp1600` - OSFP1600 (1.6TE)\n* `1.6tbase-x-osfp1600-rhs` - OSFP1600-RHS (1.6TE)\n* `1.6tbase-x-qsfpdd1600` - QSFP-DD1600 (1.6TE)\n* `1000base-kx` - 1000BASE-KX (1GE)\n* `2.5gbase-kx` - 2.5GBASE-KX (2.5GE)\n* `5gbase-kr` - 5GBASE-KR (5GE)\n* `10gbase-kr` - 10GBASE-KR (10GE)\n* `10gbase-kx4` - 10GBASE-KX4 (10GE)\n* `25gbase-kr` - 25GBASE-KR (25GE)\n* `40gbase-kr4` - 40GBASE-KR4 (40GE)\n* `50gbase-kr` - 50GBASE-KR (50GE)\n* `100gbase-kp4` - 100GBASE-KP4 (100GE)\n* `100gbase-kr2` - 100GBASE-KR2 (100GE)\n* `100gbase-kr4` - 100GBASE-KR4 (100GE)\n* `1.6tbase-kr8` - 1.6TBASE-KR8 (1.6TE)\n* `ieee802.11a` - IEEE 802.11a\n* `ieee802.11g` - IEEE 802.11b/g\n* `ieee802.11n` - IEEE 802.11n (Wi-Fi 4)\n* `ieee802.11ac` - IEEE 802.11ac (Wi-Fi 5)\n* `ieee802.11ad` - IEEE 802.11ad (WiGig)\n* `ieee802.11ax` - IEEE 802.11ax (Wi-Fi 6)\n* `ieee802.11ay` - IEEE 802.11ay (WiGig)\n* `ieee802.11be` - IEEE 802.11be (Wi-Fi 7)\n* `ieee802.15.1` - IEEE 802.15.1 (Bluetooth)\n* `ieee802.15.4` - IEEE 802.15.4 (LR-WPAN)\n* `other-wireless` - Other (Wireless)\n* `gsm` - GSM\n* `cdma` - CDMA\n* `lte` - LTE\n* `4g` - 4G\n* `5g` - 5G\n* `sonet-oc3` - OC-3/STM-1\n* `sonet-oc12` - OC-12/STM-4\n* `sonet-oc48` - OC-48/STM-16\n* `sonet-oc192` - OC-192/STM-64\n* `sonet-oc768` - OC-768/STM-256\n* `sonet-oc1920` - OC-1920/STM-640\n* `sonet-oc3840` - OC-3840/STM-1234\n* `1gfc-sfp` - SFP (1GFC)\n* `2gfc-sfp` - SFP (2GFC)\n* `4gfc-sfp` - SFP (4GFC)\n* `8gfc-sfpp` - SFP+ (8GFC)\n* `16gfc-sfpp` - SFP+ (16GFC)\n* `32gfc-sfp28` - SFP28 (32GFC)\n* `32gfc-sfpp` - SFP+ (32GFC)\n* `64gfc-qsfpp` - QSFP+ (64GFC)\n* `64gfc-sfpdd` - SFP-DD (64GFC)\n* `64gfc-sfpp` - SFP+ (64GFC)\n* `128gfc-qsfp28` - QSFP28 (128GFC)\n* `infiniband-sdr` - SDR (2 Gbps)\n* `infiniband-ddr` - DDR (4 Gbps)\n* `infiniband-qdr` - QDR (8 Gbps)\n* `infiniband-fdr10` - FDR10 (10 Gbps)\n* `infiniband-fdr` - FDR (13.5 Gbps)\n* `infiniband-edr` - EDR (25 Gbps)\n* `infiniband-hdr` - HDR (50 Gbps)\n* `infiniband-ndr` - NDR (100 Gbps)\n* `infiniband-xdr` - XDR (200 Gbps)\n* `infiniband-hdr-2x` - HDR 2X (100 Gbps)\n* `infiniband-ndr-2x` - NDR 2X (200 Gbps)\n* `infiniband-xdr-2x` - XDR 2X (400 Gbps)\n* `infiniband-sdr-4x` - SDR 4X (8 Gbps)\n* `infiniband-ddr-4x` - DDR 4X (16 Gbps)\n* `infiniband-qdr-4x` - QDR 4X (32 Gbps)\n* `infiniband-fdr10-4x` - FDR10 4X (40 Gbps)\n* `infiniband-fdr-4x` - FDR 4X (56 Gbps)\n* `infiniband-edr-4x` - EDR 4X (100 Gbps)\n* `infiniband-hdr-4x` - HDR 4X (200 Gbps)\n* `infiniband-ndr-4x` - NDR 4X (400 Gbps)\n* `infiniband-xdr-4x` - XDR 4X (800 Gbps)\n* `t1` - T1 (1.544 Mbps)\n* `e1` - E1 (2.048 Mbps)\n* `t3` - T3 (45 Mbps)\n* `e3` - E3 (34 Mbps)\n* `xdsl` - xDSL\n* `docsis` - DOCSIS\n* `moca` - MoCA\n* `bpon` - BPON (622 Mbps / 155 Mbps)\n* `epon` - EPON (1 Gbps)\n* `10g-epon` - 10G-EPON (10 Gbps)\n* `gpon` - GPON (2.5 Gbps / 1.25 Gbps)\n* `xg-pon` - XG-PON (10 Gbps / 2.5 Gbps)\n* `xgs-pon` - XGS-PON (10 Gbps)\n* `ng-pon2` - NG-PON2 (TWDM-PON) (4x10 Gbps)\n* `25g-pon` - 25G-PON (25 Gbps)\n* `50g-pon` - 50G-PON (50 Gbps)\n* `cisco-stackwise` - Cisco StackWise\n* `cisco-stackwise-plus` - Cisco StackWise Plus\n* `cisco-flexstack` - Cisco FlexStack\n* `cisco-flexstack-plus` - Cisco FlexStack Plus\n* `cisco-stackwise-80` - Cisco StackWise-80\n* `cisco-stackwise-160` - Cisco StackWise-160\n* `cisco-stackwise-320` - Cisco StackWise-320\n* `cisco-stackwise-480` - Cisco StackWise-480\n* `cisco-stackwise-1t` - Cisco StackWise-1T\n* `juniper-vcp` - Juniper VCP\n* `extreme-summitstack` - Extreme SummitStack\n* `extreme-summitstack-128` - Extreme SummitStack-128\n* `extreme-summitstack-256` - Extreme SummitStack-256\n* `extreme-summitstack-512` - Extreme SummitStack-512\n* `hpe-synergy-interconnect-link` - HPE Synergy Interconnect Link\n* `other` - Other",
     )
     channels: conint(ge=1, le=1024) | None = Field(
-        None,
-        description="The number of channels into which this interface is channelized",
+        None, description="The number of channels into which this interface is channelized"
     )
     channel_id: conint(ge=1, le=1024) | None = Field(
-        None,
-        description="The channel on the parent interface to which this subinterface is bound",
+        None, description="The channel on the parent interface to which this subinterface is bound"
     )
     enabled: bool | None = None
     mgmt_only: ManagementOnly4 | None = Field(None, title="Management only")
@@ -23844,9 +23284,7 @@ class PatchedBulkCircuitTerminationRequest(BaseModel):
         None, description="ID of the local cross-connect", title="Cross-connect ID"
     )
     pp_info: PatchPanelPortS | None = Field(
-        None,
-        description="Patch panel ID and port number(s)",
-        title="Patch panel/port(s)",
+        None, description="Patch panel ID and port number(s)", title="Patch panel/port(s)"
     )
     description: constr(max_length=200) | None = None
     mark_connected: bool | None = Field(None, description="Treat as if a cable is connected")
@@ -24073,15 +23511,7 @@ class PatchedBulkDeviceRequest(BaseModel):
         None, description="GPS coordinate in decimal format (xx.yyyyyy)"
     )
     status: (
-        Literal[
-            "offline",
-            "active",
-            "planned",
-            "staged",
-            "failed",
-            "inventory",
-            "decommissioning",
-        ]
+        Literal["offline", "active", "planned", "staged", "failed", "inventory", "decommissioning"]
         | None
     ) = Field(
         None,
@@ -24555,12 +23985,10 @@ class PatchedBulkInterfaceRequest(BaseModel):
         description="* `virtual` - Virtual\n* `bridge` - Bridge\n* `lag` - Link Aggregation Group (LAG)\n* `channel` - Channel\n* `100base-fx` - 100BASE-FX (10/100ME)\n* `100base-lfx` - 100BASE-LFX (10/100ME)\n* `100base-tx` - 100BASE-TX (10/100ME)\n* `100base-t1` - 100BASE-T1 (10/100ME)\n* `1000base-bx10-d` - 1000BASE-BX10-D (1GE BiDi Down)\n* `1000base-bx10-u` - 1000BASE-BX10-U (1GE BiDi Up)\n* `1000base-cwdm` - 1000BASE-CWDM (1GE)\n* `1000base-cx` - 1000BASE-CX (1GE DAC)\n* `1000base-dwdm` - 1000BASE-DWDM (1GE)\n* `1000base-ex` - 1000BASE-EX (1GE)\n* `1000base-lsx` - 1000BASE-LSX (1GE)\n* `1000base-lx` - 1000BASE-LX (1GE)\n* `1000base-lx10` - 1000BASE-LX10/LH (1GE)\n* `1000base-sx` - 1000BASE-SX (1GE)\n* `1000base-t` - 1000BASE-T (1GE)\n* `1000base-tx` - 1000BASE-TX (1GE)\n* `1000base-zx` - 1000BASE-ZX (1GE)\n* `2.5gbase-t` - 2.5GBASE-T (2.5GE)\n* `5gbase-t` - 5GBASE-T (5GE)\n* `10gbase-br-d` - 10GBASE-BR-D (10GE BiDi Down)\n* `10gbase-br-u` - 10GBASE-BR-U (10GE BiDi Up)\n* `10gbase-cu` - 10GBASE-CU (10GE DAC Passive Twinax)\n* `10gbase-cx4` - 10GBASE-CX4 (10GE DAC)\n* `10gbase-er` - 10GBASE-ER (10GE)\n* `10gbase-lr` - 10GBASE-LR (10GE)\n* `10gbase-lrm` - 10GBASE-LRM (10GE)\n* `10gbase-lx4` - 10GBASE-LX4 (10GE)\n* `10gbase-sr` - 10GBASE-SR (10GE)\n* `10gbase-t` - 10GBASE-T (10GE)\n* `10gbase-zr` - 10GBASE-ZR (10GE)\n* `25gbase-cr` - 25GBASE-CR (25GE DAC)\n* `25gbase-er` - 25GBASE-ER (25GE)\n* `25gbase-lr` - 25GBASE-LR (25GE)\n* `25gbase-sr` - 25GBASE-SR (25GE)\n* `25gbase-t` - 25GBASE-T (25GE)\n* `40gbase-cr4` - 40GBASE-CR4 (40GE DAC)\n* `40gbase-er4` - 40GBASE-ER4 (40GE)\n* `40gbase-fr4` - 40GBASE-FR4 (40GE)\n* `40gbase-lr4` - 40GBASE-LR4 (40GE)\n* `40gbase-sr4` - 40GBASE-SR4 (40GE)\n* `40gbase-sr4-bd` - 40GBASE-SR4 (40GE BiDi)\n* `50gbase-cr` - 50GBASE-CR (50GE DAC)\n* `50gbase-er` - 50GBASE-ER (50GE)\n* `50gbase-fr` - 50GBASE-FR (50GE)\n* `50gbase-lr` - 50GBASE-LR (50GE)\n* `50gbase-sr` - 50GBASE-SR (50GE)\n* `100gbase-cr1` - 100GBASE-CR1 (100GE DAC)\n* `100gbase-cr2` - 100GBASE-CR2 (100GE DAC)\n* `100gbase-cr4` - 100GBASE-CR4 (100GE DAC)\n* `100gbase-cr10` - 100GBASE-CR10 (100GE DAC)\n* `100gbase-cwdm4` - 100GBASE-CWDM4 (100GE)\n* `100gbase-dr` - 100GBASE-DR (100GE)\n* `100gbase-er4` - 100GBASE-ER4 (100GE)\n* `100gbase-fr1` - 100GBASE-FR1 (100GE)\n* `100gbase-lr1` - 100GBASE-LR1 (100GE)\n* `100gbase-lr4` - 100GBASE-LR4 (100GE)\n* `100gbase-sr1` - 100GBASE-SR1 (100GE)\n* `100gbase-sr1.2` - 100GBASE-SR1.2 (100GE BiDi)\n* `100gbase-sr2` - 100GBASE-SR2 (100GE)\n* `100gbase-sr4` - 100GBASE-SR4 (100GE)\n* `100gbase-sr10` - 100GBASE-SR10 (100GE)\n* `100gbase-zr` - 100GBASE-ZR (100GE)\n* `200gbase-cr2` - 200GBASE-CR2 (200GE)\n* `200gbase-cr4` - 200GBASE-CR4 (200GE)\n* `200gbase-dr4` - 200GBASE-DR4 (200GE)\n* `200gbase-er4` - 200GBASE-ER4 (200GE)\n* `200gbase-fr4` - 200GBASE-FR4 (200GE)\n* `200gbase-lr4` - 200GBASE-LR4 (200GE)\n* `200gbase-sr2` - 200GBASE-SR2 (200GE)\n* `200gbase-sr4` - 200GBASE-SR4 (200GE)\n* `200gbase-vr2` - 200GBASE-VR2 (200GE)\n* `400gbase-cr4` - 400GBASE-CR4 (400GE)\n* `400gbase-dr4` - 400GBASE-DR4 (400GE)\n* `400gbase-er8` - 400GBASE-ER8 (400GE)\n* `400gbase-fr4` - 400GBASE-FR4 (400GE)\n* `400gbase-fr8` - 400GBASE-FR8 (400GE)\n* `400gbase-lr4` - 400GBASE-LR4 (400GE)\n* `400gbase-lr8` - 400GBASE-LR8 (400GE)\n* `400gbase-sr4` - 400GBASE-SR4 (400GE)\n* `400gbase-sr4_2` - 400GBASE-SR4.2 (400GE BiDi)\n* `400gbase-sr8` - 400GBASE-SR8 (400GE)\n* `400gbase-sr16` - 400GBASE-SR16 (400GE)\n* `400gbase-vr4` - 400GBASE-VR4 (400GE)\n* `400gbase-zr` - 400GBASE-ZR (400GE)\n* `800gbase-cr8` - 800GBASE-CR8 (800GE)\n* `800gbase-dr8` - 800GBASE-DR8 (800GE)\n* `800gbase-sr8` - 800GBASE-SR8 (800GE)\n* `800gbase-vr8` - 800GBASE-VR8 (800GE)\n* `1.6tbase-cr8` - 1.6TBASE-CR8 (1.6TE)\n* `1.6tbase-dr8` - 1.6TBASE-DR8 (1.6TE)\n* `1.6tbase-dr8-2` - 1.6TBASE-DR8-2 (1.6TE)\n* `100base-x-sfp` - SFP (100ME)\n* `1000base-x-gbic` - GBIC (1GE)\n* `1000base-x-sfp` - SFP (1GE)\n* `2.5gbase-x-sfp` - SFP (2.5GE)\n* `10gbase-x-sfpp` - SFP+ (10GE)\n* `10gbase-x-xenpak` - XENPAK (10GE)\n* `10gbase-x-xfp` - XFP (10GE)\n* `10gbase-x-x2` - X2 (10GE)\n* `25gbase-x-sfp28` - SFP28 (25GE)\n* `40gbase-x-qsfpp` - QSFP+ (40GE)\n* `50gbase-x-sfp28` - QSFP28 (50GE)\n* `50gbase-x-sfp56` - SFP56 (50GE)\n* `100gbase-x-cfp` - CFP (100GE)\n* `100gbase-x-cfp2` - CFP2 (100GE)\n* `100gbase-x-cfp4` - CFP4 (100GE)\n* `100gbase-x-cxp` - CXP (100GE)\n* `100gbase-x-cpak` - Cisco CPAK (100GE)\n* `100gbase-x-dsfp` - DSFP (100GE)\n* `100gbase-x-qsfp28` - QSFP28 (100GE)\n* `100gbase-x-qsfpdd` - QSFP-DD (100GE)\n* `100gbase-x-sfp112` - SFP112 (100GE)\n* `100gbase-x-sfpdd` - SFP-DD (100GE)\n* `200gbase-x-cfp2` - CFP2 (200GE)\n* `200gbase-x-qsfp56` - QSFP56 (200GE)\n* `200gbase-x-qsfpdd` - QSFP-DD (200GE)\n* `400gbase-x-qsfp112` - QSFP112 (400GE)\n* `400gbase-x-qsfpdd` - QSFP-DD (400GE)\n* `400gbase-x-cdfp` - CDFP (400GE)\n* `400gbase-x-cfp2` - CFP2 (400GE)\n* `400gbase-x-cfp8` - CPF8 (400GE)\n* `400gbase-x-osfp` - OSFP (400GE)\n* `400gbase-x-osfp-rhs` - OSFP-RHS (400GE)\n* `800gbase-x-osfp` - OSFP (800GE)\n* `800gbase-x-qsfpdd` - QSFP-DD (800GE)\n* `1.6tbase-x-osfp1600` - OSFP1600 (1.6TE)\n* `1.6tbase-x-osfp1600-rhs` - OSFP1600-RHS (1.6TE)\n* `1.6tbase-x-qsfpdd1600` - QSFP-DD1600 (1.6TE)\n* `1000base-kx` - 1000BASE-KX (1GE)\n* `2.5gbase-kx` - 2.5GBASE-KX (2.5GE)\n* `5gbase-kr` - 5GBASE-KR (5GE)\n* `10gbase-kr` - 10GBASE-KR (10GE)\n* `10gbase-kx4` - 10GBASE-KX4 (10GE)\n* `25gbase-kr` - 25GBASE-KR (25GE)\n* `40gbase-kr4` - 40GBASE-KR4 (40GE)\n* `50gbase-kr` - 50GBASE-KR (50GE)\n* `100gbase-kp4` - 100GBASE-KP4 (100GE)\n* `100gbase-kr2` - 100GBASE-KR2 (100GE)\n* `100gbase-kr4` - 100GBASE-KR4 (100GE)\n* `1.6tbase-kr8` - 1.6TBASE-KR8 (1.6TE)\n* `ieee802.11a` - IEEE 802.11a\n* `ieee802.11g` - IEEE 802.11b/g\n* `ieee802.11n` - IEEE 802.11n (Wi-Fi 4)\n* `ieee802.11ac` - IEEE 802.11ac (Wi-Fi 5)\n* `ieee802.11ad` - IEEE 802.11ad (WiGig)\n* `ieee802.11ax` - IEEE 802.11ax (Wi-Fi 6)\n* `ieee802.11ay` - IEEE 802.11ay (WiGig)\n* `ieee802.11be` - IEEE 802.11be (Wi-Fi 7)\n* `ieee802.15.1` - IEEE 802.15.1 (Bluetooth)\n* `ieee802.15.4` - IEEE 802.15.4 (LR-WPAN)\n* `other-wireless` - Other (Wireless)\n* `gsm` - GSM\n* `cdma` - CDMA\n* `lte` - LTE\n* `4g` - 4G\n* `5g` - 5G\n* `sonet-oc3` - OC-3/STM-1\n* `sonet-oc12` - OC-12/STM-4\n* `sonet-oc48` - OC-48/STM-16\n* `sonet-oc192` - OC-192/STM-64\n* `sonet-oc768` - OC-768/STM-256\n* `sonet-oc1920` - OC-1920/STM-640\n* `sonet-oc3840` - OC-3840/STM-1234\n* `1gfc-sfp` - SFP (1GFC)\n* `2gfc-sfp` - SFP (2GFC)\n* `4gfc-sfp` - SFP (4GFC)\n* `8gfc-sfpp` - SFP+ (8GFC)\n* `16gfc-sfpp` - SFP+ (16GFC)\n* `32gfc-sfp28` - SFP28 (32GFC)\n* `32gfc-sfpp` - SFP+ (32GFC)\n* `64gfc-qsfpp` - QSFP+ (64GFC)\n* `64gfc-sfpdd` - SFP-DD (64GFC)\n* `64gfc-sfpp` - SFP+ (64GFC)\n* `128gfc-qsfp28` - QSFP28 (128GFC)\n* `infiniband-sdr` - SDR (2 Gbps)\n* `infiniband-ddr` - DDR (4 Gbps)\n* `infiniband-qdr` - QDR (8 Gbps)\n* `infiniband-fdr10` - FDR10 (10 Gbps)\n* `infiniband-fdr` - FDR (13.5 Gbps)\n* `infiniband-edr` - EDR (25 Gbps)\n* `infiniband-hdr` - HDR (50 Gbps)\n* `infiniband-ndr` - NDR (100 Gbps)\n* `infiniband-xdr` - XDR (200 Gbps)\n* `infiniband-hdr-2x` - HDR 2X (100 Gbps)\n* `infiniband-ndr-2x` - NDR 2X (200 Gbps)\n* `infiniband-xdr-2x` - XDR 2X (400 Gbps)\n* `infiniband-sdr-4x` - SDR 4X (8 Gbps)\n* `infiniband-ddr-4x` - DDR 4X (16 Gbps)\n* `infiniband-qdr-4x` - QDR 4X (32 Gbps)\n* `infiniband-fdr10-4x` - FDR10 4X (40 Gbps)\n* `infiniband-fdr-4x` - FDR 4X (56 Gbps)\n* `infiniband-edr-4x` - EDR 4X (100 Gbps)\n* `infiniband-hdr-4x` - HDR 4X (200 Gbps)\n* `infiniband-ndr-4x` - NDR 4X (400 Gbps)\n* `infiniband-xdr-4x` - XDR 4X (800 Gbps)\n* `t1` - T1 (1.544 Mbps)\n* `e1` - E1 (2.048 Mbps)\n* `t3` - T3 (45 Mbps)\n* `e3` - E3 (34 Mbps)\n* `xdsl` - xDSL\n* `docsis` - DOCSIS\n* `moca` - MoCA\n* `bpon` - BPON (622 Mbps / 155 Mbps)\n* `epon` - EPON (1 Gbps)\n* `10g-epon` - 10G-EPON (10 Gbps)\n* `gpon` - GPON (2.5 Gbps / 1.25 Gbps)\n* `xg-pon` - XG-PON (10 Gbps / 2.5 Gbps)\n* `xgs-pon` - XGS-PON (10 Gbps)\n* `ng-pon2` - NG-PON2 (TWDM-PON) (4x10 Gbps)\n* `25g-pon` - 25G-PON (25 Gbps)\n* `50g-pon` - 50G-PON (50 Gbps)\n* `cisco-stackwise` - Cisco StackWise\n* `cisco-stackwise-plus` - Cisco StackWise Plus\n* `cisco-flexstack` - Cisco FlexStack\n* `cisco-flexstack-plus` - Cisco FlexStack Plus\n* `cisco-stackwise-80` - Cisco StackWise-80\n* `cisco-stackwise-160` - Cisco StackWise-160\n* `cisco-stackwise-320` - Cisco StackWise-320\n* `cisco-stackwise-480` - Cisco StackWise-480\n* `cisco-stackwise-1t` - Cisco StackWise-1T\n* `juniper-vcp` - Juniper VCP\n* `extreme-summitstack` - Extreme SummitStack\n* `extreme-summitstack-128` - Extreme SummitStack-128\n* `extreme-summitstack-256` - Extreme SummitStack-256\n* `extreme-summitstack-512` - Extreme SummitStack-512\n* `hpe-synergy-interconnect-link` - HPE Synergy Interconnect Link\n* `other` - Other",
     )
     channels: conint(ge=1, le=1024) | None = Field(
-        None,
-        description="The number of channels into which this interface is channelized",
+        None, description="The number of channels into which this interface is channelized"
     )
     channel_id: conint(ge=1, le=1024) | None = Field(
-        None,
-        description="The channel on the parent interface to which this subinterface is bound",
+        None, description="The channel on the parent interface to which this subinterface is bound"
     )
     enabled: bool | None = None
     parent: NestedInterfaceRequest | None = None
@@ -24836,14 +24264,10 @@ class PatchedBulkInterfaceRequest(BaseModel):
         description="* `layer2` - Layer 2\n* `layer2+3` - Layer 2+3\n* `layer3+4` - Layer 3+4\n* `encap2+3` - Encapsulated Layer 2+3\n* `encap3+4` - Encapsulated Layer 3+4\n* `vlan+srcmac` - VLAN + Source MAC",
     )
     rf_channel_frequency: ChannelFrequencyMHz | None = Field(
-        None,
-        description="Populated by selected channel (if set)",
-        title="Channel frequency (MHz)",
+        None, description="Populated by selected channel (if set)", title="Channel frequency (MHz)"
     )
     rf_channel_width: ChannelWidthMHz | None = Field(
-        None,
-        description="Populated by selected channel (if set)",
-        title="Channel width (MHz)",
+        None, description="Populated by selected channel (if set)", title="Channel width (MHz)"
     )
     tx_power: TransmitPowerDBm | None = Field(None, title="Transmit power (dBm)")
     untagged_vlan: int | BriefVLANRequest | None = None
@@ -25107,12 +24531,10 @@ class PatchedBulkInterfaceTemplateRequest(BaseModel):
         description="* `virtual` - Virtual\n* `bridge` - Bridge\n* `lag` - Link Aggregation Group (LAG)\n* `channel` - Channel\n* `100base-fx` - 100BASE-FX (10/100ME)\n* `100base-lfx` - 100BASE-LFX (10/100ME)\n* `100base-tx` - 100BASE-TX (10/100ME)\n* `100base-t1` - 100BASE-T1 (10/100ME)\n* `1000base-bx10-d` - 1000BASE-BX10-D (1GE BiDi Down)\n* `1000base-bx10-u` - 1000BASE-BX10-U (1GE BiDi Up)\n* `1000base-cwdm` - 1000BASE-CWDM (1GE)\n* `1000base-cx` - 1000BASE-CX (1GE DAC)\n* `1000base-dwdm` - 1000BASE-DWDM (1GE)\n* `1000base-ex` - 1000BASE-EX (1GE)\n* `1000base-lsx` - 1000BASE-LSX (1GE)\n* `1000base-lx` - 1000BASE-LX (1GE)\n* `1000base-lx10` - 1000BASE-LX10/LH (1GE)\n* `1000base-sx` - 1000BASE-SX (1GE)\n* `1000base-t` - 1000BASE-T (1GE)\n* `1000base-tx` - 1000BASE-TX (1GE)\n* `1000base-zx` - 1000BASE-ZX (1GE)\n* `2.5gbase-t` - 2.5GBASE-T (2.5GE)\n* `5gbase-t` - 5GBASE-T (5GE)\n* `10gbase-br-d` - 10GBASE-BR-D (10GE BiDi Down)\n* `10gbase-br-u` - 10GBASE-BR-U (10GE BiDi Up)\n* `10gbase-cu` - 10GBASE-CU (10GE DAC Passive Twinax)\n* `10gbase-cx4` - 10GBASE-CX4 (10GE DAC)\n* `10gbase-er` - 10GBASE-ER (10GE)\n* `10gbase-lr` - 10GBASE-LR (10GE)\n* `10gbase-lrm` - 10GBASE-LRM (10GE)\n* `10gbase-lx4` - 10GBASE-LX4 (10GE)\n* `10gbase-sr` - 10GBASE-SR (10GE)\n* `10gbase-t` - 10GBASE-T (10GE)\n* `10gbase-zr` - 10GBASE-ZR (10GE)\n* `25gbase-cr` - 25GBASE-CR (25GE DAC)\n* `25gbase-er` - 25GBASE-ER (25GE)\n* `25gbase-lr` - 25GBASE-LR (25GE)\n* `25gbase-sr` - 25GBASE-SR (25GE)\n* `25gbase-t` - 25GBASE-T (25GE)\n* `40gbase-cr4` - 40GBASE-CR4 (40GE DAC)\n* `40gbase-er4` - 40GBASE-ER4 (40GE)\n* `40gbase-fr4` - 40GBASE-FR4 (40GE)\n* `40gbase-lr4` - 40GBASE-LR4 (40GE)\n* `40gbase-sr4` - 40GBASE-SR4 (40GE)\n* `40gbase-sr4-bd` - 40GBASE-SR4 (40GE BiDi)\n* `50gbase-cr` - 50GBASE-CR (50GE DAC)\n* `50gbase-er` - 50GBASE-ER (50GE)\n* `50gbase-fr` - 50GBASE-FR (50GE)\n* `50gbase-lr` - 50GBASE-LR (50GE)\n* `50gbase-sr` - 50GBASE-SR (50GE)\n* `100gbase-cr1` - 100GBASE-CR1 (100GE DAC)\n* `100gbase-cr2` - 100GBASE-CR2 (100GE DAC)\n* `100gbase-cr4` - 100GBASE-CR4 (100GE DAC)\n* `100gbase-cr10` - 100GBASE-CR10 (100GE DAC)\n* `100gbase-cwdm4` - 100GBASE-CWDM4 (100GE)\n* `100gbase-dr` - 100GBASE-DR (100GE)\n* `100gbase-er4` - 100GBASE-ER4 (100GE)\n* `100gbase-fr1` - 100GBASE-FR1 (100GE)\n* `100gbase-lr1` - 100GBASE-LR1 (100GE)\n* `100gbase-lr4` - 100GBASE-LR4 (100GE)\n* `100gbase-sr1` - 100GBASE-SR1 (100GE)\n* `100gbase-sr1.2` - 100GBASE-SR1.2 (100GE BiDi)\n* `100gbase-sr2` - 100GBASE-SR2 (100GE)\n* `100gbase-sr4` - 100GBASE-SR4 (100GE)\n* `100gbase-sr10` - 100GBASE-SR10 (100GE)\n* `100gbase-zr` - 100GBASE-ZR (100GE)\n* `200gbase-cr2` - 200GBASE-CR2 (200GE)\n* `200gbase-cr4` - 200GBASE-CR4 (200GE)\n* `200gbase-dr4` - 200GBASE-DR4 (200GE)\n* `200gbase-er4` - 200GBASE-ER4 (200GE)\n* `200gbase-fr4` - 200GBASE-FR4 (200GE)\n* `200gbase-lr4` - 200GBASE-LR4 (200GE)\n* `200gbase-sr2` - 200GBASE-SR2 (200GE)\n* `200gbase-sr4` - 200GBASE-SR4 (200GE)\n* `200gbase-vr2` - 200GBASE-VR2 (200GE)\n* `400gbase-cr4` - 400GBASE-CR4 (400GE)\n* `400gbase-dr4` - 400GBASE-DR4 (400GE)\n* `400gbase-er8` - 400GBASE-ER8 (400GE)\n* `400gbase-fr4` - 400GBASE-FR4 (400GE)\n* `400gbase-fr8` - 400GBASE-FR8 (400GE)\n* `400gbase-lr4` - 400GBASE-LR4 (400GE)\n* `400gbase-lr8` - 400GBASE-LR8 (400GE)\n* `400gbase-sr4` - 400GBASE-SR4 (400GE)\n* `400gbase-sr4_2` - 400GBASE-SR4.2 (400GE BiDi)\n* `400gbase-sr8` - 400GBASE-SR8 (400GE)\n* `400gbase-sr16` - 400GBASE-SR16 (400GE)\n* `400gbase-vr4` - 400GBASE-VR4 (400GE)\n* `400gbase-zr` - 400GBASE-ZR (400GE)\n* `800gbase-cr8` - 800GBASE-CR8 (800GE)\n* `800gbase-dr8` - 800GBASE-DR8 (800GE)\n* `800gbase-sr8` - 800GBASE-SR8 (800GE)\n* `800gbase-vr8` - 800GBASE-VR8 (800GE)\n* `1.6tbase-cr8` - 1.6TBASE-CR8 (1.6TE)\n* `1.6tbase-dr8` - 1.6TBASE-DR8 (1.6TE)\n* `1.6tbase-dr8-2` - 1.6TBASE-DR8-2 (1.6TE)\n* `100base-x-sfp` - SFP (100ME)\n* `1000base-x-gbic` - GBIC (1GE)\n* `1000base-x-sfp` - SFP (1GE)\n* `2.5gbase-x-sfp` - SFP (2.5GE)\n* `10gbase-x-sfpp` - SFP+ (10GE)\n* `10gbase-x-xenpak` - XENPAK (10GE)\n* `10gbase-x-xfp` - XFP (10GE)\n* `10gbase-x-x2` - X2 (10GE)\n* `25gbase-x-sfp28` - SFP28 (25GE)\n* `40gbase-x-qsfpp` - QSFP+ (40GE)\n* `50gbase-x-sfp28` - QSFP28 (50GE)\n* `50gbase-x-sfp56` - SFP56 (50GE)\n* `100gbase-x-cfp` - CFP (100GE)\n* `100gbase-x-cfp2` - CFP2 (100GE)\n* `100gbase-x-cfp4` - CFP4 (100GE)\n* `100gbase-x-cxp` - CXP (100GE)\n* `100gbase-x-cpak` - Cisco CPAK (100GE)\n* `100gbase-x-dsfp` - DSFP (100GE)\n* `100gbase-x-qsfp28` - QSFP28 (100GE)\n* `100gbase-x-qsfpdd` - QSFP-DD (100GE)\n* `100gbase-x-sfp112` - SFP112 (100GE)\n* `100gbase-x-sfpdd` - SFP-DD (100GE)\n* `200gbase-x-cfp2` - CFP2 (200GE)\n* `200gbase-x-qsfp56` - QSFP56 (200GE)\n* `200gbase-x-qsfpdd` - QSFP-DD (200GE)\n* `400gbase-x-qsfp112` - QSFP112 (400GE)\n* `400gbase-x-qsfpdd` - QSFP-DD (400GE)\n* `400gbase-x-cdfp` - CDFP (400GE)\n* `400gbase-x-cfp2` - CFP2 (400GE)\n* `400gbase-x-cfp8` - CPF8 (400GE)\n* `400gbase-x-osfp` - OSFP (400GE)\n* `400gbase-x-osfp-rhs` - OSFP-RHS (400GE)\n* `800gbase-x-osfp` - OSFP (800GE)\n* `800gbase-x-qsfpdd` - QSFP-DD (800GE)\n* `1.6tbase-x-osfp1600` - OSFP1600 (1.6TE)\n* `1.6tbase-x-osfp1600-rhs` - OSFP1600-RHS (1.6TE)\n* `1.6tbase-x-qsfpdd1600` - QSFP-DD1600 (1.6TE)\n* `1000base-kx` - 1000BASE-KX (1GE)\n* `2.5gbase-kx` - 2.5GBASE-KX (2.5GE)\n* `5gbase-kr` - 5GBASE-KR (5GE)\n* `10gbase-kr` - 10GBASE-KR (10GE)\n* `10gbase-kx4` - 10GBASE-KX4 (10GE)\n* `25gbase-kr` - 25GBASE-KR (25GE)\n* `40gbase-kr4` - 40GBASE-KR4 (40GE)\n* `50gbase-kr` - 50GBASE-KR (50GE)\n* `100gbase-kp4` - 100GBASE-KP4 (100GE)\n* `100gbase-kr2` - 100GBASE-KR2 (100GE)\n* `100gbase-kr4` - 100GBASE-KR4 (100GE)\n* `1.6tbase-kr8` - 1.6TBASE-KR8 (1.6TE)\n* `ieee802.11a` - IEEE 802.11a\n* `ieee802.11g` - IEEE 802.11b/g\n* `ieee802.11n` - IEEE 802.11n (Wi-Fi 4)\n* `ieee802.11ac` - IEEE 802.11ac (Wi-Fi 5)\n* `ieee802.11ad` - IEEE 802.11ad (WiGig)\n* `ieee802.11ax` - IEEE 802.11ax (Wi-Fi 6)\n* `ieee802.11ay` - IEEE 802.11ay (WiGig)\n* `ieee802.11be` - IEEE 802.11be (Wi-Fi 7)\n* `ieee802.15.1` - IEEE 802.15.1 (Bluetooth)\n* `ieee802.15.4` - IEEE 802.15.4 (LR-WPAN)\n* `other-wireless` - Other (Wireless)\n* `gsm` - GSM\n* `cdma` - CDMA\n* `lte` - LTE\n* `4g` - 4G\n* `5g` - 5G\n* `sonet-oc3` - OC-3/STM-1\n* `sonet-oc12` - OC-12/STM-4\n* `sonet-oc48` - OC-48/STM-16\n* `sonet-oc192` - OC-192/STM-64\n* `sonet-oc768` - OC-768/STM-256\n* `sonet-oc1920` - OC-1920/STM-640\n* `sonet-oc3840` - OC-3840/STM-1234\n* `1gfc-sfp` - SFP (1GFC)\n* `2gfc-sfp` - SFP (2GFC)\n* `4gfc-sfp` - SFP (4GFC)\n* `8gfc-sfpp` - SFP+ (8GFC)\n* `16gfc-sfpp` - SFP+ (16GFC)\n* `32gfc-sfp28` - SFP28 (32GFC)\n* `32gfc-sfpp` - SFP+ (32GFC)\n* `64gfc-qsfpp` - QSFP+ (64GFC)\n* `64gfc-sfpdd` - SFP-DD (64GFC)\n* `64gfc-sfpp` - SFP+ (64GFC)\n* `128gfc-qsfp28` - QSFP28 (128GFC)\n* `infiniband-sdr` - SDR (2 Gbps)\n* `infiniband-ddr` - DDR (4 Gbps)\n* `infiniband-qdr` - QDR (8 Gbps)\n* `infiniband-fdr10` - FDR10 (10 Gbps)\n* `infiniband-fdr` - FDR (13.5 Gbps)\n* `infiniband-edr` - EDR (25 Gbps)\n* `infiniband-hdr` - HDR (50 Gbps)\n* `infiniband-ndr` - NDR (100 Gbps)\n* `infiniband-xdr` - XDR (200 Gbps)\n* `infiniband-hdr-2x` - HDR 2X (100 Gbps)\n* `infiniband-ndr-2x` - NDR 2X (200 Gbps)\n* `infiniband-xdr-2x` - XDR 2X (400 Gbps)\n* `infiniband-sdr-4x` - SDR 4X (8 Gbps)\n* `infiniband-ddr-4x` - DDR 4X (16 Gbps)\n* `infiniband-qdr-4x` - QDR 4X (32 Gbps)\n* `infiniband-fdr10-4x` - FDR10 4X (40 Gbps)\n* `infiniband-fdr-4x` - FDR 4X (56 Gbps)\n* `infiniband-edr-4x` - EDR 4X (100 Gbps)\n* `infiniband-hdr-4x` - HDR 4X (200 Gbps)\n* `infiniband-ndr-4x` - NDR 4X (400 Gbps)\n* `infiniband-xdr-4x` - XDR 4X (800 Gbps)\n* `t1` - T1 (1.544 Mbps)\n* `e1` - E1 (2.048 Mbps)\n* `t3` - T3 (45 Mbps)\n* `e3` - E3 (34 Mbps)\n* `xdsl` - xDSL\n* `docsis` - DOCSIS\n* `moca` - MoCA\n* `bpon` - BPON (622 Mbps / 155 Mbps)\n* `epon` - EPON (1 Gbps)\n* `10g-epon` - 10G-EPON (10 Gbps)\n* `gpon` - GPON (2.5 Gbps / 1.25 Gbps)\n* `xg-pon` - XG-PON (10 Gbps / 2.5 Gbps)\n* `xgs-pon` - XGS-PON (10 Gbps)\n* `ng-pon2` - NG-PON2 (TWDM-PON) (4x10 Gbps)\n* `25g-pon` - 25G-PON (25 Gbps)\n* `50g-pon` - 50G-PON (50 Gbps)\n* `cisco-stackwise` - Cisco StackWise\n* `cisco-stackwise-plus` - Cisco StackWise Plus\n* `cisco-flexstack` - Cisco FlexStack\n* `cisco-flexstack-plus` - Cisco FlexStack Plus\n* `cisco-stackwise-80` - Cisco StackWise-80\n* `cisco-stackwise-160` - Cisco StackWise-160\n* `cisco-stackwise-320` - Cisco StackWise-320\n* `cisco-stackwise-480` - Cisco StackWise-480\n* `cisco-stackwise-1t` - Cisco StackWise-1T\n* `juniper-vcp` - Juniper VCP\n* `extreme-summitstack` - Extreme SummitStack\n* `extreme-summitstack-128` - Extreme SummitStack-128\n* `extreme-summitstack-256` - Extreme SummitStack-256\n* `extreme-summitstack-512` - Extreme SummitStack-512\n* `hpe-synergy-interconnect-link` - HPE Synergy Interconnect Link\n* `other` - Other",
     )
     channels: conint(ge=1, le=1024) | None = Field(
-        None,
-        description="The number of channels into which this interface is channelized",
+        None, description="The number of channels into which this interface is channelized"
     )
     channel_id: conint(ge=1, le=1024) | None = Field(
-        None,
-        description="The channel on the parent interface to which this subinterface is bound",
+        None, description="The channel on the parent interface to which this subinterface is bound"
     )
     enabled: bool | None = None
     mgmt_only: ManagementOnly7 | None = Field(None, title="Management only")
@@ -25313,8 +24735,7 @@ class PatchedBulkPowerOutletRequest(BaseModel):
         description="* `iec-60320-c5` - C5\n* `iec-60320-c7` - C7\n* `iec-60320-c13` - C13\n* `iec-60320-c15` - C15\n* `iec-60320-c17` - C17\n* `iec-60320-c19` - C19\n* `iec-60320-c21` - C21\n* `iec-60309-p-n-e-4h` - P+N+E 4H\n* `iec-60309-p-n-e-6h` - P+N+E 6H\n* `iec-60309-p-n-e-9h` - P+N+E 9H\n* `iec-60309-2p-e-4h` - 2P+E 4H\n* `iec-60309-2p-e-6h` - 2P+E 6H\n* `iec-60309-2p-e-9h` - 2P+E 9H\n* `iec-60309-3p-e-4h` - 3P+E 4H\n* `iec-60309-3p-e-6h` - 3P+E 6H\n* `iec-60309-3p-e-9h` - 3P+E 9H\n* `iec-60309-3p-n-e-4h` - 3P+N+E 4H\n* `iec-60309-3p-n-e-6h` - 3P+N+E 6H\n* `iec-60309-3p-n-e-9h` - 3P+N+E 9H\n* `iec-60906-1` - IEC 60906-1\n* `nbr-14136-10a` - 2P+T 10A (NBR 14136)\n* `nbr-14136-20a` - 2P+T 20A (NBR 14136)\n* `nema-1-15r` - NEMA 1-15R\n* `nema-5-15r` - NEMA 5-15R\n* `nema-5-20r` - NEMA 5-20R\n* `nema-5-30r` - NEMA 5-30R\n* `nema-5-50r` - NEMA 5-50R\n* `nema-6-15r` - NEMA 6-15R\n* `nema-6-20r` - NEMA 6-20R\n* `nema-6-30r` - NEMA 6-30R\n* `nema-6-50r` - NEMA 6-50R\n* `nema-10-30r` - NEMA 10-30R\n* `nema-10-50r` - NEMA 10-50R\n* `nema-14-20r` - NEMA 14-20R\n* `nema-14-30r` - NEMA 14-30R\n* `nema-14-50r` - NEMA 14-50R\n* `nema-14-60r` - NEMA 14-60R\n* `nema-15-15r` - NEMA 15-15R\n* `nema-15-20r` - NEMA 15-20R\n* `nema-15-30r` - NEMA 15-30R\n* `nema-15-50r` - NEMA 15-50R\n* `nema-15-60r` - NEMA 15-60R\n* `nema-l1-15r` - NEMA L1-15R\n* `nema-l5-15r` - NEMA L5-15R\n* `nema-l5-20r` - NEMA L5-20R\n* `nema-l5-30r` - NEMA L5-30R\n* `nema-l5-50r` - NEMA L5-50R\n* `nema-l6-15r` - NEMA L6-15R\n* `nema-l6-20r` - NEMA L6-20R\n* `nema-l6-30r` - NEMA L6-30R\n* `nema-l6-50r` - NEMA L6-50R\n* `nema-l10-30r` - NEMA L10-30R\n* `nema-l14-20r` - NEMA L14-20R\n* `nema-l14-30r` - NEMA L14-30R\n* `nema-l14-50r` - NEMA L14-50R\n* `nema-l14-60r` - NEMA L14-60R\n* `nema-l15-20r` - NEMA L15-20R\n* `nema-l15-30r` - NEMA L15-30R\n* `nema-l15-50r` - NEMA L15-50R\n* `nema-l15-60r` - NEMA L15-60R\n* `nema-l21-20r` - NEMA L21-20R\n* `nema-l21-30r` - NEMA L21-30R\n* `nema-l22-20r` - NEMA L22-20R\n* `nema-l22-30r` - NEMA L22-30R\n* `CS6360C` - CS6360C\n* `CS6364C` - CS6364C\n* `CS8164C` - CS8164C\n* `CS8264C` - CS8264C\n* `CS8364C` - CS8364C\n* `CS8464C` - CS8464C\n* `ita-e` - ITA Type E (CEE 7/5)\n* `ita-f` - ITA Type F (CEE 7/3)\n* `ita-g` - ITA Type G (BS 1363)\n* `ita-h` - ITA Type H\n* `ita-i` - ITA Type I\n* `ita-j` - ITA Type J\n* `ita-k` - ITA Type K\n* `ita-l` - ITA Type L (CEI 23-50)\n* `ita-m` - ITA Type M (BS 546)\n* `ita-n` - ITA Type N\n* `ita-o` - ITA Type O\n* `ita-multistandard` - ITA Multistandard\n* `usb-a` - USB Type A\n* `usb-micro-b` - USB Micro B\n* `usb-c` - USB Type C\n* `molex-micro-fit-1x2` - Molex Micro-Fit 1x2\n* `molex-micro-fit-2x2` - Molex Micro-Fit 2x2\n* `molex-micro-fit-2x3` - Molex Micro-Fit 2x3\n* `molex-micro-fit-2x4` - Molex Micro-Fit 2x4\n* `dc-terminal` - DC Terminal\n* `eaton-c39` - Eaton C39\n* `hdot-cx` - HDOT Cx\n* `saf-d-grid` - Saf-D-Grid\n* `neutrik-powercon-20a` - Neutrik powerCON (20A)\n* `neutrik-powercon-32a` - Neutrik powerCON (32A)\n* `neutrik-powercon-true1` - Neutrik powerCON TRUE1\n* `neutrik-powercon-true1-top` - Neutrik powerCON TRUE1 TOP\n* `ubiquiti-smartpower` - Ubiquiti SmartPower\n* `hardwired` - Hardwired\n* `other` - Other",
     )
     status: Literal["enabled", "disabled", "faulty"] | None = Field(
-        None,
-        description="* `enabled` - Enabled\n* `disabled` - Disabled\n* `faulty` - Faulty",
+        None, description="* `enabled` - Enabled\n* `disabled` - Disabled\n* `faulty` - Faulty"
     )
     color: constr(pattern=r"^[0-9a-f]{6}$", max_length=6) | constr(max_length=0) | None = None
     power_port: int | BriefPowerPortRequest | None = None
@@ -25916,8 +25337,7 @@ class PatchedBulkVirtualDeviceContextRequest(BaseModel):
     primary_ip4: int | BriefIPAddressRequest | None = None
     primary_ip6: int | BriefIPAddressRequest | None = None
     status: Literal["active", "planned", "offline"] | None = Field(
-        None,
-        description="* `active` - Active\n* `planned` - Planned\n* `offline` - Offline",
+        None, description="* `active` - Active\n* `planned` - Planned\n* `offline` - Offline"
     )
     description: constr(max_length=200) | None = None
     owner: int | BriefOwnerRequest | None = None
@@ -25932,15 +25352,7 @@ class PatchedBulkVirtualMachineRequest(BaseModel):
     virtual_machine_type: int | BriefVirtualMachineTypeRequest | None = None
     role: int | BriefDeviceRoleRequest | None = None
     status: (
-        Literal[
-            "offline",
-            "active",
-            "planned",
-            "staged",
-            "failed",
-            "decommissioning",
-            "paused",
-        ]
+        Literal["offline", "active", "planned", "staged", "failed", "decommissioning", "paused"]
         | None
     ) = Field(
         None,
@@ -25991,9 +25403,7 @@ class PatchedCircuitTerminationRequest(BaseModel):
         None, description="ID of the local cross-connect", title="Cross-connect ID"
     )
     pp_info: PatchPanelPortS | None = Field(
-        None,
-        description="Patch panel ID and port number(s)",
-        title="Patch panel/port(s)",
+        None, description="Patch panel ID and port number(s)", title="Patch panel/port(s)"
     )
     description: constr(max_length=200) | None = None
     mark_connected: bool | None = Field(None, description="Treat as if a cable is connected")
@@ -26264,15 +25674,7 @@ class PatchedWritableDeviceRequest(BaseModel):
         None, description="GPS coordinate in decimal format (xx.yyyyyy)"
     )
     status: (
-        Literal[
-            "offline",
-            "active",
-            "planned",
-            "staged",
-            "failed",
-            "inventory",
-            "decommissioning",
-        ]
+        Literal["offline", "active", "planned", "staged", "failed", "inventory", "decommissioning"]
         | None
     ) = Field(
         None,
@@ -26743,12 +26145,10 @@ class PatchedWritableInterfaceRequest(BaseModel):
         description="* `virtual` - Virtual\n* `bridge` - Bridge\n* `lag` - Link Aggregation Group (LAG)\n* `channel` - Channel\n* `100base-fx` - 100BASE-FX (10/100ME)\n* `100base-lfx` - 100BASE-LFX (10/100ME)\n* `100base-tx` - 100BASE-TX (10/100ME)\n* `100base-t1` - 100BASE-T1 (10/100ME)\n* `1000base-bx10-d` - 1000BASE-BX10-D (1GE BiDi Down)\n* `1000base-bx10-u` - 1000BASE-BX10-U (1GE BiDi Up)\n* `1000base-cwdm` - 1000BASE-CWDM (1GE)\n* `1000base-cx` - 1000BASE-CX (1GE DAC)\n* `1000base-dwdm` - 1000BASE-DWDM (1GE)\n* `1000base-ex` - 1000BASE-EX (1GE)\n* `1000base-lsx` - 1000BASE-LSX (1GE)\n* `1000base-lx` - 1000BASE-LX (1GE)\n* `1000base-lx10` - 1000BASE-LX10/LH (1GE)\n* `1000base-sx` - 1000BASE-SX (1GE)\n* `1000base-t` - 1000BASE-T (1GE)\n* `1000base-tx` - 1000BASE-TX (1GE)\n* `1000base-zx` - 1000BASE-ZX (1GE)\n* `2.5gbase-t` - 2.5GBASE-T (2.5GE)\n* `5gbase-t` - 5GBASE-T (5GE)\n* `10gbase-br-d` - 10GBASE-BR-D (10GE BiDi Down)\n* `10gbase-br-u` - 10GBASE-BR-U (10GE BiDi Up)\n* `10gbase-cu` - 10GBASE-CU (10GE DAC Passive Twinax)\n* `10gbase-cx4` - 10GBASE-CX4 (10GE DAC)\n* `10gbase-er` - 10GBASE-ER (10GE)\n* `10gbase-lr` - 10GBASE-LR (10GE)\n* `10gbase-lrm` - 10GBASE-LRM (10GE)\n* `10gbase-lx4` - 10GBASE-LX4 (10GE)\n* `10gbase-sr` - 10GBASE-SR (10GE)\n* `10gbase-t` - 10GBASE-T (10GE)\n* `10gbase-zr` - 10GBASE-ZR (10GE)\n* `25gbase-cr` - 25GBASE-CR (25GE DAC)\n* `25gbase-er` - 25GBASE-ER (25GE)\n* `25gbase-lr` - 25GBASE-LR (25GE)\n* `25gbase-sr` - 25GBASE-SR (25GE)\n* `25gbase-t` - 25GBASE-T (25GE)\n* `40gbase-cr4` - 40GBASE-CR4 (40GE DAC)\n* `40gbase-er4` - 40GBASE-ER4 (40GE)\n* `40gbase-fr4` - 40GBASE-FR4 (40GE)\n* `40gbase-lr4` - 40GBASE-LR4 (40GE)\n* `40gbase-sr4` - 40GBASE-SR4 (40GE)\n* `40gbase-sr4-bd` - 40GBASE-SR4 (40GE BiDi)\n* `50gbase-cr` - 50GBASE-CR (50GE DAC)\n* `50gbase-er` - 50GBASE-ER (50GE)\n* `50gbase-fr` - 50GBASE-FR (50GE)\n* `50gbase-lr` - 50GBASE-LR (50GE)\n* `50gbase-sr` - 50GBASE-SR (50GE)\n* `100gbase-cr1` - 100GBASE-CR1 (100GE DAC)\n* `100gbase-cr2` - 100GBASE-CR2 (100GE DAC)\n* `100gbase-cr4` - 100GBASE-CR4 (100GE DAC)\n* `100gbase-cr10` - 100GBASE-CR10 (100GE DAC)\n* `100gbase-cwdm4` - 100GBASE-CWDM4 (100GE)\n* `100gbase-dr` - 100GBASE-DR (100GE)\n* `100gbase-er4` - 100GBASE-ER4 (100GE)\n* `100gbase-fr1` - 100GBASE-FR1 (100GE)\n* `100gbase-lr1` - 100GBASE-LR1 (100GE)\n* `100gbase-lr4` - 100GBASE-LR4 (100GE)\n* `100gbase-sr1` - 100GBASE-SR1 (100GE)\n* `100gbase-sr1.2` - 100GBASE-SR1.2 (100GE BiDi)\n* `100gbase-sr2` - 100GBASE-SR2 (100GE)\n* `100gbase-sr4` - 100GBASE-SR4 (100GE)\n* `100gbase-sr10` - 100GBASE-SR10 (100GE)\n* `100gbase-zr` - 100GBASE-ZR (100GE)\n* `200gbase-cr2` - 200GBASE-CR2 (200GE)\n* `200gbase-cr4` - 200GBASE-CR4 (200GE)\n* `200gbase-dr4` - 200GBASE-DR4 (200GE)\n* `200gbase-er4` - 200GBASE-ER4 (200GE)\n* `200gbase-fr4` - 200GBASE-FR4 (200GE)\n* `200gbase-lr4` - 200GBASE-LR4 (200GE)\n* `200gbase-sr2` - 200GBASE-SR2 (200GE)\n* `200gbase-sr4` - 200GBASE-SR4 (200GE)\n* `200gbase-vr2` - 200GBASE-VR2 (200GE)\n* `400gbase-cr4` - 400GBASE-CR4 (400GE)\n* `400gbase-dr4` - 400GBASE-DR4 (400GE)\n* `400gbase-er8` - 400GBASE-ER8 (400GE)\n* `400gbase-fr4` - 400GBASE-FR4 (400GE)\n* `400gbase-fr8` - 400GBASE-FR8 (400GE)\n* `400gbase-lr4` - 400GBASE-LR4 (400GE)\n* `400gbase-lr8` - 400GBASE-LR8 (400GE)\n* `400gbase-sr4` - 400GBASE-SR4 (400GE)\n* `400gbase-sr4_2` - 400GBASE-SR4.2 (400GE BiDi)\n* `400gbase-sr8` - 400GBASE-SR8 (400GE)\n* `400gbase-sr16` - 400GBASE-SR16 (400GE)\n* `400gbase-vr4` - 400GBASE-VR4 (400GE)\n* `400gbase-zr` - 400GBASE-ZR (400GE)\n* `800gbase-cr8` - 800GBASE-CR8 (800GE)\n* `800gbase-dr8` - 800GBASE-DR8 (800GE)\n* `800gbase-sr8` - 800GBASE-SR8 (800GE)\n* `800gbase-vr8` - 800GBASE-VR8 (800GE)\n* `1.6tbase-cr8` - 1.6TBASE-CR8 (1.6TE)\n* `1.6tbase-dr8` - 1.6TBASE-DR8 (1.6TE)\n* `1.6tbase-dr8-2` - 1.6TBASE-DR8-2 (1.6TE)\n* `100base-x-sfp` - SFP (100ME)\n* `1000base-x-gbic` - GBIC (1GE)\n* `1000base-x-sfp` - SFP (1GE)\n* `2.5gbase-x-sfp` - SFP (2.5GE)\n* `10gbase-x-sfpp` - SFP+ (10GE)\n* `10gbase-x-xenpak` - XENPAK (10GE)\n* `10gbase-x-xfp` - XFP (10GE)\n* `10gbase-x-x2` - X2 (10GE)\n* `25gbase-x-sfp28` - SFP28 (25GE)\n* `40gbase-x-qsfpp` - QSFP+ (40GE)\n* `50gbase-x-sfp28` - QSFP28 (50GE)\n* `50gbase-x-sfp56` - SFP56 (50GE)\n* `100gbase-x-cfp` - CFP (100GE)\n* `100gbase-x-cfp2` - CFP2 (100GE)\n* `100gbase-x-cfp4` - CFP4 (100GE)\n* `100gbase-x-cxp` - CXP (100GE)\n* `100gbase-x-cpak` - Cisco CPAK (100GE)\n* `100gbase-x-dsfp` - DSFP (100GE)\n* `100gbase-x-qsfp28` - QSFP28 (100GE)\n* `100gbase-x-qsfpdd` - QSFP-DD (100GE)\n* `100gbase-x-sfp112` - SFP112 (100GE)\n* `100gbase-x-sfpdd` - SFP-DD (100GE)\n* `200gbase-x-cfp2` - CFP2 (200GE)\n* `200gbase-x-qsfp56` - QSFP56 (200GE)\n* `200gbase-x-qsfpdd` - QSFP-DD (200GE)\n* `400gbase-x-qsfp112` - QSFP112 (400GE)\n* `400gbase-x-qsfpdd` - QSFP-DD (400GE)\n* `400gbase-x-cdfp` - CDFP (400GE)\n* `400gbase-x-cfp2` - CFP2 (400GE)\n* `400gbase-x-cfp8` - CPF8 (400GE)\n* `400gbase-x-osfp` - OSFP (400GE)\n* `400gbase-x-osfp-rhs` - OSFP-RHS (400GE)\n* `800gbase-x-osfp` - OSFP (800GE)\n* `800gbase-x-qsfpdd` - QSFP-DD (800GE)\n* `1.6tbase-x-osfp1600` - OSFP1600 (1.6TE)\n* `1.6tbase-x-osfp1600-rhs` - OSFP1600-RHS (1.6TE)\n* `1.6tbase-x-qsfpdd1600` - QSFP-DD1600 (1.6TE)\n* `1000base-kx` - 1000BASE-KX (1GE)\n* `2.5gbase-kx` - 2.5GBASE-KX (2.5GE)\n* `5gbase-kr` - 5GBASE-KR (5GE)\n* `10gbase-kr` - 10GBASE-KR (10GE)\n* `10gbase-kx4` - 10GBASE-KX4 (10GE)\n* `25gbase-kr` - 25GBASE-KR (25GE)\n* `40gbase-kr4` - 40GBASE-KR4 (40GE)\n* `50gbase-kr` - 50GBASE-KR (50GE)\n* `100gbase-kp4` - 100GBASE-KP4 (100GE)\n* `100gbase-kr2` - 100GBASE-KR2 (100GE)\n* `100gbase-kr4` - 100GBASE-KR4 (100GE)\n* `1.6tbase-kr8` - 1.6TBASE-KR8 (1.6TE)\n* `ieee802.11a` - IEEE 802.11a\n* `ieee802.11g` - IEEE 802.11b/g\n* `ieee802.11n` - IEEE 802.11n (Wi-Fi 4)\n* `ieee802.11ac` - IEEE 802.11ac (Wi-Fi 5)\n* `ieee802.11ad` - IEEE 802.11ad (WiGig)\n* `ieee802.11ax` - IEEE 802.11ax (Wi-Fi 6)\n* `ieee802.11ay` - IEEE 802.11ay (WiGig)\n* `ieee802.11be` - IEEE 802.11be (Wi-Fi 7)\n* `ieee802.15.1` - IEEE 802.15.1 (Bluetooth)\n* `ieee802.15.4` - IEEE 802.15.4 (LR-WPAN)\n* `other-wireless` - Other (Wireless)\n* `gsm` - GSM\n* `cdma` - CDMA\n* `lte` - LTE\n* `4g` - 4G\n* `5g` - 5G\n* `sonet-oc3` - OC-3/STM-1\n* `sonet-oc12` - OC-12/STM-4\n* `sonet-oc48` - OC-48/STM-16\n* `sonet-oc192` - OC-192/STM-64\n* `sonet-oc768` - OC-768/STM-256\n* `sonet-oc1920` - OC-1920/STM-640\n* `sonet-oc3840` - OC-3840/STM-1234\n* `1gfc-sfp` - SFP (1GFC)\n* `2gfc-sfp` - SFP (2GFC)\n* `4gfc-sfp` - SFP (4GFC)\n* `8gfc-sfpp` - SFP+ (8GFC)\n* `16gfc-sfpp` - SFP+ (16GFC)\n* `32gfc-sfp28` - SFP28 (32GFC)\n* `32gfc-sfpp` - SFP+ (32GFC)\n* `64gfc-qsfpp` - QSFP+ (64GFC)\n* `64gfc-sfpdd` - SFP-DD (64GFC)\n* `64gfc-sfpp` - SFP+ (64GFC)\n* `128gfc-qsfp28` - QSFP28 (128GFC)\n* `infiniband-sdr` - SDR (2 Gbps)\n* `infiniband-ddr` - DDR (4 Gbps)\n* `infiniband-qdr` - QDR (8 Gbps)\n* `infiniband-fdr10` - FDR10 (10 Gbps)\n* `infiniband-fdr` - FDR (13.5 Gbps)\n* `infiniband-edr` - EDR (25 Gbps)\n* `infiniband-hdr` - HDR (50 Gbps)\n* `infiniband-ndr` - NDR (100 Gbps)\n* `infiniband-xdr` - XDR (200 Gbps)\n* `infiniband-hdr-2x` - HDR 2X (100 Gbps)\n* `infiniband-ndr-2x` - NDR 2X (200 Gbps)\n* `infiniband-xdr-2x` - XDR 2X (400 Gbps)\n* `infiniband-sdr-4x` - SDR 4X (8 Gbps)\n* `infiniband-ddr-4x` - DDR 4X (16 Gbps)\n* `infiniband-qdr-4x` - QDR 4X (32 Gbps)\n* `infiniband-fdr10-4x` - FDR10 4X (40 Gbps)\n* `infiniband-fdr-4x` - FDR 4X (56 Gbps)\n* `infiniband-edr-4x` - EDR 4X (100 Gbps)\n* `infiniband-hdr-4x` - HDR 4X (200 Gbps)\n* `infiniband-ndr-4x` - NDR 4X (400 Gbps)\n* `infiniband-xdr-4x` - XDR 4X (800 Gbps)\n* `t1` - T1 (1.544 Mbps)\n* `e1` - E1 (2.048 Mbps)\n* `t3` - T3 (45 Mbps)\n* `e3` - E3 (34 Mbps)\n* `xdsl` - xDSL\n* `docsis` - DOCSIS\n* `moca` - MoCA\n* `bpon` - BPON (622 Mbps / 155 Mbps)\n* `epon` - EPON (1 Gbps)\n* `10g-epon` - 10G-EPON (10 Gbps)\n* `gpon` - GPON (2.5 Gbps / 1.25 Gbps)\n* `xg-pon` - XG-PON (10 Gbps / 2.5 Gbps)\n* `xgs-pon` - XGS-PON (10 Gbps)\n* `ng-pon2` - NG-PON2 (TWDM-PON) (4x10 Gbps)\n* `25g-pon` - 25G-PON (25 Gbps)\n* `50g-pon` - 50G-PON (50 Gbps)\n* `cisco-stackwise` - Cisco StackWise\n* `cisco-stackwise-plus` - Cisco StackWise Plus\n* `cisco-flexstack` - Cisco FlexStack\n* `cisco-flexstack-plus` - Cisco FlexStack Plus\n* `cisco-stackwise-80` - Cisco StackWise-80\n* `cisco-stackwise-160` - Cisco StackWise-160\n* `cisco-stackwise-320` - Cisco StackWise-320\n* `cisco-stackwise-480` - Cisco StackWise-480\n* `cisco-stackwise-1t` - Cisco StackWise-1T\n* `juniper-vcp` - Juniper VCP\n* `extreme-summitstack` - Extreme SummitStack\n* `extreme-summitstack-128` - Extreme SummitStack-128\n* `extreme-summitstack-256` - Extreme SummitStack-256\n* `extreme-summitstack-512` - Extreme SummitStack-512\n* `hpe-synergy-interconnect-link` - HPE Synergy Interconnect Link\n* `other` - Other",
     )
     channels: conint(ge=1, le=1024) | None = Field(
-        None,
-        description="The number of channels into which this interface is channelized",
+        None, description="The number of channels into which this interface is channelized"
     )
     channel_id: conint(ge=1, le=1024) | None = Field(
-        None,
-        description="The channel on the parent interface to which this subinterface is bound",
+        None, description="The channel on the parent interface to which this subinterface is bound"
     )
     enabled: bool | None = None
     parent: ParentInterface | None = Field(None, title="Parent interface")
@@ -26773,9 +26173,7 @@ class PatchedWritableInterfaceRequest(BaseModel):
         description="IEEE 802.1Q tagging strategy\n\n* `access` - Access\n* `tagged` - Tagged\n* `tagged-all` - Tagged (All)\n* `q-in-q` - Q-in-Q (802.1ad)",
     )
     rf_role: WirelessRole | None = Field(
-        None,
-        description="* `ap` - Access point\n* `station` - Station",
-        title="Wireless role",
+        None, description="* `ap` - Access point\n* `station` - Station", title="Wireless role"
     )
     rf_channel: WirelessChannel | None = Field(
         None,
@@ -26825,14 +26223,10 @@ class PatchedWritableInterfaceRequest(BaseModel):
         description="* `layer2` - Layer 2\n* `layer2+3` - Layer 2+3\n* `layer3+4` - Layer 3+4\n* `encap2+3` - Encapsulated Layer 2+3\n* `encap3+4` - Encapsulated Layer 3+4\n* `vlan+srcmac` - VLAN + Source MAC",
     )
     rf_channel_frequency: ChannelFrequencyMHz | None = Field(
-        None,
-        description="Populated by selected channel (if set)",
-        title="Channel frequency (MHz)",
+        None, description="Populated by selected channel (if set)", title="Channel frequency (MHz)"
     )
     rf_channel_width: ChannelWidthMHz | None = Field(
-        None,
-        description="Populated by selected channel (if set)",
-        title="Channel width (MHz)",
+        None, description="Populated by selected channel (if set)", title="Channel width (MHz)"
     )
     tx_power: TransmitPowerDBm | None = Field(None, title="Transmit power (dBm)")
     untagged_vlan: int | BriefVLANRequest | None = None
@@ -27095,12 +26489,10 @@ class PatchedWritableInterfaceTemplateRequest(BaseModel):
         description="* `virtual` - Virtual\n* `bridge` - Bridge\n* `lag` - Link Aggregation Group (LAG)\n* `channel` - Channel\n* `100base-fx` - 100BASE-FX (10/100ME)\n* `100base-lfx` - 100BASE-LFX (10/100ME)\n* `100base-tx` - 100BASE-TX (10/100ME)\n* `100base-t1` - 100BASE-T1 (10/100ME)\n* `1000base-bx10-d` - 1000BASE-BX10-D (1GE BiDi Down)\n* `1000base-bx10-u` - 1000BASE-BX10-U (1GE BiDi Up)\n* `1000base-cwdm` - 1000BASE-CWDM (1GE)\n* `1000base-cx` - 1000BASE-CX (1GE DAC)\n* `1000base-dwdm` - 1000BASE-DWDM (1GE)\n* `1000base-ex` - 1000BASE-EX (1GE)\n* `1000base-lsx` - 1000BASE-LSX (1GE)\n* `1000base-lx` - 1000BASE-LX (1GE)\n* `1000base-lx10` - 1000BASE-LX10/LH (1GE)\n* `1000base-sx` - 1000BASE-SX (1GE)\n* `1000base-t` - 1000BASE-T (1GE)\n* `1000base-tx` - 1000BASE-TX (1GE)\n* `1000base-zx` - 1000BASE-ZX (1GE)\n* `2.5gbase-t` - 2.5GBASE-T (2.5GE)\n* `5gbase-t` - 5GBASE-T (5GE)\n* `10gbase-br-d` - 10GBASE-BR-D (10GE BiDi Down)\n* `10gbase-br-u` - 10GBASE-BR-U (10GE BiDi Up)\n* `10gbase-cu` - 10GBASE-CU (10GE DAC Passive Twinax)\n* `10gbase-cx4` - 10GBASE-CX4 (10GE DAC)\n* `10gbase-er` - 10GBASE-ER (10GE)\n* `10gbase-lr` - 10GBASE-LR (10GE)\n* `10gbase-lrm` - 10GBASE-LRM (10GE)\n* `10gbase-lx4` - 10GBASE-LX4 (10GE)\n* `10gbase-sr` - 10GBASE-SR (10GE)\n* `10gbase-t` - 10GBASE-T (10GE)\n* `10gbase-zr` - 10GBASE-ZR (10GE)\n* `25gbase-cr` - 25GBASE-CR (25GE DAC)\n* `25gbase-er` - 25GBASE-ER (25GE)\n* `25gbase-lr` - 25GBASE-LR (25GE)\n* `25gbase-sr` - 25GBASE-SR (25GE)\n* `25gbase-t` - 25GBASE-T (25GE)\n* `40gbase-cr4` - 40GBASE-CR4 (40GE DAC)\n* `40gbase-er4` - 40GBASE-ER4 (40GE)\n* `40gbase-fr4` - 40GBASE-FR4 (40GE)\n* `40gbase-lr4` - 40GBASE-LR4 (40GE)\n* `40gbase-sr4` - 40GBASE-SR4 (40GE)\n* `40gbase-sr4-bd` - 40GBASE-SR4 (40GE BiDi)\n* `50gbase-cr` - 50GBASE-CR (50GE DAC)\n* `50gbase-er` - 50GBASE-ER (50GE)\n* `50gbase-fr` - 50GBASE-FR (50GE)\n* `50gbase-lr` - 50GBASE-LR (50GE)\n* `50gbase-sr` - 50GBASE-SR (50GE)\n* `100gbase-cr1` - 100GBASE-CR1 (100GE DAC)\n* `100gbase-cr2` - 100GBASE-CR2 (100GE DAC)\n* `100gbase-cr4` - 100GBASE-CR4 (100GE DAC)\n* `100gbase-cr10` - 100GBASE-CR10 (100GE DAC)\n* `100gbase-cwdm4` - 100GBASE-CWDM4 (100GE)\n* `100gbase-dr` - 100GBASE-DR (100GE)\n* `100gbase-er4` - 100GBASE-ER4 (100GE)\n* `100gbase-fr1` - 100GBASE-FR1 (100GE)\n* `100gbase-lr1` - 100GBASE-LR1 (100GE)\n* `100gbase-lr4` - 100GBASE-LR4 (100GE)\n* `100gbase-sr1` - 100GBASE-SR1 (100GE)\n* `100gbase-sr1.2` - 100GBASE-SR1.2 (100GE BiDi)\n* `100gbase-sr2` - 100GBASE-SR2 (100GE)\n* `100gbase-sr4` - 100GBASE-SR4 (100GE)\n* `100gbase-sr10` - 100GBASE-SR10 (100GE)\n* `100gbase-zr` - 100GBASE-ZR (100GE)\n* `200gbase-cr2` - 200GBASE-CR2 (200GE)\n* `200gbase-cr4` - 200GBASE-CR4 (200GE)\n* `200gbase-dr4` - 200GBASE-DR4 (200GE)\n* `200gbase-er4` - 200GBASE-ER4 (200GE)\n* `200gbase-fr4` - 200GBASE-FR4 (200GE)\n* `200gbase-lr4` - 200GBASE-LR4 (200GE)\n* `200gbase-sr2` - 200GBASE-SR2 (200GE)\n* `200gbase-sr4` - 200GBASE-SR4 (200GE)\n* `200gbase-vr2` - 200GBASE-VR2 (200GE)\n* `400gbase-cr4` - 400GBASE-CR4 (400GE)\n* `400gbase-dr4` - 400GBASE-DR4 (400GE)\n* `400gbase-er8` - 400GBASE-ER8 (400GE)\n* `400gbase-fr4` - 400GBASE-FR4 (400GE)\n* `400gbase-fr8` - 400GBASE-FR8 (400GE)\n* `400gbase-lr4` - 400GBASE-LR4 (400GE)\n* `400gbase-lr8` - 400GBASE-LR8 (400GE)\n* `400gbase-sr4` - 400GBASE-SR4 (400GE)\n* `400gbase-sr4_2` - 400GBASE-SR4.2 (400GE BiDi)\n* `400gbase-sr8` - 400GBASE-SR8 (400GE)\n* `400gbase-sr16` - 400GBASE-SR16 (400GE)\n* `400gbase-vr4` - 400GBASE-VR4 (400GE)\n* `400gbase-zr` - 400GBASE-ZR (400GE)\n* `800gbase-cr8` - 800GBASE-CR8 (800GE)\n* `800gbase-dr8` - 800GBASE-DR8 (800GE)\n* `800gbase-sr8` - 800GBASE-SR8 (800GE)\n* `800gbase-vr8` - 800GBASE-VR8 (800GE)\n* `1.6tbase-cr8` - 1.6TBASE-CR8 (1.6TE)\n* `1.6tbase-dr8` - 1.6TBASE-DR8 (1.6TE)\n* `1.6tbase-dr8-2` - 1.6TBASE-DR8-2 (1.6TE)\n* `100base-x-sfp` - SFP (100ME)\n* `1000base-x-gbic` - GBIC (1GE)\n* `1000base-x-sfp` - SFP (1GE)\n* `2.5gbase-x-sfp` - SFP (2.5GE)\n* `10gbase-x-sfpp` - SFP+ (10GE)\n* `10gbase-x-xenpak` - XENPAK (10GE)\n* `10gbase-x-xfp` - XFP (10GE)\n* `10gbase-x-x2` - X2 (10GE)\n* `25gbase-x-sfp28` - SFP28 (25GE)\n* `40gbase-x-qsfpp` - QSFP+ (40GE)\n* `50gbase-x-sfp28` - QSFP28 (50GE)\n* `50gbase-x-sfp56` - SFP56 (50GE)\n* `100gbase-x-cfp` - CFP (100GE)\n* `100gbase-x-cfp2` - CFP2 (100GE)\n* `100gbase-x-cfp4` - CFP4 (100GE)\n* `100gbase-x-cxp` - CXP (100GE)\n* `100gbase-x-cpak` - Cisco CPAK (100GE)\n* `100gbase-x-dsfp` - DSFP (100GE)\n* `100gbase-x-qsfp28` - QSFP28 (100GE)\n* `100gbase-x-qsfpdd` - QSFP-DD (100GE)\n* `100gbase-x-sfp112` - SFP112 (100GE)\n* `100gbase-x-sfpdd` - SFP-DD (100GE)\n* `200gbase-x-cfp2` - CFP2 (200GE)\n* `200gbase-x-qsfp56` - QSFP56 (200GE)\n* `200gbase-x-qsfpdd` - QSFP-DD (200GE)\n* `400gbase-x-qsfp112` - QSFP112 (400GE)\n* `400gbase-x-qsfpdd` - QSFP-DD (400GE)\n* `400gbase-x-cdfp` - CDFP (400GE)\n* `400gbase-x-cfp2` - CFP2 (400GE)\n* `400gbase-x-cfp8` - CPF8 (400GE)\n* `400gbase-x-osfp` - OSFP (400GE)\n* `400gbase-x-osfp-rhs` - OSFP-RHS (400GE)\n* `800gbase-x-osfp` - OSFP (800GE)\n* `800gbase-x-qsfpdd` - QSFP-DD (800GE)\n* `1.6tbase-x-osfp1600` - OSFP1600 (1.6TE)\n* `1.6tbase-x-osfp1600-rhs` - OSFP1600-RHS (1.6TE)\n* `1.6tbase-x-qsfpdd1600` - QSFP-DD1600 (1.6TE)\n* `1000base-kx` - 1000BASE-KX (1GE)\n* `2.5gbase-kx` - 2.5GBASE-KX (2.5GE)\n* `5gbase-kr` - 5GBASE-KR (5GE)\n* `10gbase-kr` - 10GBASE-KR (10GE)\n* `10gbase-kx4` - 10GBASE-KX4 (10GE)\n* `25gbase-kr` - 25GBASE-KR (25GE)\n* `40gbase-kr4` - 40GBASE-KR4 (40GE)\n* `50gbase-kr` - 50GBASE-KR (50GE)\n* `100gbase-kp4` - 100GBASE-KP4 (100GE)\n* `100gbase-kr2` - 100GBASE-KR2 (100GE)\n* `100gbase-kr4` - 100GBASE-KR4 (100GE)\n* `1.6tbase-kr8` - 1.6TBASE-KR8 (1.6TE)\n* `ieee802.11a` - IEEE 802.11a\n* `ieee802.11g` - IEEE 802.11b/g\n* `ieee802.11n` - IEEE 802.11n (Wi-Fi 4)\n* `ieee802.11ac` - IEEE 802.11ac (Wi-Fi 5)\n* `ieee802.11ad` - IEEE 802.11ad (WiGig)\n* `ieee802.11ax` - IEEE 802.11ax (Wi-Fi 6)\n* `ieee802.11ay` - IEEE 802.11ay (WiGig)\n* `ieee802.11be` - IEEE 802.11be (Wi-Fi 7)\n* `ieee802.15.1` - IEEE 802.15.1 (Bluetooth)\n* `ieee802.15.4` - IEEE 802.15.4 (LR-WPAN)\n* `other-wireless` - Other (Wireless)\n* `gsm` - GSM\n* `cdma` - CDMA\n* `lte` - LTE\n* `4g` - 4G\n* `5g` - 5G\n* `sonet-oc3` - OC-3/STM-1\n* `sonet-oc12` - OC-12/STM-4\n* `sonet-oc48` - OC-48/STM-16\n* `sonet-oc192` - OC-192/STM-64\n* `sonet-oc768` - OC-768/STM-256\n* `sonet-oc1920` - OC-1920/STM-640\n* `sonet-oc3840` - OC-3840/STM-1234\n* `1gfc-sfp` - SFP (1GFC)\n* `2gfc-sfp` - SFP (2GFC)\n* `4gfc-sfp` - SFP (4GFC)\n* `8gfc-sfpp` - SFP+ (8GFC)\n* `16gfc-sfpp` - SFP+ (16GFC)\n* `32gfc-sfp28` - SFP28 (32GFC)\n* `32gfc-sfpp` - SFP+ (32GFC)\n* `64gfc-qsfpp` - QSFP+ (64GFC)\n* `64gfc-sfpdd` - SFP-DD (64GFC)\n* `64gfc-sfpp` - SFP+ (64GFC)\n* `128gfc-qsfp28` - QSFP28 (128GFC)\n* `infiniband-sdr` - SDR (2 Gbps)\n* `infiniband-ddr` - DDR (4 Gbps)\n* `infiniband-qdr` - QDR (8 Gbps)\n* `infiniband-fdr10` - FDR10 (10 Gbps)\n* `infiniband-fdr` - FDR (13.5 Gbps)\n* `infiniband-edr` - EDR (25 Gbps)\n* `infiniband-hdr` - HDR (50 Gbps)\n* `infiniband-ndr` - NDR (100 Gbps)\n* `infiniband-xdr` - XDR (200 Gbps)\n* `infiniband-hdr-2x` - HDR 2X (100 Gbps)\n* `infiniband-ndr-2x` - NDR 2X (200 Gbps)\n* `infiniband-xdr-2x` - XDR 2X (400 Gbps)\n* `infiniband-sdr-4x` - SDR 4X (8 Gbps)\n* `infiniband-ddr-4x` - DDR 4X (16 Gbps)\n* `infiniband-qdr-4x` - QDR 4X (32 Gbps)\n* `infiniband-fdr10-4x` - FDR10 4X (40 Gbps)\n* `infiniband-fdr-4x` - FDR 4X (56 Gbps)\n* `infiniband-edr-4x` - EDR 4X (100 Gbps)\n* `infiniband-hdr-4x` - HDR 4X (200 Gbps)\n* `infiniband-ndr-4x` - NDR 4X (400 Gbps)\n* `infiniband-xdr-4x` - XDR 4X (800 Gbps)\n* `t1` - T1 (1.544 Mbps)\n* `e1` - E1 (2.048 Mbps)\n* `t3` - T3 (45 Mbps)\n* `e3` - E3 (34 Mbps)\n* `xdsl` - xDSL\n* `docsis` - DOCSIS\n* `moca` - MoCA\n* `bpon` - BPON (622 Mbps / 155 Mbps)\n* `epon` - EPON (1 Gbps)\n* `10g-epon` - 10G-EPON (10 Gbps)\n* `gpon` - GPON (2.5 Gbps / 1.25 Gbps)\n* `xg-pon` - XG-PON (10 Gbps / 2.5 Gbps)\n* `xgs-pon` - XGS-PON (10 Gbps)\n* `ng-pon2` - NG-PON2 (TWDM-PON) (4x10 Gbps)\n* `25g-pon` - 25G-PON (25 Gbps)\n* `50g-pon` - 50G-PON (50 Gbps)\n* `cisco-stackwise` - Cisco StackWise\n* `cisco-stackwise-plus` - Cisco StackWise Plus\n* `cisco-flexstack` - Cisco FlexStack\n* `cisco-flexstack-plus` - Cisco FlexStack Plus\n* `cisco-stackwise-80` - Cisco StackWise-80\n* `cisco-stackwise-160` - Cisco StackWise-160\n* `cisco-stackwise-320` - Cisco StackWise-320\n* `cisco-stackwise-480` - Cisco StackWise-480\n* `cisco-stackwise-1t` - Cisco StackWise-1T\n* `juniper-vcp` - Juniper VCP\n* `extreme-summitstack` - Extreme SummitStack\n* `extreme-summitstack-128` - Extreme SummitStack-128\n* `extreme-summitstack-256` - Extreme SummitStack-256\n* `extreme-summitstack-512` - Extreme SummitStack-512\n* `hpe-synergy-interconnect-link` - HPE Synergy Interconnect Link\n* `other` - Other",
     )
     channels: conint(ge=1, le=1024) | None = Field(
-        None,
-        description="The number of channels into which this interface is channelized",
+        None, description="The number of channels into which this interface is channelized"
     )
     channel_id: conint(ge=1, le=1024) | None = Field(
-        None,
-        description="The channel on the parent interface to which this subinterface is bound",
+        None, description="The channel on the parent interface to which this subinterface is bound"
     )
     enabled: bool | None = None
     mgmt_only: ManagementOnly9 | None = Field(None, title="Management only")
@@ -27128,9 +26520,7 @@ class PatchedWritableInterfaceTemplateRequest(BaseModel):
         description="* `type1-ieee802.3af` - 802.3af (Type 1)\n* `type2-ieee802.3at` - 802.3at (Type 2)\n* `type3-ieee802.3bt` - 802.3bt (Type 3)\n* `type4-ieee802.3bt` - 802.3bt (Type 4)\n* `passive-24v-2pair` - Passive 24V (2-pair)\n* `passive-24v-4pair` - Passive 24V (4-pair)\n* `passive-48v-2pair` - Passive 48V (2-pair)\n* `passive-48v-4pair` - Passive 48V (4-pair)",
     )
     rf_role: WirelessRole | None = Field(
-        None,
-        description="* `ap` - Access point\n* `station` - Station",
-        title="Wireless role",
+        None, description="* `ap` - Access point\n* `station` - Station", title="Wireless role"
     )
 
 
@@ -27249,14 +26639,12 @@ class PatchedWritablePowerOutletRequest(BaseModel):
         description="Physical port type\n\n* `iec-60320-c5` - C5\n* `iec-60320-c7` - C7\n* `iec-60320-c13` - C13\n* `iec-60320-c15` - C15\n* `iec-60320-c17` - C17\n* `iec-60320-c19` - C19\n* `iec-60320-c21` - C21\n* `iec-60309-p-n-e-4h` - P+N+E 4H\n* `iec-60309-p-n-e-6h` - P+N+E 6H\n* `iec-60309-p-n-e-9h` - P+N+E 9H\n* `iec-60309-2p-e-4h` - 2P+E 4H\n* `iec-60309-2p-e-6h` - 2P+E 6H\n* `iec-60309-2p-e-9h` - 2P+E 9H\n* `iec-60309-3p-e-4h` - 3P+E 4H\n* `iec-60309-3p-e-6h` - 3P+E 6H\n* `iec-60309-3p-e-9h` - 3P+E 9H\n* `iec-60309-3p-n-e-4h` - 3P+N+E 4H\n* `iec-60309-3p-n-e-6h` - 3P+N+E 6H\n* `iec-60309-3p-n-e-9h` - 3P+N+E 9H\n* `iec-60906-1` - IEC 60906-1\n* `nbr-14136-10a` - 2P+T 10A (NBR 14136)\n* `nbr-14136-20a` - 2P+T 20A (NBR 14136)\n* `nema-1-15r` - NEMA 1-15R\n* `nema-5-15r` - NEMA 5-15R\n* `nema-5-20r` - NEMA 5-20R\n* `nema-5-30r` - NEMA 5-30R\n* `nema-5-50r` - NEMA 5-50R\n* `nema-6-15r` - NEMA 6-15R\n* `nema-6-20r` - NEMA 6-20R\n* `nema-6-30r` - NEMA 6-30R\n* `nema-6-50r` - NEMA 6-50R\n* `nema-10-30r` - NEMA 10-30R\n* `nema-10-50r` - NEMA 10-50R\n* `nema-14-20r` - NEMA 14-20R\n* `nema-14-30r` - NEMA 14-30R\n* `nema-14-50r` - NEMA 14-50R\n* `nema-14-60r` - NEMA 14-60R\n* `nema-15-15r` - NEMA 15-15R\n* `nema-15-20r` - NEMA 15-20R\n* `nema-15-30r` - NEMA 15-30R\n* `nema-15-50r` - NEMA 15-50R\n* `nema-15-60r` - NEMA 15-60R\n* `nema-l1-15r` - NEMA L1-15R\n* `nema-l5-15r` - NEMA L5-15R\n* `nema-l5-20r` - NEMA L5-20R\n* `nema-l5-30r` - NEMA L5-30R\n* `nema-l5-50r` - NEMA L5-50R\n* `nema-l6-15r` - NEMA L6-15R\n* `nema-l6-20r` - NEMA L6-20R\n* `nema-l6-30r` - NEMA L6-30R\n* `nema-l6-50r` - NEMA L6-50R\n* `nema-l10-30r` - NEMA L10-30R\n* `nema-l14-20r` - NEMA L14-20R\n* `nema-l14-30r` - NEMA L14-30R\n* `nema-l14-50r` - NEMA L14-50R\n* `nema-l14-60r` - NEMA L14-60R\n* `nema-l15-20r` - NEMA L15-20R\n* `nema-l15-30r` - NEMA L15-30R\n* `nema-l15-50r` - NEMA L15-50R\n* `nema-l15-60r` - NEMA L15-60R\n* `nema-l21-20r` - NEMA L21-20R\n* `nema-l21-30r` - NEMA L21-30R\n* `nema-l22-20r` - NEMA L22-20R\n* `nema-l22-30r` - NEMA L22-30R\n* `CS6360C` - CS6360C\n* `CS6364C` - CS6364C\n* `CS8164C` - CS8164C\n* `CS8264C` - CS8264C\n* `CS8364C` - CS8364C\n* `CS8464C` - CS8464C\n* `ita-e` - ITA Type E (CEE 7/5)\n* `ita-f` - ITA Type F (CEE 7/3)\n* `ita-g` - ITA Type G (BS 1363)\n* `ita-h` - ITA Type H\n* `ita-i` - ITA Type I\n* `ita-j` - ITA Type J\n* `ita-k` - ITA Type K\n* `ita-l` - ITA Type L (CEI 23-50)\n* `ita-m` - ITA Type M (BS 546)\n* `ita-n` - ITA Type N\n* `ita-o` - ITA Type O\n* `ita-multistandard` - ITA Multistandard\n* `usb-a` - USB Type A\n* `usb-micro-b` - USB Micro B\n* `usb-c` - USB Type C\n* `molex-micro-fit-1x2` - Molex Micro-Fit 1x2\n* `molex-micro-fit-2x2` - Molex Micro-Fit 2x2\n* `molex-micro-fit-2x3` - Molex Micro-Fit 2x3\n* `molex-micro-fit-2x4` - Molex Micro-Fit 2x4\n* `dc-terminal` - DC Terminal\n* `eaton-c39` - Eaton C39\n* `hdot-cx` - HDOT Cx\n* `saf-d-grid` - Saf-D-Grid\n* `neutrik-powercon-20a` - Neutrik powerCON (20A)\n* `neutrik-powercon-32a` - Neutrik powerCON (32A)\n* `neutrik-powercon-true1` - Neutrik powerCON TRUE1\n* `neutrik-powercon-true1-top` - Neutrik powerCON TRUE1 TOP\n* `ubiquiti-smartpower` - Ubiquiti SmartPower\n* `hardwired` - Hardwired\n* `other` - Other",
     )
     status: Literal["enabled", "disabled", "faulty"] | None = Field(
-        None,
-        description="* `enabled` - Enabled\n* `disabled` - Disabled\n* `faulty` - Faulty",
+        None, description="* `enabled` - Enabled\n* `disabled` - Disabled\n* `faulty` - Faulty"
     )
     color: constr(pattern=r"^[0-9a-f]{6}$", max_length=6) | constr(max_length=0) | None = None
     power_port: int | BriefPowerPortRequest | None = None
     feed_leg: Literal["A", "B", "C", ""] | None = Field(
-        None,
-        description="Phase (for three-phase feeds)\n\n* `A` - A\n* `B` - B\n* `C` - C",
+        None, description="Phase (for three-phase feeds)\n\n* `A` - A\n* `B` - B\n* `C` - C"
     )
     description: constr(max_length=200) | None = None
     mark_connected: bool | None = Field(None, description="Treat as if a cable is connected")
@@ -27385,8 +26773,7 @@ class PatchedWritablePowerOutletTemplateRequest(BaseModel):
     color: constr(pattern=r"^[0-9a-f]{6}$", max_length=6) | constr(max_length=0) | None = None
     power_port: int | BriefPowerPortTemplateRequest | None = None
     feed_leg: Literal["A", "B", "C", ""] | None = Field(
-        None,
-        description="Phase (for three-phase feeds)\n\n* `A` - A\n* `B` - B\n* `C` - C",
+        None, description="Phase (for three-phase feeds)\n\n* `A` - A\n* `B` - B\n* `C` - C"
     )
     description: constr(max_length=200) | None = None
 
@@ -27847,8 +27234,7 @@ class PatchedWritableVirtualDeviceContextRequest(BaseModel):
     primary_ip4: int | BriefIPAddressRequest | None = None
     primary_ip6: int | BriefIPAddressRequest | None = None
     status: Literal["active", "planned", "offline"] | None = Field(
-        None,
-        description="* `active` - Active\n* `planned` - Planned\n* `offline` - Offline",
+        None, description="* `active` - Active\n* `planned` - Planned\n* `offline` - Offline"
     )
     description: constr(max_length=200) | None = None
     owner: int | BriefOwnerRequest | None = None
@@ -27862,15 +27248,7 @@ class PatchedWritableVirtualMachineRequest(BaseModel):
     virtual_machine_type: int | BriefVirtualMachineTypeRequest | None = None
     role: int | BriefDeviceRoleRequest | None = None
     status: (
-        Literal[
-            "offline",
-            "active",
-            "planned",
-            "staged",
-            "failed",
-            "decommissioning",
-            "paused",
-        ]
+        Literal["offline", "active", "planned", "staged", "failed", "decommissioning", "paused"]
         | None
     ) = Field(
         None,
@@ -28017,8 +27395,7 @@ class PowerOutletRequest(BaseModel):
         description="* `iec-60320-c5` - C5\n* `iec-60320-c7` - C7\n* `iec-60320-c13` - C13\n* `iec-60320-c15` - C15\n* `iec-60320-c17` - C17\n* `iec-60320-c19` - C19\n* `iec-60320-c21` - C21\n* `iec-60309-p-n-e-4h` - P+N+E 4H\n* `iec-60309-p-n-e-6h` - P+N+E 6H\n* `iec-60309-p-n-e-9h` - P+N+E 9H\n* `iec-60309-2p-e-4h` - 2P+E 4H\n* `iec-60309-2p-e-6h` - 2P+E 6H\n* `iec-60309-2p-e-9h` - 2P+E 9H\n* `iec-60309-3p-e-4h` - 3P+E 4H\n* `iec-60309-3p-e-6h` - 3P+E 6H\n* `iec-60309-3p-e-9h` - 3P+E 9H\n* `iec-60309-3p-n-e-4h` - 3P+N+E 4H\n* `iec-60309-3p-n-e-6h` - 3P+N+E 6H\n* `iec-60309-3p-n-e-9h` - 3P+N+E 9H\n* `iec-60906-1` - IEC 60906-1\n* `nbr-14136-10a` - 2P+T 10A (NBR 14136)\n* `nbr-14136-20a` - 2P+T 20A (NBR 14136)\n* `nema-1-15r` - NEMA 1-15R\n* `nema-5-15r` - NEMA 5-15R\n* `nema-5-20r` - NEMA 5-20R\n* `nema-5-30r` - NEMA 5-30R\n* `nema-5-50r` - NEMA 5-50R\n* `nema-6-15r` - NEMA 6-15R\n* `nema-6-20r` - NEMA 6-20R\n* `nema-6-30r` - NEMA 6-30R\n* `nema-6-50r` - NEMA 6-50R\n* `nema-10-30r` - NEMA 10-30R\n* `nema-10-50r` - NEMA 10-50R\n* `nema-14-20r` - NEMA 14-20R\n* `nema-14-30r` - NEMA 14-30R\n* `nema-14-50r` - NEMA 14-50R\n* `nema-14-60r` - NEMA 14-60R\n* `nema-15-15r` - NEMA 15-15R\n* `nema-15-20r` - NEMA 15-20R\n* `nema-15-30r` - NEMA 15-30R\n* `nema-15-50r` - NEMA 15-50R\n* `nema-15-60r` - NEMA 15-60R\n* `nema-l1-15r` - NEMA L1-15R\n* `nema-l5-15r` - NEMA L5-15R\n* `nema-l5-20r` - NEMA L5-20R\n* `nema-l5-30r` - NEMA L5-30R\n* `nema-l5-50r` - NEMA L5-50R\n* `nema-l6-15r` - NEMA L6-15R\n* `nema-l6-20r` - NEMA L6-20R\n* `nema-l6-30r` - NEMA L6-30R\n* `nema-l6-50r` - NEMA L6-50R\n* `nema-l10-30r` - NEMA L10-30R\n* `nema-l14-20r` - NEMA L14-20R\n* `nema-l14-30r` - NEMA L14-30R\n* `nema-l14-50r` - NEMA L14-50R\n* `nema-l14-60r` - NEMA L14-60R\n* `nema-l15-20r` - NEMA L15-20R\n* `nema-l15-30r` - NEMA L15-30R\n* `nema-l15-50r` - NEMA L15-50R\n* `nema-l15-60r` - NEMA L15-60R\n* `nema-l21-20r` - NEMA L21-20R\n* `nema-l21-30r` - NEMA L21-30R\n* `nema-l22-20r` - NEMA L22-20R\n* `nema-l22-30r` - NEMA L22-30R\n* `CS6360C` - CS6360C\n* `CS6364C` - CS6364C\n* `CS8164C` - CS8164C\n* `CS8264C` - CS8264C\n* `CS8364C` - CS8364C\n* `CS8464C` - CS8464C\n* `ita-e` - ITA Type E (CEE 7/5)\n* `ita-f` - ITA Type F (CEE 7/3)\n* `ita-g` - ITA Type G (BS 1363)\n* `ita-h` - ITA Type H\n* `ita-i` - ITA Type I\n* `ita-j` - ITA Type J\n* `ita-k` - ITA Type K\n* `ita-l` - ITA Type L (CEI 23-50)\n* `ita-m` - ITA Type M (BS 546)\n* `ita-n` - ITA Type N\n* `ita-o` - ITA Type O\n* `ita-multistandard` - ITA Multistandard\n* `usb-a` - USB Type A\n* `usb-micro-b` - USB Micro B\n* `usb-c` - USB Type C\n* `molex-micro-fit-1x2` - Molex Micro-Fit 1x2\n* `molex-micro-fit-2x2` - Molex Micro-Fit 2x2\n* `molex-micro-fit-2x3` - Molex Micro-Fit 2x3\n* `molex-micro-fit-2x4` - Molex Micro-Fit 2x4\n* `dc-terminal` - DC Terminal\n* `eaton-c39` - Eaton C39\n* `hdot-cx` - HDOT Cx\n* `saf-d-grid` - Saf-D-Grid\n* `neutrik-powercon-20a` - Neutrik powerCON (20A)\n* `neutrik-powercon-32a` - Neutrik powerCON (32A)\n* `neutrik-powercon-true1` - Neutrik powerCON TRUE1\n* `neutrik-powercon-true1-top` - Neutrik powerCON TRUE1 TOP\n* `ubiquiti-smartpower` - Ubiquiti SmartPower\n* `hardwired` - Hardwired\n* `other` - Other",
     )
     status: Literal["enabled", "disabled", "faulty"] | None = Field(
-        None,
-        description="* `enabled` - Enabled\n* `disabled` - Disabled\n* `faulty` - Faulty",
+        None, description="* `enabled` - Enabled\n* `disabled` - Disabled\n* `faulty` - Faulty"
     )
     color: constr(pattern=r"^[0-9a-f]{6}$", max_length=6) | constr(max_length=0) | None = None
     power_port: int | BriefPowerPortRequest | None = None
@@ -28915,8 +28292,7 @@ class VirtualDeviceContextRequest(BaseModel):
     primary_ip4: int | BriefIPAddressRequest | None = None
     primary_ip6: int | BriefIPAddressRequest | None = None
     status: Literal["active", "planned", "offline"] = Field(
-        ...,
-        description="* `active` - Active\n* `planned` - Planned\n* `offline` - Offline",
+        ..., description="* `active` - Active\n* `planned` - Planned\n* `offline` - Offline"
     )
     description: constr(max_length=200) | None = None
     owner: int | BriefOwnerRequest | None = None
@@ -28972,15 +28348,7 @@ class VirtualMachineRequest(BaseModel):
     virtual_machine_type: int | BriefVirtualMachineTypeRequest | None = None
     role: int | BriefDeviceRoleRequest | None = None
     status: (
-        Literal[
-            "offline",
-            "active",
-            "planned",
-            "staged",
-            "failed",
-            "decommissioning",
-            "paused",
-        ]
+        Literal["offline", "active", "planned", "staged", "failed", "decommissioning", "paused"]
         | None
     ) = Field(
         None,
@@ -29147,15 +28515,7 @@ class WritableDeviceRequest(BaseModel):
         None, description="GPS coordinate in decimal format (xx.yyyyyy)"
     )
     status: (
-        Literal[
-            "offline",
-            "active",
-            "planned",
-            "staged",
-            "failed",
-            "inventory",
-            "decommissioning",
-        ]
+        Literal["offline", "active", "planned", "staged", "failed", "inventory", "decommissioning"]
         | None
     ) = Field(
         None,
@@ -29460,12 +28820,10 @@ class WritableInterfaceRequest(BaseModel):
         description="* `virtual` - Virtual\n* `bridge` - Bridge\n* `lag` - Link Aggregation Group (LAG)\n* `channel` - Channel\n* `100base-fx` - 100BASE-FX (10/100ME)\n* `100base-lfx` - 100BASE-LFX (10/100ME)\n* `100base-tx` - 100BASE-TX (10/100ME)\n* `100base-t1` - 100BASE-T1 (10/100ME)\n* `1000base-bx10-d` - 1000BASE-BX10-D (1GE BiDi Down)\n* `1000base-bx10-u` - 1000BASE-BX10-U (1GE BiDi Up)\n* `1000base-cwdm` - 1000BASE-CWDM (1GE)\n* `1000base-cx` - 1000BASE-CX (1GE DAC)\n* `1000base-dwdm` - 1000BASE-DWDM (1GE)\n* `1000base-ex` - 1000BASE-EX (1GE)\n* `1000base-lsx` - 1000BASE-LSX (1GE)\n* `1000base-lx` - 1000BASE-LX (1GE)\n* `1000base-lx10` - 1000BASE-LX10/LH (1GE)\n* `1000base-sx` - 1000BASE-SX (1GE)\n* `1000base-t` - 1000BASE-T (1GE)\n* `1000base-tx` - 1000BASE-TX (1GE)\n* `1000base-zx` - 1000BASE-ZX (1GE)\n* `2.5gbase-t` - 2.5GBASE-T (2.5GE)\n* `5gbase-t` - 5GBASE-T (5GE)\n* `10gbase-br-d` - 10GBASE-BR-D (10GE BiDi Down)\n* `10gbase-br-u` - 10GBASE-BR-U (10GE BiDi Up)\n* `10gbase-cu` - 10GBASE-CU (10GE DAC Passive Twinax)\n* `10gbase-cx4` - 10GBASE-CX4 (10GE DAC)\n* `10gbase-er` - 10GBASE-ER (10GE)\n* `10gbase-lr` - 10GBASE-LR (10GE)\n* `10gbase-lrm` - 10GBASE-LRM (10GE)\n* `10gbase-lx4` - 10GBASE-LX4 (10GE)\n* `10gbase-sr` - 10GBASE-SR (10GE)\n* `10gbase-t` - 10GBASE-T (10GE)\n* `10gbase-zr` - 10GBASE-ZR (10GE)\n* `25gbase-cr` - 25GBASE-CR (25GE DAC)\n* `25gbase-er` - 25GBASE-ER (25GE)\n* `25gbase-lr` - 25GBASE-LR (25GE)\n* `25gbase-sr` - 25GBASE-SR (25GE)\n* `25gbase-t` - 25GBASE-T (25GE)\n* `40gbase-cr4` - 40GBASE-CR4 (40GE DAC)\n* `40gbase-er4` - 40GBASE-ER4 (40GE)\n* `40gbase-fr4` - 40GBASE-FR4 (40GE)\n* `40gbase-lr4` - 40GBASE-LR4 (40GE)\n* `40gbase-sr4` - 40GBASE-SR4 (40GE)\n* `40gbase-sr4-bd` - 40GBASE-SR4 (40GE BiDi)\n* `50gbase-cr` - 50GBASE-CR (50GE DAC)\n* `50gbase-er` - 50GBASE-ER (50GE)\n* `50gbase-fr` - 50GBASE-FR (50GE)\n* `50gbase-lr` - 50GBASE-LR (50GE)\n* `50gbase-sr` - 50GBASE-SR (50GE)\n* `100gbase-cr1` - 100GBASE-CR1 (100GE DAC)\n* `100gbase-cr2` - 100GBASE-CR2 (100GE DAC)\n* `100gbase-cr4` - 100GBASE-CR4 (100GE DAC)\n* `100gbase-cr10` - 100GBASE-CR10 (100GE DAC)\n* `100gbase-cwdm4` - 100GBASE-CWDM4 (100GE)\n* `100gbase-dr` - 100GBASE-DR (100GE)\n* `100gbase-er4` - 100GBASE-ER4 (100GE)\n* `100gbase-fr1` - 100GBASE-FR1 (100GE)\n* `100gbase-lr1` - 100GBASE-LR1 (100GE)\n* `100gbase-lr4` - 100GBASE-LR4 (100GE)\n* `100gbase-sr1` - 100GBASE-SR1 (100GE)\n* `100gbase-sr1.2` - 100GBASE-SR1.2 (100GE BiDi)\n* `100gbase-sr2` - 100GBASE-SR2 (100GE)\n* `100gbase-sr4` - 100GBASE-SR4 (100GE)\n* `100gbase-sr10` - 100GBASE-SR10 (100GE)\n* `100gbase-zr` - 100GBASE-ZR (100GE)\n* `200gbase-cr2` - 200GBASE-CR2 (200GE)\n* `200gbase-cr4` - 200GBASE-CR4 (200GE)\n* `200gbase-dr4` - 200GBASE-DR4 (200GE)\n* `200gbase-er4` - 200GBASE-ER4 (200GE)\n* `200gbase-fr4` - 200GBASE-FR4 (200GE)\n* `200gbase-lr4` - 200GBASE-LR4 (200GE)\n* `200gbase-sr2` - 200GBASE-SR2 (200GE)\n* `200gbase-sr4` - 200GBASE-SR4 (200GE)\n* `200gbase-vr2` - 200GBASE-VR2 (200GE)\n* `400gbase-cr4` - 400GBASE-CR4 (400GE)\n* `400gbase-dr4` - 400GBASE-DR4 (400GE)\n* `400gbase-er8` - 400GBASE-ER8 (400GE)\n* `400gbase-fr4` - 400GBASE-FR4 (400GE)\n* `400gbase-fr8` - 400GBASE-FR8 (400GE)\n* `400gbase-lr4` - 400GBASE-LR4 (400GE)\n* `400gbase-lr8` - 400GBASE-LR8 (400GE)\n* `400gbase-sr4` - 400GBASE-SR4 (400GE)\n* `400gbase-sr4_2` - 400GBASE-SR4.2 (400GE BiDi)\n* `400gbase-sr8` - 400GBASE-SR8 (400GE)\n* `400gbase-sr16` - 400GBASE-SR16 (400GE)\n* `400gbase-vr4` - 400GBASE-VR4 (400GE)\n* `400gbase-zr` - 400GBASE-ZR (400GE)\n* `800gbase-cr8` - 800GBASE-CR8 (800GE)\n* `800gbase-dr8` - 800GBASE-DR8 (800GE)\n* `800gbase-sr8` - 800GBASE-SR8 (800GE)\n* `800gbase-vr8` - 800GBASE-VR8 (800GE)\n* `1.6tbase-cr8` - 1.6TBASE-CR8 (1.6TE)\n* `1.6tbase-dr8` - 1.6TBASE-DR8 (1.6TE)\n* `1.6tbase-dr8-2` - 1.6TBASE-DR8-2 (1.6TE)\n* `100base-x-sfp` - SFP (100ME)\n* `1000base-x-gbic` - GBIC (1GE)\n* `1000base-x-sfp` - SFP (1GE)\n* `2.5gbase-x-sfp` - SFP (2.5GE)\n* `10gbase-x-sfpp` - SFP+ (10GE)\n* `10gbase-x-xenpak` - XENPAK (10GE)\n* `10gbase-x-xfp` - XFP (10GE)\n* `10gbase-x-x2` - X2 (10GE)\n* `25gbase-x-sfp28` - SFP28 (25GE)\n* `40gbase-x-qsfpp` - QSFP+ (40GE)\n* `50gbase-x-sfp28` - QSFP28 (50GE)\n* `50gbase-x-sfp56` - SFP56 (50GE)\n* `100gbase-x-cfp` - CFP (100GE)\n* `100gbase-x-cfp2` - CFP2 (100GE)\n* `100gbase-x-cfp4` - CFP4 (100GE)\n* `100gbase-x-cxp` - CXP (100GE)\n* `100gbase-x-cpak` - Cisco CPAK (100GE)\n* `100gbase-x-dsfp` - DSFP (100GE)\n* `100gbase-x-qsfp28` - QSFP28 (100GE)\n* `100gbase-x-qsfpdd` - QSFP-DD (100GE)\n* `100gbase-x-sfp112` - SFP112 (100GE)\n* `100gbase-x-sfpdd` - SFP-DD (100GE)\n* `200gbase-x-cfp2` - CFP2 (200GE)\n* `200gbase-x-qsfp56` - QSFP56 (200GE)\n* `200gbase-x-qsfpdd` - QSFP-DD (200GE)\n* `400gbase-x-qsfp112` - QSFP112 (400GE)\n* `400gbase-x-qsfpdd` - QSFP-DD (400GE)\n* `400gbase-x-cdfp` - CDFP (400GE)\n* `400gbase-x-cfp2` - CFP2 (400GE)\n* `400gbase-x-cfp8` - CPF8 (400GE)\n* `400gbase-x-osfp` - OSFP (400GE)\n* `400gbase-x-osfp-rhs` - OSFP-RHS (400GE)\n* `800gbase-x-osfp` - OSFP (800GE)\n* `800gbase-x-qsfpdd` - QSFP-DD (800GE)\n* `1.6tbase-x-osfp1600` - OSFP1600 (1.6TE)\n* `1.6tbase-x-osfp1600-rhs` - OSFP1600-RHS (1.6TE)\n* `1.6tbase-x-qsfpdd1600` - QSFP-DD1600 (1.6TE)\n* `1000base-kx` - 1000BASE-KX (1GE)\n* `2.5gbase-kx` - 2.5GBASE-KX (2.5GE)\n* `5gbase-kr` - 5GBASE-KR (5GE)\n* `10gbase-kr` - 10GBASE-KR (10GE)\n* `10gbase-kx4` - 10GBASE-KX4 (10GE)\n* `25gbase-kr` - 25GBASE-KR (25GE)\n* `40gbase-kr4` - 40GBASE-KR4 (40GE)\n* `50gbase-kr` - 50GBASE-KR (50GE)\n* `100gbase-kp4` - 100GBASE-KP4 (100GE)\n* `100gbase-kr2` - 100GBASE-KR2 (100GE)\n* `100gbase-kr4` - 100GBASE-KR4 (100GE)\n* `1.6tbase-kr8` - 1.6TBASE-KR8 (1.6TE)\n* `ieee802.11a` - IEEE 802.11a\n* `ieee802.11g` - IEEE 802.11b/g\n* `ieee802.11n` - IEEE 802.11n (Wi-Fi 4)\n* `ieee802.11ac` - IEEE 802.11ac (Wi-Fi 5)\n* `ieee802.11ad` - IEEE 802.11ad (WiGig)\n* `ieee802.11ax` - IEEE 802.11ax (Wi-Fi 6)\n* `ieee802.11ay` - IEEE 802.11ay (WiGig)\n* `ieee802.11be` - IEEE 802.11be (Wi-Fi 7)\n* `ieee802.15.1` - IEEE 802.15.1 (Bluetooth)\n* `ieee802.15.4` - IEEE 802.15.4 (LR-WPAN)\n* `other-wireless` - Other (Wireless)\n* `gsm` - GSM\n* `cdma` - CDMA\n* `lte` - LTE\n* `4g` - 4G\n* `5g` - 5G\n* `sonet-oc3` - OC-3/STM-1\n* `sonet-oc12` - OC-12/STM-4\n* `sonet-oc48` - OC-48/STM-16\n* `sonet-oc192` - OC-192/STM-64\n* `sonet-oc768` - OC-768/STM-256\n* `sonet-oc1920` - OC-1920/STM-640\n* `sonet-oc3840` - OC-3840/STM-1234\n* `1gfc-sfp` - SFP (1GFC)\n* `2gfc-sfp` - SFP (2GFC)\n* `4gfc-sfp` - SFP (4GFC)\n* `8gfc-sfpp` - SFP+ (8GFC)\n* `16gfc-sfpp` - SFP+ (16GFC)\n* `32gfc-sfp28` - SFP28 (32GFC)\n* `32gfc-sfpp` - SFP+ (32GFC)\n* `64gfc-qsfpp` - QSFP+ (64GFC)\n* `64gfc-sfpdd` - SFP-DD (64GFC)\n* `64gfc-sfpp` - SFP+ (64GFC)\n* `128gfc-qsfp28` - QSFP28 (128GFC)\n* `infiniband-sdr` - SDR (2 Gbps)\n* `infiniband-ddr` - DDR (4 Gbps)\n* `infiniband-qdr` - QDR (8 Gbps)\n* `infiniband-fdr10` - FDR10 (10 Gbps)\n* `infiniband-fdr` - FDR (13.5 Gbps)\n* `infiniband-edr` - EDR (25 Gbps)\n* `infiniband-hdr` - HDR (50 Gbps)\n* `infiniband-ndr` - NDR (100 Gbps)\n* `infiniband-xdr` - XDR (200 Gbps)\n* `infiniband-hdr-2x` - HDR 2X (100 Gbps)\n* `infiniband-ndr-2x` - NDR 2X (200 Gbps)\n* `infiniband-xdr-2x` - XDR 2X (400 Gbps)\n* `infiniband-sdr-4x` - SDR 4X (8 Gbps)\n* `infiniband-ddr-4x` - DDR 4X (16 Gbps)\n* `infiniband-qdr-4x` - QDR 4X (32 Gbps)\n* `infiniband-fdr10-4x` - FDR10 4X (40 Gbps)\n* `infiniband-fdr-4x` - FDR 4X (56 Gbps)\n* `infiniband-edr-4x` - EDR 4X (100 Gbps)\n* `infiniband-hdr-4x` - HDR 4X (200 Gbps)\n* `infiniband-ndr-4x` - NDR 4X (400 Gbps)\n* `infiniband-xdr-4x` - XDR 4X (800 Gbps)\n* `t1` - T1 (1.544 Mbps)\n* `e1` - E1 (2.048 Mbps)\n* `t3` - T3 (45 Mbps)\n* `e3` - E3 (34 Mbps)\n* `xdsl` - xDSL\n* `docsis` - DOCSIS\n* `moca` - MoCA\n* `bpon` - BPON (622 Mbps / 155 Mbps)\n* `epon` - EPON (1 Gbps)\n* `10g-epon` - 10G-EPON (10 Gbps)\n* `gpon` - GPON (2.5 Gbps / 1.25 Gbps)\n* `xg-pon` - XG-PON (10 Gbps / 2.5 Gbps)\n* `xgs-pon` - XGS-PON (10 Gbps)\n* `ng-pon2` - NG-PON2 (TWDM-PON) (4x10 Gbps)\n* `25g-pon` - 25G-PON (25 Gbps)\n* `50g-pon` - 50G-PON (50 Gbps)\n* `cisco-stackwise` - Cisco StackWise\n* `cisco-stackwise-plus` - Cisco StackWise Plus\n* `cisco-flexstack` - Cisco FlexStack\n* `cisco-flexstack-plus` - Cisco FlexStack Plus\n* `cisco-stackwise-80` - Cisco StackWise-80\n* `cisco-stackwise-160` - Cisco StackWise-160\n* `cisco-stackwise-320` - Cisco StackWise-320\n* `cisco-stackwise-480` - Cisco StackWise-480\n* `cisco-stackwise-1t` - Cisco StackWise-1T\n* `juniper-vcp` - Juniper VCP\n* `extreme-summitstack` - Extreme SummitStack\n* `extreme-summitstack-128` - Extreme SummitStack-128\n* `extreme-summitstack-256` - Extreme SummitStack-256\n* `extreme-summitstack-512` - Extreme SummitStack-512\n* `hpe-synergy-interconnect-link` - HPE Synergy Interconnect Link\n* `other` - Other",
     )
     channels: conint(ge=1, le=1024) | None = Field(
-        None,
-        description="The number of channels into which this interface is channelized",
+        None, description="The number of channels into which this interface is channelized"
     )
     channel_id: conint(ge=1, le=1024) | None = Field(
-        None,
-        description="The channel on the parent interface to which this subinterface is bound",
+        None, description="The channel on the parent interface to which this subinterface is bound"
     )
     enabled: bool | None = None
     parent: ParentInterface | None = Field(None, title="Parent interface")
@@ -29490,9 +28848,7 @@ class WritableInterfaceRequest(BaseModel):
         description="IEEE 802.1Q tagging strategy\n\n* `access` - Access\n* `tagged` - Tagged\n* `tagged-all` - Tagged (All)\n* `q-in-q` - Q-in-Q (802.1ad)",
     )
     rf_role: WirelessRole | None = Field(
-        None,
-        description="* `ap` - Access point\n* `station` - Station",
-        title="Wireless role",
+        None, description="* `ap` - Access point\n* `station` - Station", title="Wireless role"
     )
     rf_channel: WirelessChannel | None = Field(
         None,
@@ -29542,14 +28898,10 @@ class WritableInterfaceRequest(BaseModel):
         description="* `layer2` - Layer 2\n* `layer2+3` - Layer 2+3\n* `layer3+4` - Layer 3+4\n* `encap2+3` - Encapsulated Layer 2+3\n* `encap3+4` - Encapsulated Layer 3+4\n* `vlan+srcmac` - VLAN + Source MAC",
     )
     rf_channel_frequency: ChannelFrequencyMHz | None = Field(
-        None,
-        description="Populated by selected channel (if set)",
-        title="Channel frequency (MHz)",
+        None, description="Populated by selected channel (if set)", title="Channel frequency (MHz)"
     )
     rf_channel_width: ChannelWidthMHz | None = Field(
-        None,
-        description="Populated by selected channel (if set)",
-        title="Channel width (MHz)",
+        None, description="Populated by selected channel (if set)", title="Channel width (MHz)"
     )
     tx_power: TransmitPowerDBm | None = Field(None, title="Transmit power (dBm)")
     untagged_vlan: int | BriefVLANRequest | None = None
@@ -29809,12 +29161,10 @@ class WritableInterfaceTemplateRequest(BaseModel):
         description="* `virtual` - Virtual\n* `bridge` - Bridge\n* `lag` - Link Aggregation Group (LAG)\n* `channel` - Channel\n* `100base-fx` - 100BASE-FX (10/100ME)\n* `100base-lfx` - 100BASE-LFX (10/100ME)\n* `100base-tx` - 100BASE-TX (10/100ME)\n* `100base-t1` - 100BASE-T1 (10/100ME)\n* `1000base-bx10-d` - 1000BASE-BX10-D (1GE BiDi Down)\n* `1000base-bx10-u` - 1000BASE-BX10-U (1GE BiDi Up)\n* `1000base-cwdm` - 1000BASE-CWDM (1GE)\n* `1000base-cx` - 1000BASE-CX (1GE DAC)\n* `1000base-dwdm` - 1000BASE-DWDM (1GE)\n* `1000base-ex` - 1000BASE-EX (1GE)\n* `1000base-lsx` - 1000BASE-LSX (1GE)\n* `1000base-lx` - 1000BASE-LX (1GE)\n* `1000base-lx10` - 1000BASE-LX10/LH (1GE)\n* `1000base-sx` - 1000BASE-SX (1GE)\n* `1000base-t` - 1000BASE-T (1GE)\n* `1000base-tx` - 1000BASE-TX (1GE)\n* `1000base-zx` - 1000BASE-ZX (1GE)\n* `2.5gbase-t` - 2.5GBASE-T (2.5GE)\n* `5gbase-t` - 5GBASE-T (5GE)\n* `10gbase-br-d` - 10GBASE-BR-D (10GE BiDi Down)\n* `10gbase-br-u` - 10GBASE-BR-U (10GE BiDi Up)\n* `10gbase-cu` - 10GBASE-CU (10GE DAC Passive Twinax)\n* `10gbase-cx4` - 10GBASE-CX4 (10GE DAC)\n* `10gbase-er` - 10GBASE-ER (10GE)\n* `10gbase-lr` - 10GBASE-LR (10GE)\n* `10gbase-lrm` - 10GBASE-LRM (10GE)\n* `10gbase-lx4` - 10GBASE-LX4 (10GE)\n* `10gbase-sr` - 10GBASE-SR (10GE)\n* `10gbase-t` - 10GBASE-T (10GE)\n* `10gbase-zr` - 10GBASE-ZR (10GE)\n* `25gbase-cr` - 25GBASE-CR (25GE DAC)\n* `25gbase-er` - 25GBASE-ER (25GE)\n* `25gbase-lr` - 25GBASE-LR (25GE)\n* `25gbase-sr` - 25GBASE-SR (25GE)\n* `25gbase-t` - 25GBASE-T (25GE)\n* `40gbase-cr4` - 40GBASE-CR4 (40GE DAC)\n* `40gbase-er4` - 40GBASE-ER4 (40GE)\n* `40gbase-fr4` - 40GBASE-FR4 (40GE)\n* `40gbase-lr4` - 40GBASE-LR4 (40GE)\n* `40gbase-sr4` - 40GBASE-SR4 (40GE)\n* `40gbase-sr4-bd` - 40GBASE-SR4 (40GE BiDi)\n* `50gbase-cr` - 50GBASE-CR (50GE DAC)\n* `50gbase-er` - 50GBASE-ER (50GE)\n* `50gbase-fr` - 50GBASE-FR (50GE)\n* `50gbase-lr` - 50GBASE-LR (50GE)\n* `50gbase-sr` - 50GBASE-SR (50GE)\n* `100gbase-cr1` - 100GBASE-CR1 (100GE DAC)\n* `100gbase-cr2` - 100GBASE-CR2 (100GE DAC)\n* `100gbase-cr4` - 100GBASE-CR4 (100GE DAC)\n* `100gbase-cr10` - 100GBASE-CR10 (100GE DAC)\n* `100gbase-cwdm4` - 100GBASE-CWDM4 (100GE)\n* `100gbase-dr` - 100GBASE-DR (100GE)\n* `100gbase-er4` - 100GBASE-ER4 (100GE)\n* `100gbase-fr1` - 100GBASE-FR1 (100GE)\n* `100gbase-lr1` - 100GBASE-LR1 (100GE)\n* `100gbase-lr4` - 100GBASE-LR4 (100GE)\n* `100gbase-sr1` - 100GBASE-SR1 (100GE)\n* `100gbase-sr1.2` - 100GBASE-SR1.2 (100GE BiDi)\n* `100gbase-sr2` - 100GBASE-SR2 (100GE)\n* `100gbase-sr4` - 100GBASE-SR4 (100GE)\n* `100gbase-sr10` - 100GBASE-SR10 (100GE)\n* `100gbase-zr` - 100GBASE-ZR (100GE)\n* `200gbase-cr2` - 200GBASE-CR2 (200GE)\n* `200gbase-cr4` - 200GBASE-CR4 (200GE)\n* `200gbase-dr4` - 200GBASE-DR4 (200GE)\n* `200gbase-er4` - 200GBASE-ER4 (200GE)\n* `200gbase-fr4` - 200GBASE-FR4 (200GE)\n* `200gbase-lr4` - 200GBASE-LR4 (200GE)\n* `200gbase-sr2` - 200GBASE-SR2 (200GE)\n* `200gbase-sr4` - 200GBASE-SR4 (200GE)\n* `200gbase-vr2` - 200GBASE-VR2 (200GE)\n* `400gbase-cr4` - 400GBASE-CR4 (400GE)\n* `400gbase-dr4` - 400GBASE-DR4 (400GE)\n* `400gbase-er8` - 400GBASE-ER8 (400GE)\n* `400gbase-fr4` - 400GBASE-FR4 (400GE)\n* `400gbase-fr8` - 400GBASE-FR8 (400GE)\n* `400gbase-lr4` - 400GBASE-LR4 (400GE)\n* `400gbase-lr8` - 400GBASE-LR8 (400GE)\n* `400gbase-sr4` - 400GBASE-SR4 (400GE)\n* `400gbase-sr4_2` - 400GBASE-SR4.2 (400GE BiDi)\n* `400gbase-sr8` - 400GBASE-SR8 (400GE)\n* `400gbase-sr16` - 400GBASE-SR16 (400GE)\n* `400gbase-vr4` - 400GBASE-VR4 (400GE)\n* `400gbase-zr` - 400GBASE-ZR (400GE)\n* `800gbase-cr8` - 800GBASE-CR8 (800GE)\n* `800gbase-dr8` - 800GBASE-DR8 (800GE)\n* `800gbase-sr8` - 800GBASE-SR8 (800GE)\n* `800gbase-vr8` - 800GBASE-VR8 (800GE)\n* `1.6tbase-cr8` - 1.6TBASE-CR8 (1.6TE)\n* `1.6tbase-dr8` - 1.6TBASE-DR8 (1.6TE)\n* `1.6tbase-dr8-2` - 1.6TBASE-DR8-2 (1.6TE)\n* `100base-x-sfp` - SFP (100ME)\n* `1000base-x-gbic` - GBIC (1GE)\n* `1000base-x-sfp` - SFP (1GE)\n* `2.5gbase-x-sfp` - SFP (2.5GE)\n* `10gbase-x-sfpp` - SFP+ (10GE)\n* `10gbase-x-xenpak` - XENPAK (10GE)\n* `10gbase-x-xfp` - XFP (10GE)\n* `10gbase-x-x2` - X2 (10GE)\n* `25gbase-x-sfp28` - SFP28 (25GE)\n* `40gbase-x-qsfpp` - QSFP+ (40GE)\n* `50gbase-x-sfp28` - QSFP28 (50GE)\n* `50gbase-x-sfp56` - SFP56 (50GE)\n* `100gbase-x-cfp` - CFP (100GE)\n* `100gbase-x-cfp2` - CFP2 (100GE)\n* `100gbase-x-cfp4` - CFP4 (100GE)\n* `100gbase-x-cxp` - CXP (100GE)\n* `100gbase-x-cpak` - Cisco CPAK (100GE)\n* `100gbase-x-dsfp` - DSFP (100GE)\n* `100gbase-x-qsfp28` - QSFP28 (100GE)\n* `100gbase-x-qsfpdd` - QSFP-DD (100GE)\n* `100gbase-x-sfp112` - SFP112 (100GE)\n* `100gbase-x-sfpdd` - SFP-DD (100GE)\n* `200gbase-x-cfp2` - CFP2 (200GE)\n* `200gbase-x-qsfp56` - QSFP56 (200GE)\n* `200gbase-x-qsfpdd` - QSFP-DD (200GE)\n* `400gbase-x-qsfp112` - QSFP112 (400GE)\n* `400gbase-x-qsfpdd` - QSFP-DD (400GE)\n* `400gbase-x-cdfp` - CDFP (400GE)\n* `400gbase-x-cfp2` - CFP2 (400GE)\n* `400gbase-x-cfp8` - CPF8 (400GE)\n* `400gbase-x-osfp` - OSFP (400GE)\n* `400gbase-x-osfp-rhs` - OSFP-RHS (400GE)\n* `800gbase-x-osfp` - OSFP (800GE)\n* `800gbase-x-qsfpdd` - QSFP-DD (800GE)\n* `1.6tbase-x-osfp1600` - OSFP1600 (1.6TE)\n* `1.6tbase-x-osfp1600-rhs` - OSFP1600-RHS (1.6TE)\n* `1.6tbase-x-qsfpdd1600` - QSFP-DD1600 (1.6TE)\n* `1000base-kx` - 1000BASE-KX (1GE)\n* `2.5gbase-kx` - 2.5GBASE-KX (2.5GE)\n* `5gbase-kr` - 5GBASE-KR (5GE)\n* `10gbase-kr` - 10GBASE-KR (10GE)\n* `10gbase-kx4` - 10GBASE-KX4 (10GE)\n* `25gbase-kr` - 25GBASE-KR (25GE)\n* `40gbase-kr4` - 40GBASE-KR4 (40GE)\n* `50gbase-kr` - 50GBASE-KR (50GE)\n* `100gbase-kp4` - 100GBASE-KP4 (100GE)\n* `100gbase-kr2` - 100GBASE-KR2 (100GE)\n* `100gbase-kr4` - 100GBASE-KR4 (100GE)\n* `1.6tbase-kr8` - 1.6TBASE-KR8 (1.6TE)\n* `ieee802.11a` - IEEE 802.11a\n* `ieee802.11g` - IEEE 802.11b/g\n* `ieee802.11n` - IEEE 802.11n (Wi-Fi 4)\n* `ieee802.11ac` - IEEE 802.11ac (Wi-Fi 5)\n* `ieee802.11ad` - IEEE 802.11ad (WiGig)\n* `ieee802.11ax` - IEEE 802.11ax (Wi-Fi 6)\n* `ieee802.11ay` - IEEE 802.11ay (WiGig)\n* `ieee802.11be` - IEEE 802.11be (Wi-Fi 7)\n* `ieee802.15.1` - IEEE 802.15.1 (Bluetooth)\n* `ieee802.15.4` - IEEE 802.15.4 (LR-WPAN)\n* `other-wireless` - Other (Wireless)\n* `gsm` - GSM\n* `cdma` - CDMA\n* `lte` - LTE\n* `4g` - 4G\n* `5g` - 5G\n* `sonet-oc3` - OC-3/STM-1\n* `sonet-oc12` - OC-12/STM-4\n* `sonet-oc48` - OC-48/STM-16\n* `sonet-oc192` - OC-192/STM-64\n* `sonet-oc768` - OC-768/STM-256\n* `sonet-oc1920` - OC-1920/STM-640\n* `sonet-oc3840` - OC-3840/STM-1234\n* `1gfc-sfp` - SFP (1GFC)\n* `2gfc-sfp` - SFP (2GFC)\n* `4gfc-sfp` - SFP (4GFC)\n* `8gfc-sfpp` - SFP+ (8GFC)\n* `16gfc-sfpp` - SFP+ (16GFC)\n* `32gfc-sfp28` - SFP28 (32GFC)\n* `32gfc-sfpp` - SFP+ (32GFC)\n* `64gfc-qsfpp` - QSFP+ (64GFC)\n* `64gfc-sfpdd` - SFP-DD (64GFC)\n* `64gfc-sfpp` - SFP+ (64GFC)\n* `128gfc-qsfp28` - QSFP28 (128GFC)\n* `infiniband-sdr` - SDR (2 Gbps)\n* `infiniband-ddr` - DDR (4 Gbps)\n* `infiniband-qdr` - QDR (8 Gbps)\n* `infiniband-fdr10` - FDR10 (10 Gbps)\n* `infiniband-fdr` - FDR (13.5 Gbps)\n* `infiniband-edr` - EDR (25 Gbps)\n* `infiniband-hdr` - HDR (50 Gbps)\n* `infiniband-ndr` - NDR (100 Gbps)\n* `infiniband-xdr` - XDR (200 Gbps)\n* `infiniband-hdr-2x` - HDR 2X (100 Gbps)\n* `infiniband-ndr-2x` - NDR 2X (200 Gbps)\n* `infiniband-xdr-2x` - XDR 2X (400 Gbps)\n* `infiniband-sdr-4x` - SDR 4X (8 Gbps)\n* `infiniband-ddr-4x` - DDR 4X (16 Gbps)\n* `infiniband-qdr-4x` - QDR 4X (32 Gbps)\n* `infiniband-fdr10-4x` - FDR10 4X (40 Gbps)\n* `infiniband-fdr-4x` - FDR 4X (56 Gbps)\n* `infiniband-edr-4x` - EDR 4X (100 Gbps)\n* `infiniband-hdr-4x` - HDR 4X (200 Gbps)\n* `infiniband-ndr-4x` - NDR 4X (400 Gbps)\n* `infiniband-xdr-4x` - XDR 4X (800 Gbps)\n* `t1` - T1 (1.544 Mbps)\n* `e1` - E1 (2.048 Mbps)\n* `t3` - T3 (45 Mbps)\n* `e3` - E3 (34 Mbps)\n* `xdsl` - xDSL\n* `docsis` - DOCSIS\n* `moca` - MoCA\n* `bpon` - BPON (622 Mbps / 155 Mbps)\n* `epon` - EPON (1 Gbps)\n* `10g-epon` - 10G-EPON (10 Gbps)\n* `gpon` - GPON (2.5 Gbps / 1.25 Gbps)\n* `xg-pon` - XG-PON (10 Gbps / 2.5 Gbps)\n* `xgs-pon` - XGS-PON (10 Gbps)\n* `ng-pon2` - NG-PON2 (TWDM-PON) (4x10 Gbps)\n* `25g-pon` - 25G-PON (25 Gbps)\n* `50g-pon` - 50G-PON (50 Gbps)\n* `cisco-stackwise` - Cisco StackWise\n* `cisco-stackwise-plus` - Cisco StackWise Plus\n* `cisco-flexstack` - Cisco FlexStack\n* `cisco-flexstack-plus` - Cisco FlexStack Plus\n* `cisco-stackwise-80` - Cisco StackWise-80\n* `cisco-stackwise-160` - Cisco StackWise-160\n* `cisco-stackwise-320` - Cisco StackWise-320\n* `cisco-stackwise-480` - Cisco StackWise-480\n* `cisco-stackwise-1t` - Cisco StackWise-1T\n* `juniper-vcp` - Juniper VCP\n* `extreme-summitstack` - Extreme SummitStack\n* `extreme-summitstack-128` - Extreme SummitStack-128\n* `extreme-summitstack-256` - Extreme SummitStack-256\n* `extreme-summitstack-512` - Extreme SummitStack-512\n* `hpe-synergy-interconnect-link` - HPE Synergy Interconnect Link\n* `other` - Other",
     )
     channels: conint(ge=1, le=1024) | None = Field(
-        None,
-        description="The number of channels into which this interface is channelized",
+        None, description="The number of channels into which this interface is channelized"
     )
     channel_id: conint(ge=1, le=1024) | None = Field(
-        None,
-        description="The channel on the parent interface to which this subinterface is bound",
+        None, description="The channel on the parent interface to which this subinterface is bound"
     )
     enabled: bool | None = None
     mgmt_only: ManagementOnly11 | None = Field(None, title="Management only")
@@ -29842,9 +29192,7 @@ class WritableInterfaceTemplateRequest(BaseModel):
         description="* `type1-ieee802.3af` - 802.3af (Type 1)\n* `type2-ieee802.3at` - 802.3at (Type 2)\n* `type3-ieee802.3bt` - 802.3bt (Type 3)\n* `type4-ieee802.3bt` - 802.3bt (Type 4)\n* `passive-24v-2pair` - Passive 24V (2-pair)\n* `passive-24v-4pair` - Passive 24V (4-pair)\n* `passive-48v-2pair` - Passive 48V (2-pair)\n* `passive-48v-4pair` - Passive 48V (4-pair)",
     )
     rf_role: WirelessRole | None = Field(
-        None,
-        description="* `ap` - Access point\n* `station` - Station",
-        title="Wireless role",
+        None, description="* `ap` - Access point\n* `station` - Station", title="Wireless role"
     )
 
 
@@ -29963,14 +29311,12 @@ class WritablePowerOutletRequest(BaseModel):
         description="Physical port type\n\n* `iec-60320-c5` - C5\n* `iec-60320-c7` - C7\n* `iec-60320-c13` - C13\n* `iec-60320-c15` - C15\n* `iec-60320-c17` - C17\n* `iec-60320-c19` - C19\n* `iec-60320-c21` - C21\n* `iec-60309-p-n-e-4h` - P+N+E 4H\n* `iec-60309-p-n-e-6h` - P+N+E 6H\n* `iec-60309-p-n-e-9h` - P+N+E 9H\n* `iec-60309-2p-e-4h` - 2P+E 4H\n* `iec-60309-2p-e-6h` - 2P+E 6H\n* `iec-60309-2p-e-9h` - 2P+E 9H\n* `iec-60309-3p-e-4h` - 3P+E 4H\n* `iec-60309-3p-e-6h` - 3P+E 6H\n* `iec-60309-3p-e-9h` - 3P+E 9H\n* `iec-60309-3p-n-e-4h` - 3P+N+E 4H\n* `iec-60309-3p-n-e-6h` - 3P+N+E 6H\n* `iec-60309-3p-n-e-9h` - 3P+N+E 9H\n* `iec-60906-1` - IEC 60906-1\n* `nbr-14136-10a` - 2P+T 10A (NBR 14136)\n* `nbr-14136-20a` - 2P+T 20A (NBR 14136)\n* `nema-1-15r` - NEMA 1-15R\n* `nema-5-15r` - NEMA 5-15R\n* `nema-5-20r` - NEMA 5-20R\n* `nema-5-30r` - NEMA 5-30R\n* `nema-5-50r` - NEMA 5-50R\n* `nema-6-15r` - NEMA 6-15R\n* `nema-6-20r` - NEMA 6-20R\n* `nema-6-30r` - NEMA 6-30R\n* `nema-6-50r` - NEMA 6-50R\n* `nema-10-30r` - NEMA 10-30R\n* `nema-10-50r` - NEMA 10-50R\n* `nema-14-20r` - NEMA 14-20R\n* `nema-14-30r` - NEMA 14-30R\n* `nema-14-50r` - NEMA 14-50R\n* `nema-14-60r` - NEMA 14-60R\n* `nema-15-15r` - NEMA 15-15R\n* `nema-15-20r` - NEMA 15-20R\n* `nema-15-30r` - NEMA 15-30R\n* `nema-15-50r` - NEMA 15-50R\n* `nema-15-60r` - NEMA 15-60R\n* `nema-l1-15r` - NEMA L1-15R\n* `nema-l5-15r` - NEMA L5-15R\n* `nema-l5-20r` - NEMA L5-20R\n* `nema-l5-30r` - NEMA L5-30R\n* `nema-l5-50r` - NEMA L5-50R\n* `nema-l6-15r` - NEMA L6-15R\n* `nema-l6-20r` - NEMA L6-20R\n* `nema-l6-30r` - NEMA L6-30R\n* `nema-l6-50r` - NEMA L6-50R\n* `nema-l10-30r` - NEMA L10-30R\n* `nema-l14-20r` - NEMA L14-20R\n* `nema-l14-30r` - NEMA L14-30R\n* `nema-l14-50r` - NEMA L14-50R\n* `nema-l14-60r` - NEMA L14-60R\n* `nema-l15-20r` - NEMA L15-20R\n* `nema-l15-30r` - NEMA L15-30R\n* `nema-l15-50r` - NEMA L15-50R\n* `nema-l15-60r` - NEMA L15-60R\n* `nema-l21-20r` - NEMA L21-20R\n* `nema-l21-30r` - NEMA L21-30R\n* `nema-l22-20r` - NEMA L22-20R\n* `nema-l22-30r` - NEMA L22-30R\n* `CS6360C` - CS6360C\n* `CS6364C` - CS6364C\n* `CS8164C` - CS8164C\n* `CS8264C` - CS8264C\n* `CS8364C` - CS8364C\n* `CS8464C` - CS8464C\n* `ita-e` - ITA Type E (CEE 7/5)\n* `ita-f` - ITA Type F (CEE 7/3)\n* `ita-g` - ITA Type G (BS 1363)\n* `ita-h` - ITA Type H\n* `ita-i` - ITA Type I\n* `ita-j` - ITA Type J\n* `ita-k` - ITA Type K\n* `ita-l` - ITA Type L (CEI 23-50)\n* `ita-m` - ITA Type M (BS 546)\n* `ita-n` - ITA Type N\n* `ita-o` - ITA Type O\n* `ita-multistandard` - ITA Multistandard\n* `usb-a` - USB Type A\n* `usb-micro-b` - USB Micro B\n* `usb-c` - USB Type C\n* `molex-micro-fit-1x2` - Molex Micro-Fit 1x2\n* `molex-micro-fit-2x2` - Molex Micro-Fit 2x2\n* `molex-micro-fit-2x3` - Molex Micro-Fit 2x3\n* `molex-micro-fit-2x4` - Molex Micro-Fit 2x4\n* `dc-terminal` - DC Terminal\n* `eaton-c39` - Eaton C39\n* `hdot-cx` - HDOT Cx\n* `saf-d-grid` - Saf-D-Grid\n* `neutrik-powercon-20a` - Neutrik powerCON (20A)\n* `neutrik-powercon-32a` - Neutrik powerCON (32A)\n* `neutrik-powercon-true1` - Neutrik powerCON TRUE1\n* `neutrik-powercon-true1-top` - Neutrik powerCON TRUE1 TOP\n* `ubiquiti-smartpower` - Ubiquiti SmartPower\n* `hardwired` - Hardwired\n* `other` - Other",
     )
     status: Literal["enabled", "disabled", "faulty"] | None = Field(
-        None,
-        description="* `enabled` - Enabled\n* `disabled` - Disabled\n* `faulty` - Faulty",
+        None, description="* `enabled` - Enabled\n* `disabled` - Disabled\n* `faulty` - Faulty"
     )
     color: constr(pattern=r"^[0-9a-f]{6}$", max_length=6) | constr(max_length=0) | None = None
     power_port: int | BriefPowerPortRequest | None = None
     feed_leg: Literal["A", "B", "C", ""] | None = Field(
-        None,
-        description="Phase (for three-phase feeds)\n\n* `A` - A\n* `B` - B\n* `C` - C",
+        None, description="Phase (for three-phase feeds)\n\n* `A` - A\n* `B` - B\n* `C` - C"
     )
     description: constr(max_length=200) | None = None
     mark_connected: bool | None = Field(None, description="Treat as if a cable is connected")
@@ -30099,8 +29445,7 @@ class WritablePowerOutletTemplateRequest(BaseModel):
     color: constr(pattern=r"^[0-9a-f]{6}$", max_length=6) | constr(max_length=0) | None = None
     power_port: int | BriefPowerPortTemplateRequest | None = None
     feed_leg: Literal["A", "B", "C", ""] | None = Field(
-        None,
-        description="Phase (for three-phase feeds)\n\n* `A` - A\n* `B` - B\n* `C` - C",
+        None, description="Phase (for three-phase feeds)\n\n* `A` - A\n* `B` - B\n* `C` - C"
     )
     description: constr(max_length=200) | None = None
 
@@ -30271,15 +29616,7 @@ class WritableVirtualMachineRequest(BaseModel):
     virtual_machine_type: int | BriefVirtualMachineTypeRequest | None = None
     role: int | BriefDeviceRoleRequest | None = None
     status: (
-        Literal[
-            "offline",
-            "active",
-            "planned",
-            "staged",
-            "failed",
-            "decommissioning",
-            "paused",
-        ]
+        Literal["offline", "active", "planned", "staged", "failed", "decommissioning", "paused"]
         | None
     ) = Field(
         None,

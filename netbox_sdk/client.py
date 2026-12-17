@@ -1216,7 +1216,7 @@ class NetBoxApiClient:
         if method.upper() != "HEAD" and declared is not None:
             try:
                 parsed = int(declared)
-            except (TypeError, ValueError):
+            except TypeError, ValueError:
                 parsed = -1
             if parsed > limit:
                 raise ResponseSizeLimitError(limit)
@@ -1612,7 +1612,7 @@ class NetBoxApiClient:
         path = "/api/schema/"
         try:
             major, minor = (int(part) for part in version.split(".")[:2])
-        except (TypeError, ValueError):
+        except TypeError, ValueError:
             logger.debug(
                 "could not parse netbox api version %r; assuming schema path /api/schema/",
                 version,

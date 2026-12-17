@@ -131,7 +131,7 @@ def _metadata(response: ApiResponse, profile_sha256: str) -> dict[str, Any]:
         value = json.loads(
             response.text, object_pairs_hook=_unique_object, parse_constant=_invalid_constant
         )
-    except (ValueError, RecursionError):
+    except ValueError, RecursionError:
         raise ReadOnlyStatusError("response_invalid") from None
     if not isinstance(value, dict):
         raise ReadOnlyStatusError("response_invalid")
@@ -178,7 +178,7 @@ async def fetch_readonly_status(profile: str = "default") -> dict[str, Any]:
         raise ReadOnlyStatusError("timeout") from None
     except ResponseSizeLimitError:
         raise ReadOnlyStatusError("response_too_large") from None
-    except (ReadOnlyStatusError, ReadOnlyProfileError):
+    except ReadOnlyStatusError, ReadOnlyProfileError:
         raise
     except Exception:  # noqa: BLE001 -- The diagnostic boundary must not reflect transport secrets.
         raise ReadOnlyStatusError("transport_failed") from None

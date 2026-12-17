@@ -6,7 +6,7 @@ includes an interactive terminal browser and an [MCP server](docs/mcp/index.md).
 
 ## Install
 
-Use Python 3.13 or 3.14. For Python automation, run `pip install netbox-sdk`.
+Use Python 3.14. For Python automation, run `pip install netbox-sdk`.
 For the CLI, terminal browser, and MCP server, install the full package.
 
 ```sh

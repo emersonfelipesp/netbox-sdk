@@ -1572,7 +1572,7 @@ class BoundedHttpClient:
             if not 200 <= status < 300:
                 raise ReleaseError(f"Registry request failed with HTTP {status}")
             return self._read_bounded(response, connection=connection, maximum=maximum)
-        except (TimeoutError, http.client.HTTPException, OSError):
+        except TimeoutError, http.client.HTTPException, OSError:
             raise ReleaseError("Registry request failed or timed out") from None
         finally:
             connection.close()
@@ -1845,7 +1845,7 @@ def _run_twine_upload(
             stderr=subprocess.DEVNULL,
             timeout=timeout,
         )
-    except (OSError, subprocess.TimeoutExpired):
+    except OSError, subprocess.TimeoutExpired:
         raise ReleaseError("Registry upload failed or timed out") from None
     if result.returncode != 0:
         raise ReleaseError("Registry upload failed")

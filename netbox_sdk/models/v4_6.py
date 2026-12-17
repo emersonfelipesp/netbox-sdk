@@ -7,8 +7,6 @@ Pydantic models generated from NetBox 4.6 OpenAPI.
 Do not edit by hand. Regenerate with scripts/generate_typed_sdk.py.
 """
 
-from __future__ import annotations
-
 from datetime import date
 from typing import Any, Literal
 from uuid import UUID
@@ -791,15 +789,13 @@ class BriefUser(BaseModel):
     url: AnyUrl
     display: str
     username: constr(pattern=r"^[\w.@+-]+$", max_length=150) = Field(
-        ...,
-        description="Required. 150 characters or fewer. Letters, digits and @/./+/-/_ only.",
+        ..., description="Required. 150 characters or fewer. Letters, digits and @/./+/-/_ only."
     )
 
 
 class BriefUserRequest(BaseModel):
     username: constr(pattern=r"^[\w.@+-]+$", min_length=1, max_length=150) = Field(
-        ...,
-        description="Required. 150 characters or fewer. Letters, digits and @/./+/-/_ only.",
+        ..., description="Required. 150 characters or fewer. Letters, digits and @/./+/-/_ only."
     )
 
 
@@ -987,9 +983,7 @@ class CrossConnectID(RootModel[constr(max_length=50)]):
 
 class PatchPanelPortS(RootModel[constr(max_length=100)]):
     root: constr(max_length=100) = Field(
-        ...,
-        description="Patch panel ID and port number(s)",
-        title="Patch panel/port(s)",
+        ..., description="Patch panel ID and port number(s)", title="Patch panel/port(s)"
     )
 
 
@@ -1072,17 +1066,13 @@ class DisplayWeight(RootModel[conint(ge=0, le=32767)]):
 
 class MinimumValue(RootModel[confloat(lt=1000000000000.0, gt=-1000000000000.0) | None]):
     root: confloat(lt=1000000000000.0, gt=-1000000000000.0) | None = Field(
-        None,
-        description="Minimum allowed value (for numeric fields)",
-        title="Minimum value",
+        None, description="Minimum allowed value (for numeric fields)", title="Minimum value"
     )
 
 
 class MaximumValue(RootModel[confloat(lt=1000000000000.0, gt=-1000000000000.0) | None]):
     root: confloat(lt=1000000000000.0, gt=-1000000000000.0) | None = Field(
-        None,
-        description="Maximum allowed value (for numeric fields)",
-        title="Maximum value",
+        None, description="Maximum allowed value (for numeric fields)", title="Maximum value"
     )
 
 
@@ -1116,8 +1106,7 @@ class BulkCustomFieldRequest(BaseModel):
         description="Name of the field as displayed to users (if not provided, 'the field's name will be used)",
     )
     group_name: constr(max_length=50) | None = Field(
-        None,
-        description="Custom fields within the same group will be displayed together",
+        None, description="Custom fields within the same group will be displayed together"
     )
     description: constr(max_length=200) | None = None
     required: bool | None = Field(
@@ -1134,12 +1123,10 @@ class BulkCustomFieldRequest(BaseModel):
         description="Weighting for search. Lower values are considered more important. Fields with a search weight of zero will be ignored.",
     )
     filter_logic: Literal["disabled", "loose", "exact"] | None = Field(
-        None,
-        description="* `disabled` - Disabled\n* `loose` - Loose\n* `exact` - Exact",
+        None, description="* `disabled` - Disabled\n* `loose` - Loose\n* `exact` - Exact"
     )
     ui_visible: Literal["always", "if-set", "hidden"] | None = Field(
-        None,
-        description="* `always` - Always\n* `if-set` - If set\n* `hidden` - Hidden",
+        None, description="* `always` - Always\n* `if-set` - If set\n* `hidden` - Hidden"
     )
     ui_editable: Literal["yes", "no", "hidden"] | None = Field(
         None, description="* `yes` - Yes\n* `no` - No\n* `hidden` - Hidden"
@@ -1159,22 +1146,17 @@ class BulkCustomFieldRequest(BaseModel):
         title="Display weight",
     )
     validation_minimum: MinimumValue | None = Field(
-        None,
-        description="Minimum allowed value (for numeric fields)",
-        title="Minimum value",
+        None, description="Minimum allowed value (for numeric fields)", title="Minimum value"
     )
     validation_maximum: MaximumValue | None = Field(
-        None,
-        description="Maximum allowed value (for numeric fields)",
-        title="Maximum value",
+        None, description="Maximum allowed value (for numeric fields)", title="Maximum value"
     )
     validation_regex: constr(max_length=500) | None = Field(
         None,
         description="Regular expression to enforce on text field values. Use ^ and $ to force matching of entire string. For example, <code>^[A-Z]{3}$</code> will limit values to exactly three uppercase letters.",
     )
     validation_schema: Any | None = Field(
-        None,
-        description="A JSON schema definition for validating the custom field value",
+        None, description="A JSON schema definition for validating the custom field value"
     )
     choice_set: int | BriefCustomFieldChoiceSetRequest | None = None
     owner: int | BriefOwnerRequest | None = None
@@ -1239,8 +1221,7 @@ class BulkDataSourceRequest(BaseModel):
     )
     parameters: Any | None = None
     ignore_rules: str | None = Field(
-        None,
-        description="Patterns (one per line) matching files or paths to ignore when syncing",
+        None, description="Patterns (one per line) matching files or paths to ignore when syncing"
     )
     owner: int | BriefOwnerRequest | None = None
     comments: str | None = None
@@ -1298,9 +1279,7 @@ class BulkFHRPGroupAssignmentRequest(BaseModel):
 
 class AuthenticationType(RootModel[Literal["plaintext", "md5", ""] | None]):
     root: Literal["plaintext", "md5", ""] | None = Field(
-        None,
-        description="* `plaintext` - Plaintext\n* `md5` - MD5",
-        title="Authentication type",
+        None, description="* `plaintext` - Plaintext\n* `md5` - MD5", title="Authentication type"
     )
 
 
@@ -1321,17 +1300,13 @@ class PreSharedKey(RootModel[str]):
 
 class SALifetimeSeconds(RootModel[conint(ge=0, le=2147483647) | None]):
     root: conint(ge=0, le=2147483647) | None = Field(
-        None,
-        description="Security association lifetime (seconds)",
-        title="SA lifetime (seconds)",
+        None, description="Security association lifetime (seconds)", title="SA lifetime (seconds)"
     )
 
 
 class SALifetimeKB(RootModel[conint(ge=0, le=2147483647) | None]):
     root: conint(ge=0, le=2147483647) | None = Field(
-        None,
-        description="Security association lifetime (in kilobytes)",
-        title="SA lifetime (KB)",
+        None, description="Security association lifetime (in kilobytes)", title="SA lifetime (KB)"
     )
 
 
@@ -1358,17 +1333,13 @@ class ManagementOnly(RootModel[bool]):
 
 class ChannelFrequencyMHz(RootModel[confloat(lt=100000.0, gt=-100000.0) | None]):
     root: confloat(lt=100000.0, gt=-100000.0) | None = Field(
-        None,
-        description="Populated by selected channel (if set)",
-        title="Channel frequency (MHz)",
+        None, description="Populated by selected channel (if set)", title="Channel frequency (MHz)"
     )
 
 
 class ChannelWidthMHz(RootModel[confloat(lt=10000.0, gt=-10000.0) | None]):
     root: confloat(lt=10000.0, gt=-10000.0) | None = Field(
-        None,
-        description="Populated by selected channel (if set)",
-        title="Channel width (MHz)",
+        None, description="Populated by selected channel (if set)", title="Channel width (MHz)"
     )
 
 
@@ -1443,8 +1414,7 @@ class BulkObjectPermissionRequest(BaseModel):
         ..., description="The list of actions granted by this permission"
     )
     constraints: Any | None = Field(
-        None,
-        description="Queryset filter matching the applicable objects of the selected type(s)",
+        None, description="Queryset filter matching the applicable objects of the selected type(s)"
     )
     groups: list[int] | None = None
     users: list[int] | None = None
@@ -1475,9 +1445,7 @@ class IsAPool(RootModel[bool]):
 
 class Private(RootModel[bool]):
     root: bool = Field(
-        ...,
-        description="IP space managed by this RIR is considered private",
-        title="Private",
+        ..., description="IP space managed by this RIR is considered private", title="Private"
     )
 
 
@@ -1545,15 +1513,13 @@ class BulkTokenRequest(BaseModel):
     expires: AwareDatetime | None = None
     last_used: AwareDatetime | None = None
     enabled: bool | None = Field(
-        None,
-        description="Disable to temporarily revoke this token without deleting it.",
+        None, description="Disable to temporarily revoke this token without deleting it."
     )
     write_enabled: bool | None = Field(
         None, description="Permit create/update/delete operations using this token"
     )
     pepper_id: conint(ge=0, le=32767) | None = Field(
-        None,
-        description="ID of the cryptographic pepper used to hash the token (v2 only)",
+        None, description="ID of the cryptographic pepper used to hash the token (v2 only)"
     )
     token: constr(min_length=1) | None = None
 
@@ -1573,8 +1539,7 @@ class Active(RootModel[bool]):
 class BulkUserRequest(BaseModel):
     id: int
     username: constr(pattern=r"^[\w.@+-]+$", min_length=1, max_length=150) = Field(
-        ...,
-        description="Required. 150 characters or fewer. Letters, digits and @/./+/-/_ only.",
+        ..., description="Required. 150 characters or fewer. Letters, digits and @/./+/-/_ only."
     )
     password: constr(min_length=1, max_length=128)
     first_name: constr(max_length=150) | None = None
@@ -1752,36 +1717,21 @@ class CircuitID6(CircuitID):
 
 class Status2(BaseModel):
     value: (
-        Literal[
-            "planned",
-            "provisioning",
-            "active",
-            "offline",
-            "deprovisioning",
-            "decommissioned",
-        ]
+        Literal["planned", "provisioning", "active", "offline", "deprovisioning", "decommissioned"]
         | None
     ) = Field(
         None,
         description="* `planned` - Planned\n* `provisioning` - Provisioning\n* `active` - Active\n* `offline` - Offline\n* `deprovisioning` - Deprovisioning\n* `decommissioned` - Decommissioned",
     )
     label: (
-        Literal[
-            "Planned",
-            "Provisioning",
-            "Active",
-            "Offline",
-            "Deprovisioning",
-            "Decommissioned",
-        ]
+        Literal["Planned", "Provisioning", "Active", "Offline", "Deprovisioning", "Decommissioned"]
         | None
     ) = None
 
 
 class DistanceUnit(BaseModel):
     value: Literal["km", "m", "mi", "ft", ""] | None = Field(
-        None,
-        description="* `km` - Kilometers\n* `m` - Meters\n* `mi` - Miles\n* `ft` - Feet",
+        None, description="* `km` - Kilometers\n* `m` - Meters\n* `mi` - Miles\n* `ft` - Feet"
     )
     label: Literal["Kilometers", "Meters", "Miles", "Feet"] | None = None
 
@@ -1976,16 +1926,14 @@ class Type5(BaseModel):
 
 class FilterLogic(BaseModel):
     value: Literal["disabled", "loose", "exact"] | None = Field(
-        None,
-        description="* `disabled` - Disabled\n* `loose` - Loose\n* `exact` - Exact",
+        None, description="* `disabled` - Disabled\n* `loose` - Loose\n* `exact` - Exact"
     )
     label: Literal["Disabled", "Loose", "Exact"] | None = None
 
 
 class UiVisible(BaseModel):
     value: Literal["always", "if-set", "hidden"] | None = Field(
-        None,
-        description="* `always` - Always\n* `if-set` - If set\n* `hidden` - Hidden",
+        None, description="* `always` - Always\n* `if-set` - If set\n* `hidden` - Hidden"
     )
     label: Literal["Always", "If set", "Hidden"] | None = None
 
@@ -2014,8 +1962,7 @@ class CustomField(BaseModel):
         description="Name of the field as displayed to users (if not provided, 'the field's name will be used)",
     )
     group_name: constr(max_length=50) | None = Field(
-        None,
-        description="Custom fields within the same group will be displayed together",
+        None, description="Custom fields within the same group will be displayed together"
     )
     description: constr(max_length=200) | None = None
     required: bool | None = Field(
@@ -2049,22 +1996,17 @@ class CustomField(BaseModel):
         title="Display weight",
     )
     validation_minimum: MinimumValue | None = Field(
-        None,
-        description="Minimum allowed value (for numeric fields)",
-        title="Minimum value",
+        None, description="Minimum allowed value (for numeric fields)", title="Minimum value"
     )
     validation_maximum: MaximumValue | None = Field(
-        None,
-        description="Maximum allowed value (for numeric fields)",
-        title="Maximum value",
+        None, description="Maximum allowed value (for numeric fields)", title="Maximum value"
     )
     validation_regex: constr(max_length=500) | None = Field(
         None,
         description="Regular expression to enforce on text field values. Use ^ and $ to force matching of entire string. For example, <code>^[A-Z]{3}$</code> will limit values to exactly three uppercase letters.",
     )
     validation_schema: Any | None = Field(
-        None,
-        description="A JSON schema definition for validating the custom field value",
+        None, description="A JSON schema definition for validating the custom field value"
     )
     choice_set: BriefCustomFieldChoiceSet | None = None
     owner: BriefOwner | None = None
@@ -2079,11 +2021,7 @@ class BaseChoices(BaseModel):
         description="* `IATA` - IATA (Airport codes)\n* `ISO_3166` - ISO 3166 (Country codes)\n* `UN_LOCODE` - UN/LOCODE (Location codes)",
     )
     label: (
-        Literal[
-            "IATA (Airport codes)",
-            "ISO 3166 (Country codes)",
-            "UN/LOCODE (Location codes)",
-        ]
+        Literal["IATA (Airport codes)", "ISO 3166 (Country codes)", "UN/LOCODE (Location codes)"]
         | None
     ) = None
 
@@ -2191,8 +2129,7 @@ class CustomFieldRequest(BaseModel):
         description="Name of the field as displayed to users (if not provided, 'the field's name will be used)",
     )
     group_name: constr(max_length=50) | None = Field(
-        None,
-        description="Custom fields within the same group will be displayed together",
+        None, description="Custom fields within the same group will be displayed together"
     )
     description: constr(max_length=200) | None = None
     required: bool | None = Field(
@@ -2209,12 +2146,10 @@ class CustomFieldRequest(BaseModel):
         description="Weighting for search. Lower values are considered more important. Fields with a search weight of zero will be ignored.",
     )
     filter_logic: Literal["disabled", "loose", "exact"] | None = Field(
-        None,
-        description="* `disabled` - Disabled\n* `loose` - Loose\n* `exact` - Exact",
+        None, description="* `disabled` - Disabled\n* `loose` - Loose\n* `exact` - Exact"
     )
     ui_visible: Literal["always", "if-set", "hidden"] | None = Field(
-        None,
-        description="* `always` - Always\n* `if-set` - If set\n* `hidden` - Hidden",
+        None, description="* `always` - Always\n* `if-set` - If set\n* `hidden` - Hidden"
     )
     ui_editable: Literal["yes", "no", "hidden"] | None = Field(
         None, description="* `yes` - Yes\n* `no` - No\n* `hidden` - Hidden"
@@ -2234,22 +2169,17 @@ class CustomFieldRequest(BaseModel):
         title="Display weight",
     )
     validation_minimum: MinimumValue | None = Field(
-        None,
-        description="Minimum allowed value (for numeric fields)",
-        title="Minimum value",
+        None, description="Minimum allowed value (for numeric fields)", title="Minimum value"
     )
     validation_maximum: MaximumValue | None = Field(
-        None,
-        description="Maximum allowed value (for numeric fields)",
-        title="Maximum value",
+        None, description="Maximum allowed value (for numeric fields)", title="Maximum value"
     )
     validation_regex: constr(max_length=500) | None = Field(
         None,
         description="Regular expression to enforce on text field values. Use ^ and $ to force matching of entire string. For example, <code>^[A-Z]{3}$</code> will limit values to exactly three uppercase letters.",
     )
     validation_schema: Any | None = Field(
-        None,
-        description="A JSON schema definition for validating the custom field value",
+        None, description="A JSON schema definition for validating the custom field value"
     )
     choice_set: int | BriefCustomFieldChoiceSetRequest | None = None
     owner: int | BriefOwnerRequest | None = None
@@ -2394,8 +2324,7 @@ class DataSource(BaseModel):
     )
     parameters: Any | None = None
     ignore_rules: str | None = Field(
-        None,
-        description="Patterns (one per line) matching files or paths to ignore when syncing",
+        None, description="Patterns (one per line) matching files or paths to ignore when syncing"
     )
     owner: BriefOwner | None = None
     comments: str | None = None
@@ -2425,8 +2354,7 @@ class DataSourceRequest(BaseModel):
     )
     parameters: Any | None = None
     ignore_rules: str | None = Field(
-        None,
-        description="Patterns (one per line) matching files or paths to ignore when syncing",
+        None, description="Patterns (one per line) matching files or paths to ignore when syncing"
     )
     owner: int | BriefOwnerRequest | None = None
     comments: str | None = None
@@ -2446,30 +2374,14 @@ class Face(BaseModel):
 
 class Status5(BaseModel):
     value: (
-        Literal[
-            "offline",
-            "active",
-            "planned",
-            "staged",
-            "failed",
-            "inventory",
-            "decommissioning",
-        ]
+        Literal["offline", "active", "planned", "staged", "failed", "inventory", "decommissioning"]
         | None
     ) = Field(
         None,
         description="* `offline` - Offline\n* `active` - Active\n* `planned` - Planned\n* `staged` - Staged\n* `failed` - Failed\n* `inventory` - Inventory\n* `decommissioning` - Decommissioning",
     )
     label: (
-        Literal[
-            "Offline",
-            "Active",
-            "Planned",
-            "Staged",
-            "Failed",
-            "Inventory",
-            "Decommissioning",
-        ]
+        Literal["Offline", "Active", "Planned", "Staged", "Failed", "Inventory", "Decommissioning"]
         | None
     ) = None
 
@@ -2524,8 +2436,7 @@ class SubdeviceRole(BaseModel):
 
 class WeightUnit(BaseModel):
     value: Literal["kg", "g", "lb", "oz", ""] | None = Field(
-        None,
-        description="* `kg` - Kilograms\n* `g` - Grams\n* `lb` - Pounds\n* `oz` - Ounces",
+        None, description="* `kg` - Kilograms\n* `g` - Grams\n* `lb` - Pounds\n* `oz` - Ounces"
     )
     label: Literal["Kilograms", "Grams", "Pounds", "Ounces"] | None = None
 
@@ -2942,17 +2853,7 @@ class Status7(BaseModel):
 
 class Role(BaseModel):
     value: (
-        Literal[
-            "loopback",
-            "secondary",
-            "anycast",
-            "vip",
-            "vrrp",
-            "hsrp",
-            "glbp",
-            "carp",
-            "",
-        ]
+        Literal["loopback", "secondary", "anycast", "vip", "vrrp", "hsrp", "glbp", "carp", ""]
         | None
     ) = Field(
         None,
@@ -3962,8 +3863,7 @@ class Status10(Status):
 
 class Notifications(BaseModel):
     value: Literal["always", "on_failure", "never"] | None = Field(
-        None,
-        description="* `always` - Always\n* `on_failure` - On failure\n* `never` - Never",
+        None, description="* `always` - Always\n* `on_failure` - On failure\n* `never` - Never"
     )
     label: Literal["Always", "On failure", "Never"] | None = None
 
@@ -4237,8 +4137,7 @@ class NestedUser(BaseModel):
     display_url: AnyUrl
     display: str
     username: constr(pattern=r"^[\w.@+-]+$", max_length=150) = Field(
-        ...,
-        description="Required. 150 characters or fewer. Letters, digits and @/./+/-/_ only.",
+        ..., description="Required. 150 characters or fewer. Letters, digits and @/./+/-/_ only."
     )
 
 
@@ -4320,8 +4219,7 @@ class NotificationRequest(BaseModel):
 
 class Action(BaseModel):
     value: Literal["create", "update", "delete"] | None = Field(
-        None,
-        description="* `create` - Created\n* `update` - Updated\n* `delete` - Deleted",
+        None, description="* `create` - Created\n* `update` - Updated\n* `delete` - Deleted"
     )
     label: Literal["Created", "Updated", "Deleted"] | None = None
 
@@ -4358,8 +4256,7 @@ class ObjectPermission(BaseModel):
         ..., description="The list of actions granted by this permission"
     )
     constraints: Any | None = Field(
-        None,
-        description="Queryset filter matching the applicable objects of the selected type(s)",
+        None, description="Queryset filter matching the applicable objects of the selected type(s)"
     )
     groups: list[NestedGroup] | None = None
     users: list[NestedUser] | None = None
@@ -4374,8 +4271,7 @@ class ObjectPermissionRequest(BaseModel):
         ..., description="The list of actions granted by this permission"
     )
     constraints: Any | None = Field(
-        None,
-        description="Queryset filter matching the applicable objects of the selected type(s)",
+        None, description="Queryset filter matching the applicable objects of the selected type(s)"
     )
     groups: list[int] | None = None
     users: list[int] | None = None
@@ -4920,8 +4816,7 @@ class PatchedBulkConfigTemplateRequest(BaseModel):
     )
     data_source: int | BriefDataSourceRequest | None = None
     auto_sync_enabled: bool | None = Field(
-        None,
-        description="Enable automatic synchronization of data when the data file is updated",
+        None, description="Enable automatic synchronization of data when the data file is updated"
     )
     owner: int | BriefOwnerRequest | None = None
     tags: list[NestedTagRequest] | None = None
@@ -5042,8 +4937,7 @@ class PatchedBulkCustomFieldRequest(BaseModel):
         description="Name of the field as displayed to users (if not provided, 'the field's name will be used)",
     )
     group_name: constr(max_length=50) | None = Field(
-        None,
-        description="Custom fields within the same group will be displayed together",
+        None, description="Custom fields within the same group will be displayed together"
     )
     description: constr(max_length=200) | None = None
     required: bool | None = Field(
@@ -5060,12 +4954,10 @@ class PatchedBulkCustomFieldRequest(BaseModel):
         description="Weighting for search. Lower values are considered more important. Fields with a search weight of zero will be ignored.",
     )
     filter_logic: Literal["disabled", "loose", "exact"] | None = Field(
-        None,
-        description="* `disabled` - Disabled\n* `loose` - Loose\n* `exact` - Exact",
+        None, description="* `disabled` - Disabled\n* `loose` - Loose\n* `exact` - Exact"
     )
     ui_visible: Literal["always", "if-set", "hidden"] | None = Field(
-        None,
-        description="* `always` - Always\n* `if-set` - If set\n* `hidden` - Hidden",
+        None, description="* `always` - Always\n* `if-set` - If set\n* `hidden` - Hidden"
     )
     ui_editable: Literal["yes", "no", "hidden"] | None = Field(
         None, description="* `yes` - Yes\n* `no` - No\n* `hidden` - Hidden"
@@ -5085,22 +4977,17 @@ class PatchedBulkCustomFieldRequest(BaseModel):
         title="Display weight",
     )
     validation_minimum: MinimumValue | None = Field(
-        None,
-        description="Minimum allowed value (for numeric fields)",
-        title="Minimum value",
+        None, description="Minimum allowed value (for numeric fields)", title="Minimum value"
     )
     validation_maximum: MaximumValue | None = Field(
-        None,
-        description="Maximum allowed value (for numeric fields)",
-        title="Maximum value",
+        None, description="Maximum allowed value (for numeric fields)", title="Maximum value"
     )
     validation_regex: constr(max_length=500) | None = Field(
         None,
         description="Regular expression to enforce on text field values. Use ^ and $ to force matching of entire string. For example, <code>^[A-Z]{3}$</code> will limit values to exactly three uppercase letters.",
     )
     validation_schema: Any | None = Field(
-        None,
-        description="A JSON schema definition for validating the custom field value",
+        None, description="A JSON schema definition for validating the custom field value"
     )
     choice_set: int | BriefCustomFieldChoiceSetRequest | None = None
     owner: int | BriefOwnerRequest | None = None
@@ -5165,8 +5052,7 @@ class PatchedBulkDataSourceRequest(BaseModel):
     )
     parameters: Any | None = None
     ignore_rules: str | None = Field(
-        None,
-        description="Patterns (one per line) matching files or paths to ignore when syncing",
+        None, description="Patterns (one per line) matching files or paths to ignore when syncing"
     )
     owner: int | BriefOwnerRequest | None = None
     comments: str | None = None
@@ -5216,8 +5102,7 @@ class PatchedBulkDeviceTypeRequest(BaseModel):
     )
     u_height: PositionU7 | None = Field(1.0, title="Position (U)", validate_default=True)
     exclude_from_utilization: bool | None = Field(
-        None,
-        description="Devices of this type are excluded when calculating rack utilization.",
+        None, description="Devices of this type are excluded when calculating rack utilization."
     )
     is_full_depth: bool | None = Field(
         None, description="Device consumes both front and rear rack faces."
@@ -5246,8 +5131,7 @@ class PatchedBulkDeviceTypeRequest(BaseModel):
     )
     weight: confloat(lt=1000000.0, gt=-1000000.0) | None = None
     weight_unit: Literal["kg", "g", "lb", "oz", ""] | None = Field(
-        None,
-        description="* `kg` - Kilograms\n* `g` - Grams\n* `lb` - Pounds\n* `oz` - Ounces",
+        None, description="* `kg` - Kilograms\n* `g` - Grams\n* `lb` - Pounds\n* `oz` - Ounces"
     )
     front_image: bytes | None = None
     rear_image: bytes | None = None
@@ -5286,8 +5170,7 @@ class PatchedBulkEventRuleRequest(BaseModel):
         | None
     ) = Field(None, description="The types of event which will trigger this rule.")
     conditions: Any | None = Field(
-        None,
-        description="A set of conditions which determine whether the event will be generated.",
+        None, description="A set of conditions which determine whether the event will be generated."
     )
     action_type: Literal["webhook", "script", "notification"] | None = Field(
         None,
@@ -5345,9 +5228,7 @@ class PatchedBulkFHRPGroupRequest(BaseModel):
     )
     group_id: conint(ge=0, le=32767) | None = None
     auth_type: AuthenticationType | None = Field(
-        None,
-        description="* `plaintext` - Plaintext\n* `md5` - MD5",
-        title="Authentication type",
+        None, description="* `plaintext` - Plaintext\n* `md5` - MD5", title="Authentication type"
     )
     auth_key: AuthenticationKey | None = Field(None, title="Authentication key")
     description: constr(max_length=200) | None = None
@@ -5463,17 +5344,7 @@ class PatchedBulkIPAddressRequest(BaseModel):
         description="* `active` - Active\n* `reserved` - Reserved\n* `deprecated` - Deprecated\n* `dhcp` - DHCP\n* `slaac` - SLAAC",
     )
     role: (
-        Literal[
-            "loopback",
-            "secondary",
-            "anycast",
-            "vip",
-            "vrrp",
-            "hsrp",
-            "glbp",
-            "carp",
-            "",
-        ]
+        Literal["loopback", "secondary", "anycast", "vip", "vrrp", "hsrp", "glbp", "carp", ""]
         | None
     ) = Field(
         None,
@@ -5599,14 +5470,10 @@ class PatchedBulkIPSecProposalRequest(BaseModel):
         description="* `hmac-sha1` - SHA-1 HMAC\n* `hmac-sha256` - SHA-256 HMAC\n* `hmac-sha384` - SHA-384 HMAC\n* `hmac-sha512` - SHA-512 HMAC\n* `hmac-md5` - MD5 HMAC",
     )
     sa_lifetime_seconds: SALifetimeSeconds | None = Field(
-        None,
-        description="Security association lifetime (seconds)",
-        title="SA lifetime (seconds)",
+        None, description="Security association lifetime (seconds)", title="SA lifetime (seconds)"
     )
     sa_lifetime_data: SALifetimeKB | None = Field(
-        None,
-        description="Security association lifetime (in kilobytes)",
-        title="SA lifetime (KB)",
+        None, description="Security association lifetime (in kilobytes)", title="SA lifetime (KB)"
     )
     owner: int | BriefOwnerRequest | None = None
     comments: str | None = None
@@ -5841,8 +5708,7 @@ class PatchedBulkModuleTypeRequest(BaseModel):
     )
     weight: confloat(lt=1000000.0, gt=-1000000.0) | None = None
     weight_unit: Literal["kg", "g", "lb", "oz", ""] | None = Field(
-        None,
-        description="* `kg` - Kilograms\n* `g` - Grams\n* `lb` - Pounds\n* `oz` - Ounces",
+        None, description="* `kg` - Kilograms\n* `g` - Grams\n* `lb` - Pounds\n* `oz` - Ounces"
     )
     description: constr(max_length=200) | None = None
     attributes: Any | None = None
@@ -5883,8 +5749,7 @@ class PatchedBulkObjectPermissionRequest(BaseModel):
         None, description="The list of actions granted by this permission"
     )
     constraints: Any | None = Field(
-        None,
-        description="Queryset filter matching the applicable objects of the selected type(s)",
+        None, description="Queryset filter matching the applicable objects of the selected type(s)"
     )
     groups: list[int] | None = None
     users: list[int] | None = None
@@ -5933,8 +5798,7 @@ class PatchedBulkPowerFeedRequest(BaseModel):
     )
     supply: Literal["ac", "dc"] | None = Field(None, description="* `ac` - AC\n* `dc` - DC")
     phase: Literal["single-phase", "three-phase"] | None = Field(
-        None,
-        description="* `single-phase` - Single phase\n* `three-phase` - Three-phase",
+        None, description="* `single-phase` - Single phase\n* `three-phase` - Three-phase"
     )
     voltage: conint(ge=-32768, le=32767) | None = None
     amperage: conint(ge=1, le=32767) | None = None
@@ -6036,9 +5900,7 @@ class PatchedBulkRIRRequest(BaseModel):
     name: constr(min_length=1, max_length=100) | None = None
     slug: constr(pattern=r"^[-a-zA-Z0-9_]+$", min_length=1, max_length=100) | None = None
     is_private: Private | None = Field(
-        None,
-        description="IP space managed by this RIR is considered private",
-        title="Private",
+        None, description="IP space managed by this RIR is considered private", title="Private"
     )
     description: constr(max_length=200) | None = None
     owner: int | BriefOwnerRequest | None = None
@@ -6096,8 +5958,7 @@ class PatchedBulkRackRequest(BaseModel):
         None, description="Maximum load capacity for the rack"
     )
     weight_unit: Literal["kg", "g", "lb", "oz", ""] | None = Field(
-        None,
-        description="* `kg` - Kilograms\n* `g` - Grams\n* `lb` - Pounds\n* `oz` - Ounces",
+        None, description="* `kg` - Kilograms\n* `g` - Grams\n* `lb` - Pounds\n* `oz` - Ounces"
     )
     desc_units: DescendingUnits | None = Field(
         None, description="Units are numbered top-to-bottom", title="Descending units"
@@ -6119,8 +5980,7 @@ class PatchedBulkRackRequest(BaseModel):
         description="Maximum depth of a mounted device, in millimeters. For four-post racks, this is the distance between the front and rear rails.",
     )
     airflow: Literal["front-to-rear", "rear-to-front", ""] | None = Field(
-        None,
-        description="* `front-to-rear` - Front to rear\n* `rear-to-front` - Rear to front",
+        None, description="* `front-to-rear` - Front to rear\n* `rear-to-front` - Rear to front"
     )
     description: constr(max_length=200) | None = None
     owner: int | BriefOwnerRequest | None = None
@@ -6134,8 +5994,7 @@ class PatchedBulkRackReservationRequest(BaseModel):
     rack: int | BriefRackRequest | None = None
     units: list[conint(ge=0, le=32767)] | None = None
     status: Literal["pending", "active", "stale"] | None = Field(
-        None,
-        description="* `pending` - Pending\n* `active` - Active\n* `stale` - Stale",
+        None, description="* `pending` - Pending\n* `active` - Active\n* `stale` - Stale"
     )
     user: int | BriefUserRequest | None = None
     tenant: int | BriefTenantRequest | None = None
@@ -6198,8 +6057,7 @@ class PatchedBulkRackTypeRequest(BaseModel):
         None, description="Maximum load capacity for the rack"
     )
     weight_unit: Literal["kg", "g", "lb", "oz", ""] | None = Field(
-        None,
-        description="* `kg` - Kilograms\n* `g` - Grams\n* `lb` - Pounds\n* `oz` - Ounces",
+        None, description="* `kg` - Kilograms\n* `g` - Grams\n* `lb` - Pounds\n* `oz` - Ounces"
     )
     mounting_depth: conint(ge=0, le=32767) | None = Field(
         None,
@@ -6402,15 +6260,13 @@ class PatchedBulkTokenRequest(BaseModel):
     expires: AwareDatetime | None = None
     last_used: AwareDatetime | None = None
     enabled: bool | None = Field(
-        None,
-        description="Disable to temporarily revoke this token without deleting it.",
+        None, description="Disable to temporarily revoke this token without deleting it."
     )
     write_enabled: bool | None = Field(
         None, description="Permit create/update/delete operations using this token"
     )
     pepper_id: conint(ge=0, le=32767) | None = Field(
-        None,
-        description="ID of the cryptographic pepper used to hash the token (v2 only)",
+        None, description="ID of the cryptographic pepper used to hash the token (v2 only)"
     )
     token: constr(min_length=1) | None = None
 
@@ -6423,8 +6279,7 @@ class PatchedBulkTunnelRequest(BaseModel):
     id: int
     name: constr(min_length=1, max_length=100) | None = None
     status: Literal["planned", "active", "disabled"] | None = Field(
-        None,
-        description="* `planned` - Planned\n* `active` - Active\n* `disabled` - Disabled",
+        None, description="* `planned` - Planned\n* `active` - Active\n* `disabled` - Disabled"
     )
     group: int | BriefTunnelGroupRequest | None = None
     encapsulation: (
@@ -6456,8 +6311,7 @@ class PatchedBulkTunnelRequest(BaseModel):
 class PatchedBulkUserRequest(BaseModel):
     id: int
     username: constr(pattern=r"^[\w.@+-]+$", min_length=1, max_length=150) | None = Field(
-        None,
-        description="Required. 150 characters or fewer. Letters, digits and @/./+/-/_ only.",
+        None, description="Required. 150 characters or fewer. Letters, digits and @/./+/-/_ only."
     )
     password: constr(min_length=1, max_length=128) | None = None
     first_name: constr(max_length=150) | None = None
@@ -6598,14 +6452,7 @@ class PatchedBulkVirtualCircuitRequest(BaseModel):
     provider_account: int | BriefProviderAccountRequest | None = None
     type: int | BriefVirtualCircuitTypeRequest | None = None
     status: (
-        Literal[
-            "planned",
-            "provisioning",
-            "active",
-            "offline",
-            "deprovisioning",
-            "decommissioned",
-        ]
+        Literal["planned", "provisioning", "active", "offline", "deprovisioning", "decommissioned"]
         | None
     ) = Field(
         None,
@@ -6768,8 +6615,7 @@ class PatchedBulkWirelessLinkRequest(BaseModel):
     auth_psk: PreSharedKey6 | None = Field(None, title="Pre-shared key")
     distance: confloat(lt=1000000.0, gt=-1000000.0) | None = None
     distance_unit: Literal["km", "m", "mi", "ft", ""] | None = Field(
-        None,
-        description="* `km` - Kilometers\n* `m` - Meters\n* `mi` - Miles\n* `ft` - Feet",
+        None, description="* `km` - Kilometers\n* `m` - Meters\n* `mi` - Miles\n* `ft` - Feet"
     )
     description: constr(max_length=200) | None = None
     owner: int | BriefOwnerRequest | None = None
@@ -6886,8 +6732,7 @@ class PatchedConfigTemplateRequest(BaseModel):
     )
     data_source: int | BriefDataSourceRequest | None = None
     auto_sync_enabled: bool | None = Field(
-        None,
-        description="Enable automatic synchronization of data when the data file is updated",
+        None, description="Enable automatic synchronization of data when the data file is updated"
     )
     owner: int | BriefOwnerRequest | None = None
     tags: list[NestedTagRequest] | None = None
@@ -7010,9 +6855,7 @@ class PatchedFHRPGroupRequest(BaseModel):
     )
     group_id: conint(ge=0, le=32767) | None = None
     auth_type: AuthenticationType | None = Field(
-        None,
-        description="* `plaintext` - Plaintext\n* `md5` - MD5",
-        title="Authentication type",
+        None, description="* `plaintext` - Plaintext\n* `md5` - MD5", title="Authentication type"
     )
     auth_key: AuthenticationKey | None = Field(None, title="Authentication key")
     description: constr(max_length=200) | None = None
@@ -7108,8 +6951,7 @@ class PatchedObjectPermissionRequest(BaseModel):
         None, description="The list of actions granted by this permission"
     )
     constraints: Any | None = Field(
-        None,
-        description="Queryset filter matching the applicable objects of the selected type(s)",
+        None, description="Queryset filter matching the applicable objects of the selected type(s)"
     )
     groups: list[int] | None = None
     users: list[int] | None = None
@@ -7179,9 +7021,7 @@ class PatchedRIRRequest(BaseModel):
     name: constr(min_length=1, max_length=100) | None = None
     slug: constr(pattern=r"^[-a-zA-Z0-9_]+$", min_length=1, max_length=100) | None = None
     is_private: Private | None = Field(
-        None,
-        description="IP space managed by this RIR is considered private",
-        title="Private",
+        None, description="IP space managed by this RIR is considered private", title="Private"
     )
     description: constr(max_length=200) | None = None
     owner: int | BriefOwnerRequest | None = None
@@ -7240,8 +7080,7 @@ class PatchedScriptInputRequest(BaseModel):
     schedule_at: AwareDatetime | None = None
     interval: int | None = None
     notifications: Literal["always", "on_failure", "never"] | None = Field(
-        "always",
-        description="* `always` - Always\n* `on_failure` - On failure\n* `never` - Never",
+        "always", description="* `always` - Always\n* `on_failure` - On failure\n* `never` - Never"
     )
 
 
@@ -7293,15 +7132,13 @@ class PatchedTokenRequest(BaseModel):
     expires: AwareDatetime | None = None
     last_used: AwareDatetime | None = None
     enabled: bool | None = Field(
-        None,
-        description="Disable to temporarily revoke this token without deleting it.",
+        None, description="Disable to temporarily revoke this token without deleting it."
     )
     write_enabled: bool | None = Field(
         None, description="Permit create/update/delete operations using this token"
     )
     pepper_id: conint(ge=0, le=32767) | None = Field(
-        None,
-        description="ID of the cryptographic pepper used to hash the token (v2 only)",
+        None, description="ID of the cryptographic pepper used to hash the token (v2 only)"
     )
     token: constr(min_length=1) | None = None
 
@@ -7312,8 +7149,7 @@ class PatchedTunnelGroupRequest(PatchedClusterGroupRequest):
 
 class PatchedUserRequest(BaseModel):
     username: constr(pattern=r"^[\w.@+-]+$", min_length=1, max_length=150) | None = Field(
-        None,
-        description="Required. 150 characters or fewer. Letters, digits and @/./+/-/_ only.",
+        None, description="Required. 150 characters or fewer. Letters, digits and @/./+/-/_ only."
     )
     password: constr(min_length=1, max_length=128) | None = None
     first_name: constr(max_length=150) | None = None
@@ -7683,8 +7519,7 @@ class PatchedWritableCustomFieldRequest(BaseModel):
         description="Name of the field as displayed to users (if not provided, 'the field's name will be used)",
     )
     group_name: constr(max_length=50) | None = Field(
-        None,
-        description="Custom fields within the same group will be displayed together",
+        None, description="Custom fields within the same group will be displayed together"
     )
     description: constr(max_length=200) | None = None
     required: bool | None = Field(
@@ -7727,22 +7562,17 @@ class PatchedWritableCustomFieldRequest(BaseModel):
         title="Display weight",
     )
     validation_minimum: MinimumValue | None = Field(
-        None,
-        description="Minimum allowed value (for numeric fields)",
-        title="Minimum value",
+        None, description="Minimum allowed value (for numeric fields)", title="Minimum value"
     )
     validation_maximum: MaximumValue | None = Field(
-        None,
-        description="Maximum allowed value (for numeric fields)",
-        title="Maximum value",
+        None, description="Maximum allowed value (for numeric fields)", title="Maximum value"
     )
     validation_regex: constr(max_length=500) | None = Field(
         None,
         description="Regular expression to enforce on text field values. Use ^ and $ to force matching of entire string. For example, <code>^[A-Z]{3}$</code> will limit values to exactly three uppercase letters.",
     )
     validation_schema: Any | None = Field(
-        None,
-        description="A JSON schema definition for validating the custom field value",
+        None, description="A JSON schema definition for validating the custom field value"
     )
     choice_set: int | BriefCustomFieldChoiceSetRequest | None = None
     owner: int | BriefOwnerRequest | None = None
@@ -7765,8 +7595,7 @@ class PatchedWritableDataSourceRequest(BaseModel):
     )
     parameters: Any | None = None
     ignore_rules: str | None = Field(
-        None,
-        description="Patterns (one per line) matching files or paths to ignore when syncing",
+        None, description="Patterns (one per line) matching files or paths to ignore when syncing"
     )
     owner: int | BriefOwnerRequest | None = None
     comments: str | None = None
@@ -7809,8 +7638,7 @@ class PatchedWritableDeviceTypeRequest(BaseModel):
     )
     u_height: PositionU9 | None = Field(1.0, title="Position (U)", validate_default=True)
     exclude_from_utilization: bool | None = Field(
-        None,
-        description="Devices of this type are excluded when calculating rack utilization.",
+        None, description="Devices of this type are excluded when calculating rack utilization."
     )
     is_full_depth: bool | None = Field(
         None, description="Device consumes both front and rear rack faces."
@@ -7841,8 +7669,7 @@ class PatchedWritableDeviceTypeRequest(BaseModel):
     )
     weight: confloat(lt=1000000.0, gt=-1000000.0) | None = None
     weight_unit: Literal["kg", "g", "lb", "oz", ""] | None = Field(
-        None,
-        description="* `kg` - Kilograms\n* `g` - Grams\n* `lb` - Pounds\n* `oz` - Ounces",
+        None, description="* `kg` - Kilograms\n* `g` - Grams\n* `lb` - Pounds\n* `oz` - Ounces"
     )
     front_image: bytes | None = None
     rear_image: bytes | None = None
@@ -7886,8 +7713,7 @@ class PatchedWritableEventRuleRequest(BaseModel):
         | None
     ) = Field(None, description="The types of event which will trigger this rule.")
     conditions: Any | None = Field(
-        None,
-        description="A set of conditions which determine whether the event will be generated.",
+        None, description="A set of conditions which determine whether the event will be generated."
     )
     action_type: Literal["webhook", "script", "notification"] | None = Field(
         None,
@@ -7994,9 +7820,7 @@ class PatchedWritableIKEProposalRequest(BaseModel):
 
 class NATInside(RootModel[int | None]):
     root: int | None = Field(
-        None,
-        description='The IP for which this address is the "outside" IP',
-        title="NAT (inside)",
+        None, description='The IP for which this address is the "outside" IP', title="NAT (inside)"
     )
 
 
@@ -8009,17 +7833,7 @@ class PatchedWritableIPAddressRequest(BaseModel):
         description="The operational status of this IP\n\n* `active` - Active\n* `reserved` - Reserved\n* `deprecated` - Deprecated\n* `dhcp` - DHCP\n* `slaac` - SLAAC",
     )
     role: (
-        Literal[
-            "loopback",
-            "secondary",
-            "anycast",
-            "vip",
-            "vrrp",
-            "hsrp",
-            "glbp",
-            "carp",
-            "",
-        ]
+        Literal["loopback", "secondary", "anycast", "vip", "vrrp", "hsrp", "glbp", "carp", ""]
         | None
     ) = Field(
         None,
@@ -8028,9 +7842,7 @@ class PatchedWritableIPAddressRequest(BaseModel):
     assigned_object_type: str | None = None
     assigned_object_id: conint(ge=0, le=9223372036854775807) | None = None
     nat_inside: NATInside | None = Field(
-        None,
-        description='The IP for which this address is the "outside" IP',
-        title="NAT (inside)",
+        None, description='The IP for which this address is the "outside" IP', title="NAT (inside)"
     )
     dns_name: (
         constr(pattern=r"^([0-9A-Za-z_-]+|\*)(\.[0-9A-Za-z_-]+)*\.?$", max_length=255)
@@ -8183,14 +7995,10 @@ class PatchedWritableIPSecProposalRequest(BaseModel):
         title="Authentication",
     )
     sa_lifetime_seconds: SALifetimeSeconds | None = Field(
-        None,
-        description="Security association lifetime (seconds)",
-        title="SA lifetime (seconds)",
+        None, description="Security association lifetime (seconds)", title="SA lifetime (seconds)"
     )
     sa_lifetime_data: SALifetimeKB | None = Field(
-        None,
-        description="Security association lifetime (in kilobytes)",
-        title="SA lifetime (KB)",
+        None, description="Security association lifetime (in kilobytes)", title="SA lifetime (KB)"
     )
     owner: int | BriefOwnerRequest | None = None
     comments: str | None = None
@@ -8216,9 +8024,7 @@ class ManagementOnly8(ManagementOnly):
 
 class WirelessRole(RootModel[Literal["ap", "station", ""] | None]):
     root: Literal["ap", "station", ""] | None = Field(
-        None,
-        description="* `ap` - Access point\n* `station` - Station",
-        title="Wireless role",
+        None, description="* `ap` - Access point\n* `station` - Station", title="Wireless role"
     )
 
 
@@ -8796,8 +8602,7 @@ class PatchedWritableModuleTypeRequest(BaseModel):
     )
     weight: confloat(lt=1000000.0, gt=-1000000.0) | None = None
     weight_unit: Literal["kg", "g", "lb", "oz", ""] | None = Field(
-        None,
-        description="* `kg` - Kilograms\n* `g` - Grams\n* `lb` - Pounds\n* `oz` - Ounces",
+        None, description="* `kg` - Kilograms\n* `g` - Grams\n* `lb` - Pounds\n* `oz` - Ounces"
     )
     description: constr(max_length=200) | None = None
     attributes: Any | None = None
@@ -8833,8 +8638,7 @@ class PatchedWritablePowerFeedRequest(BaseModel):
     )
     supply: Literal["ac", "dc"] | None = Field(None, description="* `ac` - AC\n* `dc` - DC")
     phase: Literal["single-phase", "three-phase"] | None = Field(
-        None,
-        description="* `single-phase` - Single phase\n* `three-phase` - Three-phase",
+        None, description="* `single-phase` - Single phase\n* `three-phase` - Three-phase"
     )
     voltage: conint(ge=-32768, le=32767) | None = None
     amperage: conint(ge=1, le=32767) | None = None
@@ -8919,8 +8723,7 @@ class PatchedWritableRackRequest(BaseModel):
         None, description="Maximum load capacity for the rack"
     )
     weight_unit: Literal["kg", "g", "lb", "oz", ""] | None = Field(
-        None,
-        description="* `kg` - Kilograms\n* `g` - Grams\n* `lb` - Pounds\n* `oz` - Ounces",
+        None, description="* `kg` - Kilograms\n* `g` - Grams\n* `lb` - Pounds\n* `oz` - Ounces"
     )
     desc_units: DescendingUnits | None = Field(
         None, description="Units are numbered top-to-bottom", title="Descending units"
@@ -8942,8 +8745,7 @@ class PatchedWritableRackRequest(BaseModel):
         description="Maximum depth of a mounted device, in millimeters. For four-post racks, this is the distance between the front and rear rails.",
     )
     airflow: Literal["front-to-rear", "rear-to-front", ""] | None = Field(
-        None,
-        description="* `front-to-rear` - Front to rear\n* `rear-to-front` - Rear to front",
+        None, description="* `front-to-rear` - Front to rear\n* `rear-to-front` - Rear to front"
     )
     description: constr(max_length=200) | None = None
     owner: int | BriefOwnerRequest | None = None
@@ -8956,8 +8758,7 @@ class PatchedWritableRackReservationRequest(BaseModel):
     rack: int | BriefRackRequest | None = None
     units: list[conint(ge=0, le=32767)] | None = None
     status: Literal["pending", "active", "stale"] | None = Field(
-        None,
-        description="* `pending` - Pending\n* `active` - Active\n* `stale` - Stale",
+        None, description="* `pending` - Pending\n* `active` - Active\n* `stale` - Stale"
     )
     user: int | BriefUserRequest | None = None
     tenant: int | BriefTenantRequest | None = None
@@ -9014,8 +8815,7 @@ class PatchedWritableRackTypeRequest(BaseModel):
         None, description="Maximum load capacity for the rack"
     )
     weight_unit: Literal["kg", "g", "lb", "oz", ""] | None = Field(
-        None,
-        description="* `kg` - Kilograms\n* `g` - Grams\n* `lb` - Pounds\n* `oz` - Ounces",
+        None, description="* `kg` - Kilograms\n* `g` - Grams\n* `lb` - Pounds\n* `oz` - Ounces"
     )
     mounting_depth: conint(ge=0, le=32767) | None = Field(
         None,
@@ -9107,8 +8907,7 @@ class PatchedWritableTenantGroupRequest(PatchedWritableContactGroupRequest):
 class PatchedWritableTunnelRequest(BaseModel):
     name: constr(min_length=1, max_length=100) | None = None
     status: Literal["planned", "active", "disabled"] | None = Field(
-        None,
-        description="* `planned` - Planned\n* `active` - Active\n* `disabled` - Disabled",
+        None, description="* `planned` - Planned\n* `active` - Active\n* `disabled` - Disabled"
     )
     group: int | BriefTunnelGroupRequest | None = None
     encapsulation: (
@@ -9209,14 +9008,7 @@ class PatchedWritableVirtualCircuitRequest(BaseModel):
     provider_account: int | BriefProviderAccountRequest | None = None
     type: int | BriefVirtualCircuitTypeRequest | None = None
     status: (
-        Literal[
-            "planned",
-            "provisioning",
-            "active",
-            "offline",
-            "deprovisioning",
-            "decommissioned",
-        ]
+        Literal["planned", "provisioning", "active", "offline", "deprovisioning", "decommissioned"]
         | None
     ) = Field(
         None,
@@ -9318,8 +9110,7 @@ class PatchedWritableWirelessLinkRequest(BaseModel):
     auth_psk: PreSharedKey9 | None = Field(None, title="Pre-shared key")
     distance: confloat(lt=1000000.0, gt=-1000000.0) | None = None
     distance_unit: Literal["km", "m", "mi", "ft", ""] | None = Field(
-        None,
-        description="* `km` - Kilometers\n* `m` - Meters\n* `mi` - Miles\n* `ft` - Feet",
+        None, description="* `km` - Kilometers\n* `m` - Meters\n* `mi` - Miles\n* `ft` - Feet"
     )
     description: constr(max_length=200) | None = None
     owner: int | BriefOwnerRequest | None = None
@@ -9385,8 +9176,7 @@ class Supply(BaseModel):
 
 class Phase(BaseModel):
     value: Literal["single-phase", "three-phase"] | None = Field(
-        None,
-        description="* `single-phase` - Single phase\n* `three-phase` - Three-phase",
+        None, description="* `single-phase` - Single phase\n* `three-phase` - Three-phase"
     )
     label: Literal["Single phase", "Three-phase"] | None = None
 
@@ -9442,8 +9232,7 @@ class PowerFeedRequest(BaseModel):
     )
     supply: Literal["ac", "dc"] | None = Field(None, description="* `ac` - AC\n* `dc` - DC")
     phase: Literal["single-phase", "three-phase"] | None = Field(
-        None,
-        description="* `single-phase` - Single phase\n* `three-phase` - Three-phase",
+        None, description="* `single-phase` - Single phase\n* `three-phase` - Three-phase"
     )
     voltage: conint(ge=-32768, le=32767) | None = None
     amperage: conint(ge=1, le=32767) | None = None
@@ -9678,8 +9467,7 @@ class Type13(BaseModel):
 
 class Status15(BaseModel):
     value: Literal["enabled", "disabled", "faulty"] | None = Field(
-        None,
-        description="* `enabled` - Enabled\n* `disabled` - Disabled\n* `faulty` - Faulty",
+        None, description="* `enabled` - Enabled\n* `disabled` - Disabled\n* `faulty` - Faulty"
     )
     label: Literal["Enabled", "Disabled", "Faulty"] | None = None
 
@@ -10102,9 +9890,7 @@ class RIR(BaseModel):
     name: constr(max_length=100)
     slug: constr(pattern=r"^[-a-zA-Z0-9_]+$", max_length=100)
     is_private: Private | None = Field(
-        None,
-        description="IP space managed by this RIR is considered private",
-        title="Private",
+        None, description="IP space managed by this RIR is considered private", title="Private"
     )
     description: constr(max_length=200) | None = None
     owner: BriefOwner | None = None
@@ -10120,9 +9906,7 @@ class RIRRequest(BaseModel):
     name: constr(min_length=1, max_length=100)
     slug: constr(pattern=r"^[-a-zA-Z0-9_]+$", min_length=1, max_length=100)
     is_private: Private | None = Field(
-        None,
-        description="IP space managed by this RIR is considered private",
-        title="Private",
+        None, description="IP space managed by this RIR is considered private", title="Private"
     )
     description: constr(max_length=200) | None = None
     owner: int | BriefOwnerRequest | None = None
@@ -10187,8 +9971,7 @@ class OuterUnit(BaseModel):
 
 class Airflow4(BaseModel):
     value: Literal["front-to-rear", "rear-to-front", ""] | None = Field(
-        None,
-        description="* `front-to-rear` - Front to rear\n* `rear-to-front` - Rear to front",
+        None, description="* `front-to-rear` - Front to rear\n* `rear-to-front` - Rear to front"
     )
     label: Literal["Front to rear", "Rear to front"] | None = None
 
@@ -10320,8 +10103,7 @@ class RackRequest(BaseModel):
         None, description="Maximum load capacity for the rack"
     )
     weight_unit: Literal["kg", "g", "lb", "oz", ""] | None = Field(
-        None,
-        description="* `kg` - Kilograms\n* `g` - Grams\n* `lb` - Pounds\n* `oz` - Ounces",
+        None, description="* `kg` - Kilograms\n* `g` - Grams\n* `lb` - Pounds\n* `oz` - Ounces"
     )
     desc_units: DescendingUnits | None = Field(
         None, description="Units are numbered top-to-bottom", title="Descending units"
@@ -10343,8 +10125,7 @@ class RackRequest(BaseModel):
         description="Maximum depth of a mounted device, in millimeters. For four-post racks, this is the distance between the front and rear rails.",
     )
     airflow: Literal["front-to-rear", "rear-to-front", ""] | None = Field(
-        None,
-        description="* `front-to-rear` - Front to rear\n* `rear-to-front` - Rear to front",
+        None, description="* `front-to-rear` - Front to rear\n* `rear-to-front` - Rear to front"
     )
     description: constr(max_length=200) | None = None
     owner: int | BriefOwnerRequest | None = None
@@ -10355,8 +10136,7 @@ class RackRequest(BaseModel):
 
 class Status18(BaseModel):
     value: Literal["pending", "active", "stale"] | None = Field(
-        None,
-        description="* `pending` - Pending\n* `active` - Active\n* `stale` - Stale",
+        None, description="* `pending` - Pending\n* `active` - Active\n* `stale` - Stale"
     )
     label: Literal["Pending", "Active", "Stale"] | None = None
 
@@ -10385,8 +10165,7 @@ class RackReservationRequest(BaseModel):
     rack: int | BriefRackRequest
     units: list[conint(ge=0, le=32767)]
     status: Literal["pending", "active", "stale"] | None = Field(
-        None,
-        description="* `pending` - Pending\n* `active` - Active\n* `stale` - Stale",
+        None, description="* `pending` - Pending\n* `active` - Active\n* `stale` - Stale"
     )
     user: int | BriefUserRequest
     tenant: int | BriefTenantRequest | None = None
@@ -10517,8 +10296,7 @@ class RackTypeRequest(BaseModel):
         None, description="Maximum load capacity for the rack"
     )
     weight_unit: Literal["kg", "g", "lb", "oz", ""] | None = Field(
-        None,
-        description="* `kg` - Kilograms\n* `g` - Grams\n* `lb` - Pounds\n* `oz` - Ounces",
+        None, description="* `kg` - Kilograms\n* `g` - Grams\n* `lb` - Pounds\n* `oz` - Ounces"
     )
     mounting_depth: conint(ge=0, le=32767) | None = Field(
         None,
@@ -10714,8 +10492,7 @@ class ScriptInputRequest(BaseModel):
     schedule_at: AwareDatetime | None = None
     interval: int | None = None
     notifications: Literal["always", "on_failure", "never"] | None = Field(
-        "always",
-        description="* `always` - Always\n* `on_failure` - On failure\n* `never` - Never",
+        "always", description="* `always` - Always\n* `on_failure` - On failure\n* `never` - Never"
     )
 
 
@@ -11018,15 +10795,13 @@ class Token(BaseModel):
     expires: AwareDatetime | None = None
     last_used: AwareDatetime | None = None
     enabled: bool | None = Field(
-        None,
-        description="Disable to temporarily revoke this token without deleting it.",
+        None, description="Disable to temporarily revoke this token without deleting it."
     )
     write_enabled: bool | None = Field(
         None, description="Permit create/update/delete operations using this token"
     )
     pepper_id: conint(ge=0, le=32767) | None = Field(
-        None,
-        description="ID of the cryptographic pepper used to hash the token (v2 only)",
+        None, description="ID of the cryptographic pepper used to hash the token (v2 only)"
     )
     token: str | None = None
 
@@ -11043,8 +10818,7 @@ class TokenProvision(BaseModel):
     expires: AwareDatetime | None = None
     last_used: AwareDatetime
     enabled: bool | None = Field(
-        None,
-        description="Disable to temporarily revoke this token without deleting it.",
+        None, description="Disable to temporarily revoke this token without deleting it."
     )
     write_enabled: bool | None = Field(
         None, description="Permit create/update/delete operations using this token"
@@ -11057,8 +10831,7 @@ class TokenProvisionRequest(BaseModel):
     version: Literal[1, 2] | None = Field(None, description="* `1` - v1\n* `2` - v2")
     expires: AwareDatetime | None = None
     enabled: bool | None = Field(
-        None,
-        description="Disable to temporarily revoke this token without deleting it.",
+        None, description="Disable to temporarily revoke this token without deleting it."
     )
     write_enabled: bool | None = Field(
         None, description="Permit create/update/delete operations using this token"
@@ -11076,23 +10849,20 @@ class TokenRequest(BaseModel):
     expires: AwareDatetime | None = None
     last_used: AwareDatetime | None = None
     enabled: bool | None = Field(
-        None,
-        description="Disable to temporarily revoke this token without deleting it.",
+        None, description="Disable to temporarily revoke this token without deleting it."
     )
     write_enabled: bool | None = Field(
         None, description="Permit create/update/delete operations using this token"
     )
     pepper_id: conint(ge=0, le=32767) | None = Field(
-        None,
-        description="ID of the cryptographic pepper used to hash the token (v2 only)",
+        None, description="ID of the cryptographic pepper used to hash the token (v2 only)"
     )
     token: constr(min_length=1) | None = None
 
 
 class Status20(BaseModel):
     value: Literal["planned", "active", "disabled"] | None = Field(
-        None,
-        description="* `planned` - Planned\n* `active` - Active\n* `disabled` - Disabled",
+        None, description="* `planned` - Planned\n* `active` - Active\n* `disabled` - Disabled"
     )
     label: Literal["Planned", "Active", "Disabled"] | None = None
 
@@ -11175,19 +10945,11 @@ class TunnelGroupRequest(RackGroupRequest):
 class TunnelRequest(BaseModel):
     name: constr(min_length=1, max_length=100)
     status: Literal["planned", "active", "disabled"] = Field(
-        ...,
-        description="* `planned` - Planned\n* `active` - Active\n* `disabled` - Disabled",
+        ..., description="* `planned` - Planned\n* `active` - Active\n* `disabled` - Disabled"
     )
     group: int | BriefTunnelGroupRequest | None = None
     encapsulation: Literal[
-        "ipsec-transport",
-        "ipsec-tunnel",
-        "ip-ip",
-        "gre",
-        "wireguard",
-        "openvpn",
-        "l2tp",
-        "pptp",
+        "ipsec-transport", "ipsec-tunnel", "ip-ip", "gre", "wireguard", "openvpn", "l2tp", "pptp"
     ] = Field(
         ...,
         description="* `ipsec-transport` - IPsec - Transport\n* `ipsec-tunnel` - IPsec - Tunnel\n* `ip-ip` - IP-in-IP\n* `gre` - GRE\n* `wireguard` - WireGuard\n* `openvpn` - OpenVPN\n* `l2tp` - L2TP\n* `pptp` - PPTP",
@@ -11211,8 +10973,7 @@ class Role1(BaseModel):
 
 class UserRequest(BaseModel):
     username: constr(pattern=r"^[\w.@+-]+$", min_length=1, max_length=150) = Field(
-        ...,
-        description="Required. 150 characters or fewer. Letters, digits and @/./+/-/_ only.",
+        ..., description="Required. 150 characters or fewer. Letters, digits and @/./+/-/_ only."
     )
     password: constr(min_length=1, max_length=128)
     first_name: constr(max_length=150) | None = None
@@ -11500,14 +11261,7 @@ class VirtualCircuitRequest(BaseModel):
     provider_account: int | BriefProviderAccountRequest | None = None
     type: int | BriefVirtualCircuitTypeRequest
     status: (
-        Literal[
-            "planned",
-            "provisioning",
-            "active",
-            "offline",
-            "deprovisioning",
-            "decommissioned",
-        ]
+        Literal["planned", "provisioning", "active", "offline", "deprovisioning", "decommissioned"]
         | None
     ) = Field(
         None,
@@ -11578,8 +11332,7 @@ class VirtualCircuitTypeRequest(BaseModel):
 
 class Status23(BaseModel):
     value: Literal["active", "planned", "offline"] | None = Field(
-        None,
-        description="* `active` - Active\n* `planned` - Planned\n* `offline` - Offline",
+        None, description="* `active` - Active\n* `planned` - Planned\n* `offline` - Offline"
     )
     label: Literal["Active", "Planned", "Offline"] | None = None
 
@@ -11645,30 +11398,14 @@ class VirtualMachineTypeRequest(BaseModel):
 
 class Status24(BaseModel):
     value: (
-        Literal[
-            "offline",
-            "active",
-            "planned",
-            "staged",
-            "failed",
-            "decommissioning",
-            "paused",
-        ]
+        Literal["offline", "active", "planned", "staged", "failed", "decommissioning", "paused"]
         | None
     ) = Field(
         None,
         description="* `offline` - Offline\n* `active` - Active\n* `planned` - Planned\n* `staged` - Staged\n* `failed` - Failed\n* `decommissioning` - Decommissioning\n* `paused` - Paused",
     )
     label: (
-        Literal[
-            "Offline",
-            "Active",
-            "Planned",
-            "Staged",
-            "Failed",
-            "Decommissioning",
-            "Paused",
-        ]
+        Literal["Offline", "Active", "Planned", "Staged", "Failed", "Decommissioning", "Paused"]
         | None
     ) = None
 
@@ -11929,8 +11666,7 @@ class WirelessLinkRequest(BaseModel):
     auth_psk: PreSharedKey9 | None = Field(None, title="Pre-shared key")
     distance: confloat(lt=1000000.0, gt=-1000000.0) | None = None
     distance_unit: Literal["km", "m", "mi", "ft", ""] | None = Field(
-        None,
-        description="* `km` - Kilometers\n* `m` - Meters\n* `mi` - Miles\n* `ft` - Feet",
+        None, description="* `km` - Kilometers\n* `m` - Meters\n* `mi` - Miles\n* `ft` - Feet"
     )
     description: constr(max_length=200) | None = None
     owner: int | BriefOwnerRequest | None = None
@@ -12075,8 +11811,7 @@ class WritableCustomFieldRequest(BaseModel):
         description="Name of the field as displayed to users (if not provided, 'the field's name will be used)",
     )
     group_name: constr(max_length=50) | None = Field(
-        None,
-        description="Custom fields within the same group will be displayed together",
+        None, description="Custom fields within the same group will be displayed together"
     )
     description: constr(max_length=200) | None = None
     required: bool | None = Field(
@@ -12119,22 +11854,17 @@ class WritableCustomFieldRequest(BaseModel):
         title="Display weight",
     )
     validation_minimum: MinimumValue | None = Field(
-        None,
-        description="Minimum allowed value (for numeric fields)",
-        title="Minimum value",
+        None, description="Minimum allowed value (for numeric fields)", title="Minimum value"
     )
     validation_maximum: MaximumValue | None = Field(
-        None,
-        description="Maximum allowed value (for numeric fields)",
-        title="Maximum value",
+        None, description="Maximum allowed value (for numeric fields)", title="Maximum value"
     )
     validation_regex: constr(max_length=500) | None = Field(
         None,
         description="Regular expression to enforce on text field values. Use ^ and $ to force matching of entire string. For example, <code>^[A-Z]{3}$</code> will limit values to exactly three uppercase letters.",
     )
     validation_schema: Any | None = Field(
-        None,
-        description="A JSON schema definition for validating the custom field value",
+        None, description="A JSON schema definition for validating the custom field value"
     )
     choice_set: int | BriefCustomFieldChoiceSetRequest | None = None
     owner: int | BriefOwnerRequest | None = None
@@ -12157,8 +11887,7 @@ class WritableDataSourceRequest(BaseModel):
     )
     parameters: Any | None = None
     ignore_rules: str | None = Field(
-        None,
-        description="Patterns (one per line) matching files or paths to ignore when syncing",
+        None, description="Patterns (one per line) matching files or paths to ignore when syncing"
     )
     owner: int | BriefOwnerRequest | None = None
     comments: str | None = None
@@ -12193,8 +11922,7 @@ class WritableDeviceTypeRequest(BaseModel):
     )
     u_height: PositionU11 | None = Field(1.0, title="Position (U)", validate_default=True)
     exclude_from_utilization: bool | None = Field(
-        None,
-        description="Devices of this type are excluded when calculating rack utilization.",
+        None, description="Devices of this type are excluded when calculating rack utilization."
     )
     is_full_depth: bool | None = Field(
         None, description="Device consumes both front and rear rack faces."
@@ -12225,8 +11953,7 @@ class WritableDeviceTypeRequest(BaseModel):
     )
     weight: confloat(lt=1000000.0, gt=-1000000.0) | None = None
     weight_unit: Literal["kg", "g", "lb", "oz", ""] | None = Field(
-        None,
-        description="* `kg` - Kilograms\n* `g` - Grams\n* `lb` - Pounds\n* `oz` - Ounces",
+        None, description="* `kg` - Kilograms\n* `g` - Grams\n* `lb` - Pounds\n* `oz` - Ounces"
     )
     front_image: bytes | None = None
     rear_image: bytes | None = None
@@ -12261,8 +11988,7 @@ class WritableEventRuleRequest(BaseModel):
         ]
     ] = Field(..., description="The types of event which will trigger this rule.")
     conditions: Any | None = Field(
-        None,
-        description="A set of conditions which determine whether the event will be generated.",
+        None, description="A set of conditions which determine whether the event will be generated."
     )
     action_type: Literal["webhook", "script", "notification"] | None = Field(
         None,
@@ -12324,30 +12050,7 @@ class WritableIKEProposalRequest(BaseModel):
         description="* `hmac-sha1` - SHA-1 HMAC\n* `hmac-sha256` - SHA-256 HMAC\n* `hmac-sha384` - SHA-384 HMAC\n* `hmac-sha512` - SHA-512 HMAC\n* `hmac-md5` - MD5 HMAC",
     )
     group: Literal[
-        1,
-        2,
-        5,
-        14,
-        15,
-        16,
-        17,
-        18,
-        19,
-        20,
-        21,
-        22,
-        23,
-        24,
-        25,
-        26,
-        27,
-        28,
-        29,
-        30,
-        31,
-        32,
-        33,
-        34,
+        1, 2, 5, 14, 15, 16, 17, 18, 19, 20, 21, 22, 23, 24, 25, 26, 27, 28, 29, 30, 31, 32, 33, 34
     ] = Field(
         ...,
         description="Diffie-Hellman group ID\n\n* `1` - Group 1\n* `2` - Group 2\n* `5` - Group 5\n* `14` - Group 14\n* `15` - Group 15\n* `16` - Group 16\n* `17` - Group 17\n* `18` - Group 18\n* `19` - Group 19\n* `20` - Group 20\n* `21` - Group 21\n* `22` - Group 22\n* `23` - Group 23\n* `24` - Group 24\n* `25` - Group 25\n* `26` - Group 26\n* `27` - Group 27\n* `28` - Group 28\n* `29` - Group 29\n* `30` - Group 30\n* `31` - Group 31\n* `32` - Group 32\n* `33` - Group 33\n* `34` - Group 34",
@@ -12370,17 +12073,7 @@ class WritableIPAddressRequest(BaseModel):
         description="The operational status of this IP\n\n* `active` - Active\n* `reserved` - Reserved\n* `deprecated` - Deprecated\n* `dhcp` - DHCP\n* `slaac` - SLAAC",
     )
     role: (
-        Literal[
-            "loopback",
-            "secondary",
-            "anycast",
-            "vip",
-            "vrrp",
-            "hsrp",
-            "glbp",
-            "carp",
-            "",
-        ]
+        Literal["loopback", "secondary", "anycast", "vip", "vrrp", "hsrp", "glbp", "carp", ""]
         | None
     ) = Field(
         None,
@@ -12389,9 +12082,7 @@ class WritableIPAddressRequest(BaseModel):
     assigned_object_type: str | None = None
     assigned_object_id: conint(ge=0, le=9223372036854775807) | None = None
     nat_inside: NATInside | None = Field(
-        None,
-        description='The IP for which this address is the "outside" IP',
-        title="NAT (inside)",
+        None, description='The IP for which this address is the "outside" IP', title="NAT (inside)"
     )
     dns_name: (
         constr(pattern=r"^([0-9A-Za-z_-]+|\*)(\.[0-9A-Za-z_-]+)*\.?$", max_length=255)
@@ -12494,14 +12185,10 @@ class WritableIPSecProposalRequest(BaseModel):
         title="Authentication",
     )
     sa_lifetime_seconds: SALifetimeSeconds | None = Field(
-        None,
-        description="Security association lifetime (seconds)",
-        title="SA lifetime (seconds)",
+        None, description="Security association lifetime (seconds)", title="SA lifetime (seconds)"
     )
     sa_lifetime_data: SALifetimeKB | None = Field(
-        None,
-        description="Security association lifetime (in kilobytes)",
-        title="SA lifetime (KB)",
+        None, description="Security association lifetime (in kilobytes)", title="SA lifetime (KB)"
     )
     owner: int | BriefOwnerRequest | None = None
     comments: str | None = None
@@ -12670,8 +12357,7 @@ class WritableModuleTypeRequest(BaseModel):
     )
     weight: confloat(lt=1000000.0, gt=-1000000.0) | None = None
     weight_unit: Literal["kg", "g", "lb", "oz", ""] | None = Field(
-        None,
-        description="* `kg` - Kilograms\n* `g` - Grams\n* `lb` - Pounds\n* `oz` - Ounces",
+        None, description="* `kg` - Kilograms\n* `g` - Grams\n* `lb` - Pounds\n* `oz` - Ounces"
     )
     description: constr(max_length=200) | None = None
     attributes: Any | None = None
@@ -12767,8 +12453,7 @@ class WritableRackRequest(BaseModel):
         None, description="Maximum load capacity for the rack"
     )
     weight_unit: Literal["kg", "g", "lb", "oz", ""] | None = Field(
-        None,
-        description="* `kg` - Kilograms\n* `g` - Grams\n* `lb` - Pounds\n* `oz` - Ounces",
+        None, description="* `kg` - Kilograms\n* `g` - Grams\n* `lb` - Pounds\n* `oz` - Ounces"
     )
     desc_units: DescendingUnits | None = Field(
         None, description="Units are numbered top-to-bottom", title="Descending units"
@@ -12790,8 +12475,7 @@ class WritableRackRequest(BaseModel):
         description="Maximum depth of a mounted device, in millimeters. For four-post racks, this is the distance between the front and rear rails.",
     )
     airflow: Literal["front-to-rear", "rear-to-front", ""] | None = Field(
-        None,
-        description="* `front-to-rear` - Front to rear\n* `rear-to-front` - Rear to front",
+        None, description="* `front-to-rear` - Front to rear\n* `rear-to-front` - Rear to front"
     )
     description: constr(max_length=200) | None = None
     owner: int | BriefOwnerRequest | None = None
@@ -12847,8 +12531,7 @@ class WritableRackTypeRequest(BaseModel):
         None, description="Maximum load capacity for the rack"
     )
     weight_unit: Literal["kg", "g", "lb", "oz", ""] | None = Field(
-        None,
-        description="* `kg` - Kilograms\n* `g` - Grams\n* `lb` - Pounds\n* `oz` - Ounces",
+        None, description="* `kg` - Kilograms\n* `g` - Grams\n* `lb` - Pounds\n* `oz` - Ounces"
     )
     mounting_depth: conint(ge=0, le=32767) | None = Field(
         None,
@@ -12908,19 +12591,11 @@ class WritableTenantGroupRequest(WritableContactGroupRequest):
 class WritableTunnelRequest(BaseModel):
     name: constr(min_length=1, max_length=100)
     status: Literal["planned", "active", "disabled"] | None = Field(
-        None,
-        description="* `planned` - Planned\n* `active` - Active\n* `disabled` - Disabled",
+        None, description="* `planned` - Planned\n* `active` - Active\n* `disabled` - Disabled"
     )
     group: int | BriefTunnelGroupRequest | None = None
     encapsulation: Literal[
-        "ipsec-transport",
-        "ipsec-tunnel",
-        "ip-ip",
-        "gre",
-        "wireguard",
-        "openvpn",
-        "l2tp",
-        "pptp",
+        "ipsec-transport", "ipsec-tunnel", "ip-ip", "gre", "wireguard", "openvpn", "l2tp", "pptp"
     ] = Field(
         ...,
         description="* `ipsec-transport` - IPsec - Transport\n* `ipsec-tunnel` - IPsec - Tunnel\n* `ip-ip` - IP-in-IP\n* `gre` - GRE\n* `wireguard` - WireGuard\n* `openvpn` - OpenVPN\n* `l2tp` - L2TP\n* `pptp` - PPTP",
@@ -13060,8 +12735,7 @@ class WritableWirelessLinkRequest(BaseModel):
     auth_psk: PreSharedKey16 | None = Field(None, title="Pre-shared key")
     distance: confloat(lt=1000000.0, gt=-1000000.0) | None = None
     distance_unit: Literal["km", "m", "mi", "ft", ""] | None = Field(
-        None,
-        description="* `km` - Kilometers\n* `m` - Meters\n* `mi` - Miles\n* `ft` - Feet",
+        None, description="* `km` - Kilometers\n* `m` - Meters\n* `mi` - Miles\n* `ft` - Feet"
     )
     description: constr(max_length=200) | None = None
     owner: int | BriefOwnerRequest | None = None
@@ -13394,14 +13068,7 @@ class BulkCircuitRequest(BaseModel):
     provider_account: int | BriefProviderAccountRequest | None = None
     type: int | BriefCircuitTypeRequest
     status: (
-        Literal[
-            "planned",
-            "provisioning",
-            "active",
-            "offline",
-            "deprovisioning",
-            "decommissioned",
-        ]
+        Literal["planned", "provisioning", "active", "offline", "deprovisioning", "decommissioned"]
         | None
     ) = Field(
         None,
@@ -13416,8 +13083,7 @@ class BulkCircuitRequest(BaseModel):
     description: constr(max_length=200) | None = None
     distance: confloat(lt=1000000.0, gt=-1000000.0) | None = None
     distance_unit: Literal["km", "m", "mi", "ft", ""] | None = Field(
-        None,
-        description="* `km` - Kilometers\n* `m` - Meters\n* `mi` - Miles\n* `ft` - Feet",
+        None, description="* `km` - Kilometers\n* `m` - Meters\n* `mi` - Miles\n* `ft` - Feet"
     )
     owner: int | BriefOwnerRequest | None = None
     comments: str | None = None
@@ -13446,9 +13112,7 @@ class BulkCircuitTerminationRequest(BaseModel):
         None, description="ID of the local cross-connect", title="Cross-connect ID"
     )
     pp_info: PatchPanelPortS | None = Field(
-        None,
-        description="Patch panel ID and port number(s)",
-        title="Patch panel/port(s)",
+        None, description="Patch panel ID and port number(s)", title="Patch panel/port(s)"
     )
     description: constr(max_length=200) | None = None
     mark_connected: bool | None = Field(None, description="Treat as if a cable is connected")
@@ -13543,8 +13207,7 @@ class BulkConfigTemplateRequest(BaseModel):
     )
     data_source: int | BriefDataSourceRequest | None = None
     auto_sync_enabled: bool | None = Field(
-        None,
-        description="Enable automatic synchronization of data when the data file is updated",
+        None, description="Enable automatic synchronization of data when the data file is updated"
     )
     owner: int | BriefOwnerRequest | None = None
     tags: list[NestedTagRequest] | None = None
@@ -13732,8 +13395,7 @@ class BulkDeviceTypeRequest(BaseModel):
     )
     u_height: PositionU | None = Field(1.0, title="Position (U)", validate_default=True)
     exclude_from_utilization: bool | None = Field(
-        None,
-        description="Devices of this type are excluded when calculating rack utilization.",
+        None, description="Devices of this type are excluded when calculating rack utilization."
     )
     is_full_depth: bool | None = Field(
         None, description="Device consumes both front and rear rack faces."
@@ -13762,8 +13424,7 @@ class BulkDeviceTypeRequest(BaseModel):
     )
     weight: confloat(lt=1000000.0, gt=-1000000.0) | None = None
     weight_unit: Literal["kg", "g", "lb", "oz", ""] | None = Field(
-        None,
-        description="* `kg` - Kilograms\n* `g` - Grams\n* `lb` - Pounds\n* `oz` - Ounces",
+        None, description="* `kg` - Kilograms\n* `g` - Grams\n* `lb` - Pounds\n* `oz` - Ounces"
     )
     front_image: bytes | None = None
     rear_image: bytes | None = None
@@ -13803,15 +13464,7 @@ class BulkDeviceWithConfigContextRequest(BaseModel):
         None, description="GPS coordinate in decimal format (xx.yyyyyy)"
     )
     status: (
-        Literal[
-            "offline",
-            "active",
-            "planned",
-            "staged",
-            "failed",
-            "inventory",
-            "decommissioning",
-        ]
+        Literal["offline", "active", "planned", "staged", "failed", "inventory", "decommissioning"]
         | None
     ) = Field(
         None,
@@ -13874,8 +13527,7 @@ class BulkEventRuleRequest(BaseModel):
         ]
     ] = Field(..., description="The types of event which will trigger this rule.")
     conditions: Any | None = Field(
-        None,
-        description="A set of conditions which determine whether the event will be generated.",
+        None, description="A set of conditions which determine whether the event will be generated."
     )
     action_type: Literal["webhook", "script", "notification"] = Field(
         ...,
@@ -13898,9 +13550,7 @@ class BulkFHRPGroupRequest(BaseModel):
     )
     group_id: conint(ge=0, le=32767)
     auth_type: AuthenticationType | None = Field(
-        None,
-        description="* `plaintext` - Plaintext\n* `md5` - MD5",
-        title="Authentication type",
+        None, description="* `plaintext` - Plaintext\n* `md5` - MD5", title="Authentication type"
     )
     auth_key: AuthenticationKey | None = Field(None, title="Authentication key")
     description: constr(max_length=200) | None = None
@@ -14123,30 +13773,7 @@ class BulkIKEProposalRequest(BaseModel):
         description="* `hmac-sha1` - SHA-1 HMAC\n* `hmac-sha256` - SHA-256 HMAC\n* `hmac-sha384` - SHA-384 HMAC\n* `hmac-sha512` - SHA-512 HMAC\n* `hmac-md5` - MD5 HMAC",
     )
     group: Literal[
-        1,
-        2,
-        5,
-        14,
-        15,
-        16,
-        17,
-        18,
-        19,
-        20,
-        21,
-        22,
-        23,
-        24,
-        25,
-        26,
-        27,
-        28,
-        29,
-        30,
-        31,
-        32,
-        33,
-        34,
+        1, 2, 5, 14, 15, 16, 17, 18, 19, 20, 21, 22, 23, 24, 25, 26, 27, 28, 29, 30, 31, 32, 33, 34
     ] = Field(
         ...,
         description="* `1` - Group 1\n* `2` - Group 2\n* `5` - Group 5\n* `14` - Group 14\n* `15` - Group 15\n* `16` - Group 16\n* `17` - Group 17\n* `18` - Group 18\n* `19` - Group 19\n* `20` - Group 20\n* `21` - Group 21\n* `22` - Group 22\n* `23` - Group 23\n* `24` - Group 24\n* `25` - Group 25\n* `26` - Group 26\n* `27` - Group 27\n* `28` - Group 28\n* `29` - Group 29\n* `30` - Group 30\n* `31` - Group 31\n* `32` - Group 32\n* `33` - Group 33\n* `34` - Group 34",
@@ -14170,17 +13797,7 @@ class BulkIPAddressRequest(BaseModel):
         description="* `active` - Active\n* `reserved` - Reserved\n* `deprecated` - Deprecated\n* `dhcp` - DHCP\n* `slaac` - SLAAC",
     )
     role: (
-        Literal[
-            "loopback",
-            "secondary",
-            "anycast",
-            "vip",
-            "vrrp",
-            "hsrp",
-            "glbp",
-            "carp",
-            "",
-        ]
+        Literal["loopback", "secondary", "anycast", "vip", "vrrp", "hsrp", "glbp", "carp", ""]
         | None
     ) = Field(
         None,
@@ -14306,14 +13923,10 @@ class BulkIPSecProposalRequest(BaseModel):
         description="* `hmac-sha1` - SHA-1 HMAC\n* `hmac-sha256` - SHA-256 HMAC\n* `hmac-sha384` - SHA-384 HMAC\n* `hmac-sha512` - SHA-512 HMAC\n* `hmac-md5` - MD5 HMAC",
     )
     sa_lifetime_seconds: SALifetimeSeconds | None = Field(
-        None,
-        description="Security association lifetime (seconds)",
-        title="SA lifetime (seconds)",
+        None, description="Security association lifetime (seconds)", title="SA lifetime (seconds)"
     )
     sa_lifetime_data: SALifetimeKB | None = Field(
-        None,
-        description="Security association lifetime (in kilobytes)",
-        title="SA lifetime (KB)",
+        None, description="Security association lifetime (in kilobytes)", title="SA lifetime (KB)"
     )
     owner: int | BriefOwnerRequest | None = None
     comments: str | None = None
@@ -14800,14 +14413,10 @@ class BulkInterfaceRequest(BaseModel):
         description="* `type1-ieee802.3af` - 802.3af (Type 1)\n* `type2-ieee802.3at` - 802.3at (Type 2)\n* `type3-ieee802.3bt` - 802.3bt (Type 3)\n* `type4-ieee802.3bt` - 802.3bt (Type 4)\n* `passive-24v-2pair` - Passive 24V (2-pair)\n* `passive-24v-4pair` - Passive 24V (4-pair)\n* `passive-48v-2pair` - Passive 48V (2-pair)\n* `passive-48v-4pair` - Passive 48V (4-pair)",
     )
     rf_channel_frequency: ChannelFrequencyMHz | None = Field(
-        None,
-        description="Populated by selected channel (if set)",
-        title="Channel frequency (MHz)",
+        None, description="Populated by selected channel (if set)", title="Channel frequency (MHz)"
     )
     rf_channel_width: ChannelWidthMHz | None = Field(
-        None,
-        description="Populated by selected channel (if set)",
-        title="Channel width (MHz)",
+        None, description="Populated by selected channel (if set)", title="Channel width (MHz)"
     )
     tx_power: TransmitPowerDBm | None = Field(None, title="Transmit power (dBm)")
     untagged_vlan: int | BriefVLANRequest | None = None
@@ -15339,8 +14948,7 @@ class BulkModuleTypeRequest(BaseModel):
     )
     weight: confloat(lt=1000000.0, gt=-1000000.0) | None = None
     weight_unit: Literal["kg", "g", "lb", "oz", ""] | None = Field(
-        None,
-        description="* `kg` - Kilograms\n* `g` - Grams\n* `lb` - Pounds\n* `oz` - Ounces",
+        None, description="* `kg` - Kilograms\n* `g` - Grams\n* `lb` - Pounds\n* `oz` - Ounces"
     )
     description: constr(max_length=200) | None = None
     attributes: Any | None = None
@@ -15378,8 +14986,7 @@ class BulkPowerFeedRequest(BaseModel):
     )
     supply: Literal["ac", "dc"] | None = Field(None, description="* `ac` - AC\n* `dc` - DC")
     phase: Literal["single-phase", "three-phase"] | None = Field(
-        None,
-        description="* `single-phase` - Single phase\n* `three-phase` - Three-phase",
+        None, description="* `single-phase` - Single phase\n* `three-phase` - Three-phase"
     )
     voltage: conint(ge=-32768, le=32767) | None = None
     amperage: conint(ge=1, le=32767) | None = None
@@ -15511,8 +15118,7 @@ class BulkPowerOutletRequest(BaseModel):
         description="* `iec-60320-c5` - C5\n* `iec-60320-c7` - C7\n* `iec-60320-c13` - C13\n* `iec-60320-c15` - C15\n* `iec-60320-c17` - C17\n* `iec-60320-c19` - C19\n* `iec-60320-c21` - C21\n* `iec-60309-p-n-e-4h` - P+N+E 4H\n* `iec-60309-p-n-e-6h` - P+N+E 6H\n* `iec-60309-p-n-e-9h` - P+N+E 9H\n* `iec-60309-2p-e-4h` - 2P+E 4H\n* `iec-60309-2p-e-6h` - 2P+E 6H\n* `iec-60309-2p-e-9h` - 2P+E 9H\n* `iec-60309-3p-e-4h` - 3P+E 4H\n* `iec-60309-3p-e-6h` - 3P+E 6H\n* `iec-60309-3p-e-9h` - 3P+E 9H\n* `iec-60309-3p-n-e-4h` - 3P+N+E 4H\n* `iec-60309-3p-n-e-6h` - 3P+N+E 6H\n* `iec-60309-3p-n-e-9h` - 3P+N+E 9H\n* `iec-60906-1` - IEC 60906-1\n* `nbr-14136-10a` - 2P+T 10A (NBR 14136)\n* `nbr-14136-20a` - 2P+T 20A (NBR 14136)\n* `nema-1-15r` - NEMA 1-15R\n* `nema-5-15r` - NEMA 5-15R\n* `nema-5-20r` - NEMA 5-20R\n* `nema-5-30r` - NEMA 5-30R\n* `nema-5-50r` - NEMA 5-50R\n* `nema-6-15r` - NEMA 6-15R\n* `nema-6-20r` - NEMA 6-20R\n* `nema-6-30r` - NEMA 6-30R\n* `nema-6-50r` - NEMA 6-50R\n* `nema-10-30r` - NEMA 10-30R\n* `nema-10-50r` - NEMA 10-50R\n* `nema-14-20r` - NEMA 14-20R\n* `nema-14-30r` - NEMA 14-30R\n* `nema-14-50r` - NEMA 14-50R\n* `nema-14-60r` - NEMA 14-60R\n* `nema-15-15r` - NEMA 15-15R\n* `nema-15-20r` - NEMA 15-20R\n* `nema-15-30r` - NEMA 15-30R\n* `nema-15-50r` - NEMA 15-50R\n* `nema-15-60r` - NEMA 15-60R\n* `nema-l1-15r` - NEMA L1-15R\n* `nema-l5-15r` - NEMA L5-15R\n* `nema-l5-20r` - NEMA L5-20R\n* `nema-l5-30r` - NEMA L5-30R\n* `nema-l5-50r` - NEMA L5-50R\n* `nema-l6-15r` - NEMA L6-15R\n* `nema-l6-20r` - NEMA L6-20R\n* `nema-l6-30r` - NEMA L6-30R\n* `nema-l6-50r` - NEMA L6-50R\n* `nema-l10-30r` - NEMA L10-30R\n* `nema-l14-20r` - NEMA L14-20R\n* `nema-l14-30r` - NEMA L14-30R\n* `nema-l14-50r` - NEMA L14-50R\n* `nema-l14-60r` - NEMA L14-60R\n* `nema-l15-20r` - NEMA L15-20R\n* `nema-l15-30r` - NEMA L15-30R\n* `nema-l15-50r` - NEMA L15-50R\n* `nema-l15-60r` - NEMA L15-60R\n* `nema-l21-20r` - NEMA L21-20R\n* `nema-l21-30r` - NEMA L21-30R\n* `nema-l22-20r` - NEMA L22-20R\n* `nema-l22-30r` - NEMA L22-30R\n* `CS6360C` - CS6360C\n* `CS6364C` - CS6364C\n* `CS8164C` - CS8164C\n* `CS8264C` - CS8264C\n* `CS8364C` - CS8364C\n* `CS8464C` - CS8464C\n* `ita-e` - ITA Type E (CEE 7/5)\n* `ita-f` - ITA Type F (CEE 7/3)\n* `ita-g` - ITA Type G (BS 1363)\n* `ita-h` - ITA Type H\n* `ita-i` - ITA Type I\n* `ita-j` - ITA Type J\n* `ita-k` - ITA Type K\n* `ita-l` - ITA Type L (CEI 23-50)\n* `ita-m` - ITA Type M (BS 546)\n* `ita-n` - ITA Type N\n* `ita-o` - ITA Type O\n* `ita-multistandard` - ITA Multistandard\n* `usb-a` - USB Type A\n* `usb-micro-b` - USB Micro B\n* `usb-c` - USB Type C\n* `molex-micro-fit-1x2` - Molex Micro-Fit 1x2\n* `molex-micro-fit-2x2` - Molex Micro-Fit 2x2\n* `molex-micro-fit-2x3` - Molex Micro-Fit 2x3\n* `molex-micro-fit-2x4` - Molex Micro-Fit 2x4\n* `dc-terminal` - DC Terminal\n* `eaton-c39` - Eaton C39\n* `hdot-cx` - HDOT Cx\n* `saf-d-grid` - Saf-D-Grid\n* `neutrik-powercon-20a` - Neutrik powerCON (20A)\n* `neutrik-powercon-32a` - Neutrik powerCON (32A)\n* `neutrik-powercon-true1` - Neutrik powerCON TRUE1\n* `neutrik-powercon-true1-top` - Neutrik powerCON TRUE1 TOP\n* `ubiquiti-smartpower` - Ubiquiti SmartPower\n* `hardwired` - Hardwired\n* `other` - Other",
     )
     status: Literal["enabled", "disabled", "faulty"] | None = Field(
-        None,
-        description="* `enabled` - Enabled\n* `disabled` - Disabled\n* `faulty` - Faulty",
+        None, description="* `enabled` - Enabled\n* `disabled` - Disabled\n* `faulty` - Faulty"
     )
     color: constr(pattern=r"^[0-9a-f]{6}$", max_length=6) | constr(max_length=0) | None = None
     power_port: int | BriefPowerPortRequest | None = None
@@ -15999,9 +15605,7 @@ class BulkRIRRequest(BaseModel):
     name: constr(min_length=1, max_length=100)
     slug: constr(pattern=r"^[-a-zA-Z0-9_]+$", min_length=1, max_length=100)
     is_private: Private | None = Field(
-        None,
-        description="IP space managed by this RIR is considered private",
-        title="Private",
+        None, description="IP space managed by this RIR is considered private", title="Private"
     )
     description: constr(max_length=200) | None = None
     owner: int | BriefOwnerRequest | None = None
@@ -16059,8 +15663,7 @@ class BulkRackRequest(BaseModel):
         None, description="Maximum load capacity for the rack"
     )
     weight_unit: Literal["kg", "g", "lb", "oz", ""] | None = Field(
-        None,
-        description="* `kg` - Kilograms\n* `g` - Grams\n* `lb` - Pounds\n* `oz` - Ounces",
+        None, description="* `kg` - Kilograms\n* `g` - Grams\n* `lb` - Pounds\n* `oz` - Ounces"
     )
     desc_units: DescendingUnits | None = Field(
         None, description="Units are numbered top-to-bottom", title="Descending units"
@@ -16082,8 +15685,7 @@ class BulkRackRequest(BaseModel):
         description="Maximum depth of a mounted device, in millimeters. For four-post racks, this is the distance between the front and rear rails.",
     )
     airflow: Literal["front-to-rear", "rear-to-front", ""] | None = Field(
-        None,
-        description="* `front-to-rear` - Front to rear\n* `rear-to-front` - Rear to front",
+        None, description="* `front-to-rear` - Front to rear\n* `rear-to-front` - Rear to front"
     )
     description: constr(max_length=200) | None = None
     owner: int | BriefOwnerRequest | None = None
@@ -16097,8 +15699,7 @@ class BulkRackReservationRequest(BaseModel):
     rack: int | BriefRackRequest
     units: list[conint(ge=0, le=32767)]
     status: Literal["pending", "active", "stale"] | None = Field(
-        None,
-        description="* `pending` - Pending\n* `active` - Active\n* `stale` - Stale",
+        None, description="* `pending` - Pending\n* `active` - Active\n* `stale` - Stale"
     )
     user: int | BriefUserRequest
     tenant: int | BriefTenantRequest | None = None
@@ -16161,8 +15762,7 @@ class BulkRackTypeRequest(BaseModel):
         None, description="Maximum load capacity for the rack"
     )
     weight_unit: Literal["kg", "g", "lb", "oz", ""] | None = Field(
-        None,
-        description="* `kg` - Kilograms\n* `g` - Grams\n* `lb` - Pounds\n* `oz` - Ounces",
+        None, description="* `kg` - Kilograms\n* `g` - Grams\n* `lb` - Pounds\n* `oz` - Ounces"
     )
     mounting_depth: conint(ge=0, le=32767) | None = Field(
         None,
@@ -16488,19 +16088,11 @@ class BulkTunnelRequest(BaseModel):
     id: int
     name: constr(min_length=1, max_length=100)
     status: Literal["planned", "active", "disabled"] = Field(
-        ...,
-        description="* `planned` - Planned\n* `active` - Active\n* `disabled` - Disabled",
+        ..., description="* `planned` - Planned\n* `active` - Active\n* `disabled` - Disabled"
     )
     group: int | BriefTunnelGroupRequest | None = None
     encapsulation: Literal[
-        "ipsec-transport",
-        "ipsec-tunnel",
-        "ip-ip",
-        "gre",
-        "wireguard",
-        "openvpn",
-        "l2tp",
-        "pptp",
+        "ipsec-transport", "ipsec-tunnel", "ip-ip", "gre", "wireguard", "openvpn", "l2tp", "pptp"
     ] = Field(
         ...,
         description="* `ipsec-transport` - IPsec - Transport\n* `ipsec-tunnel` - IPsec - Tunnel\n* `ip-ip` - IP-in-IP\n* `gre` - GRE\n* `wireguard` - WireGuard\n* `openvpn` - OpenVPN\n* `l2tp` - L2TP\n* `pptp` - PPTP",
@@ -16632,14 +16224,7 @@ class BulkVirtualCircuitRequest(BaseModel):
     provider_account: int | BriefProviderAccountRequest | None = None
     type: int | BriefVirtualCircuitTypeRequest
     status: (
-        Literal[
-            "planned",
-            "provisioning",
-            "active",
-            "offline",
-            "deprovisioning",
-            "decommissioned",
-        ]
+        Literal["planned", "provisioning", "active", "offline", "deprovisioning", "decommissioned"]
         | None
     ) = Field(
         None,
@@ -16678,8 +16263,7 @@ class BulkVirtualDeviceContextRequest(BaseModel):
     primary_ip4: int | BriefIPAddressRequest | None = None
     primary_ip6: int | BriefIPAddressRequest | None = None
     status: Literal["active", "planned", "offline"] = Field(
-        ...,
-        description="* `active` - Active\n* `planned` - Planned\n* `offline` - Offline",
+        ..., description="* `active` - Active\n* `planned` - Planned\n* `offline` - Offline"
     )
     description: constr(max_length=200) | None = None
     owner: int | BriefOwnerRequest | None = None
@@ -16719,15 +16303,7 @@ class BulkVirtualMachineWithConfigContextRequest(BaseModel):
     virtual_machine_type: int | BriefVirtualMachineTypeRequest | None = None
     role: int | BriefDeviceRoleRequest | None = None
     status: (
-        Literal[
-            "offline",
-            "active",
-            "planned",
-            "staged",
-            "failed",
-            "decommissioning",
-            "paused",
-        ]
+        Literal["offline", "active", "planned", "staged", "failed", "decommissioning", "paused"]
         | None
     ) = Field(
         None,
@@ -16859,8 +16435,7 @@ class BulkWirelessLinkRequest(BaseModel):
     auth_psk: PreSharedKey1 | None = Field(None, title="Pre-shared key")
     distance: confloat(lt=1000000.0, gt=-1000000.0) | None = None
     distance_unit: Literal["km", "m", "mi", "ft", ""] | None = Field(
-        None,
-        description="* `km` - Kilometers\n* `m` - Meters\n* `mi` - Miles\n* `ft` - Feet",
+        None, description="* `km` - Kilometers\n* `m` - Meters\n* `mi` - Miles\n* `ft` - Feet"
     )
     description: constr(max_length=200) | None = None
     owner: int | BriefOwnerRequest | None = None
@@ -17143,14 +16718,7 @@ class CircuitRequest(BaseModel):
     provider_account: int | BriefProviderAccountRequest | None = None
     type: int | BriefCircuitTypeRequest
     status: (
-        Literal[
-            "planned",
-            "provisioning",
-            "active",
-            "offline",
-            "deprovisioning",
-            "decommissioned",
-        ]
+        Literal["planned", "provisioning", "active", "offline", "deprovisioning", "decommissioned"]
         | None
     ) = Field(
         None,
@@ -17165,8 +16733,7 @@ class CircuitRequest(BaseModel):
     description: constr(max_length=200) | None = None
     distance: confloat(lt=1000000.0, gt=-1000000.0) | None = None
     distance_unit: Literal["km", "m", "mi", "ft", ""] | None = Field(
-        None,
-        description="* `km` - Kilometers\n* `m` - Meters\n* `mi` - Miles\n* `ft` - Feet",
+        None, description="* `km` - Kilometers\n* `m` - Meters\n* `mi` - Miles\n* `ft` - Feet"
     )
     owner: int | BriefOwnerRequest | None = None
     comments: str | None = None
@@ -17199,9 +16766,7 @@ class CircuitTermination(BaseModel):
         None, description="ID of the local cross-connect", title="Cross-connect ID"
     )
     pp_info: PatchPanelPortS | None = Field(
-        None,
-        description="Patch panel ID and port number(s)",
-        title="Patch panel/port(s)",
+        None, description="Patch panel ID and port number(s)", title="Patch panel/port(s)"
     )
     description: constr(max_length=200) | None = None
     mark_connected: bool | None = Field(None, description="Treat as if a cable is connected")
@@ -17237,9 +16802,7 @@ class CircuitTerminationRequest(BaseModel):
         None, description="ID of the local cross-connect", title="Cross-connect ID"
     )
     pp_info: PatchPanelPortS | None = Field(
-        None,
-        description="Patch panel ID and port number(s)",
-        title="Patch panel/port(s)",
+        None, description="Patch panel ID and port number(s)", title="Patch panel/port(s)"
     )
     description: constr(max_length=200) | None = None
     mark_connected: bool | None = Field(None, description="Treat as if a cable is connected")
@@ -17397,8 +16960,7 @@ class ConfigTemplate(BaseModel):
     data_path: str = Field(..., description="Path to remote file (relative to data source root)")
     data_file: BriefDataFile | None = None
     auto_sync_enabled: bool | None = Field(
-        None,
-        description="Enable automatic synchronization of data when the data file is updated",
+        None, description="Enable automatic synchronization of data when the data file is updated"
     )
     data_synced: DateSynced = Field(..., title="Date synced")
     owner: BriefOwner | None = None
@@ -17432,8 +16994,7 @@ class ConfigTemplateRequest(BaseModel):
     )
     data_source: int | BriefDataSourceRequest | None = None
     auto_sync_enabled: bool | None = Field(
-        None,
-        description="Enable automatic synchronization of data when the data file is updated",
+        None, description="Enable automatic synchronization of data when the data file is updated"
     )
     owner: int | BriefOwnerRequest | None = None
     tags: list[NestedTagRequest] | None = None
@@ -17851,8 +17412,7 @@ class DeviceType(BaseModel):
     )
     u_height: PositionU3 | None = Field(1.0, title="Position (U)", validate_default=True)
     exclude_from_utilization: bool | None = Field(
-        None,
-        description="Devices of this type are excluded when calculating rack utilization.",
+        None, description="Devices of this type are excluded when calculating rack utilization."
     )
     is_full_depth: bool | None = Field(
         None, description="Device consumes both front and rear rack faces."
@@ -17893,8 +17453,7 @@ class DeviceTypeRequest(BaseModel):
     )
     u_height: PositionU3 | None = Field(1.0, title="Position (U)", validate_default=True)
     exclude_from_utilization: bool | None = Field(
-        None,
-        description="Devices of this type are excluded when calculating rack utilization.",
+        None, description="Devices of this type are excluded when calculating rack utilization."
     )
     is_full_depth: bool | None = Field(
         None, description="Device consumes both front and rear rack faces."
@@ -17923,8 +17482,7 @@ class DeviceTypeRequest(BaseModel):
     )
     weight: confloat(lt=1000000.0, gt=-1000000.0) | None = None
     weight_unit: Literal["kg", "g", "lb", "oz", ""] | None = Field(
-        None,
-        description="* `kg` - Kilograms\n* `g` - Grams\n* `lb` - Pounds\n* `oz` - Ounces",
+        None, description="* `kg` - Kilograms\n* `g` - Grams\n* `lb` - Pounds\n* `oz` - Ounces"
     )
     front_image: bytes | None = None
     rear_image: bytes | None = None
@@ -18030,15 +17588,7 @@ class DeviceWithConfigContextRequest(BaseModel):
         None, description="GPS coordinate in decimal format (xx.yyyyyy)"
     )
     status: (
-        Literal[
-            "offline",
-            "active",
-            "planned",
-            "staged",
-            "failed",
-            "inventory",
-            "decommissioning",
-        ]
+        Literal["offline", "active", "planned", "staged", "failed", "inventory", "decommissioning"]
         | None
     ) = Field(
         None,
@@ -18104,8 +17654,7 @@ class EventRule(BaseModel):
         ]
     ] = Field(..., description="The types of event which will trigger this rule.")
     conditions: Any | None = Field(
-        None,
-        description="A set of conditions which determine whether the event will be generated.",
+        None, description="A set of conditions which determine whether the event will be generated."
     )
     action_type: ActionType
     action_object_type: str
@@ -18135,8 +17684,7 @@ class EventRuleRequest(BaseModel):
         ]
     ] = Field(..., description="The types of event which will trigger this rule.")
     conditions: Any | None = Field(
-        None,
-        description="A set of conditions which determine whether the event will be generated.",
+        None, description="A set of conditions which determine whether the event will be generated."
     )
     action_type: Literal["webhook", "script", "notification"] = Field(
         ...,
@@ -18162,9 +17710,7 @@ class FHRPGroup(BaseModel):
     )
     group_id: conint(ge=0, le=32767)
     auth_type: AuthenticationType | None = Field(
-        None,
-        description="* `plaintext` - Plaintext\n* `md5` - MD5",
-        title="Authentication type",
+        None, description="* `plaintext` - Plaintext\n* `md5` - MD5", title="Authentication type"
     )
     auth_key: AuthenticationKey | None = Field(None, title="Authentication key")
     description: constr(max_length=200) | None = None
@@ -18185,9 +17731,7 @@ class FHRPGroupRequest(BaseModel):
     )
     group_id: conint(ge=0, le=32767)
     auth_type: AuthenticationType | None = Field(
-        None,
-        description="* `plaintext` - Plaintext\n* `md5` - MD5",
-        title="Authentication type",
+        None, description="* `plaintext` - Plaintext\n* `md5` - MD5", title="Authentication type"
     )
     auth_key: AuthenticationKey | None = Field(None, title="Authentication key")
     description: constr(max_length=200) | None = None
@@ -18488,30 +18032,7 @@ class IKEProposalRequest(BaseModel):
         description="* `hmac-sha1` - SHA-1 HMAC\n* `hmac-sha256` - SHA-256 HMAC\n* `hmac-sha384` - SHA-384 HMAC\n* `hmac-sha512` - SHA-512 HMAC\n* `hmac-md5` - MD5 HMAC",
     )
     group: Literal[
-        1,
-        2,
-        5,
-        14,
-        15,
-        16,
-        17,
-        18,
-        19,
-        20,
-        21,
-        22,
-        23,
-        24,
-        25,
-        26,
-        27,
-        28,
-        29,
-        30,
-        31,
-        32,
-        33,
-        34,
+        1, 2, 5, 14, 15, 16, 17, 18, 19, 20, 21, 22, 23, 24, 25, 26, 27, 28, 29, 30, 31, 32, 33, 34
     ] = Field(
         ...,
         description="* `1` - Group 1\n* `2` - Group 2\n* `5` - Group 5\n* `14` - Group 14\n* `15` - Group 15\n* `16` - Group 16\n* `17` - Group 17\n* `18` - Group 18\n* `19` - Group 19\n* `20` - Group 20\n* `21` - Group 21\n* `22` - Group 22\n* `23` - Group 23\n* `24` - Group 24\n* `25` - Group 25\n* `26` - Group 26\n* `27` - Group 27\n* `28` - Group 28\n* `29` - Group 29\n* `30` - Group 30\n* `31` - Group 31\n* `32` - Group 32\n* `33` - Group 33\n* `34` - Group 34",
@@ -18564,17 +18085,7 @@ class IPAddressRequest(BaseModel):
         description="* `active` - Active\n* `reserved` - Reserved\n* `deprecated` - Deprecated\n* `dhcp` - DHCP\n* `slaac` - SLAAC",
     )
     role: (
-        Literal[
-            "loopback",
-            "secondary",
-            "anycast",
-            "vip",
-            "vrrp",
-            "hsrp",
-            "glbp",
-            "carp",
-            "",
-        ]
+        Literal["loopback", "secondary", "anycast", "vip", "vrrp", "hsrp", "glbp", "carp", ""]
         | None
     ) = Field(
         None,
@@ -18716,14 +18227,10 @@ class IPSecProposal(BaseModel):
     encryption_algorithm: EncryptionAlgorithm | None = None
     authentication_algorithm: AuthenticationAlgorithm | None = None
     sa_lifetime_seconds: SALifetimeSeconds | None = Field(
-        None,
-        description="Security association lifetime (seconds)",
-        title="SA lifetime (seconds)",
+        None, description="Security association lifetime (seconds)", title="SA lifetime (seconds)"
     )
     sa_lifetime_data: SALifetimeKB | None = Field(
-        None,
-        description="Security association lifetime (in kilobytes)",
-        title="SA lifetime (KB)",
+        None, description="Security association lifetime (in kilobytes)", title="SA lifetime (KB)"
     )
     owner: BriefOwner | None = None
     comments: str | None = None
@@ -18759,14 +18266,10 @@ class IPSecProposalRequest(BaseModel):
         description="* `hmac-sha1` - SHA-1 HMAC\n* `hmac-sha256` - SHA-256 HMAC\n* `hmac-sha384` - SHA-384 HMAC\n* `hmac-sha512` - SHA-512 HMAC\n* `hmac-md5` - MD5 HMAC",
     )
     sa_lifetime_seconds: SALifetimeSeconds | None = Field(
-        None,
-        description="Security association lifetime (seconds)",
-        title="SA lifetime (seconds)",
+        None, description="Security association lifetime (seconds)", title="SA lifetime (seconds)"
     )
     sa_lifetime_data: SALifetimeKB | None = Field(
-        None,
-        description="Security association lifetime (in kilobytes)",
-        title="SA lifetime (KB)",
+        None, description="Security association lifetime (in kilobytes)", title="SA lifetime (KB)"
     )
     owner: int | BriefOwnerRequest | None = None
     comments: str | None = None
@@ -19252,14 +18755,10 @@ class InterfaceRequest(BaseModel):
         description="* `type1-ieee802.3af` - 802.3af (Type 1)\n* `type2-ieee802.3at` - 802.3at (Type 2)\n* `type3-ieee802.3bt` - 802.3bt (Type 3)\n* `type4-ieee802.3bt` - 802.3bt (Type 4)\n* `passive-24v-2pair` - Passive 24V (2-pair)\n* `passive-24v-4pair` - Passive 24V (4-pair)\n* `passive-48v-2pair` - Passive 48V (2-pair)\n* `passive-48v-4pair` - Passive 48V (4-pair)",
     )
     rf_channel_frequency: ChannelFrequencyMHz | None = Field(
-        None,
-        description="Populated by selected channel (if set)",
-        title="Channel frequency (MHz)",
+        None, description="Populated by selected channel (if set)", title="Channel frequency (MHz)"
     )
     rf_channel_width: ChannelWidthMHz | None = Field(
-        None,
-        description="Populated by selected channel (if set)",
-        title="Channel width (MHz)",
+        None, description="Populated by selected channel (if set)", title="Channel width (MHz)"
     )
     tx_power: TransmitPowerDBm | None = Field(None, title="Transmit power (dBm)")
     untagged_vlan: int | BriefVLANRequest | None = None
@@ -21133,14 +20632,7 @@ class PatchedBulkCircuitRequest(BaseModel):
     provider_account: int | BriefProviderAccountRequest | None = None
     type: int | BriefCircuitTypeRequest | None = None
     status: (
-        Literal[
-            "planned",
-            "provisioning",
-            "active",
-            "offline",
-            "deprovisioning",
-            "decommissioned",
-        ]
+        Literal["planned", "provisioning", "active", "offline", "deprovisioning", "decommissioned"]
         | None
     ) = Field(
         None,
@@ -21155,8 +20647,7 @@ class PatchedBulkCircuitRequest(BaseModel):
     description: constr(max_length=200) | None = None
     distance: confloat(lt=1000000.0, gt=-1000000.0) | None = None
     distance_unit: Literal["km", "m", "mi", "ft", ""] | None = Field(
-        None,
-        description="* `km` - Kilometers\n* `m` - Meters\n* `mi` - Miles\n* `ft` - Feet",
+        None, description="* `km` - Kilometers\n* `m` - Meters\n* `mi` - Miles\n* `ft` - Feet"
     )
     owner: int | BriefOwnerRequest | None = None
     comments: str | None = None
@@ -21185,9 +20676,7 @@ class PatchedBulkCircuitTerminationRequest(BaseModel):
         None, description="ID of the local cross-connect", title="Cross-connect ID"
     )
     pp_info: PatchPanelPortS | None = Field(
-        None,
-        description="Patch panel ID and port number(s)",
-        title="Patch panel/port(s)",
+        None, description="Patch panel ID and port number(s)", title="Patch panel/port(s)"
     )
     description: constr(max_length=200) | None = None
     mark_connected: bool | None = Field(None, description="Treat as if a cable is connected")
@@ -21321,15 +20810,7 @@ class PatchedBulkDeviceWithConfigContextRequest(BaseModel):
         None, description="GPS coordinate in decimal format (xx.yyyyyy)"
     )
     status: (
-        Literal[
-            "offline",
-            "active",
-            "planned",
-            "staged",
-            "failed",
-            "inventory",
-            "decommissioning",
-        ]
+        Literal["offline", "active", "planned", "staged", "failed", "inventory", "decommissioning"]
         | None
     ) = Field(
         None,
@@ -22030,14 +21511,10 @@ class PatchedBulkInterfaceRequest(BaseModel):
         description="* `type1-ieee802.3af` - 802.3af (Type 1)\n* `type2-ieee802.3at` - 802.3at (Type 2)\n* `type3-ieee802.3bt` - 802.3bt (Type 3)\n* `type4-ieee802.3bt` - 802.3bt (Type 4)\n* `passive-24v-2pair` - Passive 24V (2-pair)\n* `passive-24v-4pair` - Passive 24V (4-pair)\n* `passive-48v-2pair` - Passive 48V (2-pair)\n* `passive-48v-4pair` - Passive 48V (4-pair)",
     )
     rf_channel_frequency: ChannelFrequencyMHz | None = Field(
-        None,
-        description="Populated by selected channel (if set)",
-        title="Channel frequency (MHz)",
+        None, description="Populated by selected channel (if set)", title="Channel frequency (MHz)"
     )
     rf_channel_width: ChannelWidthMHz | None = Field(
-        None,
-        description="Populated by selected channel (if set)",
-        title="Channel width (MHz)",
+        None, description="Populated by selected channel (if set)", title="Channel width (MHz)"
     )
     tx_power: TransmitPowerDBm | None = Field(None, title="Transmit power (dBm)")
     untagged_vlan: int | BriefVLANRequest | None = None
@@ -22482,8 +21959,7 @@ class PatchedBulkPowerOutletRequest(BaseModel):
         description="* `iec-60320-c5` - C5\n* `iec-60320-c7` - C7\n* `iec-60320-c13` - C13\n* `iec-60320-c15` - C15\n* `iec-60320-c17` - C17\n* `iec-60320-c19` - C19\n* `iec-60320-c21` - C21\n* `iec-60309-p-n-e-4h` - P+N+E 4H\n* `iec-60309-p-n-e-6h` - P+N+E 6H\n* `iec-60309-p-n-e-9h` - P+N+E 9H\n* `iec-60309-2p-e-4h` - 2P+E 4H\n* `iec-60309-2p-e-6h` - 2P+E 6H\n* `iec-60309-2p-e-9h` - 2P+E 9H\n* `iec-60309-3p-e-4h` - 3P+E 4H\n* `iec-60309-3p-e-6h` - 3P+E 6H\n* `iec-60309-3p-e-9h` - 3P+E 9H\n* `iec-60309-3p-n-e-4h` - 3P+N+E 4H\n* `iec-60309-3p-n-e-6h` - 3P+N+E 6H\n* `iec-60309-3p-n-e-9h` - 3P+N+E 9H\n* `iec-60906-1` - IEC 60906-1\n* `nbr-14136-10a` - 2P+T 10A (NBR 14136)\n* `nbr-14136-20a` - 2P+T 20A (NBR 14136)\n* `nema-1-15r` - NEMA 1-15R\n* `nema-5-15r` - NEMA 5-15R\n* `nema-5-20r` - NEMA 5-20R\n* `nema-5-30r` - NEMA 5-30R\n* `nema-5-50r` - NEMA 5-50R\n* `nema-6-15r` - NEMA 6-15R\n* `nema-6-20r` - NEMA 6-20R\n* `nema-6-30r` - NEMA 6-30R\n* `nema-6-50r` - NEMA 6-50R\n* `nema-10-30r` - NEMA 10-30R\n* `nema-10-50r` - NEMA 10-50R\n* `nema-14-20r` - NEMA 14-20R\n* `nema-14-30r` - NEMA 14-30R\n* `nema-14-50r` - NEMA 14-50R\n* `nema-14-60r` - NEMA 14-60R\n* `nema-15-15r` - NEMA 15-15R\n* `nema-15-20r` - NEMA 15-20R\n* `nema-15-30r` - NEMA 15-30R\n* `nema-15-50r` - NEMA 15-50R\n* `nema-15-60r` - NEMA 15-60R\n* `nema-l1-15r` - NEMA L1-15R\n* `nema-l5-15r` - NEMA L5-15R\n* `nema-l5-20r` - NEMA L5-20R\n* `nema-l5-30r` - NEMA L5-30R\n* `nema-l5-50r` - NEMA L5-50R\n* `nema-l6-15r` - NEMA L6-15R\n* `nema-l6-20r` - NEMA L6-20R\n* `nema-l6-30r` - NEMA L6-30R\n* `nema-l6-50r` - NEMA L6-50R\n* `nema-l10-30r` - NEMA L10-30R\n* `nema-l14-20r` - NEMA L14-20R\n* `nema-l14-30r` - NEMA L14-30R\n* `nema-l14-50r` - NEMA L14-50R\n* `nema-l14-60r` - NEMA L14-60R\n* `nema-l15-20r` - NEMA L15-20R\n* `nema-l15-30r` - NEMA L15-30R\n* `nema-l15-50r` - NEMA L15-50R\n* `nema-l15-60r` - NEMA L15-60R\n* `nema-l21-20r` - NEMA L21-20R\n* `nema-l21-30r` - NEMA L21-30R\n* `nema-l22-20r` - NEMA L22-20R\n* `nema-l22-30r` - NEMA L22-30R\n* `CS6360C` - CS6360C\n* `CS6364C` - CS6364C\n* `CS8164C` - CS8164C\n* `CS8264C` - CS8264C\n* `CS8364C` - CS8364C\n* `CS8464C` - CS8464C\n* `ita-e` - ITA Type E (CEE 7/5)\n* `ita-f` - ITA Type F (CEE 7/3)\n* `ita-g` - ITA Type G (BS 1363)\n* `ita-h` - ITA Type H\n* `ita-i` - ITA Type I\n* `ita-j` - ITA Type J\n* `ita-k` - ITA Type K\n* `ita-l` - ITA Type L (CEI 23-50)\n* `ita-m` - ITA Type M (BS 546)\n* `ita-n` - ITA Type N\n* `ita-o` - ITA Type O\n* `ita-multistandard` - ITA Multistandard\n* `usb-a` - USB Type A\n* `usb-micro-b` - USB Micro B\n* `usb-c` - USB Type C\n* `molex-micro-fit-1x2` - Molex Micro-Fit 1x2\n* `molex-micro-fit-2x2` - Molex Micro-Fit 2x2\n* `molex-micro-fit-2x3` - Molex Micro-Fit 2x3\n* `molex-micro-fit-2x4` - Molex Micro-Fit 2x4\n* `dc-terminal` - DC Terminal\n* `eaton-c39` - Eaton C39\n* `hdot-cx` - HDOT Cx\n* `saf-d-grid` - Saf-D-Grid\n* `neutrik-powercon-20a` - Neutrik powerCON (20A)\n* `neutrik-powercon-32a` - Neutrik powerCON (32A)\n* `neutrik-powercon-true1` - Neutrik powerCON TRUE1\n* `neutrik-powercon-true1-top` - Neutrik powerCON TRUE1 TOP\n* `ubiquiti-smartpower` - Ubiquiti SmartPower\n* `hardwired` - Hardwired\n* `other` - Other",
     )
     status: Literal["enabled", "disabled", "faulty"] | None = Field(
-        None,
-        description="* `enabled` - Enabled\n* `disabled` - Disabled\n* `faulty` - Faulty",
+        None, description="* `enabled` - Enabled\n* `disabled` - Disabled\n* `faulty` - Faulty"
     )
     color: constr(pattern=r"^[0-9a-f]{6}$", max_length=6) | constr(max_length=0) | None = None
     power_port: int | BriefPowerPortRequest | None = None
@@ -23085,8 +22561,7 @@ class PatchedBulkVirtualDeviceContextRequest(BaseModel):
     primary_ip4: int | BriefIPAddressRequest | None = None
     primary_ip6: int | BriefIPAddressRequest | None = None
     status: Literal["active", "planned", "offline"] | None = Field(
-        None,
-        description="* `active` - Active\n* `planned` - Planned\n* `offline` - Offline",
+        None, description="* `active` - Active\n* `planned` - Planned\n* `offline` - Offline"
     )
     description: constr(max_length=200) | None = None
     owner: int | BriefOwnerRequest | None = None
@@ -23101,15 +22576,7 @@ class PatchedBulkVirtualMachineWithConfigContextRequest(BaseModel):
     virtual_machine_type: int | BriefVirtualMachineTypeRequest | None = None
     role: int | BriefDeviceRoleRequest | None = None
     status: (
-        Literal[
-            "offline",
-            "active",
-            "planned",
-            "staged",
-            "failed",
-            "decommissioning",
-            "paused",
-        ]
+        Literal["offline", "active", "planned", "staged", "failed", "decommissioning", "paused"]
         | None
     ) = Field(
         None,
@@ -23160,9 +22627,7 @@ class PatchedCircuitTerminationRequest(BaseModel):
         None, description="ID of the local cross-connect", title="Cross-connect ID"
     )
     pp_info: PatchPanelPortS | None = Field(
-        None,
-        description="Patch panel ID and port number(s)",
-        title="Patch panel/port(s)",
+        None, description="Patch panel ID and port number(s)", title="Patch panel/port(s)"
     )
     description: constr(max_length=200) | None = None
     mark_connected: bool | None = Field(None, description="Treat as if a cable is connected")
@@ -23236,14 +22701,7 @@ class PatchedWritableCircuitRequest(BaseModel):
     provider_account: int | BriefProviderAccountRequest | None = None
     type: int | BriefCircuitTypeRequest | None = None
     status: (
-        Literal[
-            "planned",
-            "provisioning",
-            "active",
-            "offline",
-            "deprovisioning",
-            "decommissioned",
-        ]
+        Literal["planned", "provisioning", "active", "offline", "deprovisioning", "decommissioned"]
         | None
     ) = Field(
         None,
@@ -23258,8 +22716,7 @@ class PatchedWritableCircuitRequest(BaseModel):
     description: constr(max_length=200) | None = None
     distance: confloat(lt=1000000.0, gt=-1000000.0) | None = None
     distance_unit: Literal["km", "m", "mi", "ft", ""] | None = Field(
-        None,
-        description="* `km` - Kilometers\n* `m` - Meters\n* `mi` - Miles\n* `ft` - Feet",
+        None, description="* `km` - Kilometers\n* `m` - Meters\n* `mi` - Miles\n* `ft` - Feet"
     )
     owner: int | BriefOwnerRequest | None = None
     comments: str | None = None
@@ -23379,15 +22836,7 @@ class PatchedWritableDeviceWithConfigContextRequest(BaseModel):
         None, description="GPS coordinate in decimal format (xx.yyyyyy)"
     )
     status: (
-        Literal[
-            "offline",
-            "active",
-            "planned",
-            "staged",
-            "failed",
-            "inventory",
-            "decommissioning",
-        ]
+        Literal["offline", "active", "planned", "staged", "failed", "inventory", "decommissioning"]
         | None
     ) = Field(
         None,
@@ -23856,9 +23305,7 @@ class PatchedWritableInterfaceRequest(BaseModel):
         description="IEEE 802.1Q tagging strategy\n\n* `access` - Access\n* `tagged` - Tagged\n* `tagged-all` - Tagged (All)\n* `q-in-q` - Q-in-Q (802.1ad)",
     )
     rf_role: WirelessRole | None = Field(
-        None,
-        description="* `ap` - Access point\n* `station` - Station",
-        title="Wireless role",
+        None, description="* `ap` - Access point\n* `station` - Station", title="Wireless role"
     )
     rf_channel: WirelessChannel | None = Field(
         None,
@@ -23886,14 +23333,10 @@ class PatchedWritableInterfaceRequest(BaseModel):
         description="* `type1-ieee802.3af` - 802.3af (Type 1)\n* `type2-ieee802.3at` - 802.3at (Type 2)\n* `type3-ieee802.3bt` - 802.3bt (Type 3)\n* `type4-ieee802.3bt` - 802.3bt (Type 4)\n* `passive-24v-2pair` - Passive 24V (2-pair)\n* `passive-24v-4pair` - Passive 24V (4-pair)\n* `passive-48v-2pair` - Passive 48V (2-pair)\n* `passive-48v-4pair` - Passive 48V (4-pair)",
     )
     rf_channel_frequency: ChannelFrequencyMHz | None = Field(
-        None,
-        description="Populated by selected channel (if set)",
-        title="Channel frequency (MHz)",
+        None, description="Populated by selected channel (if set)", title="Channel frequency (MHz)"
     )
     rf_channel_width: ChannelWidthMHz | None = Field(
-        None,
-        description="Populated by selected channel (if set)",
-        title="Channel width (MHz)",
+        None, description="Populated by selected channel (if set)", title="Channel width (MHz)"
     )
     tx_power: TransmitPowerDBm | None = Field(None, title="Transmit power (dBm)")
     untagged_vlan: int | BriefVLANRequest | None = None
@@ -24165,9 +23608,7 @@ class PatchedWritableInterfaceTemplateRequest(BaseModel):
         description="* `type1-ieee802.3af` - 802.3af (Type 1)\n* `type2-ieee802.3at` - 802.3at (Type 2)\n* `type3-ieee802.3bt` - 802.3bt (Type 3)\n* `type4-ieee802.3bt` - 802.3bt (Type 4)\n* `passive-24v-2pair` - Passive 24V (2-pair)\n* `passive-24v-4pair` - Passive 24V (4-pair)\n* `passive-48v-2pair` - Passive 48V (2-pair)\n* `passive-48v-4pair` - Passive 48V (4-pair)",
     )
     rf_role: WirelessRole | None = Field(
-        None,
-        description="* `ap` - Access point\n* `station` - Station",
-        title="Wireless role",
+        None, description="* `ap` - Access point\n* `station` - Station", title="Wireless role"
     )
 
 
@@ -24286,14 +23727,12 @@ class PatchedWritablePowerOutletRequest(BaseModel):
         description="Physical port type\n\n* `iec-60320-c5` - C5\n* `iec-60320-c7` - C7\n* `iec-60320-c13` - C13\n* `iec-60320-c15` - C15\n* `iec-60320-c17` - C17\n* `iec-60320-c19` - C19\n* `iec-60320-c21` - C21\n* `iec-60309-p-n-e-4h` - P+N+E 4H\n* `iec-60309-p-n-e-6h` - P+N+E 6H\n* `iec-60309-p-n-e-9h` - P+N+E 9H\n* `iec-60309-2p-e-4h` - 2P+E 4H\n* `iec-60309-2p-e-6h` - 2P+E 6H\n* `iec-60309-2p-e-9h` - 2P+E 9H\n* `iec-60309-3p-e-4h` - 3P+E 4H\n* `iec-60309-3p-e-6h` - 3P+E 6H\n* `iec-60309-3p-e-9h` - 3P+E 9H\n* `iec-60309-3p-n-e-4h` - 3P+N+E 4H\n* `iec-60309-3p-n-e-6h` - 3P+N+E 6H\n* `iec-60309-3p-n-e-9h` - 3P+N+E 9H\n* `iec-60906-1` - IEC 60906-1\n* `nbr-14136-10a` - 2P+T 10A (NBR 14136)\n* `nbr-14136-20a` - 2P+T 20A (NBR 14136)\n* `nema-1-15r` - NEMA 1-15R\n* `nema-5-15r` - NEMA 5-15R\n* `nema-5-20r` - NEMA 5-20R\n* `nema-5-30r` - NEMA 5-30R\n* `nema-5-50r` - NEMA 5-50R\n* `nema-6-15r` - NEMA 6-15R\n* `nema-6-20r` - NEMA 6-20R\n* `nema-6-30r` - NEMA 6-30R\n* `nema-6-50r` - NEMA 6-50R\n* `nema-10-30r` - NEMA 10-30R\n* `nema-10-50r` - NEMA 10-50R\n* `nema-14-20r` - NEMA 14-20R\n* `nema-14-30r` - NEMA 14-30R\n* `nema-14-50r` - NEMA 14-50R\n* `nema-14-60r` - NEMA 14-60R\n* `nema-15-15r` - NEMA 15-15R\n* `nema-15-20r` - NEMA 15-20R\n* `nema-15-30r` - NEMA 15-30R\n* `nema-15-50r` - NEMA 15-50R\n* `nema-15-60r` - NEMA 15-60R\n* `nema-l1-15r` - NEMA L1-15R\n* `nema-l5-15r` - NEMA L5-15R\n* `nema-l5-20r` - NEMA L5-20R\n* `nema-l5-30r` - NEMA L5-30R\n* `nema-l5-50r` - NEMA L5-50R\n* `nema-l6-15r` - NEMA L6-15R\n* `nema-l6-20r` - NEMA L6-20R\n* `nema-l6-30r` - NEMA L6-30R\n* `nema-l6-50r` - NEMA L6-50R\n* `nema-l10-30r` - NEMA L10-30R\n* `nema-l14-20r` - NEMA L14-20R\n* `nema-l14-30r` - NEMA L14-30R\n* `nema-l14-50r` - NEMA L14-50R\n* `nema-l14-60r` - NEMA L14-60R\n* `nema-l15-20r` - NEMA L15-20R\n* `nema-l15-30r` - NEMA L15-30R\n* `nema-l15-50r` - NEMA L15-50R\n* `nema-l15-60r` - NEMA L15-60R\n* `nema-l21-20r` - NEMA L21-20R\n* `nema-l21-30r` - NEMA L21-30R\n* `nema-l22-20r` - NEMA L22-20R\n* `nema-l22-30r` - NEMA L22-30R\n* `CS6360C` - CS6360C\n* `CS6364C` - CS6364C\n* `CS8164C` - CS8164C\n* `CS8264C` - CS8264C\n* `CS8364C` - CS8364C\n* `CS8464C` - CS8464C\n* `ita-e` - ITA Type E (CEE 7/5)\n* `ita-f` - ITA Type F (CEE 7/3)\n* `ita-g` - ITA Type G (BS 1363)\n* `ita-h` - ITA Type H\n* `ita-i` - ITA Type I\n* `ita-j` - ITA Type J\n* `ita-k` - ITA Type K\n* `ita-l` - ITA Type L (CEI 23-50)\n* `ita-m` - ITA Type M (BS 546)\n* `ita-n` - ITA Type N\n* `ita-o` - ITA Type O\n* `ita-multistandard` - ITA Multistandard\n* `usb-a` - USB Type A\n* `usb-micro-b` - USB Micro B\n* `usb-c` - USB Type C\n* `molex-micro-fit-1x2` - Molex Micro-Fit 1x2\n* `molex-micro-fit-2x2` - Molex Micro-Fit 2x2\n* `molex-micro-fit-2x3` - Molex Micro-Fit 2x3\n* `molex-micro-fit-2x4` - Molex Micro-Fit 2x4\n* `dc-terminal` - DC Terminal\n* `eaton-c39` - Eaton C39\n* `hdot-cx` - HDOT Cx\n* `saf-d-grid` - Saf-D-Grid\n* `neutrik-powercon-20a` - Neutrik powerCON (20A)\n* `neutrik-powercon-32a` - Neutrik powerCON (32A)\n* `neutrik-powercon-true1` - Neutrik powerCON TRUE1\n* `neutrik-powercon-true1-top` - Neutrik powerCON TRUE1 TOP\n* `ubiquiti-smartpower` - Ubiquiti SmartPower\n* `hardwired` - Hardwired\n* `other` - Other",
     )
     status: Literal["enabled", "disabled", "faulty"] | None = Field(
-        None,
-        description="* `enabled` - Enabled\n* `disabled` - Disabled\n* `faulty` - Faulty",
+        None, description="* `enabled` - Enabled\n* `disabled` - Disabled\n* `faulty` - Faulty"
     )
     color: constr(pattern=r"^[0-9a-f]{6}$", max_length=6) | constr(max_length=0) | None = None
     power_port: int | BriefPowerPortRequest | None = None
     feed_leg: Literal["A", "B", "C", ""] | None = Field(
-        None,
-        description="Phase (for three-phase feeds)\n\n* `A` - A\n* `B` - B\n* `C` - C",
+        None, description="Phase (for three-phase feeds)\n\n* `A` - A\n* `B` - B\n* `C` - C"
     )
     description: constr(max_length=200) | None = None
     mark_connected: bool | None = Field(None, description="Treat as if a cable is connected")
@@ -24422,8 +23861,7 @@ class PatchedWritablePowerOutletTemplateRequest(BaseModel):
     color: constr(pattern=r"^[0-9a-f]{6}$", max_length=6) | constr(max_length=0) | None = None
     power_port: int | BriefPowerPortTemplateRequest | None = None
     feed_leg: Literal["A", "B", "C", ""] | None = Field(
-        None,
-        description="Phase (for three-phase feeds)\n\n* `A` - A\n* `B` - B\n* `C` - C",
+        None, description="Phase (for three-phase feeds)\n\n* `A` - A\n* `B` - B\n* `C` - C"
     )
     description: constr(max_length=200) | None = None
 
@@ -24884,8 +24322,7 @@ class PatchedWritableVirtualDeviceContextRequest(BaseModel):
     primary_ip4: int | BriefIPAddressRequest | None = None
     primary_ip6: int | BriefIPAddressRequest | None = None
     status: Literal["active", "planned", "offline"] | None = Field(
-        None,
-        description="* `active` - Active\n* `planned` - Planned\n* `offline` - Offline",
+        None, description="* `active` - Active\n* `planned` - Planned\n* `offline` - Offline"
     )
     description: constr(max_length=200) | None = None
     owner: int | BriefOwnerRequest | None = None
@@ -24899,15 +24336,7 @@ class PatchedWritableVirtualMachineWithConfigContextRequest(BaseModel):
     virtual_machine_type: int | BriefVirtualMachineTypeRequest | None = None
     role: int | BriefDeviceRoleRequest | None = None
     status: (
-        Literal[
-            "offline",
-            "active",
-            "planned",
-            "staged",
-            "failed",
-            "decommissioning",
-            "paused",
-        ]
+        Literal["offline", "active", "planned", "staged", "failed", "decommissioning", "paused"]
         | None
     ) = Field(
         None,
@@ -25087,8 +24516,7 @@ class PowerOutletRequest(BaseModel):
         description="* `iec-60320-c5` - C5\n* `iec-60320-c7` - C7\n* `iec-60320-c13` - C13\n* `iec-60320-c15` - C15\n* `iec-60320-c17` - C17\n* `iec-60320-c19` - C19\n* `iec-60320-c21` - C21\n* `iec-60309-p-n-e-4h` - P+N+E 4H\n* `iec-60309-p-n-e-6h` - P+N+E 6H\n* `iec-60309-p-n-e-9h` - P+N+E 9H\n* `iec-60309-2p-e-4h` - 2P+E 4H\n* `iec-60309-2p-e-6h` - 2P+E 6H\n* `iec-60309-2p-e-9h` - 2P+E 9H\n* `iec-60309-3p-e-4h` - 3P+E 4H\n* `iec-60309-3p-e-6h` - 3P+E 6H\n* `iec-60309-3p-e-9h` - 3P+E 9H\n* `iec-60309-3p-n-e-4h` - 3P+N+E 4H\n* `iec-60309-3p-n-e-6h` - 3P+N+E 6H\n* `iec-60309-3p-n-e-9h` - 3P+N+E 9H\n* `iec-60906-1` - IEC 60906-1\n* `nbr-14136-10a` - 2P+T 10A (NBR 14136)\n* `nbr-14136-20a` - 2P+T 20A (NBR 14136)\n* `nema-1-15r` - NEMA 1-15R\n* `nema-5-15r` - NEMA 5-15R\n* `nema-5-20r` - NEMA 5-20R\n* `nema-5-30r` - NEMA 5-30R\n* `nema-5-50r` - NEMA 5-50R\n* `nema-6-15r` - NEMA 6-15R\n* `nema-6-20r` - NEMA 6-20R\n* `nema-6-30r` - NEMA 6-30R\n* `nema-6-50r` - NEMA 6-50R\n* `nema-10-30r` - NEMA 10-30R\n* `nema-10-50r` - NEMA 10-50R\n* `nema-14-20r` - NEMA 14-20R\n* `nema-14-30r` - NEMA 14-30R\n* `nema-14-50r` - NEMA 14-50R\n* `nema-14-60r` - NEMA 14-60R\n* `nema-15-15r` - NEMA 15-15R\n* `nema-15-20r` - NEMA 15-20R\n* `nema-15-30r` - NEMA 15-30R\n* `nema-15-50r` - NEMA 15-50R\n* `nema-15-60r` - NEMA 15-60R\n* `nema-l1-15r` - NEMA L1-15R\n* `nema-l5-15r` - NEMA L5-15R\n* `nema-l5-20r` - NEMA L5-20R\n* `nema-l5-30r` - NEMA L5-30R\n* `nema-l5-50r` - NEMA L5-50R\n* `nema-l6-15r` - NEMA L6-15R\n* `nema-l6-20r` - NEMA L6-20R\n* `nema-l6-30r` - NEMA L6-30R\n* `nema-l6-50r` - NEMA L6-50R\n* `nema-l10-30r` - NEMA L10-30R\n* `nema-l14-20r` - NEMA L14-20R\n* `nema-l14-30r` - NEMA L14-30R\n* `nema-l14-50r` - NEMA L14-50R\n* `nema-l14-60r` - NEMA L14-60R\n* `nema-l15-20r` - NEMA L15-20R\n* `nema-l15-30r` - NEMA L15-30R\n* `nema-l15-50r` - NEMA L15-50R\n* `nema-l15-60r` - NEMA L15-60R\n* `nema-l21-20r` - NEMA L21-20R\n* `nema-l21-30r` - NEMA L21-30R\n* `nema-l22-20r` - NEMA L22-20R\n* `nema-l22-30r` - NEMA L22-30R\n* `CS6360C` - CS6360C\n* `CS6364C` - CS6364C\n* `CS8164C` - CS8164C\n* `CS8264C` - CS8264C\n* `CS8364C` - CS8364C\n* `CS8464C` - CS8464C\n* `ita-e` - ITA Type E (CEE 7/5)\n* `ita-f` - ITA Type F (CEE 7/3)\n* `ita-g` - ITA Type G (BS 1363)\n* `ita-h` - ITA Type H\n* `ita-i` - ITA Type I\n* `ita-j` - ITA Type J\n* `ita-k` - ITA Type K\n* `ita-l` - ITA Type L (CEI 23-50)\n* `ita-m` - ITA Type M (BS 546)\n* `ita-n` - ITA Type N\n* `ita-o` - ITA Type O\n* `ita-multistandard` - ITA Multistandard\n* `usb-a` - USB Type A\n* `usb-micro-b` - USB Micro B\n* `usb-c` - USB Type C\n* `molex-micro-fit-1x2` - Molex Micro-Fit 1x2\n* `molex-micro-fit-2x2` - Molex Micro-Fit 2x2\n* `molex-micro-fit-2x3` - Molex Micro-Fit 2x3\n* `molex-micro-fit-2x4` - Molex Micro-Fit 2x4\n* `dc-terminal` - DC Terminal\n* `eaton-c39` - Eaton C39\n* `hdot-cx` - HDOT Cx\n* `saf-d-grid` - Saf-D-Grid\n* `neutrik-powercon-20a` - Neutrik powerCON (20A)\n* `neutrik-powercon-32a` - Neutrik powerCON (32A)\n* `neutrik-powercon-true1` - Neutrik powerCON TRUE1\n* `neutrik-powercon-true1-top` - Neutrik powerCON TRUE1 TOP\n* `ubiquiti-smartpower` - Ubiquiti SmartPower\n* `hardwired` - Hardwired\n* `other` - Other",
     )
     status: Literal["enabled", "disabled", "faulty"] | None = Field(
-        None,
-        description="* `enabled` - Enabled\n* `disabled` - Disabled\n* `faulty` - Faulty",
+        None, description="* `enabled` - Enabled\n* `disabled` - Disabled\n* `faulty` - Faulty"
     )
     color: constr(pattern=r"^[0-9a-f]{6}$", max_length=6) | constr(max_length=0) | None = None
     power_port: int | BriefPowerPortRequest | None = None
@@ -25915,8 +25343,7 @@ class User(BaseModel):
     display_url: AnyUrl
     display: str
     username: constr(pattern=r"^[\w.@+-]+$", max_length=150) = Field(
-        ...,
-        description="Required. 150 characters or fewer. Letters, digits and @/./+/-/_ only.",
+        ..., description="Required. 150 characters or fewer. Letters, digits and @/./+/-/_ only."
     )
     first_name: constr(max_length=150) | None = None
     last_name: constr(max_length=150) | None = None
@@ -26005,8 +25432,7 @@ class VirtualDeviceContextRequest(BaseModel):
     primary_ip4: int | BriefIPAddressRequest | None = None
     primary_ip6: int | BriefIPAddressRequest | None = None
     status: Literal["active", "planned", "offline"] = Field(
-        ...,
-        description="* `active` - Active\n* `planned` - Planned\n* `offline` - Offline",
+        ..., description="* `active` - Active\n* `planned` - Planned\n* `offline` - Offline"
     )
     description: constr(max_length=200) | None = None
     owner: int | BriefOwnerRequest | None = None
@@ -26059,15 +25485,7 @@ class VirtualMachineWithConfigContextRequest(BaseModel):
     virtual_machine_type: int | BriefVirtualMachineTypeRequest | None = None
     role: int | BriefDeviceRoleRequest | None = None
     status: (
-        Literal[
-            "offline",
-            "active",
-            "planned",
-            "staged",
-            "failed",
-            "decommissioning",
-            "paused",
-        ]
+        Literal["offline", "active", "planned", "staged", "failed", "decommissioning", "paused"]
         | None
     ) = Field(
         None,
@@ -26105,14 +25523,7 @@ class WritableCircuitRequest(BaseModel):
     provider_account: int | BriefProviderAccountRequest | None = None
     type: int | BriefCircuitTypeRequest
     status: (
-        Literal[
-            "planned",
-            "provisioning",
-            "active",
-            "offline",
-            "deprovisioning",
-            "decommissioned",
-        ]
+        Literal["planned", "provisioning", "active", "offline", "deprovisioning", "decommissioned"]
         | None
     ) = Field(
         None,
@@ -26127,8 +25538,7 @@ class WritableCircuitRequest(BaseModel):
     description: constr(max_length=200) | None = None
     distance: confloat(lt=1000000.0, gt=-1000000.0) | None = None
     distance_unit: Literal["km", "m", "mi", "ft", ""] | None = Field(
-        None,
-        description="* `km` - Kilometers\n* `m` - Meters\n* `mi` - Miles\n* `ft` - Feet",
+        None, description="* `km` - Kilometers\n* `m` - Meters\n* `mi` - Miles\n* `ft` - Feet"
     )
     owner: int | BriefOwnerRequest | None = None
     comments: str | None = None
@@ -26217,15 +25627,7 @@ class WritableDeviceWithConfigContextRequest(BaseModel):
         None, description="GPS coordinate in decimal format (xx.yyyyyy)"
     )
     status: (
-        Literal[
-            "offline",
-            "active",
-            "planned",
-            "staged",
-            "failed",
-            "inventory",
-            "decommissioning",
-        ]
+        Literal["offline", "active", "planned", "staged", "failed", "inventory", "decommissioning"]
         | None
     ) = Field(
         None,
@@ -26528,9 +25930,7 @@ class WritableInterfaceRequest(BaseModel):
         description="IEEE 802.1Q tagging strategy\n\n* `access` - Access\n* `tagged` - Tagged\n* `tagged-all` - Tagged (All)\n* `q-in-q` - Q-in-Q (802.1ad)",
     )
     rf_role: WirelessRole | None = Field(
-        None,
-        description="* `ap` - Access point\n* `station` - Station",
-        title="Wireless role",
+        None, description="* `ap` - Access point\n* `station` - Station", title="Wireless role"
     )
     rf_channel: WirelessChannel | None = Field(
         None,
@@ -26558,14 +25958,10 @@ class WritableInterfaceRequest(BaseModel):
         description="* `type1-ieee802.3af` - 802.3af (Type 1)\n* `type2-ieee802.3at` - 802.3at (Type 2)\n* `type3-ieee802.3bt` - 802.3bt (Type 3)\n* `type4-ieee802.3bt` - 802.3bt (Type 4)\n* `passive-24v-2pair` - Passive 24V (2-pair)\n* `passive-24v-4pair` - Passive 24V (4-pair)\n* `passive-48v-2pair` - Passive 48V (2-pair)\n* `passive-48v-4pair` - Passive 48V (4-pair)",
     )
     rf_channel_frequency: ChannelFrequencyMHz | None = Field(
-        None,
-        description="Populated by selected channel (if set)",
-        title="Channel frequency (MHz)",
+        None, description="Populated by selected channel (if set)", title="Channel frequency (MHz)"
     )
     rf_channel_width: ChannelWidthMHz | None = Field(
-        None,
-        description="Populated by selected channel (if set)",
-        title="Channel width (MHz)",
+        None, description="Populated by selected channel (if set)", title="Channel width (MHz)"
     )
     tx_power: TransmitPowerDBm | None = Field(None, title="Transmit power (dBm)")
     untagged_vlan: int | BriefVLANRequest | None = None
@@ -26834,9 +26230,7 @@ class WritableInterfaceTemplateRequest(BaseModel):
         description="* `type1-ieee802.3af` - 802.3af (Type 1)\n* `type2-ieee802.3at` - 802.3at (Type 2)\n* `type3-ieee802.3bt` - 802.3bt (Type 3)\n* `type4-ieee802.3bt` - 802.3bt (Type 4)\n* `passive-24v-2pair` - Passive 24V (2-pair)\n* `passive-24v-4pair` - Passive 24V (4-pair)\n* `passive-48v-2pair` - Passive 48V (2-pair)\n* `passive-48v-4pair` - Passive 48V (4-pair)",
     )
     rf_role: WirelessRole | None = Field(
-        None,
-        description="* `ap` - Access point\n* `station` - Station",
-        title="Wireless role",
+        None, description="* `ap` - Access point\n* `station` - Station", title="Wireless role"
     )
 
 
@@ -26955,14 +26349,12 @@ class WritablePowerOutletRequest(BaseModel):
         description="Physical port type\n\n* `iec-60320-c5` - C5\n* `iec-60320-c7` - C7\n* `iec-60320-c13` - C13\n* `iec-60320-c15` - C15\n* `iec-60320-c17` - C17\n* `iec-60320-c19` - C19\n* `iec-60320-c21` - C21\n* `iec-60309-p-n-e-4h` - P+N+E 4H\n* `iec-60309-p-n-e-6h` - P+N+E 6H\n* `iec-60309-p-n-e-9h` - P+N+E 9H\n* `iec-60309-2p-e-4h` - 2P+E 4H\n* `iec-60309-2p-e-6h` - 2P+E 6H\n* `iec-60309-2p-e-9h` - 2P+E 9H\n* `iec-60309-3p-e-4h` - 3P+E 4H\n* `iec-60309-3p-e-6h` - 3P+E 6H\n* `iec-60309-3p-e-9h` - 3P+E 9H\n* `iec-60309-3p-n-e-4h` - 3P+N+E 4H\n* `iec-60309-3p-n-e-6h` - 3P+N+E 6H\n* `iec-60309-3p-n-e-9h` - 3P+N+E 9H\n* `iec-60906-1` - IEC 60906-1\n* `nbr-14136-10a` - 2P+T 10A (NBR 14136)\n* `nbr-14136-20a` - 2P+T 20A (NBR 14136)\n* `nema-1-15r` - NEMA 1-15R\n* `nema-5-15r` - NEMA 5-15R\n* `nema-5-20r` - NEMA 5-20R\n* `nema-5-30r` - NEMA 5-30R\n* `nema-5-50r` - NEMA 5-50R\n* `nema-6-15r` - NEMA 6-15R\n* `nema-6-20r` - NEMA 6-20R\n* `nema-6-30r` - NEMA 6-30R\n* `nema-6-50r` - NEMA 6-50R\n* `nema-10-30r` - NEMA 10-30R\n* `nema-10-50r` - NEMA 10-50R\n* `nema-14-20r` - NEMA 14-20R\n* `nema-14-30r` - NEMA 14-30R\n* `nema-14-50r` - NEMA 14-50R\n* `nema-14-60r` - NEMA 14-60R\n* `nema-15-15r` - NEMA 15-15R\n* `nema-15-20r` - NEMA 15-20R\n* `nema-15-30r` - NEMA 15-30R\n* `nema-15-50r` - NEMA 15-50R\n* `nema-15-60r` - NEMA 15-60R\n* `nema-l1-15r` - NEMA L1-15R\n* `nema-l5-15r` - NEMA L5-15R\n* `nema-l5-20r` - NEMA L5-20R\n* `nema-l5-30r` - NEMA L5-30R\n* `nema-l5-50r` - NEMA L5-50R\n* `nema-l6-15r` - NEMA L6-15R\n* `nema-l6-20r` - NEMA L6-20R\n* `nema-l6-30r` - NEMA L6-30R\n* `nema-l6-50r` - NEMA L6-50R\n* `nema-l10-30r` - NEMA L10-30R\n* `nema-l14-20r` - NEMA L14-20R\n* `nema-l14-30r` - NEMA L14-30R\n* `nema-l14-50r` - NEMA L14-50R\n* `nema-l14-60r` - NEMA L14-60R\n* `nema-l15-20r` - NEMA L15-20R\n* `nema-l15-30r` - NEMA L15-30R\n* `nema-l15-50r` - NEMA L15-50R\n* `nema-l15-60r` - NEMA L15-60R\n* `nema-l21-20r` - NEMA L21-20R\n* `nema-l21-30r` - NEMA L21-30R\n* `nema-l22-20r` - NEMA L22-20R\n* `nema-l22-30r` - NEMA L22-30R\n* `CS6360C` - CS6360C\n* `CS6364C` - CS6364C\n* `CS8164C` - CS8164C\n* `CS8264C` - CS8264C\n* `CS8364C` - CS8364C\n* `CS8464C` - CS8464C\n* `ita-e` - ITA Type E (CEE 7/5)\n* `ita-f` - ITA Type F (CEE 7/3)\n* `ita-g` - ITA Type G (BS 1363)\n* `ita-h` - ITA Type H\n* `ita-i` - ITA Type I\n* `ita-j` - ITA Type J\n* `ita-k` - ITA Type K\n* `ita-l` - ITA Type L (CEI 23-50)\n* `ita-m` - ITA Type M (BS 546)\n* `ita-n` - ITA Type N\n* `ita-o` - ITA Type O\n* `ita-multistandard` - ITA Multistandard\n* `usb-a` - USB Type A\n* `usb-micro-b` - USB Micro B\n* `usb-c` - USB Type C\n* `molex-micro-fit-1x2` - Molex Micro-Fit 1x2\n* `molex-micro-fit-2x2` - Molex Micro-Fit 2x2\n* `molex-micro-fit-2x3` - Molex Micro-Fit 2x3\n* `molex-micro-fit-2x4` - Molex Micro-Fit 2x4\n* `dc-terminal` - DC Terminal\n* `eaton-c39` - Eaton C39\n* `hdot-cx` - HDOT Cx\n* `saf-d-grid` - Saf-D-Grid\n* `neutrik-powercon-20a` - Neutrik powerCON (20A)\n* `neutrik-powercon-32a` - Neutrik powerCON (32A)\n* `neutrik-powercon-true1` - Neutrik powerCON TRUE1\n* `neutrik-powercon-true1-top` - Neutrik powerCON TRUE1 TOP\n* `ubiquiti-smartpower` - Ubiquiti SmartPower\n* `hardwired` - Hardwired\n* `other` - Other",
     )
     status: Literal["enabled", "disabled", "faulty"] | None = Field(
-        None,
-        description="* `enabled` - Enabled\n* `disabled` - Disabled\n* `faulty` - Faulty",
+        None, description="* `enabled` - Enabled\n* `disabled` - Disabled\n* `faulty` - Faulty"
     )
     color: constr(pattern=r"^[0-9a-f]{6}$", max_length=6) | constr(max_length=0) | None = None
     power_port: int | BriefPowerPortRequest | None = None
     feed_leg: Literal["A", "B", "C", ""] | None = Field(
-        None,
-        description="Phase (for three-phase feeds)\n\n* `A` - A\n* `B` - B\n* `C` - C",
+        None, description="Phase (for three-phase feeds)\n\n* `A` - A\n* `B` - B\n* `C` - C"
     )
     description: constr(max_length=200) | None = None
     mark_connected: bool | None = Field(None, description="Treat as if a cable is connected")
@@ -27091,8 +26483,7 @@ class WritablePowerOutletTemplateRequest(BaseModel):
     color: constr(pattern=r"^[0-9a-f]{6}$", max_length=6) | constr(max_length=0) | None = None
     power_port: int | BriefPowerPortTemplateRequest | None = None
     feed_leg: Literal["A", "B", "C", ""] | None = Field(
-        None,
-        description="Phase (for three-phase feeds)\n\n* `A` - A\n* `B` - B\n* `C` - C",
+        None, description="Phase (for three-phase feeds)\n\n* `A` - A\n* `B` - B\n* `C` - C"
     )
     description: constr(max_length=200) | None = None
 
@@ -27263,15 +26654,7 @@ class WritableVirtualMachineWithConfigContextRequest(BaseModel):
     virtual_machine_type: int | BriefVirtualMachineTypeRequest | None = None
     role: int | BriefDeviceRoleRequest | None = None
     status: (
-        Literal[
-            "offline",
-            "active",
-            "planned",
-            "staged",
-            "failed",
-            "decommissioning",
-            "paused",
-        ]
+        Literal["offline", "active", "planned", "staged", "failed", "decommissioning", "paused"]
         | None
     ) = Field(
         None,
@@ -27428,14 +26811,10 @@ class Interface(BaseModel):
     poe_mode: PoeMode | None = None
     poe_type: PoeType | None = None
     rf_channel_frequency: ChannelFrequencyMHz | None = Field(
-        None,
-        description="Populated by selected channel (if set)",
-        title="Channel frequency (MHz)",
+        None, description="Populated by selected channel (if set)", title="Channel frequency (MHz)"
     )
     rf_channel_width: ChannelWidthMHz | None = Field(
-        None,
-        description="Populated by selected channel (if set)",
-        title="Channel width (MHz)",
+        None, description="Populated by selected channel (if set)", title="Channel width (MHz)"
     )
     tx_power: TransmitPowerDBm | None = Field(None, title="Transmit power (dBm)")
     untagged_vlan: BriefVLAN | None = None

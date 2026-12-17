@@ -16,7 +16,7 @@
   },
   "artifacts": {
     "netbox-openapi-4.6.json": "064b650aacb54d1a4484323962ae703efef85f408311a7dc09bebffb5f37e145",
-    "models/v4_6.py": "3b6a435da1484e99417e6c0b7ae1e9dcc7b0689144672fe3e9f1108083ab27ab",
+    "models/v4_6.py": "c4e1ab8cdbf9e6151a344bfd58af47a1dd9ede0bbed0956cf2a63a5a8fddcef4",
     "typed_versions/v4_6.py": "2ffd8dd3e5b73f46a4436814f415b21ef607e253f33694d9022f85b8957b159e"
   }
 }

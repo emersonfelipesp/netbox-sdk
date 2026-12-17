@@ -422,7 +422,7 @@ def _parse_detail_id(path: str) -> int:
     parts = [part for part in path.split("/") if part]
     try:
         return int(parts[-1])
-    except (IndexError, ValueError):
+    except IndexError, ValueError:
         return 1
 
 
@@ -439,7 +439,7 @@ def _source_commit() -> str:
             capture_output=True,
             text=True,
         )
-    except (OSError, subprocess.CalledProcessError):
+    except OSError, subprocess.CalledProcessError:
         return "unknown"
     return completed.stdout.strip() or "unknown"
 

@@ -108,7 +108,7 @@ def test_load_json_payload_deeply_nested_json_does_not_hang() -> None:
     nested = "{" + '"k":' * (depth - 1) + "1" + "}" * (depth - 1)
     try:
         load_json_payload(nested, None)
-    except (ValueError, json.JSONDecodeError, RecursionError):
+    except ValueError, json.JSONDecodeError, RecursionError:
         pass  # Any of these is acceptable — the point is: no infinite loop
 
 

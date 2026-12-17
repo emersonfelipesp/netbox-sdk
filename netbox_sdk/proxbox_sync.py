@@ -17,7 +17,7 @@ class SseFrame(BaseModel):
     data: dict[str, Any] = Field(default_factory=dict)
 
     @classmethod
-    def parse_block(cls, block: str) -> "SseFrame":
+    def parse_block(cls, block: str) -> SseFrame:
         event = "message"
         data_lines: list[str] = []
         for raw_line in block.splitlines():
@@ -90,7 +90,7 @@ class ProxboxSyncError(RuntimeError):
         super().__init__(message)
 
     @classmethod
-    def from_response(cls, response: ApiResponse, *, action: str) -> "ProxboxSyncError":
+    def from_response(cls, response: ApiResponse, *, action: str) -> ProxboxSyncError:
         payload = _decode_response_payload(response)
         detail = _format_error_payload(payload)
         if response.status == 403:
@@ -111,7 +111,7 @@ class ProxboxSyncClient:
         self._client = client
 
     @classmethod
-    def from_client(cls, client: NetBoxApiClient) -> "ProxboxSyncClient":
+    def from_client(cls, client: NetBoxApiClient) -> ProxboxSyncClient:
         return cls(client)
 
     async def schedule(

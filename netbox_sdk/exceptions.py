@@ -35,7 +35,7 @@ def _payload_from_response(response: ApiResponse) -> Any:
         return None
     try:
         return json_fn()
-    except (ValueError, TypeError):
+    except ValueError, TypeError:
         return None
 
 

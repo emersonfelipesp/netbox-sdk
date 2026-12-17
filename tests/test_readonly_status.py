@@ -29,7 +29,7 @@ ORIGIN = "https://netbox.example.test"
 PROFILE = {"base_url": ORIGIN, "ssl_verify": True, "token_key": "example", "token_secret": CANARY}
 STATUS = {
     "netbox-version": "4.7.0",
-    "python-version": "3.13.0",
+    "python-version": "3.14.0",
     "plugins": {"example_plugin": "1.2.3"},
 }
 
@@ -283,7 +283,7 @@ def test_metadata_only_returns_closed_status_fields():
         "tls_verified": True,
         "profile_sha256": "a" * 64,
         "netbox_version": "4.7.0",
-        "python_version": "3.13.0",
+        "python_version": "3.14.0",
         "plugins": {"example_plugin": "1.2.3"},
     }
 

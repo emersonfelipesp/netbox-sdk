@@ -12,17 +12,17 @@ concurrency:
 
 jobs:
   lint:
-    name: pre-commit / Python 3.13
+    name: pre-commit / Python 3.14
     runs-on: ubuntu-latest
 
     steps:
       - name: Checkout repository
         uses: actions/checkout@v6
 
-      - name: Set up Python 3.13
+      - name: Set up Python 3.14
         uses: actions/setup-python@v6
         with:
-          python-version: "3.13"
+          python-version: "3.14"
 
       - name: Set up uv
         uses: astral-sh/setup-uv@v7
