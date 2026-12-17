@@ -298,6 +298,8 @@ device.status  # enum DeviceStatus
 
 ## Cache HTTP
 
+Pare todos os processos que compartilham o cache antes da atualização. A primeira instância move os marcadores antigos para o diretório privado `markers/` sob bloqueio. Se a migração falhar, a próxima inicialização tenta novamente. Não misture versões do SDK no mesmo cache. Use um cache vazio se voltar à versão anterior. As solicitações normais examinam apenas o diretório de marcadores. Cada timeout cria um arquivo exclusivo para que uma invalidação não apague um marcador posterior. A recuperação de índices corrompidos ainda examina a raiz do cache.
+
 `HttpCacheStore` em `netbox_sdk/http_cache.py` fornece um cache JSON baseado em disco armazenado em `~/.config/netbox-sdk/http-cache/`.
 
 ```mermaid

@@ -338,6 +338,8 @@ client = typed_api("https://netbox.example.com", token="...", netbox_version="4.
 
 ## HTTP Cache
 
+Stop all workers that share a cache before you upgrade. The first store moves legacy timeout markers into the private `markers/` directory under a lock. If migration fails, the next startup retries it. Do not mix SDK versions on one cache. Start with an empty cache if you downgrade. Normal requests scan only marker files and never enumerate cached responses. Each timeout has a unique file, so invalidation cannot clear a later timeout. Corrupt index recovery still scans the cache root.
+
 `HttpCacheStore` in `netbox_sdk/http_cache.py` provides a filesystem-backed JSON cache stored under `~/.config/netbox-sdk/http-cache/`.
 
 ```mermaid

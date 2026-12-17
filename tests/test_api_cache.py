@@ -5,6 +5,7 @@ from __future__ import annotations
 import asyncio
 import contextlib
 import errno
+import hashlib
 import json
 import os
 import stat
@@ -2759,3 +2760,69 @@ def test_refresh_interrupted_after_index_write_leaves_safe_cache_miss(tmp_path) 
     store.invalidate_path(path)
     _generation, keys = store._load_index_state_or_none(store._index_path_file(path))
     assert key not in keys
+
+
+def test_cache_operations_never_enumerate_response_directory(tmp_path, monkeypatch) -> None:
+    store = HttpCacheStore(tmp_path)
+    path = "/api/dcim/devices/"
+    original = os.scandir
+
+    def guarded_scan(directory="."):
+        if not isinstance(directory, int) and Path(directory) == tmp_path:
+            pytest.fail("cache operation enumerated the response directory")
+        return original(directory)
+
+    monkeypatch.setattr(os, "scandir", guarded_scan)
+    sibling = HttpCacheStore(tmp_path)
+    policy = CachePolicy()
+    generation = store.path_generation(path)
+    response = ApiResponse(status=200, text="{}", headers={})
+    entry = store.save("key", response, policy, path=path, expected_generation=generation)
+    assert sibling.load("key", path=path) == entry
+    sibling.refresh("key", entry, policy, path=path, expected_generation=generation)
+    sibling._mark_path_unavailable(path)  # noqa: SLF001
+    assert store.load("key", path=path) is None
+    store.invalidate_path(path)
+    assert not store._path_is_unavailable(path)  # noqa: SLF001
+    assert store.load("key", path=path) is None
+
+
+def test_legacy_marker_and_late_timeout_survive_upgrade(tmp_path) -> None:
+    path = "/api/dcim/devices/"
+    digest = hashlib.sha256(path.encode()).hexdigest()
+    legacy = tmp_path / f"unavailable-{digest}-old.marker"
+    legacy.touch()
+    store = HttpCacheStore(tmp_path)
+    snapshot = store._path_unavailable_markers(path)  # noqa: SLF001
+    assert len(snapshot) == 1
+    assert not legacy.exists()
+    sibling = HttpCacheStore(tmp_path)
+    assert sibling._mark_index_digest_unavailable(digest)  # noqa: SLF001
+    store._clear_path_unavailable(path, snapshot)  # noqa: SLF001
+    assert store._path_is_unavailable(path)  # noqa: SLF001
+    assert not store._path_is_unavailable("/api/other/")  # noqa: SLF001
+    store.invalidate_path(path)
+    assert not sibling._path_is_unavailable(path)  # noqa: SLF001
+
+
+def test_marker_upgrade_retries_after_scan_failure(tmp_path, monkeypatch) -> None:
+    original = os.scandir
+
+    def fail_scan(directory):
+        if Path(directory) == tmp_path:
+            raise PermissionError
+        return original(directory)
+
+    with monkeypatch.context() as patch:
+        patch.setattr(os, "scandir", fail_scan)
+        with pytest.raises(PermissionError):
+            HttpCacheStore(tmp_path)
+    assert not (tmp_path / "markers" / ".ready").exists()
+    HttpCacheStore(tmp_path)
+    assert (tmp_path / "markers" / ".ready").is_file()
+
+
+def test_marker_directory_rejects_symlink(tmp_path) -> None:
+    (tmp_path / "markers").symlink_to(tmp_path, target_is_directory=True)
+    with pytest.raises(OSError, match="symbolic link"):
+        HttpCacheStore(tmp_path)

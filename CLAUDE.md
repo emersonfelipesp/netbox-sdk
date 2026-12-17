@@ -29,3 +29,7 @@ Each setup-uv job must use a distinct supported `cache-local-path` that includes
 the run ID, run attempt and job identity. Concurrent jobs must not prune another
 job's mutable cache after its offline build tools are primed. Keep normal action
 cache pruning, automatic test workers and the exact offline wheel test unchanged.
+
+## HTTP cache markers
+
+Keep timeout markers in the private `markers/` directory. Preserve the one-time migration and snapshot cleanup in `netbox_sdk/http_cache.py`. Stop all workers before upgrading a shared cache. Run `tests/test_api_cache.py` to check marker visibility and directory access.

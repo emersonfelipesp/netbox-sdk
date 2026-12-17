@@ -159,6 +159,8 @@ class HttpCacheStore:
         self._unavailable_paths_lock = threading.Lock()
         self.root.mkdir(parents=True, exist_ok=True)
         self._set_private_permissions(self.root, stat.S_IRWXU)
+        self._marker_dir = self.root / "markers"
+        self._prepare_marker_directory()
         logger.debug(
             "http cache store ready",
             extra={"nbx_event": "http_cache_init", "cache_root": str(self.root)},
@@ -444,6 +446,29 @@ class HttpCacheStore:
             raise
         self._clear_path_unavailable(path, unavailable_markers)
 
+    def _prepare_marker_directory(self) -> None:
+        """Move legacy markers once, before any worker can use the new layout."""
+        self._marker_dir.mkdir(mode=0o700, exist_ok=True)
+        if self._marker_dir.is_symlink():
+            raise OSError("HTTP cache marker directory must not be a symbolic link")
+        ready = self._marker_dir / ".ready"
+        if ready.is_file():
+            return
+        with self._locked_index(self._marker_dir / "migration"):
+            if ready.is_file():
+                return
+            # Finish enumeration before changing the directory. Unlike glob,
+            # scandir propagates errors so a partial migration cannot be certified.
+            with os.scandir(self.root) as entries:
+                names = [
+                    item.name
+                    for item in entries
+                    if item.name.startswith("unavailable-") and item.name.endswith(".marker")
+                ]
+            for name in names:
+                (self.root / name).rename(self._marker_dir / name)
+            ready.touch(mode=0o600)
+
     def _unavailable_marker_prefix(self, path: str) -> str:
         digest = hashlib.sha256(path.encode("utf-8")).hexdigest()
         return self._unavailable_marker_prefix_for_digest(digest)
@@ -454,7 +479,12 @@ class HttpCacheStore:
 
     def _path_unavailable_markers(self, path: str) -> tuple[Path, ...]:
         prefix = self._unavailable_marker_prefix(path)
-        return tuple(self.root.glob(f"{prefix}*.marker"))
+        with os.scandir(self._marker_dir) as entries:
+            return tuple(
+                self._marker_dir / item.name
+                for item in entries
+                if item.name.startswith(prefix) and item.name.endswith(".marker")
+            )
 
     def _path_is_unavailable(self, path: str) -> bool:
         with self._unavailable_paths_lock:
@@ -497,7 +527,7 @@ class HttpCacheStore:
     def _write_unavailable_marker(self, prefix: str) -> bool:
         try:
             with tempfile.NamedTemporaryFile(
-                dir=self.root,
+                dir=self._marker_dir,
                 prefix=prefix,
                 suffix=".marker",
                 delete=False,

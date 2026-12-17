@@ -544,3 +544,7 @@ The installed-artifact qualification test must run explicitly with
 synthetic loopback TLS server and a startup audit hook to measure the complete
 fresh import closure before the module's main function. A skipped artifact
 qualification is not evidence that the no-write contract passed.
+
+## HTTP cache markers
+
+Keep timeout markers in the private `markers/` directory. Preserve the one-time migration and snapshot cleanup in `netbox_sdk/http_cache.py`. Stop all workers before upgrading a shared cache. Run `tests/test_api_cache.py` to check marker visibility and directory access.
